@@ -140,6 +140,46 @@ test('group 1 additions: King Pine, Cranmore, Camden, Titcomb, and TBD hills', (
   }
 });
 
+test('group 2 additions: store prices by date, Vail closing dates, Hermon and Baker', () => {
+  const prices = JSON.parse(readFileSync(new URL('../data/prices.json', import.meta.url), 'utf8'));
+  const resorts = S.attachPrices(structuredClone(data.resorts), prices);
+  const day = (id, date, cond = OPEN) => S.resolveDay(resorts.find(r => r.id === id), date, cond, TODAY);
+  const price = (id, date) => S.cheapestFor(day(id, date), [])?.price;
+  // Online store prices for each date
+  assert.equal(price('attitash', '2027-01-05'), 119);
+  assert.equal(price('attitash', '2027-01-09'), 149);
+  assert.equal(price('wildcat', '2027-01-26'), 79);
+  assert.equal(price('black-mountain-nh', '2027-01-05'), 49);
+  assert.equal(price('black-mountain-nh', '2026-12-26'), 119);
+  assert.equal(price('sugarloaf', '2027-03-02'), 57);
+  // Vail stores stop selling after the planned last day
+  assert.equal(day('attitash', '2027-04-05').status, 'after-season');
+  assert.equal(day('wildcat', '2027-04-11').status, 'open');
+  assert.equal(day('wildcat', '2027-04-12').status, 'after-season');
+  // Sugarloaf Maine & Canada Day: Wednesdays from January, not Presidents' week
+  assert.ok(at('sugarloaf', '2027-01-13').deals.some(d => d.id === 'sl-maine-canada'));
+  assert.ok(!at('sugarloaf', '2027-02-17').deals.some(d => d.id === 'sl-maine-canada'));
+  assert.ok(!at('sugarloaf', '2026-12-23').deals.some(d => d.id === 'sl-maine-canada'));
+  // Hermon has no feed and no confirmed opening; Baker waits for the feed to say open
+  assert.equal(S.resolveDay(R('hermon-mountain'), '2027-01-09', undefined, TODAY).status, 'tbd');
+  assert.equal(at('baker-mountain', '2027-01-09', PRESEASON).day.status, 'tbd');
+  const baker = at('baker-mountain', '2027-01-09').day; // once open: Saturday day + some nights
+  assert.equal(baker.status, 'open');
+  assert.ok(S.hasNight(baker));
+  assert.equal(at('baker-mountain', '2027-01-12').day.status, 'closed');
+});
+
+test('sessions with hours the resort has not posted read as open–close', () => {
+  assert.equal(S.fmtSpan(null, null), 'open–close');
+  assert.equal(S.fmtSpan('16:00', null), '4 PM–close');
+  const r = structuredClone(R('hermon-mountain'));
+  delete r.season.openingTbd;
+  const d = S.resolveDay(r, '2027-01-09', undefined, TODAY);
+  assert.equal(d.status, 'open');
+  assert.equal(d.sessions[0].name, 'Day'); // unknown start sorts first
+  assert.equal(S.hoursText(d), 'open–close · night 4 PM–close');
+});
+
 test('a resort that reports a temporary closure shows closed today but open later', () => {
   const cond = { status: '2', operatingStatus: 'Reopen 12/26', trailsOpen: 0, trailsTotal: 60 };
   assert.equal(S.resolveDay(R('sunday-river'), '2026-12-21', cond, '2026-12-21').status, 'closed');

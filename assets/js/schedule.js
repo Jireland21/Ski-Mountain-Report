@@ -121,7 +121,7 @@ export function resolveDay(resort, date, cond, today = todayET()) {
   if (!sessions.length) {
     return { status: 'closed', sessions: [], label: closedLabel || 'Closed', note: matched ? '' : 'Not a scheduled operating day' };
   }
-  sessions.sort((a, b) => a.start.localeCompare(b.start));
+  sessions.sort((a, b) => (a.start || '').localeCompare(b.start || ''));
   return { status: 'open', sessions: withDatePrices(resort, date, sessions), label, note: '' };
 }
 
@@ -212,11 +212,11 @@ export function hoursText(day) {
   const night = day.sessions.filter(s => s.night && !s.name.toLowerCase().includes('day'));
   const parts = [];
   if (main.length) {
-    const start = main.map(s => s.start).sort()[0];
-    const end = main.map(s => s.end).sort().at(-1);
-    parts.push(`${fmtTime(start)}–${fmtTime(end)}`);
+    const start = main.every(s => s.start) ? main.map(s => s.start).sort()[0] : null;
+    const end = main.every(s => s.end) ? main.map(s => s.end).sort().at(-1) : null;
+    parts.push(fmtSpan(start, end));
   }
-  for (const n of night) parts.push(`${n.name.toLowerCase().includes('twilight') ? 'twilight' : 'night'} ${fmtTime(n.start)}–${fmtTime(n.end)}`);
+  for (const n of night) parts.push(`${n.name.toLowerCase().includes('twilight') ? 'twilight' : 'night'} ${fmtSpan(n.start, n.end)}`);
   return parts.join(' · ');
 }
 
@@ -268,10 +268,16 @@ export function dowShort(date) {
 }
 
 export function fmtTime(hhmm) {
+  if (!hhmm) return '?';
   const [h, m] = hhmm.split(':').map(Number);
   const ap = h >= 12 ? 'PM' : 'AM';
   const h12 = h % 12 || 12;
   return m ? `${h12}:${String(m).padStart(2, '0')} ${ap}` : `${h12} ${ap}`;
+}
+
+/** A session's hours; a missing time (not posted by the resort) reads as open or close. */
+export function fmtSpan(start, end) {
+  return `${start ? fmtTime(start) : 'open'}–${end ? fmtTime(end) : 'close'}`;
 }
 
 export function fmtPrice(p) {

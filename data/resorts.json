@@ -2004,6 +2004,532 @@
           "url": "https://www.kingpine.com/tickets-passes/specials/"
         }
       ]
+    },
+    {
+      "id": "attitash",
+      "name": "Attitash",
+      "town": "Bartlett, NH",
+      "state": "NH",
+      "lat": 44.076362,
+      "lon": -71.230064,
+      "snocountryId": "603002",
+      "nws": {
+        "office": "GYX",
+        "x": 37,
+        "y": 71
+      },
+      "driveFromDefault": {
+        "minutes": 115,
+        "miles": 71
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://www.attitash.com/",
+        "report": "https://www.attitash.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+        "tickets": "https://www.attitash.com/plan-your-trip/lift-access/tickets.aspx"
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Open for the season",
+        "closing": "2027-04-04"
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": 165,
+          "label": "Window, adult 18–64: $165 on weekends, holidays and vacation weeks, $132 other days"
+        },
+        "online": {
+          "price": 119,
+          "label": "Online, priced by date (store, Dec 21): $119 most days, $149 weekends, holidays, Christmas week and Presidents' week. Tickets are limited and the price can rise closer to the day"
+        },
+        "other": "A Vail resort: Epic Pass and Epic Day Pass are valid. Each date's price on the planner comes from Attitash's online store as of Dec 21. The store sells tickets through Apr 4, the planned last day.",
+        "source": "https://www.attitash.com/plan-your-trip/lift-access/tickets.aspx"
+      },
+      "schedule": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "15:30",
+              "price": 132,
+              "priceNote": "Window price; online is cheaper"
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "15:30",
+              "price": 165,
+              "priceNote": "Window price; online is cheaper"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "hermon-mountain",
+      "name": "Hermon Mountain",
+      "town": "Hermon, ME",
+      "state": "ME",
+      "lat": 44.7796,
+      "lon": -68.9602,
+      "nws": {
+        "office": "CAR",
+        "x": 60,
+        "y": 72
+      },
+      "driveFromDefault": {
+        "minutes": 115,
+        "miles": 98
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://skihermonmountain.com/",
+        "report": "https://skihermonmountain.com/",
+        "tickets": "https://skihermonmountain.com/rates/",
+        "store": "https://book.singenuity.com/997/catalog/activities"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "Projected to open Dec 18, not confirmed, and ski hours aren't posted yet. The new owners say it will be open every day this season. Updates are posted on Facebook, or call (207) 848-5192"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 60,
+          "label": "Adult 13+: $60 weekends, $45 weekdays"
+        },
+        "online": {
+          "price": 60,
+          "label": "Same prices in the online store: $60 weekends, $45 weekdays"
+        },
+        "other": "Weekend half day from 1 PM $45; weekend evening from 4 PM $35. Family-owned hill 10 minutes from Bangor, with night skiing. Not in the conditions feed, so check before you go.",
+        "source": "https://skihermonmountain.com/rates/"
+      },
+      "schedule": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": null,
+              "end": null,
+              "price": 45,
+              "tentative": true,
+              "priceNote": "Valid open to close; hours not posted"
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": null,
+              "end": null,
+              "price": 60,
+              "tentative": true,
+              "priceNote": "Valid open to close; hours not posted"
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": null,
+              "price": 45,
+              "tentative": true,
+              "priceNote": "From 1 PM to close"
+            },
+            {
+              "name": "Evening",
+              "start": "16:00",
+              "end": null,
+              "price": 35,
+              "night": true,
+              "tentative": true,
+              "priceNote": "From 4 PM to close"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "baker-mountain",
+      "name": "Baker Mountain",
+      "town": "Moscow (Bingham), ME",
+      "state": "ME",
+      "lat": 45.086936,
+      "lon": -69.9094,
+      "snocountryId": "207024",
+      "nws": {
+        "office": "GYX",
+        "x": 72,
+        "y": 125
+      },
+      "driveFromDefault": {
+        "minutes": 117,
+        "miles": 95
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://www.facebook.com/p/Baker-Mt-Ski-Tow-Club-100063670898460/",
+        "report": "https://snocountry.com/snow-report/maine/baker-mountain/",
+        "tickets": "https://binghammaine.gov/index.asp?DE=8CF4C6CB-E013-4842-B26C-3E14A2797933&SEC=6772A20F-27D3-40FE-9D91-45758083B2FE"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "Volunteer-run T-bar hill with natural snow only; it opens once there's enough snow"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 15,
+          "label": "Day or night ticket (last posted rate)"
+        },
+        "online": {
+          "price": null,
+          "label": "No online sales"
+        },
+        "other": "One T-bar and five trails, run by the non-profit Baker Mt. Ski Tow Club. Rentals $14; free lessons by appointment. Rates and hours are from the Town of Bingham's page; call 207-612-9300 to confirm.",
+        "source": "https://binghammaine.gov/index.asp?DE=8CF4C6CB-E013-4842-B26C-3E14A2797933&SEC=6772A20F-27D3-40FE-9D91-45758083B2FE"
+      },
+      "schedule": [
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "11:00",
+              "end": "16:00",
+              "price": 15,
+              "tentative": true
+            }
+          ]
+        },
+        {
+          "days": [
+            6
+          ],
+          "add": true,
+          "label": "Some Saturday nights",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "16:30",
+              "end": "20:30",
+              "price": 15,
+              "night": true,
+              "tentative": true,
+              "priceNote": "Only on some Saturdays"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-02-15..2027-02-19"
+          ],
+          "label": "February vacation",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "11:00",
+              "end": "16:00",
+              "price": 15,
+              "tentative": true,
+              "priceNote": "Open during February vacation; weekday hours not posted, weekend hours shown"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "black-mountain-nh",
+      "name": "Black Mountain (Jackson)",
+      "town": "Jackson, NH",
+      "state": "NH",
+      "lat": 44.172438,
+      "lon": -71.165835,
+      "snocountryId": "603004",
+      "nws": {
+        "office": "GYX",
+        "x": 38,
+        "y": 76
+      },
+      "driveFromDefault": {
+        "minutes": 119,
+        "miles": 72
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://www.blackmt.com/",
+        "report": "https://www.blackmt.com/conditions",
+        "tickets": "https://www.blackmt.com/tickets",
+        "store": "https://estore.blackmt.com/products/lift-tickets"
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Open 7 days a week (opened Nov 25)",
+        "closing": null
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": 149,
+          "label": "Window, adult 18+: $149 (the store shows each online price as a saving off $149)"
+        },
+        "online": {
+          "price": 49,
+          "label": "Online, priced by date (store, Dec 21): $49 most days, $69–$99 many weekends and Presidents' week, $119 Dec 26–29, Dec 31 and Jan 16. The cheapest tickets for each day sell first"
+        },
+        "other": "Each skier needs a reusable RFID card ($5). Each date's price on the planner comes from Black Mountain's online store as of Dec 21.",
+        "source": "https://www.blackmt.com/tickets"
+      },
+      "schedule": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "label": "Daily",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 49
+            }
+          ]
+        }
+      ],
+      "deals": [
+        {
+          "id": "bmnh-fnl",
+          "type": "info",
+          "title": "Friday Night Lights",
+          "summary": "Uphill party every Friday: skin up the lit trail, champagne at the Alpine Cabin, ski down, then après in the Lostbo Pub 7–10 PM (open to all). Separate uphill ticket, priced by date.",
+          "audience": "all",
+          "days": [
+            5
+          ],
+          "url": "https://www.blackmt.com/friday-night-lights"
+        }
+      ]
+    },
+    {
+      "id": "wildcat",
+      "name": "Wildcat",
+      "town": "Pinkham Notch (Gorham), NH",
+      "state": "NH",
+      "lat": 44.257712,
+      "lon": -71.23251,
+      "snocountryId": "603021",
+      "nws": {
+        "office": "GYX",
+        "x": 35,
+        "y": 79
+      },
+      "driveFromDefault": {
+        "minutes": 119,
+        "miles": 75
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://www.skiwildcat.com/",
+        "report": "https://www.skiwildcat.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
+        "tickets": "https://www.skiwildcat.com/plan-your-trip/lift-access/tickets.aspx"
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Open for the season",
+        "closing": "2027-04-11"
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": 143,
+          "label": "Window, adult 18–64: $143 on weekends, holidays and vacation weeks, $110 other days ($88 Jan 25–29)"
+        },
+        "online": {
+          "price": 99,
+          "label": "Online, priced by date (store, Dec 21): $99 most days, $129 weekends, holidays, Christmas week and Presidents' week, $79 Jan 25–29. Tickets are limited and the price can rise closer to the day"
+        },
+        "other": "A Vail resort: Epic Pass and Epic Day Pass are valid. Each date's price on the planner comes from Wildcat's online store as of Dec 21. The store sells tickets through Apr 11.",
+        "source": "https://www.skiwildcat.com/plan-your-trip/lift-access/tickets.aspx"
+      },
+      "schedule": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "15:30",
+              "price": 110,
+              "priceNote": "Window price; online is cheaper"
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "15:30",
+              "price": 143,
+              "priceNote": "Window price; online is cheaper"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "sugarloaf",
+      "name": "Sugarloaf",
+      "town": "Carrabassett Valley, ME",
+      "state": "ME",
+      "lat": 45.044823,
+      "lon": -70.314244,
+      "snocountryId": "207008",
+      "nws": {
+        "office": "GYX",
+        "x": 59,
+        "y": 121
+      },
+      "driveFromDefault": {
+        "minutes": 128,
+        "miles": 86
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://www.sugarloaf.com/",
+        "report": "https://www.sugarloaf.com/mountain-report",
+        "tickets": "https://www.sugarloaf.com/lift-tickets",
+        "store": "https://shop.sugarloaf.com/l/lift-ticket/full-mountain/c/sugarloaf-lift-ticket?1165=2876&1164=2871"
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Open for the season (opened Nov 27)",
+        "closing": null
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": null,
+          "label": "Window prices aren't published; buying online ahead is cheaper"
+        },
+        "online": {
+          "price": 62,
+          "label": "Online, priced by date (store, Dec 21; adult 19–64): $62 most January and February midweek days, $88–$112 weekends, $127 Christmas week, $105 Presidents' week, $57 March midweek, $44 from Apr 26"
+        },
+        "other": "Half-day tickets start at noon. Multi-day packs have no blackout dates. Each date's price on the planner comes from Sugarloaf's online store as of Dec 21.",
+        "source": "https://www.sugarloaf.com/lift-tickets"
+      },
+      "schedule": [
+        {
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "label": "Daily",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "15:50",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 44
+            }
+          ]
+        }
+      ],
+      "deals": [
+        {
+          "id": "sl-maine-canada",
+          "type": "discount",
+          "title": "Maine & Canada Day",
+          "summary": "$69 lift tickets on Wednesdays for Maine and Canadian residents, January to the end of the season (not February vacation week).",
+          "price": 69,
+          "audience": "all",
+          "requires": "maine-resident",
+          "days": [
+            3
+          ],
+          "dates": [
+            "2027-01-06..2027-05-02"
+          ],
+          "exclude": [
+            "2027-02-17"
+          ],
+          "url": "https://www.sugarloaf.com/lift-tickets/maine-and-canada-day"
+        }
+      ]
     }
   ]
 }

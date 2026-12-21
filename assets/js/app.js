@@ -175,6 +175,7 @@ function statusChip(r, day, date) {
       const end = day.sessions.map(s => s.end).sort().at(-1);
       const tentative = day.sessions.every(s => s.tentative);
       if (tentative) return `<span class="chip tbd">Likely open</span>`;
+      if (!start || !end || day.sessions.some(s => !s.start || !s.end)) return `<span class="chip open">Open today</span>`;
       if (nowM < toMin(start)) return `<span class="chip soon">Opens ${S.fmtTime(start)}</span>`;
       if (nowM >= toMin(end)) return `<span class="chip closed">Closed for today</span>`;
       return `<span class="chip open">Open until ${S.fmtTime(end)}</span>`;
@@ -473,7 +474,7 @@ function renderDeals() {
     for (const r of inR) {
       const i = info(r, date);
       for (const d of i.allDeals) items.push({ r, d });
-      for (const s of i.day.sessions.filter(s => s.night)) nights.push(`${esc(r.name)} ${s.name.toLowerCase().includes('twilight') ? 'twilight ' : ''}${S.fmtTime(s.start)}–${S.fmtTime(s.end)}`);
+      for (const s of i.day.sessions.filter(s => s.night)) nights.push(`${esc(r.name)} ${s.name.toLowerCase().includes('twilight') ? 'twilight ' : ''}${S.fmtSpan(s.start, s.end)}`);
     }
     return { date, items, nights };
   }).filter(g => g.items.length || g.nights.length);
@@ -505,7 +506,7 @@ function openDetail(id, date) {
   const idx = ranked.findIndex(c => c.resort.id === id);
   const c = ranked[idx];
   const cond = state.cond[r.id];
-  const sessions = i.day.sessions.map(s => `<li><span class="t">${esc(s.name)}</span> ${S.fmtTime(s.start)}–${S.fmtTime(s.end)}
+  const sessions = i.day.sessions.map(s => `<li><span class="t">${esc(s.name)}</span> ${S.fmtSpan(s.start, s.end)}
       ${s.price != null ? ` · <b>${s.priceFrom ? 'from ' : ''}${s.est ? '~' : ''}${S.fmtPrice(s.price)}</b>` : s.priceVaries ? ' · <b>price varies</b>' : ''}
       ${s.tentative ? ' <span class="chip est">confirm</span>' : ''}${s.priceNote ? `<div class="note">${esc(s.priceNote)}</div>` : ''}</li>`).join('');
   $('#detail-body').innerHTML = `
