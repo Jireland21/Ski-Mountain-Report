@@ -44,7 +44,9 @@ const boyne = (origin, productId, attributeValueIds) => async ({ ctx }) => {
     }, [productId, attributeValueIds, TODAY, addDays(TODAY, 300)]);
     if (res.status !== 200) throw new Error(`HTTP ${res.status}`);
     const rows = JSON.parse(res.body).Variants?.[0]?.DayPriceLists || [];
-    return Object.fromEntries(rows.map(x => [x.Date.slice(0, 10), x.Price]));
+    // Price is the date's full (top-tier) price. Stores that sell in price tiers put the price
+    // you'd pay right now, the cheapest tier still available, in InventoryPriceListLevelPrice.
+    return Object.fromEntries(rows.map(x => [x.Date.slice(0, 10), x.InventoryPriceListLevelPrice > 0 ? x.InventoryPriceListLevelPrice : x.Price]));
   } finally { await page.close(); }
 };
 

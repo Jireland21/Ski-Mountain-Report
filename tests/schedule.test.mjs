@@ -103,7 +103,8 @@ test('store prices by date replace the "from"/"varies" prices and keep the "from
   assert.ok(sr.from && !sr.est);
   assert.equal(S.priceVaries(day('sunday-river', '2026-12-26')), null);
   assert.equal(S.cheapestFor(day('sunday-river', '2027-03-30'), []).price, 49);
-  assert.equal(S.cheapestFor(day('saddleback', '2027-01-16'), []).price, 128);
+  assert.equal(S.cheapestFor(day('saddleback', '2027-01-16'), []).price, 120);
+  assert.equal(S.cheapestFor(day('saddleback', '2027-01-12'), []).price, 63); // cheapest tier still on sale
   // Pleasant: weekday day $62 vs night $37, so the night ticket is cheapest
   const pm = S.cheapestFor(day('pleasant-mountain', '2027-01-12'), []);
   assert.equal(pm.price, 37);

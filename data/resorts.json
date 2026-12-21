@@ -884,8 +884,8 @@
           "label": "Day-of window price, adult 1 day"
         },
         "online": {
-          "price": 76,
-          "label": "Online, priced by date (store, Dec 21): $76 most midweek days, $115–$132 weekends and holidays, $49–$60 from mid-March. Always below the $140 window"
+          "price": 63,
+          "label": "Online, priced by date (store, Dec 21): $63 most midweek days, $68–$132 weekends and holidays, $54 mid-March, $44 from Mar 29. Tickets sell in price tiers, so the cheapest go first. Always below the $140 window"
         },
         "other": "Each date's price on the planner comes from Saddleback's online store as of Dec 21. Online tickets are always priced below the window, even on the day you ski.",
         "source": "https://www.saddlebackmaine.com/lift-tickets/"

@@ -34,7 +34,7 @@ Price ranges as of the first check (the daily refresh keeps `data/prices.json` c
 | Mountain | Adult online price (store, Dec 21, 2026) | Window |
 | --- | --- | --- |
 | Sunday River | $94–$101 most midweek days, $115–$148 weekends and holidays, $49–$77 late March, $69 in April | none, online only |
-| Saddleback | $76 most midweek days, $115–$132 weekends and holidays, $49–$60 from mid-March | $140 |
+| Saddleback | $63 most midweek days, $68–$132 weekends and holidays, $54 mid-March, $44 from Mar 29 | $140 |
 | Pleasant Mountain | $62 weekdays, $89 weekends and holidays; night $37 ($42 Saturdays and holidays); Monday Night Madness $26; Sunday afternoon $40 | not published |
 | Cranmore | $79 Christmas week, $85 most midweek days, $104 weekends, $119 holiday weekends and Presidents' week, $59 Sunday Deal Days | $104 midweek, $134 weekends/holidays |
 | Sugarloaf | $62 most Jan–Feb midweek days, $88–$112 weekends, $127 Christmas week, $105 Presidents' week, $57 March midweek, $44 from Apr 26 | not published |
