@@ -1,0 +1,111 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import * as S from '../assets/js/schedule.js';
+
+const data = JSON.parse(readFileSync(new URL('../data/resorts.json', import.meta.url), 'utf8'));
+const R = id => data.resorts.find(r => r.id === id);
+const OPEN = { status: '1', operatingStatus: '', trailsOpen: 10, trailsTotal: 40 };
+const PRESEASON = { status: '6', operatingStatus: 'Opening Soon for Snow Sports', trailsOpen: null, trailsTotal: 44 };
+const TODAY = '2026-12-21';
+
+function at(id, date, cond = OPEN, opts = { mainer: true }) {
+  const r = R(id);
+  const day = S.resolveDay(r, date, cond, TODAY);
+  const deals = S.dealsFor(r, date, day);
+  return { day, deals, cheapest: S.cheapestFor(day, deals, opts) };
+}
+
+test('every resort has the fields the site needs', () => {
+  for (const r of data.resorts) {
+    for (const k of ['id', 'name', 'town', 'lat', 'lon', 'links', 'tickets', 'schedule', 'season', 'lastChecked']) assert.ok(r[k] !== undefined, `${r.id} missing ${k}`);
+    assert.ok(r.links.report && r.links.tickets, `${r.id} needs report and ticket links`);
+    for (const rule of r.schedule) for (const s of rule.dates || []) assert.match(s, /^\d{4}-\d{2}-\d{2}(\.\.\d{4}-\d{2}-\d{2})?$/, `${r.id} bad date spec ${s}`);
+  }
+});
+
+test('date helpers', () => {
+  assert.equal(S.dayOfWeek('2026-12-21'), 1); // Monday
+  assert.equal(S.addDays('2026-12-31', 1), '2027-01-01');
+  assert.ok(S.matchesSpec('2027-01-05', '2027-01-04..2027-03-08'));
+  assert.ok(!S.matchesSpec('2027-03-09', '2027-01-04..2027-03-08'));
+  assert.equal(S.fmtTime('15:30'), '3:30 PM');
+  assert.equal(S.fmtPrice(19.6), '$19.60');
+});
+
+test('Lost Valley: early season, Christmas closure, weeknights, MLK, end of season', () => {
+  let x = at('lost-valley', '2026-12-21');
+  assert.equal(x.day.status, 'open');
+  assert.equal(x.cheapest.price, 30);
+
+  assert.equal(at('lost-valley', '2026-12-25').day.status, 'closed');
+
+  x = at('lost-valley', '2027-01-04'); // Monday, L.L.Bean night
+  assert.equal(x.day.sessions[0].start, '15:00');
+  assert.ok(S.hasNight(x.day));
+  assert.equal(x.cheapest.price, 25);
+  assert.equal(x.cheapest.kind, 'deal');
+
+  x = at('lost-valley', '2027-01-18'); // MLK Monday: special hours, L.L.Bean excluded
+  assert.equal(x.day.sessions[0].end, '20:00');
+  assert.ok(!x.deals.some(d => d.id === 'lv-llbean'));
+
+  assert.equal(at('lost-valley', '2027-03-29').day.status, 'after-season');
+});
+
+test('Black Mountain: before opening, L.L.Bean Thursdays, vacation week', () => {
+  assert.equal(at('black-mountain', '2026-12-24').day.status, 'before-season');
+  let x = at('black-mountain', '2027-01-07'); // Thursday
+  assert.equal(x.cheapest.price, 35);
+  assert.ok(x.deals.some(d => d.id === 'bm-llbean'));
+  x = at('black-mountain', '2027-02-18'); // Thursday of February vacation
+  assert.equal(x.cheapest.price, 70);
+  assert.ok(!x.deals.some(d => d.id === 'bm-llbean'));
+  assert.equal(at('black-mountain', '2027-01-05').day.status, 'closed'); // Tuesday
+});
+
+test('Mt. Abram: opening TBD while pre-season; resident Thursday deal', () => {
+  assert.equal(at('mt-abram', '2027-01-07', PRESEASON).day.status, 'tbd');
+  assert.equal(at('mt-abram', '2027-01-07').cheapest.price, 19.6);
+  assert.equal(at('mt-abram', '2027-01-07', OPEN, { mainer: false }).cheapest.price, 45);
+  assert.equal(at('mt-abram', '2027-01-05').day.status, 'closed'); // Tuesday
+  assert.ok(at('mt-abram', '2026-12-28').day.sessions[0].tentative); // holiday week, unconfirmed
+});
+
+test('Sunday River twilight only on listed dates', () => {
+  assert.ok(S.hasNight(at('sunday-river', '2027-01-08').day)); // Friday
+  assert.ok(!S.hasNight(at('sunday-river', '2027-01-07').day)); // Thursday
+  assert.equal(at('sunday-river', '2027-01-07').cheapest.from, true);
+});
+
+test('dynamic-price resorts use higher estimates on weekends and holidays', () => {
+  assert.equal(at('sunday-river', '2027-01-07').cheapest.price, 69); // midweek "from" price
+  const hol = at('sunday-river', '2026-12-28').cheapest;
+  assert.ok(hol.est && hol.price > 69);
+  assert.ok(at('saddleback', '2026-12-29').cheapest.price > at('saddleback', '2027-01-06').cheapest.price);
+});
+
+test('Pleasant Mountain deals: Monday Night Madness, no Sunday PM on holiday Sundays', () => {
+  assert.equal(at('pleasant-mountain', '2027-01-11').cheapest.price, 26);
+  assert.ok(at('pleasant-mountain', '2027-01-10').deals.some(d => d.id === 'pm-sunday-pm'));
+  assert.ok(!at('pleasant-mountain', '2027-01-17').deals.some(d => d.id === 'pm-sunday-pm'));
+  assert.ok(!S.hasNight(at('pleasant-mountain', '2027-01-10').day)); // regular Sunday, no night
+});
+
+test('ranking puts cheaper first when everything else is equal, and respects weights', () => {
+  const mk = (id, price, ratio) => ({
+    resort: { id }, ratio, deals: [], drive: { minutes: 30 },
+    day: { status: 'open', sessions: [{ name: 'Day', start: '09:00', end: '16:00' }] },
+    cheapest: { price },
+  });
+  let ranked = S.rankCandidates([mk('a', 80, 0.5), mk('b', 40, 0.5)]);
+  assert.deepEqual(ranked.map(c => c.resort.id), ['b', 'a']);
+  ranked = S.rankCandidates([mk('a', 80, 1), mk('b', 40, 0)], { price: 0, trails: 5, extras: 0 });
+  assert.deepEqual(ranked.map(c => c.resort.id), ['a', 'b']);
+});
+
+test('season state from conditions', () => {
+  assert.equal(S.seasonState({ status: '5', operatingStatus: 'Plan to Open 12/26' }).preSeason, true);
+  assert.equal(S.seasonState({ status: '1', trailsOpen: 3 }).open, true);
+  assert.equal(S.seasonState({ status: '4', operatingStatus: 'Closed for Season' }).closedForSeason, true);
+});

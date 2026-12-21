@@ -1,0 +1,106 @@
+// Starting-point lookup and drive times. Free services only, no API keys:
+//  - ZIP codes: api.zippopotam.us
+//  - Addresses / towns: OpenStreetMap Nominatim
+//  - Drive time & distance: OSRM public routing server (no live traffic)
+
+const METERS_PER_MILE = 1609.344;
+
+async function getJSON(url) {
+  const r = await fetch(url, { headers: { Accept: 'application/json' } });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+
+/** Resolve a ZIP code, town or address to { lat, lon, label }. */
+export async function geocode(query) {
+  const q = query.trim();
+  if (!q) throw new Error('Enter a ZIP code, town or address');
+  const zip = /^\d{5}$/.exec(q);
+  if (zip) {
+    try {
+      const d = await getJSON(`https://api.zippopotam.us/us/${q}`);
+      const p = d.places?.[0];
+      if (p) return { lat: +p.latitude, lon: +p.longitude, label: `${p['place name']}, ${p['state abbreviation']} ${q}` };
+    } catch { /* fall through to Nominatim */ }
+  }
+  const params = new URLSearchParams({ format: 'jsonv2', limit: '1', countrycodes: 'us', addressdetails: '1' });
+  if (zip) { params.set('postalcode', q); } else { params.set('q', q); }
+  const res = await getJSON(`https://nominatim.openstreetmap.org/search?${params}`);
+  if (!res.length) throw new Error(`Couldn't find "${q}"`);
+  const r = res[0];
+  return { lat: +r.lat, lon: +r.lon, label: shortLabel(r) || q };
+}
+
+function shortLabel(r) {
+  const a = r.address || {};
+  const town = a.city || a.town || a.village || a.hamlet || a.municipality || a.county;
+  const state = stateAbbr(a.state);
+  const road = a.road ? `${a.house_number ? a.house_number + ' ' : ''}${a.road}, ` : '';
+  if (town && state) return `${road}${town}, ${state}${a.postcode ? ' ' + a.postcode : ''}`;
+  return r.display_name?.split(',').slice(0, 3).join(',');
+}
+
+const STATES = { Maine: 'ME', 'New Hampshire': 'NH', Vermont: 'VT', Massachusetts: 'MA', 'Rhode Island': 'RI', Connecticut: 'CT', 'New York': 'NY' };
+function stateAbbr(s) { return STATES[s] || s; }
+
+/** Reverse-geocode coordinates (for "use my location"). */
+export async function reverseGeocode(lat, lon) {
+  try {
+    const params = new URLSearchParams({ format: 'jsonv2', lat: String(lat), lon: String(lon), zoom: '14', addressdetails: '1' });
+    const r = await getJSON(`https://nominatim.openstreetmap.org/reverse?${params}`);
+    return shortLabel(r) || 'My location';
+  } catch {
+    return 'My location';
+  }
+}
+
+/** Straight-line distance in miles. */
+export function haversineMiles(a, b) {
+  const R = 3958.8;
+  const toRad = d => d * Math.PI / 180;
+  const dLat = toRad(b.lat - a.lat);
+  const dLon = toRad(b.lon - a.lon);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+/** Rough fallback when routing is unavailable: road factor 1.3, 45 mph average. */
+export function estimateDrive(origin, dest) {
+  const miles = haversineMiles(origin, dest) * 1.3;
+  return { miles: Math.round(miles * 10) / 10, minutes: Math.round(miles / 45 * 60), approx: true };
+}
+
+const DRIVE_CACHE_MS = 7 * 24 * 3600 * 1000;
+
+/**
+ * Drive time and distance from `origin` to every resort in one OSRM table request.
+ * Returns { [resortId]: { minutes, miles, approx } }.
+ */
+export async function driveTimes(origin, resorts) {
+  const key = `drive:v1:${origin.lat.toFixed(4)},${origin.lon.toFixed(4)}:${resorts.map(r => r.id).join(',')}`;
+  try {
+    const cached = JSON.parse(localStorage.getItem(key) || 'null');
+    if (cached && Date.now() - cached.at < DRIVE_CACHE_MS) return cached.result;
+  } catch { /* ignore */ }
+
+  const coords = [`${origin.lon},${origin.lat}`, ...resorts.map(r => `${r.lon},${r.lat}`)].join(';');
+  const url = `https://router.project-osrm.org/table/v1/driving/${coords}?sources=0&annotations=duration,distance`;
+  const result = {};
+  try {
+    const d = await getJSON(url);
+    if (d.code !== 'Ok') throw new Error(d.code);
+    resorts.forEach((r, i) => {
+      const sec = d.durations?.[0]?.[i + 1];
+      const m = d.distances?.[0]?.[i + 1];
+      result[r.id] = sec == null ? estimateDrive(origin, r) : { minutes: Math.round(sec / 60), miles: Math.round(m / METERS_PER_MILE * 10) / 10, approx: false };
+    });
+    try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), result })); } catch { /* full */ }
+  } catch {
+    resorts.forEach(r => { result[r.id] = estimateDrive(origin, r); });
+  }
+  return result;
+}
+
+export function directionsUrl(origin, resort) {
+  return `https://www.google.com/maps/dir/?api=1&origin=${origin.lat},${origin.lon}&destination=${encodeURIComponent(resort.name + ', ' + resort.town)}`;
+}
