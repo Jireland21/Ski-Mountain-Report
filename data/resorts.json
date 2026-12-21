@@ -8,7 +8,7 @@
   },
   "notes": [
     "Prices, hours and deals are researched by hand from each resort's own website and stamped with the date they were checked.",
-    "Fields marked est: true are estimates (the resort does not publish the number, or prices change by date).",
+    "Fields marked est: true are estimates. priceVaries: true means the resort prices that day by date and does not publish it; priceFloor is the published 'from' price and is shown but never used for ranking.",
     "Schedule rules are applied in order: a later matching rule replaces earlier ones for that date, unless it has add: true (then its sessions are added).",
     "Dates may be single days (YYYY-MM-DD) or ranges (YYYY-MM-DD..YYYY-MM-DD). Days of week: 0 = Sunday ... 6 = Saturday."
   ],
@@ -546,10 +546,10 @@
         },
         "online": {
           "price": 69,
-          "label": "Online from $69. Price rises closer to the date and on holidays/weekends"
+          "label": "Online from $69 (official). The price changes by date and rises closer to the day; buying ahead saves up to 30% vs day-of"
         },
-        "other": "Estimates used for planning: ~$117 weekends, ~$159 holiday/peak (third-party figures, unverified).",
-        "source": "https://www.sundayriver.com/lift-tickets"
+        "other": "Weekend and holiday prices are not published; check the ticket page for your date.",
+        "source": "https://www.sundayriver.com/lift-tickets/full-day"
       },
       "schedule": [
         {
@@ -568,7 +568,7 @@
               "end": "16:00",
               "price": 69,
               "priceFrom": true,
-              "priceNote": "Online from $69 when bought early. Lifts close 3:15–3:45 PM until mid-January"
+              "priceNote": "Official online price from $69, bought ahead. Lifts close 3:15–3:45 PM until mid-January"
             }
           ]
         },
@@ -583,9 +583,10 @@
               "name": "Day",
               "start": "08:00",
               "end": "16:00",
-              "price": 117,
-              "est": true,
-              "priceNote": "Estimated weekend price (third-party figure from last season); 'from $69' applies to early purchases on some days"
+              "price": null,
+              "priceNote": "Price varies by date and is not published. $69 is the lowest online price (usually midweek, bought early); weekend prices run higher. Check the ticket page for this date",
+              "priceVaries": true,
+              "priceFloor": 69
             }
           ]
         },
@@ -601,9 +602,10 @@
               "name": "Day",
               "start": "08:00",
               "end": "16:00",
-              "price": 159,
-              "est": true,
-              "priceNote": "Estimated holiday/peak price (third-party); online prices run well above the $69 'from' price"
+              "price": null,
+              "priceNote": "Holiday price varies by date and is not published; expect well above the $69 'from' price. Check the ticket page for this date",
+              "priceVaries": true,
+              "priceFloor": 69
             }
           ]
         },
@@ -656,7 +658,7 @@
           "id": "sr-12days",
           "type": "package",
           "title": "12 Days of Deals",
-          "summary": "Up to 40% off lodging and 3–5 day Ticket Packs from $289 (no blackout dates). Ends Dec 25 at midnight.",
+          "summary": "Up to 40% off lodging, and adult 3–5 day Ticket Packs for $319 / $389 / $459 (no blackout dates; about $92–$106 a day). Ends Dec 25 at midnight.",
           "audience": "all",
           "dates": [
             "2026-12-14..2026-12-25"
@@ -703,12 +705,11 @@
           "label": "Window price not published"
         },
         "online": {
-          "price": 50,
-          "est": true,
-          "label": "Est. $50 weekday / $91 weekend (third-party, from last season). Price varies by date"
+          "price": 62,
+          "label": "Online starting at $62 (Boston.com ski guide, Dec 9, 2026). Price varies by date; buy early to save"
         },
-        "other": "Night skiing is included with a day ticket.",
-        "source": "https://www.onthesnow.com/maine/pleasant-mountain/lift-tickets"
+        "other": "Night skiing is included with a day ticket. The resort's ticket page still shows last season (2025/26 night ticket was $49).",
+        "source": "https://www.pleasantmountain.com/lift-tickets"
       },
       "schedule": [
         {
@@ -725,9 +726,9 @@
               "name": "Day",
               "start": "09:00",
               "end": "16:00",
-              "price": 50,
-              "est": true,
-              "priceNote": "Estimated weekday price; varies by date"
+              "price": 62,
+              "priceNote": "Online starting at $62 (Boston.com, Dec 9, 2026); varies by date",
+              "priceFrom": true
             },
             {
               "name": "Night",
@@ -749,9 +750,10 @@
               "name": "Day",
               "start": "08:30",
               "end": "16:00",
-              "price": 91,
-              "est": true,
-              "priceNote": "Estimated weekend price; varies by date"
+              "price": null,
+              "priceNote": "Weekend/holiday price varies by date and is not published. Check the ticket page for this date",
+              "priceVaries": true,
+              "priceFloor": 62
             },
             {
               "name": "Night",
@@ -773,9 +775,10 @@
               "name": "Day",
               "start": "08:30",
               "end": "16:30",
-              "price": 91,
-              "est": true,
-              "priceNote": "Estimated weekend price; varies by date"
+              "price": null,
+              "priceNote": "Weekend/holiday price varies by date and is not published. Check the ticket page for this date",
+              "priceVaries": true,
+              "priceFloor": 62
             }
           ]
         },
@@ -791,9 +794,10 @@
               "name": "Day",
               "start": "08:30",
               "end": "16:00",
-              "price": 91,
-              "est": true,
-              "priceNote": "Estimated holiday price; varies by date"
+              "price": null,
+              "priceNote": "Weekend/holiday price varies by date and is not published. Check the ticket page for this date",
+              "priceVaries": true,
+              "priceFloor": 62
             },
             {
               "name": "Night",
@@ -877,11 +881,10 @@
           "label": "Day-of window price, adult 1 day"
         },
         "online": {
-          "price": 89,
-          "est": true,
-          "label": "Est. from $89 online (third-party). Always cheaper than the window, cheaper the earlier you buy"
+          "price": 63,
+          "label": "Online starting at $63 (Boston.com ski guide, Dec 9, 2026). Always below the $140 window, and cheaper the earlier you buy"
         },
-        "other": "Online tickets are always priced below the window, even on the day you ski. Estimates used for planning: from ~$89 weekdays, ~$139 weekends/holidays (third-party).",
+        "other": "Online tickets are always priced below the window, even on the day you ski. Weekend and holiday online prices are not published.",
         "source": "https://www.saddlebackmaine.com/lift-tickets/"
       },
       "schedule": [
@@ -899,10 +902,9 @@
               "name": "Day",
               "start": "09:00",
               "end": "16:00",
-              "price": 89,
-              "est": true,
+              "price": 63,
               "priceFrom": true,
-              "priceNote": "Est. online price from $89; window $140"
+              "priceNote": "Online starting at $63 (Boston.com, Dec 9, 2026); window $140"
             }
           ]
         },
@@ -917,9 +919,11 @@
               "name": "Day",
               "start": "08:30",
               "end": "16:00",
-              "price": 139,
-              "est": true,
-              "priceNote": "Estimated weekend/peak online price (third-party); window $140"
+              "price": null,
+              "priceNote": "Online price varies by date and is not published; always under the $140 window. Check the ticket page for this date",
+              "priceVaries": true,
+              "priceFloor": 63,
+              "priceCap": 140
             }
           ]
         },
@@ -935,9 +939,11 @@
               "name": "Day",
               "start": "08:30",
               "end": "16:00",
-              "price": 139,
-              "est": true,
-              "priceNote": "Estimated holiday/peak online price (third-party); window $140"
+              "price": null,
+              "priceNote": "Online price varies by date and is not published; always under the $140 window. Check the ticket page for this date",
+              "priceVaries": true,
+              "priceFloor": 63,
+              "priceCap": 140
             }
           ]
         }

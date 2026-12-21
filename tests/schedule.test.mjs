@@ -78,11 +78,18 @@ test('Sunday River twilight only on listed dates', () => {
   assert.equal(at('sunday-river', '2027-01-07').cheapest.from, true);
 });
 
-test('dynamic-price resorts use higher estimates on weekends and holidays', () => {
-  assert.equal(at('sunday-river', '2027-01-07').cheapest.price, 69); // midweek "from" price
-  const hol = at('sunday-river', '2026-12-28').cheapest;
-  assert.ok(hol.est && hol.price > 69);
-  assert.ok(at('saddleback', '2026-12-29').cheapest.price > at('saddleback', '2027-01-06').cheapest.price);
+test('dynamic-price resorts show "varies" on weekends and holidays instead of guessing', () => {
+  assert.equal(at('sunday-river', '2027-01-07').cheapest.price, 69); // midweek official "from" price
+  assert.ok(at('sunday-river', '2027-01-07').cheapest.from);
+  for (const [id, date] of [['sunday-river', '2026-12-28'], ['sunday-river', '2027-01-09'], ['saddleback', '2026-12-29'], ['saddleback', '2027-01-09'], ['pleasant-mountain', '2027-01-09']]) {
+    const day = at(id, date).day;
+    assert.equal(S.cheapestFor(day, []), null, `${id} ${date} should have no guessed price`);
+    assert.ok(S.priceVaries(day), `${id} ${date} should say the price varies`);
+  }
+  assert.equal(S.priceVaries(at('saddleback', '2027-01-09').day).cap, 140); // under the window price
+  assert.equal(S.priceVaries(at('sunday-river', '2027-01-07').day), null);
+  // No estimated (unverified) prices remain in the data
+  for (const r of data.resorts) for (const rule of r.schedule) for (const sess of rule.sessions || []) assert.ok(!sess.est, `${r.id} ${rule.label}`);
 });
 
 test('Pleasant Mountain deals: Monday Night Madness, no Sunday PM on holiday Sundays', () => {
