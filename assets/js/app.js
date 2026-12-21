@@ -1,20 +1,52 @@
 import * as S from './schedule.js';
 import { fetchWeather, describeEvent } from './weather.js';
 import { geocode, reverseGeocode, driveTimes, directionsUrl, estimateDrive, rangeRadiusMiles } from './geo.js';
+import { postcard } from './art.js';
 
 const PLAN_DAYS = 14;
-const RANGES = { minutes: { min: 15, max: 240, step: 5 }, miles: { min: 10, max: 200, step: 5 } };
 const PREFS_KEY = 'smr:prefs:v1';
 const TOP_N = 3;
-const TABS = ['today', 'planner', 'map', 'deals'];
+const TABS = ['mountains', 'planner', 'deals'];
 const DEFAULT_WEIGHTS = { price: 5, trails: 3, extras: 1 };
-// Mountains whose season hasn't started (or has ended) go in a folded list at the bottom of Today.
+// Mountains whose season hasn't started (or has ended) fold away at the bottom of the list.
 const NOT_IN_SEASON = new Set(['tbd', 'before-season', 'after-season']);
 const METERS_PER_MILE = 1609.344;
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const isDesktop = () => matchMedia('(min-width: 900px)').matches;
+
+// ---------------------------------------------------------------- icons (24px line icons)
+const ICONS = {
+  pin: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z M12 12.3a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2Z',
+  gauge: 'M4.6 17a8.5 8.5 0 1 1 14.8 0 M12 13.5l4.2-4.2 M12 14.8a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6Z',
+  calendar: 'M4 6h16v14H4Z M4 10.5h16 M8.5 3.5v4 M15.5 3.5v4',
+  search: 'M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15Z M16 16l4.5 4.5',
+  target: 'M12 19a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z M12 2.5v3 M12 18.5v3 M2.5 12h3 M18.5 12h3 M12 13.6a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2Z',
+  car: 'M4 16.5v-3.4L6.3 8h11.4l2.3 5.1v3.4Z M4 16.5V19h3v-2.5 M17 16.5V19h3v-2.5 M7.5 13.2h1.2 M15.3 13.2h1.2',
+  ticket: 'M3 7h18v3.2a1.8 1.8 0 0 0 0 3.6V17H3v-3.2a1.8 1.8 0 0 0 0-3.6Z M14.5 7v2 M14.5 11v2 M14.5 15v2',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M12 7.5V12l3 2',
+  chev: 'M9.5 6l6 6-6 6',
+  back: 'M14.5 6l-6 6 6 6',
+  sort: 'M7.5 4.5v15 M4 8l3.5-3.5L11 8 M16.5 19.5v-15 M13 16l3.5 3.5L20 16',
+  sliders: 'M4 7.5h9 M17 7.5h3 M4 16.5h3 M11 16.5h9 M15 5.5v4 M9 14.5v4',
+  info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M12 11v5.5 M12 7.8v.2',
+  map: 'M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2Z M9 4.5v13 M15 6.5v13',
+  tag: 'M3.5 12.3V4.5h7.8l9.2 9.2-7.8 7.8Z M8 9h.01',
+  link: 'M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+  external: 'M14 4h6v6 M20 4l-9 9 M18 14v6H4V6h6',
+  moon: 'M19.5 14.5A8 8 0 1 1 9.5 4.5a6.3 6.3 0 0 0 10 10Z',
+  close: 'M6 6l12 12 M18 6 6 18',
+};
+const FILLED = { mountain: 'M2 19.5 9.3 7.6l3.8 5.6 2.6-3.6 6.3 9.9Z' };
+
+function icon(name, cls = '') {
+  const svg = FILLED[name]
+    ? `<svg viewBox="0 0 24 24" fill="currentColor"><path d="${FILLED[name]}"/></svg>`
+    : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[name]}"/></svg>`;
+  return `<i class="ic${cls ? ' ' + cls : ''}" aria-hidden="true">${svg}</i>`;
+}
 
 const state = {
   data: null,
@@ -27,37 +59,40 @@ const state = {
   unit: 'minutes',
   max: null,
   mainer: true,
-  tab: 'today',
+  tab: 'mountains',
   sort: 'best',
-  plannerView: 'best',
   weights: { ...DEFAULT_WEIGHTS },
   today: S.todayET(),
+  date: S.todayET(), // the ski date the list, map and planner show
   weather: {},
-  calDay: null, // the calendar day whose top 3 is shown
-  mapDate: null,
   folds: { notYet: false, outside: false },
+  paneId: null, // the mountain open in the desktop detail pane
+  picking: false, // waiting for a map tap to set the starting point
 };
 
 // ---------------------------------------------------------------- prefs & URL
+const tabFrom = t => (t === 'today' || t === 'map' ? 'mountains' : TABS.includes(t) ? t : null);
+
 function loadPrefs() {
   try {
     const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
-    for (const k of ['unit', 'max', 'mainer', 'sort', 'plannerView', 'tab']) if (p[k] !== undefined) state[k] = p[k];
+    for (const k of ['unit', 'max', 'mainer', 'sort']) if (p[k] !== undefined) state[k] = p[k];
+    if (tabFrom(p.tab)) state.tab = tabFrom(p.tab);
     if (p.weights) state.weights = { ...state.weights, ...p.weights };
     if (p.origin?.lat) state.origin = p.origin;
   } catch { /* ignore */ }
   const q = new URLSearchParams(location.search);
   if (q.get('unit') === 'miles' || q.get('unit') === 'minutes') state.unit = q.get('unit');
   if (q.has('max')) state.max = q.get('max') === 'any' ? null : Number(q.get('max')) || null;
-  if (TABS.includes(q.get('tab'))) state.tab = q.get('tab');
+  if (tabFrom(q.get('tab'))) state.tab = tabFrom(q.get('tab'));
   if (q.has('resident')) state.mainer = q.get('resident') !== '0';
-  if (!TABS.includes(state.tab)) state.tab = 'today';
+  if (inWindow(q.get('date'))) state.date = q.get('date');
   return q.get('from');
 }
 
 function savePrefs() {
-  const { unit, max, mainer, sort, plannerView, tab, weights, origin } = state;
-  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ unit, max, mainer, sort, plannerView, tab, weights, origin })); } catch { /* ignore */ }
+  const { unit, max, mainer, sort, tab, weights, origin } = state;
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ unit, max, mainer, sort, tab, weights, origin })); } catch { /* ignore */ }
   syncURL();
 }
 
@@ -67,14 +102,19 @@ function shareURL() {
   if (state.origin && (!def || state.origin.query !== def.query)) q.set('from', state.origin.query || `${state.origin.lat.toFixed(4)},${state.origin.lon.toFixed(4)}`);
   if (state.unit !== 'minutes') q.set('unit', state.unit);
   if (state.max != null) q.set('max', String(state.max));
-  if (state.tab !== 'today') q.set('tab', state.tab);
+  if (state.tab !== 'mountains') q.set('tab', state.tab);
+  if (state.date !== state.today) q.set('date', state.date);
   if (!state.mainer) q.set('resident', '0');
   const qs = q.toString();
   return `${location.origin}${location.pathname}${qs ? '?' + qs : ''}`;
 }
 
 function syncURL() {
-  try { history.replaceState(null, '', shareURL()); } catch { /* file:// etc. */ }
+  try { history.replaceState(history.state, '', shareURL()); } catch { /* file:// etc. */ }
+}
+
+function inWindow(date) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(date || '') && date >= state.today && date <= S.addDays(state.today, PLAN_DAYS - 1);
 }
 
 // ---------------------------------------------------------------- derived data
@@ -87,7 +127,7 @@ function info(r, date) {
   // Packages (lodging, multi-day packs) are listed but don't count as a day's lift-ticket deal.
   const deals = allDeals.filter(d => d.type !== 'package' && S.dealEligible(d, { mainer: state.mainer }));
   const cheapest = S.cheapestFor(day, allDeals, { mainer: state.mainer });
-  // Ranking, sorting, the calendar and the map use the cheapest full-day ticket; details also show cheaper partial-day tickets.
+  // Ranking, sorting, the planner and the map use the cheapest full-day ticket; details also show cheaper partial-day tickets.
   const fullDay = S.cheapestFor(day, allDeals, { mainer: state.mainer, fullDay: true });
   return { day, allDeals, deals, cheapest, fullDay, varies: S.priceVaries(day), night: S.hasNight(day) };
 }
@@ -145,12 +185,12 @@ function priceText(opt) {
   return `${opt.from ? 'from ' : ''}${opt.est ? '~' : ''}${S.fmtPrice(opt.price)}`;
 }
 
-// Compact price for rows, calendar cells and map pins: "$94+" means "from $94", "~$30" an estimate.
+// Compact price for rows, day cards and map labels: "$94+" means "from $94", "~$30" an estimate.
 function cellPrice(opt) {
   return `${opt.est ? '~' : ''}${S.fmtPrice(opt.price)}${opt.from ? '+' : ''}`;
 }
 
-// The full-day price for a row, pin or calendar cell, or a stand-in when there isn't one.
+// The full-day price for a row, label or day card, or a stand-in when there isn't one.
 function shortPrice(i) {
   if (i.day.status !== 'open') return '';
   if (i.fullDay) return cellPrice(i.fullDay);
@@ -184,10 +224,11 @@ function variesNote(v) {
   return `${parts.join('; ')}. Check Tickets for this date.`;
 }
 
-function driveText(r) {
+function driveFull(r) {
   const d = driveOf(r);
   if (!d) return '';
-  return `<b>${d.approx ? '~' : ''}${d.minutes} min</b> · ${d.approx ? '~' : ''}${Math.round(d.miles)} mi`;
+  const a = d.approx ? '~' : '';
+  return `${a}${d.minutes} min · ${a}${Math.round(d.miles)} mi`;
 }
 
 // Drive in the unit the filter uses: "45 min" or "32 mi".
@@ -206,17 +247,24 @@ function shortName(name) {
     .replace(/^Mount\b/, 'Mt.');
 }
 
+const placeName = label => String(label || '').replace(/\s+\d{5}$/, '');
+
 function dayTag(date) {
   if (date === state.today) return 'Today';
   if (date === S.addDays(state.today, 1)) return 'Tomorrow';
   return '';
 }
 
+function whereText() {
+  const from = esc(state.origin?.label || '…');
+  return state.max == null ? `From ${from} · any distance` : `Within ${state.max} ${state.unit === 'minutes' ? 'min' : 'mi'} of ${from}`;
+}
+
 function reportWhen(c) {
   if (!c?.reportDate) return null;
   const time = c.reportTime ? S.fmtTime(c.reportTime) : '';
-  if (c.reportDate === state.today) return { text: `Today${time ? ' ' + time : ''}`, stale: false };
-  if (c.reportDate === S.addDays(state.today, -1)) return { text: `Yesterday${time ? ' ' + time : ''}`, stale: false };
+  if (c.reportDate === state.today) return { text: `today${time ? ' ' + time : ''}`, stale: false };
+  if (c.reportDate === S.addDays(state.today, -1)) return { text: `yesterday${time ? ' ' + time : ''}`, stale: false };
   return { text: S.formatDay(c.reportDate), stale: true };
 }
 
@@ -250,19 +298,62 @@ function dealClass(d) {
 function dealItem(d, extra = '') {
   const ineligible = !S.dealEligible(d, { mainer: state.mainer });
   const req = d.requires === 'maine-resident' ? '<span class="req">Maine residents only</span>' : '';
-  const price = d.price != null ? ` · <b style="display:inline">${S.fmtPrice(d.price)}</b>` : '';
+  const price = d.price != null ? ` · ${S.fmtPrice(d.price)}` : '';
   return `<li class="deal-item ${dealClass(d)} ${ineligible ? 'dim' : ''}">${extra}<b>${esc(d.title)}${price}</b>${esc(d.summary)} ${req}
     ${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">Details ↗</a>` : ''}</li>`;
 }
 
 function emptyRange() {
-  return '<p class="empty">No mountains within your drive range. Widen the range above.</p>';
+  return '<p class="empty">No mountains within your drive range. Raise the max drive above.</p>';
 }
 
-// ---------------------------------------------------------------- Today tab
-function renderToday() {
-  const el = $('#tab-today');
-  const date = state.today;
+// ---------------------------------------------------------------- overlays & the back button
+// Each open sheet (and the desktop detail pane) gets a history entry, so the phone's back button closes it.
+const navStack = [];
+
+function navOpen(kind) {
+  if (navStack.includes(kind)) return;
+  navStack.push(kind);
+  try { history.pushState({ nav: navStack.length }, '', location.href); } catch { /* ignore */ }
+}
+
+function navClose(kind) {
+  if (navStack.at(-1) === kind) { history.back(); return; }
+  const k = navStack.indexOf(kind);
+  if (k >= 0) navStack.splice(k, 1);
+  hideOverlay(kind);
+}
+
+function hideOverlay(kind) {
+  if (kind === 'pane') { hidePane(); return; }
+  const dlg = $(`#${kind}`);
+  if (dlg?.open) { dlg.dataset.quiet = '1'; dlg.close(); }
+}
+
+function showSheet(id) {
+  const dlg = $(`#${id}`);
+  if (!dlg.open) {
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    navOpen(id);
+  }
+  dlg.scrollTop = 0;
+}
+
+function sheetHead(id, title) {
+  return `<div class="sheet-head"><h2 class="serif" id="${id}">${title}</h2>
+    <button type="button" class="icon-btn" data-close="${id.replace('-title', '')}" aria-label="Close">${icon('close')}</button></div>`;
+}
+
+// ---------------------------------------------------------------- Mountains: list
+function renderMountains() {
+  renderList();
+  if (state.paneId && isDesktop()) renderPane();
+  renderMap();
+}
+
+function renderList() {
+  const el = $('#list-pane');
+  const date = state.date;
   const ranked = rankFor(date);
   const pos = new Map(ranked.map((c, idx) => [c.resort.id, idx]));
   const rows = state.resorts.map(r => ({ r, i: info(r, date), inR: inRange(r) }));
@@ -280,37 +371,177 @@ function renderToday() {
   const notYet = rows.filter(x => x.inR && NOT_IN_SEASON.has(x.i.day.status));
   const outside = rows.filter(x => !x.inR);
   const openCount = main.filter(x => x.i.day.status === 'open').length;
-  const list = (xs, cls = '') => `<ul class="rows ${cls}">${xs.map(x => rowHTML(x.r, x.i, date)).join('')}</ul>`;
+  const list = (xs, cls = '') => `<ul class="mlist ${cls}">${xs.map(x => rowHTML(x.r, x.i, date)).join('')}</ul>`;
   const overSeason = notYet.some(x => x.i.day.status === 'after-season');
 
   el.innerHTML = `
-    <div class="toolbar">
-      <span class="count">${S.formatDay(date)} · <b>${openCount}</b> open today in your range</span>
-      <label class="sort">Sort
-        <select id="sort-select">
-          ${[['best', 'Best value'], ['drive', 'Drive time'], ['price', 'Price'], ['trails', '% trails open'], ['name', 'Name']]
-            .map(([v, t]) => `<option value="${v}" ${state.sort === v ? 'selected' : ''}>${t}</option>`).join('')}
-        </select>
-      </label>
+    <div class="list-head">
+      <div class="list-title">
+        <h1 class="serif">${openCount} open ${date === state.today ? 'today' : esc(S.formatDay(date))}</h1>
+        <div class="tools">
+          <label class="tool">${icon('sort')}<span class="sr-only">Sort by</span>
+            <select id="sort-select">
+              ${[['best', 'Best value'], ['drive', 'Drive time'], ['price', 'Price'], ['trails', '% trails open'], ['name', 'Name']]
+                .map(([v, t]) => `<option value="${v}" ${state.sort === v ? 'selected' : ''}>${t}</option>`).join('')}
+            </select>
+          </label>
+          <button type="button" class="tool" data-open="options">${icon('sliders')}Options</button>
+        </div>
+      </div>
+      <p class="sub">${whereText()}${state.drivesLive ? '' : ' · estimated drives'}</p>
     </div>
     ${main.length ? list(main) : notYet.length ? '<p class="empty">No mountain in your range has started its season yet.</p>' : emptyRange()}
     ${notYet.length ? `<details class="fold" data-fold="notYet" ${state.folds.notYet ? 'open' : ''}>
       <summary>${overSeason ? 'Not open this season' : 'Not open yet'} <span class="n">${notYet.length}</span></summary>${list(notYet)}</details>` : ''}
     ${outside.length ? `<details class="fold" data-fold="outside" ${state.folds.outside ? 'open' : ''}>
       <summary>Outside your drive range <span class="n">${outside.length}</span></summary>${list(outside, 'far')}</details>` : ''}
-    <p class="explain">Price is today's full-day adult lift ticket; <b>$94+</b> is the lowest online price if you buy early. Tap a mountain for hours, conditions, deals and weather.</p>
-  `;
-  $('#sort-select', el).addEventListener('change', e => { state.sort = e.target.value; savePrefs(); renderToday(); });
-  $$('details.fold', el).forEach(d => d.addEventListener('toggle', () => { state.folds[d.dataset.fold] = d.open; }));
+    <p class="list-foot">Prices are full-day adult lift tickets. <b>$94+</b> is the lowest online price if you buy early; <b>Varies</b> means the resort prices that date but doesn't publish it.</p>`;
 }
 
 function rowHTML(r, i, date) {
   const price = shortPrice(i);
-  return `<li><button type="button" class="row" data-r="${esc(r.id)}" data-d="${date}">
-    <span class="row-main"><span class="name">${esc(r.name)}</span>${statusChip(r, i.day, date)}</span>
-    <span class="row-side"><span class="price">${price || '<span class="none">—</span>'}</span><span class="drive">${driveShort(r)}</span></span>
-    <span class="chev" aria-hidden="true">›</span>
+  const drive = driveFull(r);
+  return `<li><button type="button" class="mrow${state.paneId === r.id ? ' selected' : ''}" data-r="${esc(r.id)}" data-d="${date}">
+    <span class="thumb">${postcard(r.id)}</span>
+    <span class="mrow-main">
+      <span class="mrow-name">${esc(r.name)}</span>
+      <span class="mrow-town">${esc(r.town)}</span>
+      ${drive ? `<span class="mrow-line">${icon('car')}${drive}</span>` : ''}
+      <span class="mrow-status">${statusChip(r, i.day, date)}</span>
+    </span>
+    <span class="mrow-side">${price ? `<span class="mrow-price">${price}</span><span class="mrow-plabel">full day</span>` : '<span class="mrow-price none">—</span>'}</span>
+    ${icon('chev', 'chev')}
   </button></li>`;
+}
+
+function markSelectedRow() {
+  $$('#list-pane .mrow').forEach(b => b.classList.toggle('selected', b.dataset.r === state.paneId));
+}
+
+// ---------------------------------------------------------------- details (desktop pane or full-screen sheet)
+function openDetail(id, date = state.date) {
+  const r = byId(id);
+  if (!r) return;
+  if (state.tab === 'mountains' && isDesktop()) {
+    const wasOpen = !!state.paneId;
+    state.paneId = id;
+    renderPane();
+    $('#pane-detail').scrollTop = 0;
+    if (!wasOpen) navOpen('pane');
+    markSelectedRow();
+    return;
+  }
+  $('#detail-body').innerHTML = detailHTML(r, date, 'detail');
+  loadWeather(r);
+  showSheet('detail');
+}
+
+function renderPane() {
+  const r = byId(state.paneId);
+  if (!r) return;
+  const el = $('#pane-detail');
+  el.innerHTML = detailHTML(r, state.date, 'pane');
+  el.hidden = false;
+  loadWeather(r);
+}
+
+function hidePane() {
+  state.paneId = null;
+  $('#pane-detail').hidden = true;
+  markSelectedRow();
+  if (mapUI.map) setTimeout(() => mapUI.map.invalidateSize(), 0);
+}
+
+function detailHTML(r, date, kind) {
+  const i = info(r, date);
+  const day = i.day;
+  const c = state.cond[r.id];
+  const ranked = rankFor(date);
+  const idx = ranked.findIndex(x => x.resort.id === r.id);
+  const next = day.status !== 'open' ? nextOpen(r, date) : null;
+  const ups = upcomingDeals(r, date);
+  const t = r.tickets;
+  const rw = reportWhen(c);
+  const ratio = S.trailRatio(c);
+  const walk = t.walkUp?.price != null ? `Walk-up <b>${S.fmtPrice(t.walkUp.price)}</b>` : 'Walk-up <b>n/a</b>';
+  const online = t.online?.price != null ? `Online ${t.kind === 'dynamic' ? 'from ' : ''}<b>${t.online.est ? '~' : ''}${S.fmtPrice(t.online.price)}</b>` : 'Online <b>n/a</b>';
+  const base = c && (c.baseMin || c.baseMax) ? (c.baseMin && c.baseMax && c.baseMin !== c.baseMax ? `${c.baseMin}–${c.baseMax}"` : `${c.baseMax || c.baseMin}"`) : '—';
+  const sessions = day.sessions.map(s => `<li><span class="t">${esc(s.name)}</span> ${S.fmtSpan(s.start, s.end)}
+      ${s.price != null ? ` · <b>${s.priceFrom ? 'from ' : ''}${s.est ? '~' : ''}${S.fmtPrice(s.price)}</b>` : s.priceVaries ? ' · <b>price varies</b>' : ''}
+      ${s.tentative ? ' <span class="chip est">confirm</span>' : ''}${s.priceNote ? `<div class="note">${esc(s.priceNote)}</div>` : ''}</li>`).join('');
+  const whenTag = dayTag(date);
+  // The session list already shows a lone ticket's price; add the full-day line when a deal, a second session or "Varies" changes the answer.
+  const showFullDay = day.status === 'open' && (day.sessions.length > 1 || (i.fullDay && i.fullDay.kind !== 'ticket') || (!i.fullDay && i.varies) || cheaperPartial(i));
+  const back = kind === 'pane' || state.tab === 'mountains' ? 'All mountains' : state.tab === 'planner' ? 'Planner' : 'Back';
+  const fullPrice = day.status !== 'open' ? '—' : i.fullDay ? priceText(i.fullDay) : i.varies ? 'Varies' : 'Not posted';
+
+  return `
+    <div class="banner">${postcard(r.id, { wide: true })}
+      <button type="button" class="back-btn" data-close="${kind}">${icon('back')}${back}</button></div>
+    <div class="article">
+      <h1 class="serif" id="${kind}-title">${esc(r.name)}</h1>
+      <p class="sub">${whenTag ? `${whenTag}, ` : ''}${S.formatDay(date)} · ${esc(r.town)}</p>
+      <div class="d-status">${statusChip(r, day, date)}${idx >= 0 ? `<span class="note">#${idx + 1} of ${ranked.length} open in your range${whenTag === 'Today' ? ' today' : ' that day'}</span>` : ''}</div>
+
+      <div class="metrics">
+        <div class="metric">${icon('car')}<span class="k">Drive</span><b>${driveFull(r) || '—'}</b></div>
+        <div class="metric">${icon('clock')}<span class="k">Hours</span><b>${day.status === 'open' ? esc(S.hoursText(day)) : esc(day.label || 'Closed')}</b></div>
+        <div class="metric">${icon('ticket')}<span class="k">Full-day ticket</span><b>${fullPrice}</b></div>
+      </div>
+
+      <div class="report">
+        <a href="${esc(r.links.report)}" target="_blank" rel="noopener">Mountain report</a>
+        <span class="${rw?.stale ? 'stale' : ''}"> · ${rw ? `Dated ${esc(rw.text)}` : 'Date not available'}</span>
+        ${c?.surface || c?.snowComments ? `<div class="note">${[c.surface, c.snowComments].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="${esc(r.links.tickets)}" target="_blank" rel="noopener">${icon('ticket')}Tickets</a>
+        <a class="btn" href="${esc(r.links.hours || r.links.site)}" target="_blank" rel="noopener">${icon('clock')}Hours</a>
+        ${state.origin ? `<a class="btn" href="${esc(directionsUrl(state.origin, r))}" target="_blank" rel="noopener">${icon('car')}Directions</a>` : ''}
+      </div>
+
+      <section class="card">
+        <h2>Hours &amp; tickets · ${S.formatDay(date)}</h2>
+        ${day.status === 'open'
+          ? `<ul class="sessions">${sessions}</ul>${day.label ? `<p class="note">${esc(day.label)}</p>` : ''}`
+          : `<p>${esc(day.label || 'Closed')}${next ? ` <span class="note">· next open day ${S.formatDay(next)}</span>` : ''}</p>
+             ${day.note && !c?.operatingStatus ? `<p class="note">${esc(day.note)}</p>` : ''}`}
+        <dl class="facts">
+          ${showFullDay ? `<dt>Full day</dt><dd>${fullDayHTML(i)}</dd>` : ''}
+          <dt>Adult ticket</dt>
+          <dd>${walk} · ${online}
+            <details class="more"><summary>Ticket details · checked ${S.formatShort(r.lastChecked)}</summary>
+              <div class="note">${[t.walkUp?.label, t.online?.label, t.other].filter(Boolean).map(x => esc(x.replace(/\.$/, ''))).join('. ')}.
+              <a href="${esc(t.source)}" target="_blank" rel="noopener">Source ↗</a>${r.datePrices ? ` · <a href="${esc(r.datePrices.source)}" target="_blank" rel="noopener">Prices by date ↗</a>` : ''}</div></details></dd>
+        </dl>
+        ${c?.operatingStatus && day.status !== 'open' ? `<p class="warnline">Resort says: ${esc(c.operatingStatus)}</p>` : ''}
+        ${r.hoursTentative ? `<p class="warnline">${esc(r.hoursTentative)}</p>` : ''}
+      </section>
+
+      ${i.allDeals.length || ups.length ? `<section class="card">
+        <h2>Deals</h2>
+        ${i.allDeals.length ? `<ul class="deal-list">${i.allDeals.map(d => dealItem(d)).join('')}</ul>` : ''}
+        ${ups.length ? `<p class="upcoming">Coming up: ${ups.map(u => `<b>${esc(u.deal.title)}</b> ${S.formatDay(u.date)}`).join(' · ')}</p>` : ''}
+      </section>` : ''}
+
+      <section class="card">
+        <h2>Conditions now</h2>
+        <div class="stats">
+          <div class="stat"><span class="k">Trails open</span>
+            <span class="v">${c?.trailsTotal ? `${c.trailsOpen ?? 0}<small> / ${c.trailsTotal}</small>` : '—'}</span>
+            ${ratio != null ? `<div class="bar" title="${Math.round(ratio * 100)}% of trails open"><span style="width:${Math.round(ratio * 100)}%"></span></div>` : ''}
+          </div>
+          <div class="stat"><span class="k">Lifts</span><span class="v">${c?.liftsTotal ? `${c.liftsOpen ?? 0}<small> / ${c.liftsTotal}</small>` : '—'}</span></div>
+          <div class="stat"><span class="k">Base</span><span class="v">${base}</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Weather at the base</h2>
+        <div class="wx" data-wx="${esc(r.id)}">${weatherHTML(r)}</div>
+      </section>
+    </div>`;
 }
 
 // ---------------------------------------------------------------- weather
@@ -335,8 +566,8 @@ function weatherHTML(r) {
   const events = s.events.filter(e => e.end > now).slice(0, 3).map(ev => {
     const de = describeEvent(ev, s.today, now);
     const cls = ev.kind === 'snow' || ev.kind === 'mix' ? 'snow' : ev.kind === 'freezing rain' ? 'fz' : 'rain';
-    const icon = ev.kind === 'snow' ? '❄️' : ev.kind === 'mix' ? '🌨️' : ev.kind === 'freezing rain' ? '🧊' : '🌧️';
-    return `<li class="${cls}">${icon} ${esc(de.text)} · ${esc(de.amount)}<span class="note">${esc(de.chance)}</span></li>`;
+    const glyph = ev.kind === 'snow' ? '❄️' : ev.kind === 'mix' ? '🌨️' : ev.kind === 'freezing rain' ? '🧊' : '🌧️';
+    return `<li class="${cls}">${glyph} ${esc(de.text)} · ${esc(de.amount)}<span class="note">${esc(de.chance)}</span></li>`;
   });
   return `
     <div class="wx-top">
@@ -347,141 +578,8 @@ function weatherHTML(r) {
     <div class="wx-foot">National Weather Service forecast for the base area${s.elevationFt ? ` (forecast elevation ~${s.elevationFt.toLocaleString()} ft)` : ''} · <a href="${nwsLink}" target="_blank" rel="noopener">full forecast ↗</a></div>`;
 }
 
-// ---------------------------------------------------------------- Planner tab
-function renderPlanner() {
-  const el = $('#tab-planner');
-  const dates = S.dateRange(state.today, PLAN_DAYS);
-  if (!dates.includes(state.calDay)) state.calDay = state.today;
-  el.innerHTML = `
-    <div class="planner-head">
-      <div class="seg" id="plan-seg" role="group" aria-label="Planner view">
-        <button type="button" data-view="best" aria-pressed="${state.plannerView === 'best'}">Best by day</button>
-        <button type="button" data-view="calendar" aria-pressed="${state.plannerView === 'calendar'}">Calendar</button>
-      </div>
-      <button type="button" class="btn small ghost" id="weights-btn">⚙ Ranking</button>
-    </div>
-    <div id="plan-body">${planBodyHTML(dates)}</div>`;
-
-  $$('#plan-seg button', el).forEach(b => b.addEventListener('click', () => { state.plannerView = b.dataset.view; savePrefs(); renderPlanner(); }));
-  $('#weights-btn', el).addEventListener('click', openSettings);
-  $('#plan-body', el).addEventListener('click', e => {
-    const day = e.target.closest('[data-cal]');
-    if (day) { state.calDay = day.dataset.cal; refreshPlanBody(); return; }
-    const t = e.target.closest('[data-r][data-d]');
-    if (t) openDetail(t.dataset.r, t.dataset.d);
-  });
-}
-
-function planBodyHTML(dates) {
-  return state.plannerView === 'calendar' ? calendarHTML(dates) : bestByDayHTML(dates);
-}
-
-function refreshPlanBody() {
-  const body = $('#plan-body');
-  if (body) body.innerHTML = planBodyHTML(S.dateRange(state.today, PLAN_DAYS));
-}
-
-function rankItemHTML(c, idx, date) {
-  const r = c.resort;
-  const i = info(r, date);
-  const meta = [driveShort(r), c.ratio != null ? `${Math.round(c.ratio * 100)}% trails` : ''].filter(Boolean).join(' · ');
-  const icons = `${i.night ? ' <span title="Night or twilight skiing">🌙</span>' : ''}${i.deals.length ? ` <span title="${esc(i.deals.map(d => d.title).join(', '))}">🏷️</span>` : ''}`;
-  return `<li><button type="button" class="rank-item ${idx === 0 ? 'top' : ''}" data-r="${esc(r.id)}" data-d="${date}">
-    <span class="pos">${idx + 1}</span>
-    <span class="mid"><span class="name">${esc(r.name)}</span><span class="meta">${meta}${icons}</span></span>
-    <span class="price">${shortPrice(i) || '—'}</span>
-  </button></li>`;
-}
-
-function dayHead(date) {
-  const tag = dayTag(date);
-  return `<h3>${S.formatDay(date)}${tag ? ` <small class="note">${tag}</small>` : ''}</h3>`;
-}
-
-function bestByDayHTML(dates) {
-  if (!state.resorts.some(inRange)) return emptyRange();
-  return `<p class="explain">Top ${TOP_N} open mountains in your range each day. 🌙 night skiing · 🏷️ deal · <b>$94+</b> lowest online price if you buy early.</p>
-    <div class="days">${dates.map(date => {
-    const ranked = rankFor(date);
-    const top = ranked.slice(0, TOP_N).map((c, idx) => rankItemHTML(c, idx, date)).join('');
-    const rest = ranked.slice(TOP_N).map((c, idx) => rankItemHTML(c, idx + TOP_N, date)).join('');
-    return `<section class="day-card">
-      ${dayHead(date)}
-      ${ranked.length ? `<ol class="rank">${top}</ol>` : '<p class="closed-list">Nothing in your range is scheduled to be open.</p>'}
-      ${rest ? `<details class="more-btn"><summary>Show ${ranked.length - TOP_N} more</summary><ol class="rank">${rest}</ol></details>` : ''}
-    </section>`;
-  }).join('')}</div>`;
-}
-
-function calendarHTML(dates) {
-  if (!state.resorts.some(inRange)) return emptyRange();
-  const sel = state.calDay;
-  const cell = date => {
-    if (!date) return '<div class="cal-cell blank" aria-hidden="true"></div>';
-    const top = rankFor(date)[0];
-    const dow = S.dayOfWeek(date);
-    const dnum = Number(date.slice(8));
-    const label = dnum === 1 || date === dates[0] ? `${S.formatShort(date).replace(/\s\d+$/, '')} ${dnum}` : dnum;
-    const price = top ? shortPrice(info(top.resort, date)) : '';
-    return `<button type="button" class="cal-cell ${dow === 0 || dow === 6 ? 'wknd' : ''} ${top ? '' : 'none'}" data-cal="${date}" aria-pressed="${date === sel}"
-        aria-label="${S.formatDay(date)}: ${top ? `best pick ${esc(top.resort.name)}${price ? ' ' + price : ''}` : 'nothing open'}">
-      <span class="dnum">${label}</span>
-      ${top ? `<span class="cp">${price || 'Open'}</span><span class="cn">${esc(shortName(top.resort.name))}</span>` : '<span class="cn">—</span>'}
-    </button>`;
-  };
-  const ranked = rankFor(sel);
-  return `<p class="explain">Each day shows the best pick in your range and its full-day price. Tap a day for its top ${TOP_N}.</p>
-    <div class="cal-grid" role="group" aria-label="Next ${PLAN_DAYS} days">
-      ${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d, k) => `<span class="cal-dow ${k > 4 ? 'wknd' : ''}">${d}</span>`).join('')}
-      ${S.calendarWeeks(dates[0], dates.length).flat().map(cell).join('')}
-    </div>
-    <section class="day-card cal-day">
-      ${dayHead(sel)}
-      ${ranked.length ? `<ol class="rank">${ranked.slice(0, TOP_N).map((c, idx) => rankItemHTML(c, idx, sel)).join('')}</ol>`
-        : '<p class="closed-list">Nothing in your range is scheduled to be open.</p>'}
-    </section>`;
-}
-
-// ---------------------------------------------------------------- ranking settings sheet
-function weightRow(name, label, value) {
-  return `<div class="w-row"><label for="w-${name}">${label}</label><input type="range" id="w-${name}" name="${name}" min="0" max="5" step="1" value="${value}"><b>${value}</b></div>`;
-}
-
-function openSettings() {
-  const w = state.weights;
-  $('#settings-body').innerHTML = `
-    ${sheetHead('settings-title', 'Ranking')}
-    <div class="sheet-content">
-      <p class="note">How much each one counts when the Planner picks the best mountains for a day (0 = ignore, 5 = most).</p>
-      <div class="weights">
-        ${weightRow('price', 'Cheapest price', w.price)}
-        ${weightRow('trails', 'Trails open %', w.trails)}
-        ${weightRow('extras', 'Night &amp; deals', w.extras)}
-      </div>
-      <p class="note">Each open mountain in your drive range is scored on its cheapest full-day adult ticket that day (deals included${state.mainer ? ', with Maine-resident deals' : ''}),
-        the share of its trails open right now, and whether it has night skiing or a deal. Ties go to the closer mountain.
-        A mountain whose price that day isn't published ("Varies") gets no price points, since the site won't guess it.
-        Half-day, twilight and night tickets don't count toward price; on a night-only day, the night ticket is the full day.</p>
-      <button type="button" class="btn" id="w-reset">Reset to ${DEFAULT_WEIGHTS.price} · ${DEFAULT_WEIGHTS.trails} · ${DEFAULT_WEIGHTS.extras}</button>
-    </div>`;
-  const body = $('#settings-body');
-  $$('input[type="range"]', body).forEach(inp => inp.addEventListener('input', () => {
-    state.weights[inp.name] = Number(inp.value);
-    inp.nextElementSibling.textContent = inp.value;
-    savePrefs();
-    refreshPlanBody();
-  }));
-  $('#w-reset', body).addEventListener('click', () => {
-    state.weights = { ...DEFAULT_WEIGHTS };
-    savePrefs();
-    refreshPlanBody();
-    openSettings();
-  });
-  showSheet($('#settings'));
-}
-
-// ---------------------------------------------------------------- Map tab
-const mapUI = { map: null, layer: null, fittedFor: '' };
+// ---------------------------------------------------------------- Mountains: map
+const mapUI = { map: null, layer: null, fittedFor: '', labeled: [] };
 let leafletLoading = null;
 
 function loadLeaflet() {
@@ -503,37 +601,28 @@ function loadLeaflet() {
 }
 
 function renderMap() {
-  const el = $('#tab-map');
-  const dates = S.dateRange(state.today, PLAN_DAYS);
-  if (!dates.includes(state.mapDate)) state.mapDate = state.today;
-  if (!el.dataset.built) {
-    el.innerHTML = `
-      <div class="date-strip" id="map-dates" role="group" aria-label="Day to show"></div>
-      <div id="map" class="map" aria-label="Map of ski mountains"></div>
-      <div class="legend" id="map-legend"></div>`;
-    el.dataset.built = '1';
-    $('#map-dates').addEventListener('click', e => {
-      const b = e.target.closest('[data-date]');
-      if (b && b.dataset.date !== state.mapDate) { state.mapDate = b.dataset.date; renderMap(); }
-    });
-  }
-  const strip = $('#map-dates');
-  strip.innerHTML = dates.map(d => `<button type="button" data-date="${d}" aria-pressed="${d === state.mapDate}">${d === state.today ? 'Today' : `${S.dowShort(d)} ${Number(d.slice(8))}`}</button>`).join('');
-  const selBtn = $('[aria-pressed="true"]', strip);
-  if (selBtn) strip.scrollLeft = selBtn.offsetLeft - strip.clientWidth / 2 + selBtn.clientWidth / 2;
-  $('#map-legend').innerHTML = mapLegendHTML();
-
+  $('#map-legend').innerHTML = `<span><span class="sw open"></span>Open<span class="long"> · full-day price</span></span><span><span class="sw top"></span>Best pick</span>
+    <span><span class="sw closed"></span>Closed<span class="long"> that day</span></span><span><span class="sw notyet"></span>Not open yet</span>`;
+  updateSetStart();
   loadLeaflet().then(drawMap).catch(err => {
-    if (!mapUI.map) $('#map').innerHTML = `<p class="empty">The map couldn't load (${esc(err.message)}). Check your connection and open the Map tab again.</p>`;
+    if (!mapUI.map) $('#map').innerHTML = `<p class="empty">The map couldn't load (${esc(err.message)}). Check your connection and reload.</p>`;
   });
 }
 
+function updateSetStart() {
+  const b = $('#set-start');
+  b.classList.toggle('active', state.picking);
+  $('span', b).textContent = state.picking ? 'Tap the map to set your start' : 'Set start on map';
+  $('#map').classList.toggle('picking', state.picking);
+}
+
 function drawMap(L) {
-  if (state.tab !== 'map') return;
-  const date = state.mapDate;
+  if (state.tab !== 'mountains') return;
+  const date = state.date;
   if (!mapUI.map) {
     $('#map').innerHTML = '';
-    const map = L.map('map', { zoomSnap: 0.5 });
+    const map = L.map('map', { zoomSnap: 0.5, zoomControl: false });
+    L.control.zoom({ position: 'topright' }).addTo(map);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
@@ -542,13 +631,11 @@ function drawMap(L) {
     // Popups stop clicks from reaching the page, so wire their buttons when each one opens.
     map.on('popupopen', e => {
       const btn = e.popup.getElement()?.querySelector('[data-detail]');
-      if (btn) btn.addEventListener('click', () => { map.closePopup(); openDetail(btn.dataset.detail, state.mapDate); });
+      if (btn) btn.addEventListener('click', () => { map.closePopup(); openDetail(btn.dataset.detail, state.date); });
     });
-    const zoomClass = () => $('#map').classList.toggle('zoomed', map.getZoom() >= 9);
-    map.on('zoomend', () => { zoomClass(); declutterPins(); });
-    map.on('resize', declutterPins);
+    map.on('click', e => { if (state.picking) pickStart(e.latlng); });
+    map.on('zoomend resize', declutterLabels);
     mapUI.map = map;
-    mapUI.zoomClass = zoomClass;
   }
   const map = mapUI.map;
   map.invalidateSize();
@@ -557,38 +644,38 @@ function drawMap(L) {
   const ranked = rankFor(date);
   const topId = ranked[0]?.resort.id;
   const pos = new Map(ranked.map((c, idx) => [c.resort.id, idx]));
-  const labeled = [];
   const items = state.resorts.map(r => ({ r, i: info(r, date), inR: inRange(r) }));
-  // Draw closed and far-away pins first so open, in-range ones sit on top.
-  const weight = x => (x.i.day.status === 'open' ? 2 : 0) + (x.inR ? 1 : 0) + (x.r.id === topId ? 4 : 0);
-  items.sort((a, b) => weight(a) - weight(b));
+  const kindOf = x => (x.i.day.status === 'open' ? (x.r.id === topId ? 'top' : 'open') : NOT_IN_SEASON.has(x.i.day.status) ? 'notyet' : 'closed');
+  // Most important first: ranked picks in range, other open ones by price, closed, not open yet, then out of range.
+  const priority = x => (x.inR ? 0 : 5000) + (pos.has(x.r.id) ? pos.get(x.r.id) : kindOf(x) === 'open' ? 1000 + (x.i.fullDay?.price ?? 999) : kindOf(x) === 'closed' ? 3000 : 4000);
+  items.sort((a, b) => priority(a) - priority(b) || a.r.name.localeCompare(b.r.name));
+  // A strict stacking order (Leaflet otherwise stacks by latitude), so a more important pin's label is never under another dot.
+  const zFor = k => (items.length - k) * 2000;
 
   const o = state.origin;
+  const labeled = [];
   if (o) {
     const radius = rangeRadiusMiles(o, state.resorts, state.drives, state.unit, state.max);
-    if (radius) {
-      L.circle([o.lat, o.lon], { radius: radius * METERS_PER_MILE, className: 'range-ring', interactive: false }).addTo(mapUI.layer);
-    }
-    L.marker([o.lat, o.lon], {
-      icon: L.divIcon({ className: 'pin-start', html: '<span></span>', iconSize: [0, 0] }),
-      title: `Start: ${o.label || ''}`, zIndexOffset: 2000,
-    }).addTo(mapUI.layer).bindPopup(`<div class="pop"><b class="pop-name">Start</b><div class="note">${esc(o.label || '')}</div></div>`);
+    if (radius) L.circle([o.lat, o.lon], { radius: radius * METERS_PER_MILE, className: 'range-ring', interactive: false }).addTo(mapUI.layer);
+    const m = L.marker([o.lat, o.lon], {
+      icon: L.divIcon({ className: 'start-pin', html: `<span class="start-dot"></span><span class="start-label">${esc(placeName(o.label) || 'Start')}</span>`, iconSize: [0, 0] }),
+      title: `Start: ${o.label || ''}`, zIndexOffset: (items.length + 1) * 2000, keyboard: false,
+    }).addTo(mapUI.layer);
+    labeled.push({ m, sel: '.start-label', p: 0.5, sides: ['', 'right'] }); // after the best pick's label
   }
 
-  for (const { r, i, inR } of items) {
-    const open = i.day.status === 'open';
-    const kind = open ? 'open' : NOT_IN_SEASON.has(i.day.status) ? 'notyet' : 'closed';
-    const top = r.id === topId;
-    const html = open
-      ? `<span class="pin-dot"></span><span class="pin-label"><b>${top ? '★ ' : ''}${shortPrice(i) || 'Open'}</b><span class="pin-name">${esc(shortName(r.name))}</span></span>`
-      : `<span class="pin-dot"></span><span class="pin-name">${esc(shortName(r.name))}</span>`;
+  items.forEach((x, k) => {
+    const { r, i, inR } = x;
+    const kind = kindOf(x);
+    const price = shortPrice(i);
+    const label = `${kind === 'top' ? '★ ' : ''}${esc(shortName(r.name))}${price ? ` · <b>${price}</b>` : ''}`;
     const m = L.marker([r.lat, r.lon], {
-      icon: L.divIcon({ className: `pin ${kind}${inR ? '' : ' far'}${top ? ' top' : ''}`, html, iconSize: [0, 0] }),
-      title: r.name, riseOnHover: true, zIndexOffset: weight({ r, i, inR }) * 100,
-    }).addTo(mapUI.layer).bindPopup(() => popupHTML(r, date), { maxWidth: 260, autoPanPadding: [24, 24] });
-    if (open) labeled.push({ m, rank: pos.has(r.id) ? pos.get(r.id) : 1000 + (i.fullDay?.price ?? 999) });
-  }
-  mapUI.labeled = labeled.sort((a, b) => a.rank - b.rank).map(x => x.m);
+      icon: L.divIcon({ className: `mpin ${kind}${inR ? '' : ' far'}`, html: `<span class="mpin-dot">${icon('mountain')}</span><span class="mlabel">${label}</span>`, iconSize: [0, 0] }),
+      title: r.name, riseOnHover: true, zIndexOffset: zFor(k),
+    }).addTo(mapUI.layer).bindPopup(() => popupHTML(r, date), { maxWidth: 260, autoPanPadding: [24, 24], offset: [0, -10] });
+    labeled.push({ m, sel: '.mlabel', p: k, sides: ['', 'left'] });
+  });
+  mapUI.labeled = labeled.sort((a, b) => a.p - b.p);
 
   const fitKey = `${o?.lat},${o?.lon}|${state.max}|${state.unit}`;
   if (mapUI.fittedFor !== fitKey) {
@@ -598,59 +685,135 @@ function drawMap(L) {
     if (pts.length < 2) pts = ll(items.filter(x => x.inR));
     if (pts.length < 2) pts = ll(items);
     if (o) pts.push([o.lat, o.lon]);
-    // Extra room on the sides and top for the price labels, which hang above each point.
-    map.fitBounds(pts, { paddingTopLeft: [48, 52], paddingBottomRight: [48, 16], maxZoom: 10 });
+    // Extra room on the right for the name labels, which sit to the right of each pin, and at the bottom for the legend.
+    const narrow = map.getSize().x < 600;
+    map.fitBounds(pts, { paddingTopLeft: [24, 56], paddingBottomRight: narrow ? [56, 40] : [110, 40], maxZoom: 10 });
     mapUI.fittedFor = fitKey;
   }
-  mapUI.zoomClass();
-  declutterPins();
+  declutterLabels();
 }
 
-// Price labels go on in rank order (best pick first); one that would overlap a label already placed shows as a dot.
-function declutterPins() {
-  const els = (mapUI.labeled || []).map(m => m.getElement()).filter(Boolean);
-  els.forEach(el => el.classList.remove('compact'));
-  const boxes = els.map(el => el.querySelector('.pin-label').getBoundingClientRect());
+// Labels go on in priority order: the best pick, the start, then the other picks. Each one tries its usual side
+// of the pin, then the other side; it must fit inside the map and clear the labels already placed and the dots
+// of more important mountains, or it is hidden. (The start dot is drawn above everything.)
+function declutterLabels() {
+  const frame = $('#map').getBoundingClientRect();
+  const items = mapUI.labeled.map(x => {
+    const root = x.m.getElement();
+    return { el: root?.querySelector(x.sel), dot: root?.querySelector('.mpin-dot'), p: x.p, sides: x.sides };
+  }).filter(x => x.el);
+  items.forEach(x => x.el.classList.remove('hide', 'left', 'right'));
+  const dots = items.filter(x => x.dot).map(x => ({ r: x.dot.getBoundingClientRect(), p: x.p }));
+  const overlap = (a, b) => a.left < b.right + 2 && a.right > b.left - 2 && a.top < b.bottom + 2 && a.bottom > b.top - 2;
+  const inside = b => b.left >= frame.left + 2 && b.right <= frame.right - 2 && b.top >= frame.top + 2 && b.bottom <= frame.bottom - 2;
   const placed = [];
-  const pad = 2;
-  els.forEach((el, k) => {
-    const b = boxes[k];
-    const hit = placed.some(p => b.left < p.right + pad && b.right > p.left - pad && b.top < p.bottom + pad && b.bottom > p.top - pad);
-    if (hit) el.classList.add('compact'); else placed.push(b);
-  });
+  for (const x of items) {
+    let ok = false;
+    for (const side of x.sides) {
+      x.el.classList.remove('left', 'right');
+      if (side) x.el.classList.add(side);
+      const b = x.el.getBoundingClientRect();
+      if (inside(b) && !placed.some(p => overlap(b, p)) && !dots.some(d => d.p < x.p && overlap(b, d.r))) {
+        placed.push(b);
+        ok = true;
+        break;
+      }
+    }
+    if (!ok) { x.el.classList.remove('left', 'right'); x.el.classList.add('hide'); }
+  }
 }
 
 function popupHTML(r, date) {
   const i = info(r, date);
-  const d = driveOf(r);
   const price = shortPrice(i);
+  const drive = driveFull(r);
   return `<div class="pop">
     <b class="pop-name">${esc(r.name)}</b>
-    <div class="pop-status">${statusChip(r, i.day, date)}</div>
+    <div>${statusChip(r, i.day, date)}</div>
     <div class="pop-facts">
       ${price ? `<span><b>${price}</b> full day</span>` : ''}
-      ${d ? `<span>${d.approx ? '~' : ''}${d.minutes} min · ${Math.round(d.miles)} mi</span>` : ''}
+      ${drive ? `<span>${drive}</span>` : ''}
     </div>
     <div class="pop-btns">
-      <button type="button" class="btn small primary" data-detail="${esc(r.id)}">Details</button>
-      ${state.origin ? `<a class="btn small" href="${esc(directionsUrl(state.origin, r))}" target="_blank" rel="noopener">Directions</a>` : ''}
+      <button type="button" class="btn primary" data-detail="${esc(r.id)}">Details</button>
+      ${state.origin ? `<a class="btn" href="${esc(directionsUrl(state.origin, r))}" target="_blank" rel="noopener">Directions</a>` : ''}
     </div>
   </div>`;
 }
 
-function mapLegendHTML() {
-  const range = state.max == null ? ''
-    : `<span><span class="sw ring"></span>Rough reach of a ${state.max} ${state.unit === 'minutes' ? 'min' : 'mi'} drive; faded pins are beyond it</span>`;
-  return `<span><span class="sw open"></span>Open: full-day adult price</span>
-    <span>★ Best pick that day</span>
-    <span><span class="sw closed"></span>Closed that day</span>
-    <span><span class="sw notyet"></span>Not open yet</span>
-    <span><span class="sw start"></span>Your starting point</span>
-    ${range}
-    <span>Tap a pin for details and directions</span>`;
+async function pickStart(latlng) {
+  state.picking = false;
+  updateSetStart();
+  const { lat, lng } = latlng;
+  $('#origin-status').textContent = 'Looking up that spot…';
+  let label = await reverseGeocode(lat, lng);
+  if (label === 'My location') label = 'Map point';
+  setOrigin({ lat, lon: lng, label, query: `${lat.toFixed(4)},${lng.toFixed(4)}` });
 }
 
-// ---------------------------------------------------------------- Deals tab
+// ---------------------------------------------------------------- Planner
+function renderPlanner() {
+  const el = $('#tab-planner');
+  const weeks = S.calendarWeeks(state.today, PLAN_DAYS);
+  let wk = weeks.findIndex(w => w.includes(state.date));
+  if (wk < 0) wk = 0;
+  const week = weeks[wk];
+  const days = week.filter(Boolean);
+  const date = state.date;
+  const ranked = rankFor(date);
+  const tag = dayTag(date);
+  const anyInRange = state.resorts.some(inRange);
+
+  el.innerHTML = `<div class="page">
+    <div class="page-head">
+      <div><h1 class="serif">Planner</h1><p class="sub">Best value for the next ${PLAN_DAYS} days · ${whereText()}</p></div>
+      <button type="button" class="tool" data-open="options">${icon('sliders')}Ranking</button>
+    </div>
+    <div class="week-nav">
+      <button type="button" class="icon-btn" data-week="${wk - 1}" ${wk === 0 ? 'disabled' : ''} aria-label="Previous week">${icon('back')}</button>
+      <span class="week-label">${S.formatShort(days[0])} – ${S.formatShort(days.at(-1))}</span>
+      <button type="button" class="icon-btn" data-week="${wk + 1}" ${wk >= weeks.length - 1 ? 'disabled' : ''} aria-label="Next week">${icon('chev')}</button>
+    </div>
+    <div class="week-strip" role="group" aria-label="Days">${week.map(dayCardHTML).join('')}</div>
+    <p class="note strip-note">Each day shows its best pick's full-day price. A dash means nothing in your range is open.</p>
+    <h2 class="serif day-title">${S.formatDay(date)}${tag ? ` · ${tag}` : ''} <span>${ranked.length} open</span></h2>
+    ${!anyInRange ? emptyRange() : ranked.length
+      ? `<ol class="picks">${ranked.slice(0, TOP_N).map((c, k) => pickHTML(c, k, date)).join('')}</ol>
+         ${ranked.length > TOP_N ? `<details class="more-btn"><summary>Show ${ranked.length - TOP_N} more</summary>
+           <ol class="picks" start="${TOP_N + 1}">${ranked.slice(TOP_N).map((c, k) => pickHTML(c, k + TOP_N, date)).join('')}</ol></details>` : ''}`
+      : '<p class="empty">Nothing in your range is scheduled to be open that day.</p>'}
+  </div>`;
+}
+
+function dayCardHTML(date) {
+  if (!date) return '<span class="dcard blank" aria-hidden="true"></span>';
+  const top = rankFor(date)[0];
+  const price = top ? shortPrice(info(top.resort, date)) || 'Open' : '—';
+  const dow = S.dayOfWeek(date);
+  return `<button type="button" class="dcard${dow === 0 || dow === 6 ? ' wknd' : ''}" data-day="${date}" aria-pressed="${date === state.date}"
+      aria-label="${S.formatDay(date)}: ${top ? `best pick ${esc(top.resort.name)} ${price}` : 'nothing open'}">
+    <span class="dow">${S.dowShort(date)}</span><span class="dnum">${Number(date.slice(8))}</span><span class="dp">${price}</span></button>`;
+}
+
+function pickHTML(c, k, date) {
+  const r = c.resort;
+  const i = info(r, date);
+  // A session name like "Day" says nothing; name the deal behind the price, and any other deals.
+  const what = [...new Set([i.fullDay?.kind === 'deal' ? i.fullDay.label : '', ...i.deals.map(d => d.title)].filter(Boolean))];
+  if (i.night) what.push('night skiing');
+  if (what.length) what[0] = what[0][0].toUpperCase() + what[0].slice(1);
+  const facts = [`Hours ${S.hoursText(c.day)}`, driveFull(r), c.ratio != null ? `${Math.round(c.ratio * 100)}% of trails open now` : ''].filter(Boolean);
+  return `<li><button type="button" class="pick${k === 0 ? ' top' : ''}" data-r="${esc(r.id)}" data-d="${date}">
+    <span class="pick-main">
+      <span class="pick-name"><span class="pick-n">${k + 1}</span>${esc(r.name)}${icon('chev')}</span>
+      ${what.length ? `<span class="pick-line">${esc(what.join(' · '))}</span>` : ''}
+      <span class="pick-line">${esc(facts.join(' · '))}</span>
+    </span>
+    <span class="pick-side"><span class="pick-price">${shortPrice(i) || '—'}</span>${k === 0 ? '<span class="badge">Best pick</span>' : ''}</span>
+  </button></li>`;
+}
+
+// ---------------------------------------------------------------- Deals
 function renderDeals() {
   const el = $('#tab-deals');
   const dates = S.dateRange(state.today, PLAN_DAYS);
@@ -668,165 +831,165 @@ function renderDeals() {
 
   const tba = inR.flatMap(r => (r.deals || []).filter(d => d.tba || d.type === 'info').map(d => ({ r, d })));
 
-  el.innerHTML = `
-    <p class="explain">Deals and specials at mountains within your drive range for the next ${PLAN_DAYS} days.
-      ${state.mainer ? '' : 'Maine-resident deals are dimmed (turn on "I\'m a Maine resident" above to count them).'}</p>
+  el.innerHTML = `<div class="page">
+    <div class="page-head"><div><h1 class="serif">Deals</h1>
+      <p class="sub">Deals and night skiing for the next ${PLAN_DAYS} days · ${whereText()}${state.mainer ? '' : ' · Maine-resident deals are dimmed (turn them on in Options)'}</p></div></div>
     ${groups.length ? groups.map(g => `
-      <section class="deal-day">
-        <h3>${S.formatDay(g.date)}${g.date === state.today ? ' · Today' : ''}</h3>
+      <section class="card deal-day">
+        <h2>${S.formatDay(g.date)}${g.date === state.today ? ' · Today' : ''}</h2>
         <ul class="deal-list">
           ${g.items.map(({ r, d }) => dealItem(d, `<span class="who">${esc(r.name)}</span> `)).join('')}
-          ${g.nights.length ? `<li class="deal-item night"><b>🌙 Night skiing</b>${g.nights.join(' · ')}</li>` : ''}
+          ${g.nights.length ? `<li class="deal-item night"><b>Night skiing</b>${g.nights.join(' · ')}</li>` : ''}
         </ul>
       </section>`).join('') : '<p class="empty">No dated deals in the next two weeks within your range.</p>'}
-    ${tba.length ? `<h3 class="section-title">Ongoing &amp; dates to be announced</h3>
-      <ul class="deal-list">${tba.map(({ r, d }) => dealItem(d, `<span class="who">${esc(r.name)}</span> `)).join('')}</ul>` : ''}
-  `;
+    ${tba.length ? `<section class="card deal-day"><h2>Ongoing &amp; dates to be announced</h2>
+      <ul class="deal-list">${tba.map(({ r, d }) => dealItem(d, `<span class="who">${esc(r.name)}</span> `)).join('')}</ul></section>` : ''}
+  </div>`;
 }
 
-// ---------------------------------------------------------------- sheets (detail & settings)
-function sheetHead(id, title) {
-  return `<div class="sheet-head"><h2 id="${id}">${title}</h2>
-    <form method="dialog"><button class="btn ghost close" aria-label="Close">✕</button></form></div>`;
+// ---------------------------------------------------------------- Options & Sources sheets
+function weightRow(name, label, value) {
+  return `<div class="w-row"><label for="w-${name}">${label}</label><input type="range" id="w-${name}" name="${name}" min="0" max="5" step="1" value="${value}"><b>${value}</b></div>`;
 }
 
-function showSheet(dlg) {
-  if (!dlg.open) {
-    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
-  }
-  dlg.scrollTop = 0;
-}
-
-// Everything about one mountain on one date: opened from Today rows, the Planner, the calendar and map pins.
-function openDetail(id, date) {
-  const r = byId(id);
-  if (!r) return;
-  const i = info(r, date);
-  const day = i.day;
-  const c = state.cond[r.id];
-  const ranked = rankFor(date);
-  const idx = ranked.findIndex(x => x.resort.id === id);
-  const next = day.status !== 'open' ? nextOpen(r, date) : null;
-  const ups = upcomingDeals(r, date);
-  const t = r.tickets;
-  const rw = reportWhen(c);
-  const ratio = S.trailRatio(c);
-  const walk = t.walkUp?.price != null ? `Walk-up <b>${S.fmtPrice(t.walkUp.price)}</b>` : 'Walk-up <b>n/a</b>';
-  const online = t.online?.price != null ? `Online ${t.kind === 'dynamic' ? 'from ' : ''}<b>${t.online.est ? '~' : ''}${S.fmtPrice(t.online.price)}</b>` : 'Online <b>n/a</b>';
-  const base = c && (c.baseMin || c.baseMax) ? (c.baseMin && c.baseMax && c.baseMin !== c.baseMax ? `${c.baseMin}–${c.baseMax}"` : `${c.baseMax || c.baseMin}"`) : '—';
-  const sessions = day.sessions.map(s => `<li><span class="t">${esc(s.name)}</span> ${S.fmtSpan(s.start, s.end)}
-      ${s.price != null ? ` · <b>${s.priceFrom ? 'from ' : ''}${s.est ? '~' : ''}${S.fmtPrice(s.price)}</b>` : s.priceVaries ? ' · <b>price varies</b>' : ''}
-      ${s.tentative ? ' <span class="chip est">confirm</span>' : ''}${s.priceNote ? `<div class="note">${esc(s.priceNote)}</div>` : ''}</li>`).join('');
-  const whenTag = dayTag(date);
-  // The session list already shows a lone ticket's price; add the full-day line when a deal, a second session or "Varies" changes the answer.
-  const showFullDay = day.status === 'open' && (day.sessions.length > 1 || (i.fullDay && i.fullDay.kind !== 'ticket') || (!i.fullDay && i.varies) || cheaperPartial(i));
-
-  $('#detail-body').innerHTML = `
-    ${sheetHead('detail-title', esc(r.name))}
+function openOptions() {
+  const w = state.weights;
+  $('#options-body').innerHTML = `
+    ${sheetHead('options-title', 'Options')}
     <div class="sheet-content">
-      <p class="sub">${whenTag ? `${whenTag}, ` : ''}${S.formatDay(date)} · ${esc(r.town)}${driveOf(r) ? ' · ' + driveText(r) : ''}</p>
-      <div class="d-status">${statusChip(r, day, date)}${idx >= 0 ? `<span class="note">#${idx + 1} of ${ranked.length} open in your range${whenTag === 'Today' ? ' today' : ' that day'}</span>` : ''}</div>
-
-      <div class="card-links">
-        <a class="btn primary" href="${esc(r.links.report)}" target="_blank" rel="noopener">Mountain report</a>
-        <a class="btn" href="${esc(r.links.tickets)}" target="_blank" rel="noopener">Tickets</a>
-        <a class="btn" href="${esc(r.links.hours || r.links.site)}" target="_blank" rel="noopener">Hours</a>
-        ${state.origin ? `<a class="btn" href="${esc(directionsUrl(state.origin, r))}" target="_blank" rel="noopener">Directions</a>` : ''}
-      </div>
-
-      <section class="d-sec">
-        <h3>Hours &amp; price</h3>
-        ${day.status === 'open'
-          ? `<ul class="sessions">${sessions}</ul>${day.label ? `<p class="note">${esc(day.label)}</p>` : ''}`
-          : `<p>${esc(day.label || 'Closed')}${next ? ` <span class="note">· next open day ${S.formatDay(next)}</span>` : ''}</p>
-             ${day.note && !c?.operatingStatus ? `<p class="note">${esc(day.note)}</p>` : ''}`}
-        <dl class="facts">
-          ${showFullDay ? `<dt>Full day</dt><dd>${fullDayHTML(i)}</dd>` : ''}
-          <dt>Adult ticket</dt>
-          <dd>${walk} · ${online}
-            <details class="more"><summary>Ticket details · checked ${S.formatShort(r.lastChecked)}</summary>
-              <div class="note">${[t.walkUp?.label, t.online?.label, t.other].filter(Boolean).map(x => esc(x.replace(/\.$/, ''))).join('. ')}.
-              <a href="${esc(t.source)}" target="_blank" rel="noopener">Source ↗</a>${r.datePrices ? ` · <a href="${esc(r.datePrices.source)}" target="_blank" rel="noopener">Prices by date ↗</a>` : ''}</div></details></dd>
-        </dl>
-        ${c?.operatingStatus && day.status !== 'open' ? `<p class="warnline">Resort says: ${esc(c.operatingStatus)}</p>` : ''}
-        ${r.hoursTentative ? `<p class="warnline">${esc(r.hoursTentative)}</p>` : ''}
-      </section>
-
-      ${i.allDeals.length || ups.length ? `<section class="d-sec">
-        <h3>Deals</h3>
-        ${i.allDeals.length ? `<ul class="deal-list">${i.allDeals.map(d => dealItem(d)).join('')}</ul>` : ''}
-        ${ups.length ? `<p class="upcoming">Coming up: ${ups.map(u => `<b>${esc(u.deal.title)}</b> ${S.formatDay(u.date)}`).join(' · ')}</p>` : ''}
-      </section>` : ''}
-
-      <section class="d-sec">
-        <h3>Conditions now</h3>
-        <div class="stats">
-          <div class="stat"><span class="k">Trails open</span>
-            <span class="v">${c?.trailsTotal ? `${c.trailsOpen ?? 0}<small> / ${c.trailsTotal}</small>` : '—'}</span>
-            ${ratio != null ? `<div class="bar" title="${Math.round(ratio * 100)}% of trails open"><span style="width:${Math.round(ratio * 100)}%"></span></div>` : ''}
-          </div>
-          <div class="stat"><span class="k">Lifts</span><span class="v">${c?.liftsTotal ? `${c.liftsOpen ?? 0}<small> / ${c.liftsTotal}</small>` : '—'}</span></div>
-          <div class="stat"><span class="k">Base</span><span class="v">${base}</span></div>
+      <label class="toggle-row"><span><b>I'm a Maine resident</b><span class="note">Counts Maine-resident deals in prices and the ranking.</span></span>
+        <input type="checkbox" id="resident" ${state.mainer ? 'checked' : ''}></label>
+      <div>
+        <h3>Ranking</h3>
+        <p class="note">How much each one counts when picking the best mountains for a day (0 = ignore, 5 = most).</p>
+        <div class="weights">
+          ${weightRow('price', 'Cheapest price', w.price)}
+          ${weightRow('trails', 'Trails open %', w.trails)}
+          ${weightRow('extras', 'Night &amp; deals', w.extras)}
         </div>
-        <p class="report-line">${rw ? `Report: <b class="${rw.stale ? 'stale' : ''}">${esc(rw.text)}</b>` : 'Report: <b>not available</b>'}${c?.surface ? ` · ${esc(c.surface)}` : ''}${c?.snowComments ? ` · ${esc(c.snowComments)}` : ''}</p>
-      </section>
-
-      <section class="d-sec">
-        <h3>Weather at the base</h3>
-        <div class="wx" data-wx="${esc(r.id)}">${weatherHTML(r)}</div>
-      </section>
+        <details class="more"><summary>How the ranking works</summary>
+          <p class="note">Each open mountain in your drive range is scored on its cheapest full-day adult ticket that day (deals included${state.mainer ? ', with Maine-resident deals' : ''}),
+          the share of its trails open right now, and whether it has night skiing or a deal. Ties go to the closer mountain.
+          A mountain whose price that day isn't published ("Varies") gets no price points, since the site won't guess it.
+          Half-day, twilight and night tickets don't count toward price; on a night-only day, the night ticket is the full day.</p></details>
+        <button type="button" class="btn" id="w-reset">Reset to ${DEFAULT_WEIGHTS.price} · ${DEFAULT_WEIGHTS.trails} · ${DEFAULT_WEIGHTS.extras}</button>
+      </div>
+      <div>
+        <h3>Share</h3>
+        <button type="button" class="btn" id="share-btn">${icon('link')}<span>Copy a link to this view</span></button>
+      </div>
     </div>`;
-  loadWeather(r);
-  showSheet($('#detail'));
+  const body = $('#options-body');
+  $('#resident', body).addEventListener('change', e => { state.mainer = e.target.checked; savePrefs(); renderAll(); });
+  $$('input[type="range"]', body).forEach(inp => inp.addEventListener('input', () => {
+    state.weights[inp.name] = Number(inp.value);
+    inp.nextElementSibling.textContent = inp.value;
+    savePrefs();
+    renderAll();
+  }));
+  $('#w-reset', body).addEventListener('click', () => { state.weights = { ...DEFAULT_WEIGHTS }; savePrefs(); renderAll(); openOptions(); });
+  $('#share-btn', body).addEventListener('click', shareLink);
+  showSheet('options');
 }
 
-// ---------------------------------------------------------------- footer & summary
-function renderFooter() {
+async function shareLink() {
+  const url = shareURL();
+  const label = $('#share-btn span');
+  try {
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      await navigator.share({ title: 'Ski Mountain Report', url });
+      return;
+    }
+    await navigator.clipboard.writeText(url);
+    label.textContent = 'Link copied';
+  } catch {
+    prompt('Copy this link:', url);
+  }
+  setTimeout(() => { label.textContent = 'Copy a link to this view'; }, 2000);
+}
+
+function renderSources() {
   const m = state.condMeta;
   const checked = state.resorts.map(r => r.lastChecked).sort()[0];
-  let updated = 'not available yet';
-  if (m?.updatedAt) {
-    updated = new Intl.DateTimeFormat('en-US', { timeZone: S.TZ, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(m.updatedAt));
-  }
-  $('#foot').innerHTML = `
-    <p><b>Trails, lifts and report dates</b> update automatically several times a day (last update ${esc(updated)} ET) from the SnoCountry snow-report feed that the resorts post to.
-      The <b>Mountain report</b> button always opens the resort's own latest report.</p>
-    <p><b>Prices, hours and deals</b> are checked by hand on each resort's website (last checked ${checked ? S.formatShort(checked) : '—'}). Prices change, and some resorts price every date differently, so confirm before you go.</p>
-    <p><b>Weather</b>: National Weather Service. <b>Drive times</b>: OSRM routing on OpenStreetMap data (no live traffic)${state.drivesLive ? '' : '. Showing estimated drive times right now'}.
-      <b>Map</b>: &copy; OpenStreetMap contributors, drawn with Leaflet.</p>`;
+  const updated = m?.updatedAt
+    ? new Intl.DateTimeFormat('en-US', { timeZone: S.TZ, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(m.updatedAt)) + ' ET'
+    : 'not available yet';
+  const n = state.resorts.length;
+  const count = f => state.resorts.filter(f).length;
+  const rows = [
+    ['Trail and lift counts', count(r => state.cond[r.id]?.trailsTotal || state.cond[r.id]?.liftsTotal)],
+    ['Mountain report dated today', count(r => state.cond[r.id]?.reportDate === state.today)],
+    ['Ticket prices by date (from the store)', count(r => r.datePrices)],
+    ['Weather forecast (loads when you open one)', n],
+  ];
+  $('#sources-body').innerHTML = `
+    ${sheetHead('sources-title', 'Sources &amp; updates')}
+    <div class="sheet-content">
+      <div class="coverage">
+        <b>Across ${n} ski areas</b><span class="note">Conditions last updated ${esc(updated)}</span>
+        <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v} / ${n}</dd>`).join('')}</dl>
+      </div>
+      <p><b>Trails, lifts and report dates</b> update automatically several times a day from the SnoCountry snow-report feed that the resorts post to.
+        The <b>Mountain report</b> link always opens the resort's own latest report.</p>
+      <p><b>Ticket prices by date</b> are read once a day from each date-priced resort's online store. Other <b>prices, hours and deals</b> are checked by hand on each resort's website
+        (oldest check ${checked ? S.formatShort(checked) : '—'}). Prices change, so confirm before you go.</p>
+      <p><b>Weather</b>: National Weather Service forecast for each base area.
+        <b>Drive times</b>: OSRM routing on OpenStreetMap data, with no live traffic${state.drivesLive ? '' : ' (showing estimates right now)'}.
+        <b>Starting point lookup</b>: Zippopotam.us and OpenStreetMap Nominatim.</p>
+      <p><b>Map</b>: &copy; OpenStreetMap contributors, drawn with Leaflet.</p>
+    </div>`;
 }
 
-function renderSummary() {
-  $('#sum-origin').textContent = state.origin?.label || '…';
-  $('#sum-range').textContent = state.max == null ? 'Any distance' : `Within ${state.max} ${state.unit === 'minutes' ? 'min' : 'mi'}`;
-  const range = $('#max-range');
-  const cfg = RANGES[state.unit];
-  range.min = cfg.min; range.max = cfg.max; range.step = cfg.step;
-  range.value = state.max == null ? cfg.max : state.max;
-  $('#max-out').textContent = state.max == null ? 'Any' : `${state.max} ${state.unit === 'minutes' ? 'min' : 'mi'}`;
+// ---------------------------------------------------------------- search bar
+const COORDS = /^(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)$/;
+
+// What the starting-point box shows: what was typed, or the place name for a located or map-picked start.
+function originText() {
+  const o = state.origin;
+  if (!o) return '';
+  return COORDS.test(o.query || '') && o.label ? placeName(o.label) : o.query || '';
+}
+
+function renderSearch() {
+  const active = document.activeElement;
+  const oi = $('#origin-input');
+  if (active !== oi) oi.value = originText();
+  const mi = $('#max-input');
+  if (active !== mi) mi.value = state.max ?? '';
   $$('#unit-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.unit === state.unit)));
-  $('#resident').checked = state.mainer;
+  const di = $('#date-input');
+  di.min = state.today;
+  di.max = S.addDays(state.today, PLAN_DAYS - 1);
+  di.value = state.date;
 }
 
 function renderAll() {
   rankCache.clear();
-  renderSummary();
-  ({ today: renderToday, planner: renderPlanner, map: renderMap, deals: renderDeals })[state.tab]?.();
-  renderFooter();
+  renderSearch();
+  if (state.tab === 'mountains') renderMountains();
+  if (state.tab === 'planner') renderPlanner();
+  if (state.tab === 'deals') renderDeals();
+  if ($('#sources').open) renderSources();
 }
 
 function showTab(tab) {
   state.tab = tab;
+  document.body.dataset.tab = tab;
   $$('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
   $$('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== tab; });
   savePrefs();
   renderAll();
 }
 
+function setDate(date) {
+  state.date = inWindow(date) ? date : state.today;
+  syncURL();
+  renderAll();
+}
+
 // ---------------------------------------------------------------- origin
 async function setOrigin(origin, { quiet = false } = {}) {
   state.origin = origin;
-  $('#origin-input').value = origin.query || '';
   $('#origin-status').textContent = quiet ? '' : `Using ${origin.label}. Getting drive times…`;
   const def = state.data.defaultOrigin;
   if (def && origin.query === def.query) {
@@ -847,14 +1010,16 @@ async function setOrigin(origin, { quiet = false } = {}) {
 }
 
 function bindControls() {
-  const controls = $('#controls');
-  if (window.matchMedia('(min-width: 900px)').matches) controls.open = true;
+  $$('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon); });
 
-  $('#origin-form').addEventListener('submit', async e => {
+  $('#search').addEventListener('submit', async e => {
     e.preventDefault();
-    const q = $('#origin-input').value.trim();
+    const input = $('#origin-input');
+    input.blur();
+    const q = input.value.trim();
     const status = $('#origin-status');
     const def = state.data.defaultOrigin;
+    if (q === originText() || q === state.origin?.query) { renderAll(); return; }
     if (!q || q === def.query) { setOrigin({ ...def }); return; }
     status.textContent = 'Looking up…';
     try {
@@ -864,6 +1029,14 @@ function bindControls() {
       status.textContent = err.message || 'Could not find that place.';
     }
   });
+
+  // A tap anywhere on a field box goes to its input.
+  $$('.field').forEach(f => f.addEventListener('click', e => {
+    if (e.target.closest('button, input')) return;
+    const inp = $('input', f);
+    inp.focus();
+    if (inp.type === 'date') try { inp.showPicker(); } catch { /* not supported */ }
+  }));
 
   $('#locate-btn').addEventListener('click', () => {
     const status = $('#origin-status');
@@ -877,60 +1050,83 @@ function bindControls() {
     { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
   });
 
+  let maxTimer = 0;
+  $('#max-input').addEventListener('input', e => {
+    clearTimeout(maxTimer);
+    maxTimer = setTimeout(() => {
+      const v = Math.round(Number(e.target.value));
+      state.max = e.target.value.trim() === '' || !(v > 0) ? null : Math.max(5, v);
+      savePrefs();
+      renderAll();
+    }, 300);
+  });
+
   $$('#unit-seg button').forEach(b => b.addEventListener('click', () => {
     const unit = b.dataset.unit;
     if (unit === state.unit) return;
     if (state.max != null) {
-      const cfg = RANGES[unit];
       const converted = unit === 'miles' ? state.max / 1.45 : state.max * 1.45;
-      state.max = Math.min(cfg.max - cfg.step, Math.max(cfg.min, Math.round(converted / cfg.step) * cfg.step));
+      state.max = Math.max(5, Math.round(converted / 5) * 5);
     }
     state.unit = unit;
     savePrefs();
     renderAll();
   }));
 
-  let rangeFrame = 0;
-  $('#max-range').addEventListener('input', e => {
-    const v = Number(e.target.value);
-    state.max = v >= RANGES[state.unit].max ? null : v;
-    renderSummary();
-    cancelAnimationFrame(rangeFrame);
-    rangeFrame = requestAnimationFrame(() => { savePrefs(); renderAll(); });
-  });
-
-  $('#resident').addEventListener('change', e => { state.mainer = e.target.checked; savePrefs(); renderAll(); });
-
-  $('#share-btn').addEventListener('click', async () => {
-    const url = shareURL();
-    const btn = $('#share-btn');
-    try {
-      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-        await navigator.share({ title: 'Ski Mountain Report', url });
-        return;
-      }
-      await navigator.clipboard.writeText(url);
-      btn.textContent = 'Link copied';
-    } catch {
-      prompt('Copy this link:', url);
-    }
-    setTimeout(() => { btn.textContent = 'Copy link'; }, 2000);
-  });
+  $('#date-input').addEventListener('change', e => setDate(e.target.value));
 
   $$('.tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+  $('#sources-btn').addEventListener('click', () => { renderSources(); showSheet('sources'); });
 
-  // A tapped Today row opens the mountain's details.
-  $('#tab-today').addEventListener('click', e => {
-    const t = e.target.closest('[data-r][data-d]');
+  // Clicks anywhere: open a mountain, open or close a sheet.
+  document.addEventListener('click', e => {
+    const closer = e.target.closest('[data-close]');
+    if (closer) { navClose(closer.dataset.close); return; }
+    if (e.target.closest('[data-open="options"]')) { openOptions(); return; }
+    const t = e.target.closest('.mrow[data-r], .pick[data-r]');
     if (t) openDetail(t.dataset.r, t.dataset.d);
   });
 
-  // Tapping the dimmed area around a sheet closes it.
-  $$('dialog.sheet').forEach(dlg => dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }));
+  // The list pane: sort and folds (toggle events don't bubble, so listen while capturing).
+  const list = $('#list-pane');
+  list.addEventListener('change', e => { if (e.target.id === 'sort-select') { state.sort = e.target.value; savePrefs(); renderList(); } });
+  list.addEventListener('toggle', e => { const d = e.target; if (d.dataset?.fold) state.folds[d.dataset.fold] = d.open; }, true);
+
+  // The planner: change week or day.
+  $('#tab-planner').addEventListener('click', e => {
+    const wk = e.target.closest('[data-week]');
+    if (wk) {
+      const weeks = S.calendarWeeks(state.today, PLAN_DAYS);
+      const week = weeks[Number(wk.dataset.week)];
+      if (!week) return;
+      const dow = (S.dayOfWeek(state.date) + 6) % 7;
+      setDate(week[dow] || week.find(Boolean));
+      return;
+    }
+    const day = e.target.closest('[data-day]');
+    if (day) setDate(day.dataset.day);
+  });
+
+  $('#set-start').addEventListener('click', () => { state.picking = !state.picking; updateSetStart(); });
+
+  // Sheets: a tap on the dimmed backdrop closes them; Escape or a close button goes through the same path.
+  $$('dialog.sheet').forEach(dlg => {
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => {
+      if (dlg.dataset.quiet) { delete dlg.dataset.quiet; return; }
+      if (navStack.at(-1) === dlg.id) history.back();
+      else { const k = navStack.indexOf(dlg.id); if (k >= 0) navStack.splice(k, 1); }
+    });
+  });
+  window.addEventListener('popstate', () => { const kind = navStack.pop(); if (kind) hideOverlay(kind); });
 
   // Refresh "today" when the date rolls over or the tab comes back into view.
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && S.todayET() !== state.today) { state.today = S.todayET(); renderAll(); }
+    if (document.visibilityState === 'visible' && S.todayET() !== state.today) {
+      state.today = S.todayET();
+      if (!inWindow(state.date)) state.date = state.today;
+      renderAll();
+    }
   });
 }
 
@@ -948,17 +1144,18 @@ async function init() {
     state.cond = cond?.resorts || {};
     state.condMeta = cond ? { updatedAt: cond.updatedAt, source: cond.source } : null;
   } catch (err) {
-    $('#tab-today').innerHTML = `<p class="empty">Couldn't load mountain data (${esc(err.message)}).</p>`;
+    $('#list-pane').innerHTML = `<p class="empty">Couldn't load mountain data (${esc(err.message)}).</p>`;
     return;
   }
 
   bindControls();
+  document.body.dataset.tab = state.tab;
   $$('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
   $$('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== state.tab; });
 
   const def = state.data.defaultOrigin;
   if (fromParam && fromParam !== def.query) {
-    const m = /^(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)$/.exec(fromParam);
+    const m = COORDS.exec(fromParam);
     if (m) {
       setOrigin({ lat: +m[1], lon: +m[2], label: 'Shared location', query: fromParam }, { quiet: true });
     } else {
