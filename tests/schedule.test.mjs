@@ -33,6 +33,20 @@ test('date helpers', () => {
   assert.equal(S.fmtPrice(19.6), '$19.60');
 });
 
+test('calendar weeks start on Monday and blank the days outside the range', () => {
+  const mon = S.calendarWeeks('2026-12-21', 14); // Monday
+  assert.equal(mon.length, 2);
+  assert.deepEqual(mon[0], S.dateRange('2026-12-21', 7));
+  assert.equal(mon[1][6], '2027-01-03');
+  const wed = S.calendarWeeks('2026-12-23', 14); // Wednesday
+  assert.equal(wed.length, 3);
+  assert.deepEqual(wed[0].slice(0, 3), [null, null, '2026-12-23']);
+  assert.deepEqual(wed[2], ['2027-01-04', '2027-01-05', null, null, null, null, null]);
+  assert.equal(wed.flat().filter(Boolean).length, 14);
+  const sun = S.calendarWeeks('2026-12-27', 1); // Sunday
+  assert.deepEqual(sun, [[null, null, null, null, null, null, '2026-12-27']]);
+});
+
 test('Lost Valley: early season, Christmas closure, weeknights, MLK, end of season', () => {
   let x = at('lost-valley', '2026-12-21');
   assert.equal(x.day.status, 'open');
