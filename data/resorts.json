@@ -2530,6 +2530,1299 @@
           "url": "https://www.sugarloaf.com/lift-tickets/maine-and-canada-day"
         }
       ]
+    },
+    {
+      "id": "mcintyre",
+      "name": "McIntyre Ski Area",
+      "town": "Manchester, NH",
+      "state": "NH",
+      "lat": 43.004537,
+      "lon": -71.439033,
+      "snocountryId": "603015",
+      "nws": {
+        "office": "GYX",
+        "x": 39,
+        "y": 21
+      },
+      "driveFromDefault": {
+        "minutes": 146,
+        "miles": 123
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://www.mcintyreskiarea.com/",
+        "report": "https://www.mcintyreskiarea.com/hours-mountain-report/",
+        "tickets": "https://www.mcintyreskiarea.com/hours-mountain-report/lift-tickets/",
+        "hours": "https://www.mcintyreskiarea.com/hours-mountain-report/"
+      },
+      "season": {
+        "opening": "2026-12-23",
+        "openingNote": "Reopens Dec 23 (closed Dec 21–22)",
+        "closing": "2027-03-28"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 67,
+          "label": "Window, adult 18–64: $53 weekdays, $67 weekends and holidays"
+        },
+        "online": {
+          "price": 48,
+          "label": "Online ($5 less): $48 weekdays, $62 weekends and holidays; half day $40 / $54; night 4–9 PM $47 (Wed–Fri and weekends); One Great Rate 3:30–9 PM $75 on Saturdays, New Year's Eve and February vacation"
+        },
+        "other": "One-time $5 RFID card. Seniors 65+ ski free. One Great Rate includes skiing, tubing and rentals, at the same price online and in person. Hours for every day come from McIntyre's season calendar.",
+        "source": "https://www.mcintyreskiarea.com/hours-mountain-report/lift-tickets/"
+      },
+      "schedule": [
+        {
+          "days": [
+            0
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window"
+            }
+          ]
+        },
+        {
+          "days": [
+            1,
+            2
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "18:00",
+              "price": 48,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "14:00",
+              "end": "18:00",
+              "price": 40,
+              "priceNote": "Online price; $5 more at the window"
+            }
+          ]
+        },
+        {
+          "days": [
+            3,
+            4,
+            5
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "18:00",
+              "price": 48,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "14:00",
+              "end": "18:00",
+              "price": 40,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "21:00",
+              "night": true,
+              "price": 47,
+              "priceNote": "Online price; $5 more at the window"
+            }
+          ]
+        },
+        {
+          "days": [
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "One Great Rate",
+              "start": "15:30",
+              "end": "21:00",
+              "night": true,
+              "price": 75,
+              "priceNote": "Skiing, tubing and rentals; same price online and in person"
+            },
+            {
+              "name": "One Great Rate (late)",
+              "start": "17:30",
+              "end": "21:00",
+              "night": true,
+              "price": 68,
+              "priceNote": "From 5:30 PM; skiing, tubing and rentals"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-24"
+          ],
+          "label": "Special hours",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 48,
+              "priceNote": "Online price; $5 more at the window"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-25",
+            "2027-03-22..2027-03-25"
+          ],
+          "closed": true,
+          "label": "Closed"
+        },
+        {
+          "dates": [
+            "2026-12-26..2026-12-27",
+            "2027-01-01"
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "21:00",
+              "night": true,
+              "price": 47,
+              "priceNote": "Online price; $5 more at the window"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-28..2026-12-30"
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Holiday-week price assumed. Online price; $5 more at the window",
+              "est": true
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window",
+              "est": true
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "21:00",
+              "night": true,
+              "price": 47,
+              "priceNote": "Online price; $5 more at the window",
+              "est": true
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-31",
+            "2027-02-21"
+          ],
+          "label": "One Great Rate night",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "One Great Rate",
+              "start": "15:30",
+              "end": "21:00",
+              "night": true,
+              "price": 75,
+              "priceNote": "Skiing, tubing and rentals; same price online and in person"
+            },
+            {
+              "name": "One Great Rate (late)",
+              "start": "17:30",
+              "end": "21:00",
+              "night": true,
+              "price": 68,
+              "priceNote": "From 5:30 PM; skiing, tubing and rentals"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-17..2027-01-18"
+          ],
+          "label": "Special hours",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "20:00",
+              "night": true,
+              "price": 47,
+              "priceNote": "Online price; $5 more at the window"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-02-14..2027-02-15"
+          ],
+          "label": "One Great Rate night",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "One Great Rate",
+              "start": "15:30",
+              "end": "20:00",
+              "night": true,
+              "price": 75,
+              "priceNote": "Skiing, tubing and rentals; same price online and in person"
+            },
+            {
+              "name": "One Great Rate (late)",
+              "start": "17:30",
+              "end": "20:00",
+              "night": true,
+              "price": 68,
+              "priceNote": "From 5:30 PM; skiing, tubing and rentals"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-02-17..2027-02-19"
+          ],
+          "label": "One Great Rate night",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "18:00",
+              "price": 48,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "14:00",
+              "end": "18:00",
+              "price": 40,
+              "priceNote": "Online price; $5 more at the window"
+            },
+            {
+              "name": "One Great Rate",
+              "start": "15:30",
+              "end": "21:00",
+              "night": true,
+              "price": 75,
+              "priceNote": "Skiing, tubing and rentals; same price online and in person"
+            },
+            {
+              "name": "One Great Rate (late)",
+              "start": "17:30",
+              "end": "21:00",
+              "night": true,
+              "price": 68,
+              "priceNote": "From 5:30 PM; skiing, tubing and rentals"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-02-22..2027-02-26"
+          ],
+          "label": "One Great Rate night",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Holiday-week price assumed. Online price; $5 more at the window",
+              "est": true
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window",
+              "est": true
+            },
+            {
+              "name": "One Great Rate",
+              "start": "15:30",
+              "end": "21:00",
+              "night": true,
+              "price": 75,
+              "priceNote": "Skiing, tubing and rentals; same price online and in person",
+              "est": true
+            },
+            {
+              "name": "One Great Rate (late)",
+              "start": "17:30",
+              "end": "21:00",
+              "night": true,
+              "price": 68,
+              "priceNote": "From 5:30 PM; skiing, tubing and rentals",
+              "est": true
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-03-15..2027-03-19",
+            "2027-03-26"
+          ],
+          "label": "Hours to be announced",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "18:00",
+              "price": 48,
+              "priceNote": "Online price; $5 more at the window",
+              "tentative": true
+            },
+            {
+              "name": "Half day",
+              "start": "14:00",
+              "end": "18:00",
+              "price": 40,
+              "priceNote": "Online price; $5 more at the window",
+              "tentative": true
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-03-27..2027-03-28"
+          ],
+          "label": "Hours to be announced",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Online price; $5 more at the window",
+              "tentative": true
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window",
+              "tentative": true
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "bretton-woods",
+      "name": "Bretton Woods",
+      "town": "Bretton Woods, NH",
+      "state": "NH",
+      "lat": 44.254049,
+      "lon": -71.467963,
+      "snocountryId": "603005",
+      "nws": {
+        "office": "GYX",
+        "x": 28,
+        "y": 78
+      },
+      "driveFromDefault": {
+        "minutes": 149,
+        "miles": 92
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://www.brettonwoods.com/",
+        "report": "https://www.brettonwoods.com/snow-trail-report/",
+        "tickets": "https://store.brettonwoods.com/s/tickets",
+        "hours": "https://www.brettonwoods.com/hours/"
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Open for the season",
+        "closing": null
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": null,
+          "label": "Window prices aren't published"
+        },
+        "online": {
+          "price": 129,
+          "label": "Online, priced by date (store, Dec 21; adult 18–64): $129 Monday–Thursday, $169 Friday–Sunday, holidays and Presidents' week. The store sells dates through Mar 18 so far"
+        },
+        "other": "Each date's price on the planner comes from Bretton Woods' online store as of Dec 21.",
+        "source": "https://store.brettonwoods.com/s/tickets"
+      },
+      "schedule": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 129
+            }
+          ]
+        },
+        {
+          "days": [
+            5,
+            6,
+            0
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 129
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-28..2026-12-31",
+            "2027-01-18",
+            "2027-02-15..2027-02-18"
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 129
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-25"
+          ],
+          "label": "Christmas Day",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 129
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "loon",
+      "name": "Loon Mountain",
+      "town": "Lincoln, NH",
+      "state": "NH",
+      "lat": 44.049383,
+      "lon": -71.62949,
+      "snocountryId": "603014",
+      "nws": {
+        "office": "GYX",
+        "x": 24,
+        "y": 68
+      },
+      "driveFromDefault": {
+        "minutes": 154,
+        "miles": 92
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://www.loonmtn.com/",
+        "report": "https://www.loonmtn.com/mountain-report",
+        "tickets": "https://www.loonmtn.com/lift-tickets",
+        "store": "https://shop.loonmtn.com/s/lift-ticket"
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Open for the season",
+        "closing": null
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": null,
+          "label": "Window prices aren't published; the most an online ticket costs is $159"
+        },
+        "online": {
+          "price": 91,
+          "label": "Online, priced by date (store, Dec 21; adult 19–64): $91–$121 most midweek days, $159 most weekends and holidays, $60–$99 from late March. Each date sells in price tiers, so the cheapest go first"
+        },
+        "other": "Afternoon tickets are sold too. Each date's price on the planner comes from Loon's online store as of Dec 21.",
+        "source": "https://www.loonmtn.com/lift-tickets"
+      },
+      "schedule": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 60
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 60
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2027-01-03",
+            "2027-01-16..2027-01-18",
+            "2027-02-13..2027-02-21"
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 60
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "gunstock",
+      "name": "Gunstock",
+      "town": "Gilford, NH",
+      "state": "NH",
+      "lat": 43.538427,
+      "lon": -71.369247,
+      "snocountryId": "603009",
+      "nws": {
+        "office": "GYX",
+        "x": 37,
+        "y": 46
+      },
+      "driveFromDefault": {
+        "minutes": 156,
+        "miles": 109
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://www.gunstock.com/",
+        "report": "https://snocountry.com/snow-report/new-hampshire/gunstock-mountain-resort/",
+        "tickets": "https://www.gunstock.com/winter/tickets-passes/",
+        "night": "https://www.gunstock.com/winter/night-sessions/"
+      },
+      "season": {
+        "opening": "2026-12-23",
+        "openingNote": "Plans to open Dec 23",
+        "closing": null
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 114,
+          "label": "Adult 30–59: $99 midweek, $114 weekends and holidays (ages 18–29: $79 / $93)"
+        },
+        "online": {
+          "price": 99,
+          "label": "Same prices online; buy ahead, since Gunstock caps daily sales and can sell out"
+        },
+        "other": "All-day tickets include night skiing. Night-only tickets from 3 PM include rentals: $52 Tue–Thu, $69 Fri, Sat and holidays (Dec 18–Mar 13). Lift hours shown are from last season's listing; Gunstock hasn't posted 2026–27 hours yet.",
+        "source": "https://www.gunstock.com/winter/tickets-passes/"
+      },
+      "schedule": [
+        {
+          "days": [
+            1
+          ],
+          "label": "Monday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 99,
+              "priceNote": "Hours as listed last season"
+            }
+          ]
+        },
+        {
+          "days": [
+            2,
+            3,
+            4
+          ],
+          "label": "Tue–Thu",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "20:00",
+              "price": 99,
+              "priceNote": "Includes night skiing. Hours as listed last season"
+            }
+          ]
+        },
+        {
+          "days": [
+            5
+          ],
+          "label": "Friday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "21:00",
+              "price": 99,
+              "priceNote": "Includes night skiing. Hours as listed last season"
+            }
+          ]
+        },
+        {
+          "days": [
+            6
+          ],
+          "label": "Saturday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "21:00",
+              "price": 114,
+              "priceNote": "Includes night skiing. Hours as listed last season"
+            }
+          ]
+        },
+        {
+          "days": [
+            0
+          ],
+          "label": "Sunday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "16:00",
+              "price": 114,
+              "priceNote": "Hours as listed last season"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2027-01-03",
+            "2027-01-18",
+            "2027-02-15..2027-02-19"
+          ],
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "16:00",
+              "price": 114,
+              "est": true,
+              "priceNote": "Holiday price; hours not posted for holidays, weekend day hours shown"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-23..2027-03-13"
+          ],
+          "days": [
+            2,
+            3,
+            4
+          ],
+          "add": true,
+          "label": "Night skiing",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "15:00",
+              "end": "20:00",
+              "night": true,
+              "price": 52,
+              "priceNote": "Night-only ticket, rentals included"
+            }
+          ],
+          "exclude": [
+            "2026-12-26..2027-01-01",
+            "2027-02-15..2027-02-19"
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-23..2027-03-13"
+          ],
+          "days": [
+            5,
+            6
+          ],
+          "add": true,
+          "label": "Night skiing",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "15:00",
+              "end": "21:00",
+              "night": true,
+              "price": 69,
+              "priceNote": "Night-only ticket, rentals included"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2027-01-01",
+            "2027-02-15..2027-02-19"
+          ],
+          "days": [
+            2,
+            3,
+            4
+          ],
+          "add": true,
+          "label": "Holiday night",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "15:00",
+              "end": "20:00",
+              "night": true,
+              "price": 69,
+              "priceNote": "Holiday night-only ticket, rentals included"
+            }
+          ]
+        }
+      ],
+      "deals": [
+        {
+          "id": "gs-belknap",
+          "type": "info",
+          "title": "Belknap County residents",
+          "summary": "Gunstock has an exclusive lift ticket offer for Belknap County (NH) residents.",
+          "audience": "all",
+          "url": "https://www.gunstock.com/winter/tickets-passes/"
+        }
+      ]
+    },
+    {
+      "id": "cannon",
+      "name": "Cannon Mountain",
+      "town": "Franconia, NH",
+      "state": "NH",
+      "lat": 44.170843,
+      "lon": -71.698878,
+      "snocountryId": "603006",
+      "nws": {
+        "office": "GYX",
+        "x": 21,
+        "y": 73
+      },
+      "driveFromDefault": {
+        "minutes": 163,
+        "miles": 102
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://www.cannonmt.com/",
+        "report": "https://www.cannonmt.com/mountain-report",
+        "tickets": "https://www.cannonmt.com/tickets",
+        "hours": "https://www.cannonmt.com/hours",
+        "store": "https://estore.cannonmt.com/"
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Open for the season",
+        "closing": null
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": 139,
+          "label": "Window, adult: $124 off-peak, $139 peak ($20 more than online)"
+        },
+        "online": {
+          "price": 104,
+          "label": "Online (store, Dec 21): $104 off-peak, $119 peak (weekends Dec 26–Mar 7, March Saturdays, holidays), $84 from Mar 29"
+        },
+        "other": "One-time $5 RFID card. Beginner-area (Tuckerbrook) ticket $59 off-peak / $64 peak online. Children 5 and under ski free; NH seniors free midweek. Each date's price on the planner comes from Cannon's online store as of Dec 21.",
+        "source": "https://www.cannonmt.com/tickets"
+      },
+      "schedule": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 104,
+              "priceNote": "Online off-peak price; $20 more at the window"
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "16:00",
+              "price": 119,
+              "priceNote": "Online peak price; $20 more at the window"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2027-01-03",
+            "2027-01-16..2027-01-18",
+            "2027-02-13..2027-02-21"
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "16:00",
+              "price": 119,
+              "priceNote": "Online peak price; $20 more at the window"
+            }
+          ]
+        }
+      ],
+      "deals": [
+        {
+          "id": "cn-nh-wed",
+          "type": "info",
+          "title": "NH Resident Wednesdays",
+          "summary": "$54 lift tickets on off-peak Wednesdays for New Hampshire residents (plus a $5 RFID card).",
+          "audience": "all",
+          "days": [
+            3
+          ],
+          "exclude": [
+            "2026-12-30",
+            "2027-02-17"
+          ],
+          "url": "https://www.cannonmt.com/tickets"
+        }
+      ]
+    },
+    {
+      "id": "waterville-valley",
+      "name": "Waterville Valley",
+      "town": "Waterville Valley, NH",
+      "state": "NH",
+      "lat": 43.962302,
+      "lon": -71.540909,
+      "snocountryId": "603001",
+      "nws": {
+        "office": "GYX",
+        "x": 28,
+        "y": 64
+      },
+      "driveFromDefault": {
+        "minutes": 205,
+        "miles": 110
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://www.waterville.com/",
+        "report": "https://www.waterville.com/snow-report-maps",
+        "tickets": "https://www.waterville.com/lift-tickets",
+        "hours": "https://www.waterville.com/hours-of-operation",
+        "store": "https://shop2.waterville.com/lifttickets"
+      },
+      "season": {
+        "opening": null,
+        "openingNote": "Open for the season",
+        "closing": "2027-04-10"
+      },
+      "tickets": {
+        "kind": "dynamic",
+        "walkUp": {
+          "price": null,
+          "label": "Window prices aren't published; buying online ahead saves up to 38%"
+        },
+        "online": {
+          "price": 92,
+          "label": "Online, priced by date (store, Dec 21; adult 18–64): $92 most midweek days, $124 weekends and holidays, $131–$143 Christmas week, $67 from Mar 29"
+        },
+        "other": "Night skiing on Fridays and Saturdays until 8 PM from mid-January: included with a full-day ticket, or $25 night-only. Hours and prices for each date come from Waterville's online store as of Dec 21; it sells tickets through Apr 10.",
+        "source": "https://www.waterville.com/lift-tickets"
+      },
+      "schedule": [
+        {
+          "days": [
+            0
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            }
+          ]
+        },
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            }
+          ]
+        },
+        {
+          "days": [
+            5
+          ],
+          "label": "Weekday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "20:00",
+              "night": true,
+              "price": 25,
+              "priceNote": "Night-only ticket; included with a full-day ticket on Fridays and Saturdays"
+            }
+          ]
+        },
+        {
+          "days": [
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "20:00",
+              "night": true,
+              "price": 25,
+              "priceNote": "Night-only ticket; included with a full-day ticket on Fridays and Saturdays"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-21..2026-12-25"
+          ],
+          "label": "Special hours",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "15:30",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26",
+            "2027-01-02",
+            "2027-01-09"
+          ],
+          "label": "Special hours",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-01",
+            "2027-01-08",
+            "2027-01-15",
+            "2027-03-19",
+            "2027-03-21",
+            "2027-03-26",
+            "2027-03-28",
+            "2027-04-02",
+            "2027-04-04",
+            "2027-04-09"
+          ],
+          "label": "Special hours",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-17",
+            "2027-02-14"
+          ],
+          "label": "Night skiing",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "20:00",
+              "night": true,
+              "price": 25,
+              "priceNote": "Night-only ticket; included with a full-day ticket on Fridays and Saturdays"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-03-20",
+            "2027-03-27",
+            "2027-04-03",
+            "2027-04-10"
+          ],
+          "label": "Special hours",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "17:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            }
+          ]
+        }
+      ],
+      "deals": []
     }
   ]
 }

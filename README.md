@@ -16,7 +16,7 @@ The **Planner** tab ranks the open mountains in your drive range for each of the
 | What | Where it comes from | How often |
 | --- | --- | --- |
 | Trails/lifts open, totals, report date, surface, base depth | SnoCountry snow-report feed (the resorts post to it) | Automatically, 4× a day via GitHub Actions (`scripts/update-conditions.mjs` → `data/conditions.json`) |
-| Each date's online ticket price at the 8 date-priced mountains | Each resort's online store, read by a headless browser (`scripts/update-prices.mjs` → `data/prices.json`) | Automatically, once a day (the first scheduled run, about 5:20 AM Eastern) |
+| Each date's online ticket price at the 12 date-priced mountains | Each resort's online store, read by a headless browser (`scripts/update-prices.mjs` → `data/prices.json`) | Automatically, once a day (the first scheduled run, about 5:20 AM Eastern) |
 | Lift hours, fixed ticket prices, deals, season dates | Researched by hand from each resort's website (`data/resorts.json`, with a `lastChecked` date and source link) | When re-checked |
 | Weather | National Weather Service API (live, in the browser) | Every page load, cached 30 min |
 | Drive time and distance | OSRM routing on OpenStreetMap (live, in the browser, no live traffic) | When the starting point changes, cached 7 days |
@@ -27,7 +27,7 @@ No API keys are needed. The conditions updater uses SnoCountry's public sample k
 The daily price refresh reads the same pages a shopper sees. These stores use bot protection and can change without notice, so a store may block GitHub's servers or stop working; when that happens, that mountain keeps its last good prices, labeled with the date they were read, and the rest of the site updates normally. Automated reading may also go against a store's terms of use. To turn it off, remove the "Refresh ticket prices" step from `.github/workflows/site.yml`.
 
 ### Prices: what "from" and "Varies" mean
-Sunday River, Saddleback, Pleasant Mountain, Cranmore, Sugarloaf, Attitash, Wildcat and Black Mountain (Jackson) price every date differently, and raise the price as the date gets closer. `data/prices.json` holds each date's adult online price as listed in each resort's online store on the date it was checked (shown as "from $X", since it can only go up after that). Dates missing from that file fall back to the published "from" price on weekdays and **Varies** on weekends and holidays, and a "Varies" day gets no price points in the ranking. The other mountains post fixed prices, which are used as-is.
+Sunday River, Saddleback, Pleasant Mountain, Cranmore, Sugarloaf, Attitash, Wildcat, Black Mountain (Jackson), Loon, Bretton Woods, Cannon and Waterville Valley price every date differently, and raise the price as the date gets closer. `data/prices.json` holds each date's adult online price as listed in each resort's online store on the date it was checked (shown as "from $X", since it can only go up after that). Dates missing from that file fall back to the published "from" price on weekdays and **Varies** on weekends and holidays, and a "Varies" day gets no price points in the ranking. The other mountains post fixed prices, which are used as-is.
 
 Price ranges as of the first check (the daily refresh keeps `data/prices.json` current):
 
@@ -41,16 +41,20 @@ Price ranges as of the first check (the daily refresh keeps `data/prices.json` c
 | Attitash | $119 most days, $149 weekends, holidays and vacation weeks (store sells through Apr 4) | $132 / $165 |
 | Wildcat | $99 most days, $129 weekends, holidays and vacation weeks, $79 Jan 25–29 (store sells through Apr 11) | $110 / $143 |
 | Black Mountain (Jackson) | $49 most days, $69–$119 on busy weekends and holidays | $149 |
+| Loon | $91–$121 most midweek days, $159 most weekends and holidays, $60–$99 from late March (cheapest tier still on sale) | not published |
+| Bretton Woods | $129 Mon–Thu, $169 Fri–Sun and holidays (store sells through Mar 18 so far) | not published |
+| Cannon | $104 off-peak, $119 peak, $84 from Mar 29 | $124 / $139 |
+| Waterville Valley | $92 most midweek days, $124 weekends and holidays, $131–$143 Christmas week, $67 from Mar 29 (store sells through Apr 10) | not published |
 
 ## Mountains included so far
 Lost Valley, Sunday River, Mt. Abram, Saddleback, Pleasant Mountain and Black Mountain of Maine, plus the additions in groups by drive time from 04210:
 - Group 1 (under 2 hours): Spruce Mountain (Jay), Titcomb Mountain, Powderhouse Hill, Camden Snow Bowl, Cranmore, King Pine
 - Group 2 (about 2 hours): Attitash, Hermon Mountain, Baker Mountain, Black Mountain (Jackson), Wildcat, Sugarloaf
+- Group 3 (2.5–3.5 hours): McIntyre, Bretton Woods, Loon, Gunstock, Cannon, Waterville Valley
 
-Spruce Mountain, Powderhouse Hill and Hermon Mountain aren't in the conditions feed and haven't confirmed their 2026–27 opening, so they show "Opening TBD" until that changes. Hermon posts its rates but not its ski hours, so its sessions read "open–close". Baker Mountain (natural snow only) shows "Opening TBD" until the feed says it's open. Eaton Mountain (Skowhegan) is left out: it didn't run in 2025–26 and there's no sign it will reopen.
+Spruce Mountain, Powderhouse Hill and Hermon Mountain aren't in the conditions feed and haven't confirmed their 2026–27 opening, so they show "Opening TBD" until that changes. Hermon posts its rates but not its ski hours, so its sessions read "open–close". Baker Mountain (natural snow only) shows "Opening TBD" until the feed says it's open. McIntyre's and Waterville's hours come day by day from their own calendars; Gunstock hasn't posted 2026–27 lift hours, so its hours are last season's. Eaton Mountain (Skowhegan) is left out: it didn't run in 2025–26 and there's no sign it will reopen.
 
 **Next to add, in groups by drive time from 04210:**
-- Group 3 (2.5–3.5 hours): McIntyre, Bretton Woods, Loon, Gunstock, Cannon, Waterville Valley
 - Group 4 (northern Maine): Big Moose, Mt. Jefferson, Big Rock, Quoggy Jo, Lonesome Pine Trails
 
 ## Adding or updating a mountain

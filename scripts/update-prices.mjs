@@ -80,7 +80,7 @@ const vail = (origin) => async ({ ctx, resort }) => {
   } finally { await page.close(); }
 };
 
-/** Black Mountain (Jackson): the store's monthly price calendar (adult 18+). */
+/** Black Mountain (Jackson) and Cannon: the store's monthly price calendar (adult). */
 const entabeni = (endpoint, slug, storeUrl) => async () => {
   const out = {};
   const query = 'query EcommerceProductCalendarPrices($slug: String!, $forDate: String!) { ecommerce { calendarPrices(slug: $slug, forDate: $forDate) { displayPrice date soldOut } } }';
@@ -95,6 +95,25 @@ const entabeni = (endpoint, slug, storeUrl) => async () => {
     });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     for (const c of (await r.json()).data?.ecommerce?.calendarPrices || []) if (!c.soldOut && c.displayPrice > 0) out[c.date] = c.displayPrice;
+  }
+  return out;
+};
+
+/** Waterville Valley: the store lists each date's tickets; read the adult 1-day (or night-only) price. */
+const waterville = (sku) => async ({ resort }) => {
+  const out = {};
+  const last = resort.season?.closing || addDays(TODAY, 150);
+  for (let d = TODAY; d <= last; d = addDays(d, 1)) {
+    const r = await fetch('https://shop2.waterville.com/getitemsfordate.ajax', {
+      method: 'POST',
+      headers: { 'x-requested-with': 'XMLHttpRequest', 'content-type': 'application/x-www-form-urlencoded; charset=UTF-8', referer: 'https://shop2.waterville.com/lifttickets', 'user-agent': UA },
+      body: `day=${d}&ticketname=tickets&slug=%2Flifttickets`,
+    });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const m = ((await r.json()).html || '').match(/'viewItemList', (\{.*?\})\);/s);
+    const item = m && JSON.parse(m[1]).items.find(i => i.sku === sku);
+    if (item?.amount > 0) out[d] = item.amount;
+    await sleep(200);
   }
   return out;
 };
@@ -157,10 +176,14 @@ export const STORES = {
   'sunday-river': { source: 'https://shop.sundayriver.com/l/tickets-and-passes/tickets-and-packs/c/lift-tickets-1?321=558&322=562', sessions: { Day: boyne('https://shop.sundayriver.com', 107, [558, 562]) } },
   saddleback: { source: 'https://shop.saddlebackmaine.com/s/lift-tickets', sessions: { Day: boyne('https://shop.saddlebackmaine.com', 473, [3629, 3636]) } },
   'pleasant-mountain': { source: 'https://shop.pleasantmountain.com/s/ticket-packs', sessions: { Day: boyne('https://shop.pleasantmountain.com', 25, [71, 73]), Night: boyne('https://shop.pleasantmountain.com', 25, [90, 73]) } },
+  loon: { source: 'https://shop.loonmtn.com/s/lift-ticket', sessions: { Day: boyne('https://shop.loonmtn.com', 121, [877, 882]) } },
+  'bretton-woods': { source: 'https://store.brettonwoods.com/s/tickets', sessions: { Day: boyne('https://store.brettonwoods.com', 227, [1889, 1895]) } },
   sugarloaf: { source: 'https://shop.sugarloaf.com/l/lift-ticket/full-mountain/c/sugarloaf-lift-ticket?1165=2876&1164=2871', sessions: { Day: boyne('https://shop.sugarloaf.com', 387, [2871, 2876]) } },
   attitash: { source: 'https://www.attitash.com/plan-your-trip/lift-access/tickets.aspx', sessions: { Day: vail('https://www.attitash.com') } },
   wildcat: { source: 'https://www.skiwildcat.com/plan-your-trip/lift-access/tickets.aspx', sessions: { Day: vail('https://www.skiwildcat.com') } },
   'black-mountain-nh': { source: 'https://estore.blackmt.com/products/lift-tickets', sessions: { Day: entabeni('https://blackmt-estore.entabeni.systems/graphql', 'lift-tickets', 'https://estore.blackmt.com') } },
+  cannon: { source: 'https://estore.cannonmt.com/products/1day-lift-tickets', sessions: { Day: entabeni('https://cannonmt-estore.entabeni.systems/graphql', '1day-lift-tickets', 'https://estore.cannonmt.com') } },
+  'waterville-valley': { source: 'https://shop2.waterville.com/lifttickets', sessions: { Day: waterville('TIX_ADULT_1DAY') } },
   cranmore: { source: 'https://cranmoremtn.store.cranmore.com/packageList/keyword/Sub_Lift', sessions: { Day: cranmore } },
 };
 

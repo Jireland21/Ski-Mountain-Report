@@ -170,6 +170,39 @@ test('group 2 additions: store prices by date, Vail closing dates, Hermon and Ba
   assert.equal(at('baker-mountain', '2027-01-12').day.status, 'closed');
 });
 
+test('group 3 additions: store prices, McIntyre and Waterville calendars, Gunstock nights', () => {
+  const prices = JSON.parse(readFileSync(new URL('../data/prices.json', import.meta.url), 'utf8'));
+  const resorts = S.attachPrices(structuredClone(data.resorts), prices);
+  const day = (id, date) => S.resolveDay(resorts.find(r => r.id === id), date, OPEN, TODAY);
+  const cheapest = (id, date) => S.cheapestFor(day(id, date), [])?.price;
+  // Store prices by date (Loon and Saddleback read the cheapest tier still on sale)
+  assert.equal(cheapest('loon', '2027-01-12'), 91);
+  assert.equal(cheapest('bretton-woods', '2027-01-12'), 129);
+  assert.equal(cheapest('bretton-woods', '2027-01-16'), 169);
+  assert.equal(cheapest('cannon', '2027-01-12'), 104);
+  assert.equal(cheapest('cannon', '2027-01-16'), 119);
+  assert.equal(cheapest('waterville-valley', '2027-01-05'), 92);
+  // Waterville: night skiing Fridays and Saturdays from mid-January, $25 night-only
+  assert.ok(S.hasNight(day('waterville-valley', '2027-01-22')));
+  assert.ok(!S.hasNight(day('waterville-valley', '2027-01-08')));
+  assert.equal(cheapest('waterville-valley', '2027-01-22'), 25);
+  assert.equal(day('waterville-valley', '2027-04-11').status, 'after-season');
+  // McIntyre: reopens Dec 23, closed Christmas, One Great Rate on Saturdays, half day is cheapest midweek
+  assert.equal(day('mcintyre', '2026-12-22').status, 'before-season');
+  assert.equal(day('mcintyre', '2026-12-25').status, 'closed');
+  assert.equal(cheapest('mcintyre', '2027-01-13'), 40);
+  assert.ok(day('mcintyre', '2027-01-16').sessions.some(s => s.name === 'One Great Rate'));
+  assert.ok(!S.hasNight(day('mcintyre', '2027-01-12'))); // Tuesday 10–6
+  assert.equal(day('mcintyre', '2027-03-23').status, 'closed');
+  // Gunstock: night-only tickets Tue–Sat; one night session on holiday weeknights, at the holiday price
+  assert.equal(cheapest('gunstock', '2027-01-12'), 52);
+  const hol = day('gunstock', '2026-12-29').sessions.filter(s => s.night);
+  assert.equal(hol.length, 1);
+  assert.equal(hol[0].price, 69);
+  assert.ok(!S.hasNight(day('gunstock', '2027-01-11')));
+  assert.equal(day('gunstock', '2026-12-22').status, 'before-season');
+});
+
 test('sessions with hours the resort has not posted read as open–close', () => {
   assert.equal(S.fmtSpan(null, null), 'open–close');
   assert.equal(S.fmtSpan('16:00', null), '4 PM–close');
