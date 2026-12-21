@@ -1,0 +1,232 @@
+// Pure date / schedule / deal / ranking logic. No DOM access, so it runs in
+// the browser and in Node tests alike. Dates are plain "YYYY-MM-DD" strings
+// in Eastern time (every resort here is in America/New_York).
+
+export const TZ = 'America/New_York';
+
+/** Today's date in Eastern time as YYYY-MM-DD. */
+export function todayET(now = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+}
+
+/** Minutes since midnight, Eastern time. */
+export function minutesNowET(now = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(now);
+  const h = Number(parts.find(p => p.type === 'hour').value);
+  const m = Number(parts.find(p => p.type === 'minute').value);
+  return h * 60 + m;
+}
+
+function toUTC(date) {
+  const [y, m, d] = date.split('-').map(Number);
+  return Date.UTC(y, m - 1, d);
+}
+
+export function dayOfWeek(date) {
+  return new Date(toUTC(date)).getUTCDay();
+}
+
+export function addDays(date, n) {
+  return new Date(toUTC(date) + n * 86400000).toISOString().slice(0, 10);
+}
+
+export function dateRange(start, count) {
+  return Array.from({ length: count }, (_, i) => addDays(start, i));
+}
+
+/** Does `date` match a spec like "2027-01-04" or "2027-01-04..2027-03-08"? */
+export function matchesSpec(date, spec) {
+  const [from, to] = spec.split('..');
+  return to ? date >= from && date <= to : date === from;
+}
+
+export function matchesAny(date, specs) {
+  return Array.isArray(specs) && specs.some(s => matchesSpec(date, s));
+}
+
+function ruleMatches(rule, date) {
+  if (rule.dates && !matchesAny(date, rule.dates)) return false;
+  if (rule.days && !rule.days.includes(dayOfWeek(date))) return false;
+  return true;
+}
+
+/**
+ * Interpret the live conditions record for season status.
+ * preSeason: the resort says it hasn't opened yet ("Opening soon", "Plan to open 12/26").
+ */
+export function seasonState(cond) {
+  if (!cond) return { known: false, open: false, preSeason: false, closedForSeason: false };
+  const text = `${cond.operatingStatus || ''}`.toLowerCase();
+  const closedForSeason = cond.status === '4' || /closed for (the )?season/.test(text);
+  const preSeason = !closedForSeason && (cond.status === '5' || cond.status === '6' || /open(ing)? soon|plan to open|opening day/.test(text));
+  const open = cond.status === '1' || (cond.trailsOpen ?? 0) > 0;
+  return { known: true, open: open && !preSeason && !closedForSeason, preSeason, closedForSeason };
+}
+
+/**
+ * What a resort is doing on a given date.
+ * Returns { status, sessions, label, note }
+ *   status: 'open' | 'closed' | 'before-season' | 'after-season' | 'tbd'
+ */
+export function resolveDay(resort, date, cond, today = todayET()) {
+  const season = resort.season || {};
+  const state = seasonState(cond);
+
+  if (season.closing && date > season.closing) {
+    return { status: 'after-season', sessions: [], label: 'Season over', note: `Season ended ${formatShort(season.closing)}` };
+  }
+  if (state.closedForSeason) {
+    return { status: 'after-season', sessions: [], label: 'Closed for season', note: cond.operatingStatus || '' };
+  }
+  if (season.opening && date < season.opening) {
+    return { status: 'before-season', sessions: [], label: `Opens ${formatShort(season.opening)}`, note: season.openingNote || '' };
+  }
+  if (!season.opening && state.known && state.preSeason) {
+    return { status: 'tbd', sessions: [], label: 'Opening TBD', note: cond.operatingStatus || season.openingNote || '' };
+  }
+  if (season.opening && date === today && state.known && state.preSeason) {
+    // Planned to be open today but the resort still reports pre-season (delayed opening).
+    return { status: 'tbd', sessions: [], label: 'Not open yet', note: cond.operatingStatus || '' };
+  }
+
+  let sessions = [];
+  let label = '';
+  let closedLabel = '';
+  let matched = false;
+  for (const rule of resort.schedule || []) {
+    if (!ruleMatches(rule, date)) continue;
+    matched = true;
+    if (rule.closed) {
+      sessions = [];
+      closedLabel = rule.label || 'Closed';
+      label = '';
+    } else if (rule.add) {
+      sessions = sessions.concat(rule.sessions || []);
+    } else {
+      sessions = [...(rule.sessions || [])];
+      label = rule.label || '';
+      closedLabel = '';
+    }
+  }
+  if (!sessions.length) {
+    return { status: 'closed', sessions: [], label: closedLabel || 'Closed', note: matched ? '' : 'Not a scheduled operating day' };
+  }
+  sessions.sort((a, b) => a.start.localeCompare(b.start));
+  return { status: 'open', sessions, label, note: '' };
+}
+
+/** Deals that apply on `date`. Pass the resolved day so price deals only show on operating days. */
+export function dealsFor(resort, date, day, { includeInfo = false } = {}) {
+  return (resort.deals || []).filter(deal => {
+    if (deal.tba) return false;
+    if (deal.type === 'info' && !includeInfo) return false;
+    if (deal.dates && !matchesAny(date, deal.dates)) return false;
+    if (deal.days && !deal.days.includes(dayOfWeek(date))) return false;
+    if (deal.exclude && matchesAny(date, deal.exclude)) return false;
+    if (deal.price != null && day && day.status !== 'open') return false;
+    return true;
+  });
+}
+
+export function dealEligible(deal, { mainer = true } = {}) {
+  if (deal.audience === 'youth') return false;
+  if (deal.requires === 'maine-resident' && !mainer) return false;
+  return true;
+}
+
+/**
+ * Cheapest adult option on a day, from scheduled session prices and eligible deal prices.
+ * Returns null when no price is known.
+ */
+export function cheapestFor(day, deals, opts = {}) {
+  if (!day || day.status !== 'open') return null;
+  const options = [];
+  for (const s of day.sessions) {
+    if (s.price == null) continue;
+    options.push({ price: s.price, label: s.name, est: !!s.est, from: !!s.priceFrom, tentative: !!s.tentative, note: s.priceNote || '', kind: 'ticket' });
+  }
+  for (const d of deals) {
+    if (d.price == null || !dealEligible(d, opts)) continue;
+    options.push({ price: d.price, label: d.title, est: false, from: false, tentative: false, note: d.summary, kind: 'deal', dealId: d.id, requires: d.requires });
+  }
+  if (!options.length) return null;
+  options.sort((a, b) => a.price - b.price || (a.est - b.est));
+  return options[0];
+}
+
+export function hasNight(day) {
+  return !!day && day.status === 'open' && day.sessions.some(s => s.night);
+}
+
+export function hoursText(day) {
+  if (!day || day.status !== 'open') return '';
+  const main = day.sessions.filter(s => !s.night || s.name.toLowerCase().includes('day'));
+  const night = day.sessions.filter(s => s.night && !s.name.toLowerCase().includes('day'));
+  const parts = [];
+  if (main.length) {
+    const start = main.map(s => s.start).sort()[0];
+    const end = main.map(s => s.end).sort().at(-1);
+    parts.push(`${fmtTime(start)}–${fmtTime(end)}`);
+  }
+  for (const n of night) parts.push(`${n.name.toLowerCase().includes('twilight') ? 'twilight' : 'night'} ${fmtTime(n.start)}–${fmtTime(n.end)}`);
+  return parts.join(' · ');
+}
+
+export function trailRatio(cond) {
+  if (!cond || !cond.trailsTotal) return null;
+  return Math.max(0, Math.min(1, (cond.trailsOpen || 0) / cond.trailsTotal));
+}
+
+/**
+ * Rank resorts for a single day.
+ * candidates: [{ resort, day, cheapest, deals, ratio, drive }]
+ * weights: { price, trails, extras } (0–5 each)
+ * Price is scaled within the day's candidates (cheapest = 1). Unknown prices score 0 on price.
+ * Extras = night skiing (0.5) + a deal or special that day (0.5).
+ */
+export function rankCandidates(candidates, weights = { price: 5, trails: 3, extras: 1 }) {
+  const open = candidates.filter(c => c.day.status === 'open');
+  const prices = open.map(c => c.cheapest?.price).filter(p => p != null);
+  const min = Math.min(...prices);
+  const max = Math.max(...prices);
+  const wSum = (weights.price + weights.trails + weights.extras) || 1;
+  const scored = open.map(c => {
+    const p = c.cheapest?.price;
+    const priceScore = p == null ? 0 : (max === min ? 1 : (max - p) / (max - min));
+    const trailScore = c.ratio ?? 0;
+    const extras = (hasNight(c.day) ? 0.5 : 0) + (c.deals.length ? 0.5 : 0);
+    const score = (weights.price * priceScore + weights.trails * trailScore + weights.extras * extras) / wSum;
+    return { ...c, score: Math.round(score * 100), parts: { priceScore, trailScore, extras } };
+  });
+  scored.sort((a, b) => b.score - a.score || ((a.drive?.minutes ?? 1e9) - (b.drive?.minutes ?? 1e9)));
+  return scored;
+}
+
+// ---------- formatting ----------
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DOWS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+export function formatShort(date) {
+  const [, m, d] = date.split('-').map(Number);
+  return `${MONTHS[m - 1]} ${d}`;
+}
+
+export function formatDay(date) {
+  return `${DOWS[dayOfWeek(date)]} ${formatShort(date)}`;
+}
+
+export function dowShort(date) {
+  return DOWS[dayOfWeek(date)];
+}
+
+export function fmtTime(hhmm) {
+  const [h, m] = hhmm.split(':').map(Number);
+  const ap = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 || 12;
+  return m ? `${h12}:${String(m).padStart(2, '0')} ${ap}` : `${h12} ${ap}`;
+}
+
+export function fmtPrice(p) {
+  if (p == null) return '—';
+  return Number.isInteger(p) ? `$${p}` : `$${p.toFixed(2)}`;
+}

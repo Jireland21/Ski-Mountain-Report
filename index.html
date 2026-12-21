@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ski Mountain Report: Maine &amp; eastern NH</title>
+  <meta name="description" content="Lift hours, adult ticket prices, deals like L.L.Bean days, mountain reports, drive times and weather for ski areas in Maine and eastern New Hampshire, plus a planner for the best-value days.">
+  <meta name="theme-color" content="#0f2a44">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <img src="assets/icon.svg" alt="" width="36" height="36">
+      <div>
+        <h1>Ski Mountain Report</h1>
+        <p class="tagline">Maine &amp; eastern New Hampshire</p>
+      </div>
+    </div>
+  </header>
+
+  <details class="controls wrap" id="controls">
+    <summary>
+      <span class="summary-text"><span class="k">From</span> <b id="sum-origin">…</b> <span class="dot">·</span> <span id="sum-range">Any distance</span></span>
+      <span class="summary-edit">Edit</span>
+    </summary>
+    <div class="controls-body">
+      <form id="origin-form" class="origin" autocomplete="off">
+        <label for="origin-input">Starting point</label>
+        <div class="origin-row">
+          <input id="origin-input" type="text" inputmode="search" placeholder="ZIP, town or address" enterkeyhint="go">
+          <button type="submit" class="btn primary">Go</button>
+          <button type="button" id="locate-btn" class="btn" title="Use my location">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+            <span class="sr-only">Use my location</span>
+          </button>
+        </div>
+        <p id="origin-status" class="hint" role="status"></p>
+      </form>
+
+      <div class="filter">
+        <div class="filter-head">
+          <label for="max-range">Max drive</label>
+          <div class="seg" id="unit-seg" role="group" aria-label="Filter by">
+            <button type="button" data-unit="minutes">Minutes</button>
+            <button type="button" data-unit="miles">Miles</button>
+          </div>
+        </div>
+        <div class="range-row">
+          <input id="max-range" type="range">
+          <output id="max-out" for="max-range">Any</output>
+        </div>
+      </div>
+
+      <div class="controls-foot">
+        <label class="toggle"><input type="checkbox" id="resident"> <span>I'm a Maine resident</span></label>
+        <button type="button" class="btn ghost" id="share-btn">Copy link</button>
+      </div>
+    </div>
+  </details>
+
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <div class="wrap tabs-inner">
+      <button role="tab" id="tab-btn-today" data-tab="today" aria-controls="tab-today">Today</button>
+      <button role="tab" id="tab-btn-planner" data-tab="planner" aria-controls="tab-planner">Planner</button>
+      <button role="tab" id="tab-btn-deals" data-tab="deals" aria-controls="tab-deals">Deals</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="tab-today" role="tabpanel" aria-labelledby="tab-btn-today" data-panel="today">
+      <p class="loading">Loading mountains…</p>
+    </section>
+    <section id="tab-planner" role="tabpanel" aria-labelledby="tab-btn-planner" data-panel="planner" hidden></section>
+    <section id="tab-deals" role="tabpanel" aria-labelledby="tab-btn-deals" data-panel="deals" hidden></section>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <form method="dialog" class="dialog-close"><button class="btn ghost" aria-label="Close">✕</button></form>
+    <div id="detail-body"></div>
+  </dialog>
+
+  <footer class="foot wrap" id="foot"></footer>
+</body>
+</html>
