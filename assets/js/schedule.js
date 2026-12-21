@@ -47,6 +47,7 @@ export function matchesAny(date, specs) {
 function ruleMatches(rule, date) {
   if (rule.dates && !matchesAny(date, rule.dates)) return false;
   if (rule.days && !rule.days.includes(dayOfWeek(date))) return false;
+  if (rule.exclude && matchesAny(date, rule.exclude)) return false;
   return true;
 }
 
@@ -55,12 +56,14 @@ function ruleMatches(rule, date) {
  * preSeason: the resort says it hasn't opened yet ("Opening soon", "Plan to open 12/26").
  */
 export function seasonState(cond) {
-  if (!cond) return { known: false, open: false, preSeason: false, closedForSeason: false };
+  if (!cond) return { known: false, open: false, preSeason: false, closedForSeason: false, tempClosed: false };
   const text = `${cond.operatingStatus || ''}`.toLowerCase();
   const closedForSeason = cond.status === '4' || /closed for (the )?season/.test(text);
   const preSeason = !closedForSeason && (cond.status === '5' || cond.status === '6' || /open(ing)? soon|plan to open|opening day/.test(text));
   const open = cond.status === '1' || (cond.trailsOpen ?? 0) > 0;
-  return { known: true, open: open && !preSeason && !closedForSeason, preSeason, closedForSeason };
+  // Status 2 ("Reopen 12/26"): open for the season but shut for now.
+  const tempClosed = !closedForSeason && !preSeason && (cond.status === '2' || /re-?open/.test(text));
+  return { known: true, open: open && !preSeason && !closedForSeason && !tempClosed, preSeason, closedForSeason, tempClosed };
 }
 
 /**
@@ -78,11 +81,18 @@ export function resolveDay(resort, date, cond, today = todayET()) {
   if (state.closedForSeason) {
     return { status: 'after-season', sessions: [], label: 'Closed for season', note: cond.operatingStatus || '' };
   }
+  if (season.openingTbd && !(state.known && state.open)) {
+    // Hills not in the conditions feed that haven't announced their season.
+    return { status: 'tbd', sessions: [], label: 'Opening TBD', note: season.openingNote || '' };
+  }
   if (season.opening && date < season.opening) {
     return { status: 'before-season', sessions: [], label: `Opens ${formatShort(season.opening)}`, note: season.openingNote || '' };
   }
   if (!season.opening && state.known && state.preSeason) {
     return { status: 'tbd', sessions: [], label: 'Opening TBD', note: cond.operatingStatus || season.openingNote || '' };
+  }
+  if (date === today && state.tempClosed) {
+    return { status: 'closed', sessions: [], label: 'Closed today', note: cond.operatingStatus || '' };
   }
   if (season.opening && date === today && state.known && state.preSeason) {
     // Planned to be open today but the resort still reports pre-season (delayed opening).
@@ -111,8 +121,35 @@ export function resolveDay(resort, date, cond, today = todayET()) {
   if (!sessions.length) {
     return { status: 'closed', sessions: [], label: closedLabel || 'Closed', note: matched ? '' : 'Not a scheduled operating day' };
   }
-  sessions.sort((a, b) => a.start.localeCompare(b.start));
-  return { status: 'open', sessions, label, note: '' };
+  sessions.sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+  return { status: 'open', sessions: withDatePrices(resort, date, sessions), label, note: '' };
+}
+
+/**
+ * Per-date store prices (data/prices.json, attached by attachPrices) replace a session's
+ * price for that date. Stores raise prices closer to the day, so the price is a "from" price.
+ */
+function withDatePrices(resort, date, sessions) {
+  const dp = resort.datePrices;
+  if (!dp) return sessions;
+  return sessions.map(s => {
+    const p = dp.sessions?.[s.name]?.[date];
+    if (p == null) return s;
+    return {
+      ...s, price: p, priceFrom: true, est: false, priceVaries: false,
+      priceNote: `Online price for this date as of ${formatShort(dp.checked)}; it can go up closer to the day`,
+    };
+  });
+}
+
+/** Attach data/prices.json to the resorts it covers. */
+export function attachPrices(resorts, prices) {
+  if (!prices?.resorts) return resorts;
+  for (const r of resorts) {
+    const p = prices.resorts[r.id];
+    if (p) r.datePrices = { checked: p.checked || prices.checked, source: p.source, sessions: p.sessions };
+  }
+  return resorts;
 }
 
 /** Deals that apply on `date`. Pass the resolved day so price deals only show on operating days. */
@@ -135,18 +172,32 @@ export function dealEligible(deal, { mainer = true } = {}) {
 }
 
 /**
+ * The day's full-day tickets: the sessions that start when the mountain opens
+ * (a session with no posted start counts as starting at opening). Half-day,
+ * twilight and night tickets start later, so they're left out. On a day with
+ * one session, such as a night-only weekday, that session is the full day.
+ */
+export function fullDaySessions(day) {
+  if (!day || day.status !== 'open' || !day.sessions.length) return [];
+  const first = day.sessions.map(s => s.start || '').sort()[0];
+  return day.sessions.filter(s => (s.start || '') === first);
+}
+
+/**
  * Cheapest adult option on a day, from scheduled session prices and eligible deal prices.
+ * With { fullDay: true }, only full-day tickets count: later-starting sessions and
+ * deals marked `partial` (a night or afternoon ticket) are skipped.
  * Returns null when no price is known.
  */
 export function cheapestFor(day, deals, opts = {}) {
   if (!day || day.status !== 'open') return null;
   const options = [];
-  for (const s of day.sessions) {
+  for (const s of opts.fullDay ? fullDaySessions(day) : day.sessions) {
     if (s.price == null) continue;
     options.push({ price: s.price, label: s.name, est: !!s.est, from: !!s.priceFrom, tentative: !!s.tentative, note: s.priceNote || '', kind: 'ticket' });
   }
   for (const d of deals) {
-    if (d.price == null || !dealEligible(d, opts)) continue;
+    if (d.price == null || !dealEligible(d, opts) || (opts.fullDay && d.partial)) continue;
     options.push({ price: d.price, label: d.title, est: false, from: false, tentative: false, note: d.summary, kind: 'deal', dealId: d.id, requires: d.requires });
   }
   if (!options.length) return null;
@@ -175,11 +226,11 @@ export function hoursText(day) {
   const night = day.sessions.filter(s => s.night && !s.name.toLowerCase().includes('day'));
   const parts = [];
   if (main.length) {
-    const start = main.map(s => s.start).sort()[0];
-    const end = main.map(s => s.end).sort().at(-1);
-    parts.push(`${fmtTime(start)}–${fmtTime(end)}`);
+    const start = main.every(s => s.start) ? main.map(s => s.start).sort()[0] : null;
+    const end = main.every(s => s.end) ? main.map(s => s.end).sort().at(-1) : null;
+    parts.push(fmtSpan(start, end));
   }
-  for (const n of night) parts.push(`${n.name.toLowerCase().includes('twilight') ? 'twilight' : 'night'} ${fmtTime(n.start)}–${fmtTime(n.end)}`);
+  for (const n of night) parts.push(`${n.name.toLowerCase().includes('twilight') ? 'twilight' : 'night'} ${fmtSpan(n.start, n.end)}`);
   return parts.join(' · ');
 }
 
@@ -231,10 +282,16 @@ export function dowShort(date) {
 }
 
 export function fmtTime(hhmm) {
+  if (!hhmm) return '?';
   const [h, m] = hhmm.split(':').map(Number);
   const ap = h >= 12 ? 'PM' : 'AM';
   const h12 = h % 12 || 12;
   return m ? `${h12}:${String(m).padStart(2, '0')} ${ap}` : `${h12} ${ap}`;
+}
+
+/** A session's hours; a missing time (not posted by the resort) reads as open or close. */
+export function fmtSpan(start, end) {
+  return `${start ? fmtTime(start) : 'open'}–${end ? fmtTime(end) : 'close'}`;
 }
 
 export function fmtPrice(p) {

@@ -3,46 +3,69 @@
 A personal, shareable website for ski areas in **Maine and eastern New Hampshire**. It shows, for each mountain:
 
 - Today's lift hours, including night and twilight skiing
-- The standard adult lift ticket price (walk-up and online) and today's cheapest option
+- The standard adult lift ticket price (walk-up and online), today's full-day price, and any cheaper half-day, twilight or night ticket
 - Date-specific deals and specials, such as L.L.Bean days, Monday Night Madness and Maine-resident Thursdays
 - Trails and lifts open, plus the date of the latest mountain report, with a one-tap link to the resort's own report
 - Drive time and miles from your starting point (default: Auburn, ME 04210), filterable by minutes or miles
 - National Weather Service forecast for the base area: current temperature, highs and lows, and expected snow or rain with timing and amounts
 
-The **Planner** tab ranks the open mountains in your drive range for each of the next 14 days. It uses the cheapest adult price (weight 5), the share of trails open (weight 3), and night skiing or deals (weight 1). You can adjust the weights in the page. It has a "Best by day" list and a calendar grid. The **Deals** tab lists every deal and night-skiing session by date.
+The **Planner** tab ranks the open mountains in your drive range for each of the next 14 days. It uses the cheapest full-day adult ticket (weight 5), the share of trails open (weight 3), and night skiing or deals (weight 1). A full-day ticket is one that starts when the mountain opens, so half-day, twilight and night tickets and deals don't count toward price (on a night-only day, the night ticket is the full day). You can adjust the weights in the page. It has a "Best by day" list and a calendar grid. The **Deals** tab lists every deal and night-skiing session by date.
 
 ## How the data stays current
 
 | What | Where it comes from | How often |
 | --- | --- | --- |
 | Trails/lifts open, totals, report date, surface, base depth | SnoCountry snow-report feed (the resorts post to it) | Automatically, 4× a day via GitHub Actions (`scripts/update-conditions.mjs` → `data/conditions.json`) |
-| Lift hours, ticket prices, deals, season dates | Researched by hand from each resort's website (`data/resorts.json`, with a `lastChecked` date and source link) | When re-checked |
+| Each date's online ticket price at the 12 date-priced mountains | Each resort's online store, read by a headless browser (`scripts/update-prices.mjs` → `data/prices.json`) | Automatically, once a day (the first scheduled run, about 5:20 AM Eastern) |
+| Lift hours, fixed ticket prices, deals, season dates | Researched by hand from each resort's website (`data/resorts.json`, with a `lastChecked` date and source link) | When re-checked |
 | Weather | National Weather Service API (live, in the browser) | Every page load, cached 30 min |
 | Drive time and distance | OSRM routing on OpenStreetMap (live, in the browser, no live traffic) | When the starting point changes, cached 7 days |
 | Starting point lookup | Zippopotam.us (ZIP codes) and OpenStreetMap Nominatim (towns/addresses) | On demand |
 
 No API keys are needed. The conditions updater uses SnoCountry's public sample key by default. If you get your own key, add it as a repository secret named `SNOCOUNTRY_API_KEY` and the workflow will use it.
 
-### Prices: what "~" and "from" mean
-Sunday River, Saddleback and Pleasant Mountain price every date differently, and their online stores can't be read automatically. For those, the site shows the lowest published "from" price on weekdays, and shows **Varies** on weekends and holidays rather than guessing (Saddleback's adds "under $140", its window price). A "Varies" day gets no price points in the ranking. Lost Valley, Mt. Abram and Black Mountain post fixed prices, which are used as-is.
+The daily price refresh reads the same pages a shopper sees. These stores use bot protection and can change without notice, so a store may block GitHub's servers or stop working; when that happens, that mountain keeps its last good prices, labeled with the date they were read, and the rest of the site updates normally. Automated reading may also go against a store's terms of use. To turn it off, remove the "Refresh ticket prices" step from `.github/workflows/site.yml`.
 
-Where each "from" price comes from (checked Dec 21, 2026):
+### Prices: what "from" and "Varies" mean
+Sunday River, Saddleback, Pleasant Mountain, Cranmore, Sugarloaf, Attitash, Wildcat, Black Mountain (Jackson), Loon, Bretton Woods, Cannon and Waterville Valley price every date differently, and raise the price as the date gets closer. `data/prices.json` holds each date's adult online price as listed in each resort's online store on the date it was checked (shown as "from $X", since it can only go up after that). Dates missing from that file fall back to the published "from" price on weekdays and **Varies** on weekends and holidays, and a "Varies" day gets no price points in the ranking. The other mountains post fixed prices, which are used as-is.
 
-| Mountain | Price | Source |
+Price ranges as of the first check (the daily refresh keeps `data/prices.json` current):
+
+| Mountain | Adult online price (store, Dec 21, 2026) | Window |
 | --- | --- | --- |
-| Sunday River | from $69 online, no ticket window | sundayriver.com (official) |
-| Saddleback | from $63 online; $140 at the window | Boston.com ski guide, Dec 9, 2026; window price from saddlebackmaine.com |
-| Pleasant Mountain | from $62 online | Boston.com ski guide, Dec 9, 2026 (the resort's page still shows last season) |
+| Sunday River | $94–$101 most midweek days, $115–$148 weekends and holidays, $49–$77 late March, $69 in April | none, online only |
+| Saddleback | $63 most midweek days, $68–$132 weekends and holidays, $54 mid-March, $44 from Mar 29 | $140 |
+| Pleasant Mountain | $62 weekdays, $89 weekends and holidays; night $37 ($42 Saturdays and holidays); Monday Night Madness $26; Sunday afternoon $40 | not published |
+| Cranmore | $79 Christmas week, $85 most midweek days, $104 weekends, $119 holiday weekends and Presidents' week, $59 Sunday Deal Days | $104 midweek, $134 weekends/holidays |
+| Sugarloaf | $62 most Jan–Feb midweek days, $88–$112 weekends, $127 Christmas week, $105 Presidents' week, $57 March midweek, $44 from Apr 26 | not published |
+| Attitash | $119 most days, $149 weekends, holidays and vacation weeks (store sells through Apr 4) | $132 / $165 |
+| Wildcat | $99 most days, $129 weekends, holidays and vacation weeks, $79 Jan 25–29 (store sells through Apr 11) | $110 / $143 |
+| Black Mountain (Jackson) | $49 most days, $69–$119 on busy weekends and holidays | $149 |
+| Loon | $91–$121 most midweek days, $159 most weekends and holidays, $60–$99 from late March (cheapest tier still on sale) | not published |
+| Bretton Woods | $129 Mon–Thu, $169 Fri–Sun and holidays (store sells through Mar 18 so far) | not published |
+| Cannon | $104 off-peak, $119 peak, $84 from Mar 29 | $124 / $139 |
+| Waterville Valley | $92 most midweek days, $124 weekends and holidays, $131–$143 Christmas week, $67 from Mar 29 (store sells through Apr 10) | not published |
 
 ## Mountains included so far
-Lost Valley, Sunday River, Mt. Abram, Saddleback, Pleasant Mountain and Black Mountain of Maine.
+Lost Valley, Sunday River, Mt. Abram, Saddleback, Pleasant Mountain and Black Mountain of Maine, plus the additions in groups by drive time from 04210:
+- Group 1 (under 2 hours): Spruce Mountain (Jay), Titcomb Mountain, Powderhouse Hill, Camden Snow Bowl, Cranmore, King Pine
+- Group 2 (about 2 hours): Attitash, Hermon Mountain, Baker Mountain, Black Mountain (Jackson), Wildcat, Sugarloaf
+- Group 3 (2.5–3.5 hours): McIntyre, Bretton Woods, Loon, Gunstock, Cannon, Waterville Valley
+- Group 4 (northern Maine, 3–6 hours): Big Moose, Mt. Jefferson, Big Rock, Quoggy Jo, Lonesome Pine Trails
+- Small community hills: Pinnacle Ski Club (Pittsfield, ME), Eaton Mountain (Skowhegan, ME), Abenaki (Wolfeboro, NH), Red Hill Ski Club (Moultonborough, NH), Mount Prospect Ski Tow (Lancaster, NH), Kanc Recreation Area (Lincoln, NH), Mt. Eustis (Littleton, NH)
 
-**Next to add:** the rest of Maine (Sugarloaf, Camden Snow Bowl, Big Moose, Big Rock, Titcomb, Spruce Mountain, Lonesome Pine, Hermon, Baker, Eaton, Mt. Jefferson and others) and NH resorts east of or on I-93 (Wildcat, Attitash, Cranmore, Black Mountain (Jackson), King Pine, Bretton Woods, Cannon, Loon, Waterville Valley, Gunstock, McIntyre). Most already report to the same conditions feed.
+Spruce Mountain, Powderhouse Hill and Hermon Mountain aren't in the conditions feed and haven't confirmed their 2026–27 opening, so they show "Opening TBD" until that changes. Hermon posts its rates but not its ski hours, so its sessions read "open–close". Baker Mountain (natural snow only) shows "Opening TBD" until the feed says it's open. McIntyre's and Waterville's hours come day by day from their own calendars; Gunstock hasn't posted 2026–27 lift hours, so its hours are last season's.
+
+In group 4, Big Moose and Big Rock are in the conditions feed and post 2026–27 prices (Big Rock's come from its online store). Mt. Jefferson, Quoggy Jo and Lonesome Pine aren't in the feed and haven't confirmed an opening, so they show "Opening TBD". Mt. Jefferson is for sale and its own site blocks automated visits, so its $30 ticket is last season's and its hours come from an undated tourism listing. Lonesome Pine's $40/$30 rates are the last ones it posted, and its school-vacation dates are assumed.
+
+The small community hills aren't in the conditions feed, so they all show "Opening TBD" with whatever hours and prices they've posted. Abenaki (tentative opening Dec 26) and Mt. Eustis have posted 2026–27 hours; the Kanc's hours are from its 2024–25 flyer and its rates aren't online. Red Hill and Pinnacle are membership clubs (Red Hill sells no lift tickets). Mount Prospect hasn't run since 2020–21 and Eaton Mountain didn't run in 2025–26; they're listed in case they reopen.
+
+That covers every mountain in scope (all of Maine, and New Hampshire on or east of I-93).
 
 ## Adding or updating a mountain
 Edit `data/resorts.json`. Each resort has:
 - `schedule`: rules applied in order, where a later matching rule replaces earlier ones for that date unless it has `"add": true`. Dates are `YYYY-MM-DD` or ranges `YYYY-MM-DD..YYYY-MM-DD`; `days` uses 0 = Sunday … 6 = Saturday.
-- `deals`: dated or weekly specials, with optional `exclude` dates and `requires: "maine-resident"`.
+- `deals`: dated or weekly specials, with optional `exclude` dates and `requires: "maine-resident"`. Mark a deal that covers only part of the day (a night or afternoon ticket) `partial: true`, so it isn't counted as a full-day price.
 - `snocountryId` for automatic conditions, and `nws` grid coordinates for weather (looked up automatically if missing).
 
 Run the checks with:
@@ -60,4 +83,4 @@ python3 -m http.server 8000
 Then open http://localhost:8000.
 
 ## Hosting
-`.github/workflows/site.yml` runs the tests, refreshes `data/conditions.json`, commits it, and publishes the site to GitHub Pages. It runs on every push to `main`, four times a day on a schedule, and on demand. GitHub Pages must be set to **Source: GitHub Actions** in the repository settings.
+`.github/workflows/site.yml` runs the tests, refreshes `data/conditions.json` (and once a day `data/prices.json`), commits them, and publishes the site to GitHub Pages. It runs on every push to `main`, four times a day on a schedule, and on demand (a manual run refreshes prices too unless you untick the box). GitHub Pages must be set to **Source: GitHub Actions** in the repository settings.

@@ -88,8 +88,210 @@ test('dynamic-price resorts show "varies" on weekends and holidays instead of gu
   }
   assert.equal(S.priceVaries(at('saddleback', '2027-01-09').day).cap, 140); // under the window price
   assert.equal(S.priceVaries(at('sunday-river', '2027-01-07').day), null);
-  // No estimated (unverified) prices remain in the data
-  for (const r of data.resorts) for (const rule of r.schedule) for (const sess of rule.sessions || []) assert.ok(!sess.est, `${r.id} ${rule.label}`);
+  // No estimated (unverified) prices remain at the three date-priced resorts
+  for (const r of data.resorts.filter(x => ['sunday-river', 'saddleback', 'pleasant-mountain'].includes(x.id))) {
+    for (const rule of r.schedule) for (const sess of rule.sessions || []) assert.ok(!sess.est, `${r.id} ${rule.label}`);
+  }
+});
+
+test('store prices by date replace the "from"/"varies" prices and keep the "from" label', () => {
+  const prices = JSON.parse(readFileSync(new URL('../data/prices.json', import.meta.url), 'utf8'));
+  const resorts = S.attachPrices(structuredClone(data.resorts), prices);
+  const day = (id, date) => S.resolveDay(resorts.find(r => r.id === id), date, OPEN, '2026-12-21');
+  const sr = S.cheapestFor(day('sunday-river', '2026-12-26'), []);
+  assert.equal(sr.price, 148);
+  assert.ok(sr.from && !sr.est);
+  assert.equal(S.priceVaries(day('sunday-river', '2026-12-26')), null);
+  assert.equal(S.cheapestFor(day('sunday-river', '2027-03-30'), []).price, 49);
+  assert.equal(S.cheapestFor(day('saddleback', '2027-01-16'), []).price, 120);
+  assert.equal(S.cheapestFor(day('saddleback', '2027-01-12'), []).price, 63); // cheapest tier still on sale
+  // Pleasant: weekday day $62 vs night $37, so the night ticket is cheapest
+  const pm = S.cheapestFor(day('pleasant-mountain', '2027-01-12'), []);
+  assert.equal(pm.price, 37);
+  assert.equal(pm.label, 'Night');
+  // Every priced date is a real date with a positive price
+  for (const r of Object.values(prices.resorts)) for (const m of Object.values(r.sessions)) for (const [d, p] of Object.entries(m)) {
+    assert.match(d, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(p > 0);
+  }
+});
+
+test('group 1 additions: King Pine, Cranmore, Camden, Titcomb, and TBD hills', () => {
+  // King Pine: peak midweek $57; $20 Tuesday night from Jan 5 (not holiday weeks); closed Christmas
+  assert.equal(at('king-pine', '2027-01-07').cheapest.price, 33); // twilight is the cheapest ticket
+  assert.equal(at('king-pine', '2027-01-12').cheapest.price, 20);
+  assert.ok(!at('king-pine', '2027-02-16').day.sessions.some(s => s.name === 'Tuesday night'));
+  assert.equal(at('king-pine', '2026-12-25').day.status, 'closed');
+  assert.equal(at('king-pine', '2027-03-29').day.status, 'after-season');
+  // Cranmore: reopens Dec 26; twilight Wed/Sat Jan 4–Mar 13 only; Sunday Deal Day
+  assert.equal(at('cranmore', '2026-12-24').day.status, 'before-season');
+  assert.ok(S.hasNight(at('cranmore', '2027-01-06').day));
+  assert.ok(!S.hasNight(at('cranmore', '2027-03-17').day));
+  assert.equal(at('cranmore', '2027-01-10').cheapest.price, 59);
+  // Camden: closed Mon/Tue except vacation weeks; online 10% off
+  assert.equal(at('camden-snow-bowl', '2027-01-11').day.status, 'closed');
+  assert.equal(at('camden-snow-bowl', '2027-01-18').day.status, 'open'); // MLK Day
+  assert.equal(at('camden-snow-bowl', '2027-01-13').cheapest.price, 34.2);
+  // Titcomb: closed Mondays, $35 half day Tue–Thu
+  assert.equal(at('titcomb', '2027-01-11').day.status, 'closed');
+  assert.equal(at('titcomb', '2027-01-12').cheapest.price, 35);
+  // Hills not in the feed that haven't announced a season stay "Opening TBD", even with no feed record
+  for (const id of ['spruce-mountain', 'powderhouse-hill']) {
+    assert.equal(S.resolveDay(R(id), '2027-01-09', undefined, '2026-12-21').status, 'tbd');
+  }
+});
+
+test('group 2 additions: store prices by date, Vail closing dates, Hermon and Baker', () => {
+  const prices = JSON.parse(readFileSync(new URL('../data/prices.json', import.meta.url), 'utf8'));
+  const resorts = S.attachPrices(structuredClone(data.resorts), prices);
+  const day = (id, date, cond = OPEN) => S.resolveDay(resorts.find(r => r.id === id), date, cond, TODAY);
+  const price = (id, date) => S.cheapestFor(day(id, date), [])?.price;
+  // Online store prices for each date
+  assert.equal(price('attitash', '2027-01-05'), 119);
+  assert.equal(price('attitash', '2027-01-09'), 149);
+  assert.equal(price('wildcat', '2027-01-26'), 79);
+  assert.equal(price('black-mountain-nh', '2027-01-05'), 49);
+  assert.equal(price('black-mountain-nh', '2026-12-26'), 119);
+  assert.equal(price('sugarloaf', '2027-03-02'), 57);
+  // Vail stores stop selling after the planned last day
+  assert.equal(day('attitash', '2027-04-05').status, 'after-season');
+  assert.equal(day('wildcat', '2027-04-11').status, 'open');
+  assert.equal(day('wildcat', '2027-04-12').status, 'after-season');
+  // Sugarloaf Maine & Canada Day: Wednesdays from January, not Presidents' week
+  assert.ok(at('sugarloaf', '2027-01-13').deals.some(d => d.id === 'sl-maine-canada'));
+  assert.ok(!at('sugarloaf', '2027-02-17').deals.some(d => d.id === 'sl-maine-canada'));
+  assert.ok(!at('sugarloaf', '2026-12-23').deals.some(d => d.id === 'sl-maine-canada'));
+  // Hermon has no feed and no confirmed opening; Baker waits for the feed to say open
+  assert.equal(S.resolveDay(R('hermon-mountain'), '2027-01-09', undefined, TODAY).status, 'tbd');
+  assert.equal(at('baker-mountain', '2027-01-09', PRESEASON).day.status, 'tbd');
+  const baker = at('baker-mountain', '2027-01-09').day; // once open: Saturday day + some nights
+  assert.equal(baker.status, 'open');
+  assert.ok(S.hasNight(baker));
+  assert.equal(at('baker-mountain', '2027-01-12').day.status, 'closed');
+});
+
+test('group 3 additions: store prices, McIntyre and Waterville calendars, Gunstock nights', () => {
+  const prices = JSON.parse(readFileSync(new URL('../data/prices.json', import.meta.url), 'utf8'));
+  const resorts = S.attachPrices(structuredClone(data.resorts), prices);
+  const day = (id, date) => S.resolveDay(resorts.find(r => r.id === id), date, OPEN, TODAY);
+  const cheapest = (id, date) => S.cheapestFor(day(id, date), [])?.price;
+  // Store prices by date (Loon and Saddleback read the cheapest tier still on sale)
+  assert.equal(cheapest('loon', '2027-01-12'), 91);
+  assert.equal(cheapest('bretton-woods', '2027-01-12'), 129);
+  assert.equal(cheapest('bretton-woods', '2027-01-16'), 169);
+  assert.equal(cheapest('cannon', '2027-01-12'), 104);
+  assert.equal(cheapest('cannon', '2027-01-16'), 119);
+  assert.equal(cheapest('waterville-valley', '2027-01-05'), 92);
+  // Waterville: night skiing Fridays and Saturdays from mid-January, $25 night-only
+  assert.ok(S.hasNight(day('waterville-valley', '2027-01-22')));
+  assert.ok(!S.hasNight(day('waterville-valley', '2027-01-08')));
+  assert.equal(cheapest('waterville-valley', '2027-01-22'), 25);
+  assert.equal(day('waterville-valley', '2027-04-11').status, 'after-season');
+  // McIntyre: reopens Dec 23, closed Christmas, One Great Rate on Saturdays, half day is cheapest midweek
+  assert.equal(day('mcintyre', '2026-12-22').status, 'before-season');
+  assert.equal(day('mcintyre', '2026-12-25').status, 'closed');
+  assert.equal(cheapest('mcintyre', '2027-01-13'), 40);
+  assert.ok(day('mcintyre', '2027-01-16').sessions.some(s => s.name === 'One Great Rate'));
+  assert.ok(!S.hasNight(day('mcintyre', '2027-01-12'))); // Tuesday 10–6
+  assert.equal(day('mcintyre', '2027-03-23').status, 'closed');
+  // Gunstock: night-only tickets Tue–Sat; one night session on holiday weeknights, at the holiday price
+  assert.equal(cheapest('gunstock', '2027-01-12'), 52);
+  const hol = day('gunstock', '2026-12-29').sessions.filter(s => s.night);
+  assert.equal(hol.length, 1);
+  assert.equal(hol[0].price, 69);
+  assert.ok(!S.hasNight(day('gunstock', '2027-01-11')));
+  assert.equal(day('gunstock', '2026-12-22').status, 'before-season');
+});
+
+test('group 4 additions: Big Moose, Mt. Jefferson, Big Rock, Quoggy Jo, Lonesome Pine', () => {
+  const day = (id, date, cond = OPEN) => S.resolveDay(R(id), date, cond, TODAY);
+  const cheapest = (id, date) => S.cheapestFor(day(id, date), [])?.price;
+  // Big Moose: Wed, Sat and Sun only, $45 online
+  assert.equal(cheapest('big-moose', '2027-01-13'), 45);
+  assert.equal(day('big-moose', '2027-01-12').status, 'closed');
+  // Big Rock: opens Dec 26; Wed–Fri 2–8 PM night skiing; 9–4 every day in vacation weeks
+  assert.equal(day('big-rock', '2026-12-23').status, 'before-season');
+  assert.ok(S.hasNight(day('big-rock', '2027-01-13')));
+  assert.equal(cheapest('big-rock', '2027-01-13'), 45);
+  assert.equal(cheapest('big-rock', '2027-01-16'), 45); // half day
+  assert.equal(day('big-rock', '2027-01-12').status, 'closed');
+  assert.equal(day('big-rock', '2027-02-16').sessions[0].start, '09:00');
+  assert.ok(!S.hasNight(day('big-rock', '2027-02-17')));
+  // Opening TBD while there's no feed and no posted date
+  for (const id of ['mt-jefferson', 'quoggy-jo', 'lonesome-pine']) assert.equal(S.resolveDay(R(id), '2027-01-16', undefined, TODAY).status, 'tbd', id);
+  // Lonesome Pine, once open: closed Christmas, short Christmas Eve, Saturday evening ticket
+  const lp = structuredClone(R('lonesome-pine'));
+  delete lp.season.openingTbd;
+  const lpDay = date => S.resolveDay(lp, date, undefined, TODAY);
+  assert.equal(lpDay('2026-12-25').status, 'closed');
+  assert.equal(lpDay('2026-12-24').sessions[0].end, '14:00');
+  assert.equal(S.cheapestFor(lpDay('2027-01-16'), []).price, 30);
+  assert.equal(lpDay('2027-01-14').status, 'closed'); // Thursday
+});
+
+test('small community hills show Opening TBD, with their posted hours once open', () => {
+  const ids = ['abenaki', 'mt-eustis', 'kanc', 'red-hill', 'mt-prospect', 'pinnacle', 'eaton-mountain'];
+  for (const id of ids) assert.equal(S.resolveDay(R(id), '2027-01-16', undefined, TODAY).status, 'tbd', id);
+  const open = (id, date) => { const r = structuredClone(R(id)); delete r.season.openingTbd; return S.resolveDay(r, date, undefined, TODAY); };
+  // Abenaki: non-resident $20 weekday evenings, $30 weekends and holidays; New Year's Eve closes at 5
+  assert.equal(S.cheapestFor(open('abenaki', '2027-01-13'), [], { fullDay: true }).price, 20);
+  assert.ok(S.hasNight(open('abenaki', '2027-01-13')));
+  assert.equal(S.cheapestFor(open('abenaki', '2027-01-16'), [], { fullDay: true }).price, 30);
+  assert.equal(open('abenaki', '2026-12-31').sessions[0].end, '17:00');
+  assert.equal(open('abenaki', '2027-01-18').status, 'open'); // MLK Monday
+  assert.equal(open('abenaki', '2027-01-12').status, 'closed');
+  // Mt. Eustis: Wed–Fri nights and Saturday morning
+  assert.ok(S.hasNight(open('mt-eustis', '2027-01-14')));
+  assert.equal(open('mt-eustis', '2027-01-16').sessions[0].end, '14:00');
+  // Red Hill sells no tickets, so it has no price to rank on
+  assert.equal(S.cheapestFor(open('red-hill', '2027-01-16'), []), null);
+  // Eaton has no posted hours at all
+  assert.equal(open('eaton-mountain', '2027-01-16').status, 'closed');
+});
+
+test('full-day price: tickets that start at opening; partial deals and later sessions are left out', () => {
+  const full = (id, date, r = R(id)) => {
+    const day = S.resolveDay(r, date, OPEN, TODAY);
+    return { full: S.cheapestFor(day, S.dealsFor(r, date, day), { fullDay: true }), any: S.cheapestFor(day, S.dealsFor(r, date, day)) };
+  };
+  // King Pine Tuesday: $57 day ticket, though $20 Twilight Tuesdays is cheaper
+  assert.equal(full('king-pine', '2027-01-12').full.price, 57);
+  assert.equal(full('king-pine', '2027-01-12').any.price, 20);
+  // Pleasant Mountain Monday: Monday Night Madness is a night deal, not a full day
+  assert.equal(full('pleasant-mountain', '2027-01-11').any.price, 26);
+  assert.notEqual(full('pleasant-mountain', '2027-01-11').full?.price, 26);
+  // Gunstock: the all-day ticket, not the night-only one
+  assert.equal(full('gunstock', '2027-01-12').full.price, 99);
+  // Night-only days: the night ticket is the full day (Lost Valley's L.L.Bean deal covers all of 3–8 PM)
+  assert.equal(full('lost-valley', '2027-01-11').full.price, 25);
+  assert.equal(full('big-rock', '2027-01-13').full.price, 45);
+  // Weekend: Big Rock's $45 half day doesn't count; the $60 day ticket does
+  assert.equal(full('big-rock', '2027-01-16').full.price, 60);
+  assert.equal(full('big-rock', '2027-01-16').any.price, 45);
+  // Unposted start times count as opening time
+  const hermon = structuredClone(R('hermon-mountain'));
+  delete hermon.season.openingTbd;
+  assert.equal(full('hermon-mountain', '2027-01-09', hermon).full.label, 'Day');
+  assert.deepEqual(S.fullDaySessions(S.resolveDay(R('mcintyre'), '2027-01-16', OPEN, TODAY)).map(s => s.name), ['Day']);
+  // Every deal marked partial is one the site would otherwise count as a cheaper full day
+  for (const r of data.resorts) for (const d of r.deals) if (d.partial) assert.ok(d.price != null, `${d.id} partial but unpriced`);
+});
+
+test('sessions with hours the resort has not posted read as open–close', () => {
+  assert.equal(S.fmtSpan(null, null), 'open–close');
+  assert.equal(S.fmtSpan('16:00', null), '4 PM–close');
+  const r = structuredClone(R('hermon-mountain'));
+  delete r.season.openingTbd;
+  const d = S.resolveDay(r, '2027-01-09', undefined, TODAY);
+  assert.equal(d.status, 'open');
+  assert.equal(d.sessions[0].name, 'Day'); // unknown start sorts first
+  assert.equal(S.hoursText(d), 'open–close · night 4 PM–close');
+});
+
+test('a resort that reports a temporary closure shows closed today but open later', () => {
+  const cond = { status: '2', operatingStatus: 'Reopen 12/26', trailsOpen: 0, trailsTotal: 60 };
+  assert.equal(S.resolveDay(R('sunday-river'), '2026-12-21', cond, '2026-12-21').status, 'closed');
+  assert.equal(S.resolveDay(R('sunday-river'), '2026-12-28', cond, '2026-12-21').status, 'open');
 });
 
 test('Pleasant Mountain deals: Monday Night Madness, no Sunday PM on holiday Sundays', () => {
@@ -115,4 +317,18 @@ test('season state from conditions', () => {
   assert.equal(S.seasonState({ status: '5', operatingStatus: 'Plan to Open 12/26' }).preSeason, true);
   assert.equal(S.seasonState({ status: '1', trailsOpen: 3 }).open, true);
   assert.equal(S.seasonState({ status: '4', operatingStatus: 'Closed for Season' }).closedForSeason, true);
+});
+
+test('daily price refresh: every store matches a resort session, and each resort keeps its own check date', async () => {
+  const { STORES } = await import('../scripts/update-prices.mjs');
+  for (const [id, store] of Object.entries(STORES)) {
+    const r = R(id);
+    assert.ok(r, `${id} is not a resort`);
+    const names = new Set(r.schedule.flatMap(rule => (rule.sessions || []).map(s => s.name)));
+    for (const name of Object.keys(store.sessions)) assert.ok(names.has(name), `${id} has no "${name}" session`);
+  }
+  const prices = { checked: '2026-12-25', resorts: { attitash: { checked: '2026-12-21', source: 'x', sessions: { Day: { '2027-01-05': 119 } } } } };
+  const resorts = S.attachPrices(structuredClone(data.resorts), prices);
+  const day = S.resolveDay(resorts.find(r => r.id === 'attitash'), '2027-01-05', OPEN, TODAY);
+  assert.match(day.sessions[0].priceNote, /as of Dec 21/);
 });
