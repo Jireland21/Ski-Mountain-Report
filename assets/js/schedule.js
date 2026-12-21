@@ -112,7 +112,34 @@ export function resolveDay(resort, date, cond, today = todayET()) {
     return { status: 'closed', sessions: [], label: closedLabel || 'Closed', note: matched ? '' : 'Not a scheduled operating day' };
   }
   sessions.sort((a, b) => a.start.localeCompare(b.start));
-  return { status: 'open', sessions, label, note: '' };
+  return { status: 'open', sessions: withDatePrices(resort, date, sessions), label, note: '' };
+}
+
+/**
+ * Per-date store prices (data/prices.json, attached by attachPrices) replace a session's
+ * price for that date. Stores raise prices closer to the day, so the price is a "from" price.
+ */
+function withDatePrices(resort, date, sessions) {
+  const dp = resort.datePrices;
+  if (!dp) return sessions;
+  return sessions.map(s => {
+    const p = dp.sessions?.[s.name]?.[date];
+    if (p == null) return s;
+    return {
+      ...s, price: p, priceFrom: true, est: false, priceVaries: false,
+      priceNote: `Online price for this date as of ${formatShort(dp.checked)}; it can go up closer to the day`,
+    };
+  });
+}
+
+/** Attach data/prices.json to the resorts it covers. */
+export function attachPrices(resorts, prices) {
+  if (!prices?.resorts) return resorts;
+  for (const r of resorts) {
+    const p = prices.resorts[r.id];
+    if (p) r.datePrices = { checked: prices.checked, source: p.source, sessions: p.sessions };
+  }
+  return resorts;
 }
 
 /** Deals that apply on `date`. Pass the resolved day so price deals only show on operating days. */

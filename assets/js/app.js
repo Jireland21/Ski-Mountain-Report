@@ -295,7 +295,7 @@ function cardHTML(r, i, date, outOfRange = false) {
       <dd>${walk} · ${online}
         <details class="more"><summary>Ticket details · checked ${S.formatShort(r.lastChecked)}</summary>
           <div class="note">${[t.walkUp?.label, t.online?.label, t.other].filter(Boolean).map(x => esc(x.replace(/\.$/, ''))).join('. ')}.
-          <a href="${esc(t.source)}" target="_blank" rel="noopener">Source ↗</a></div></details></dd>
+          <a href="${esc(t.source)}" target="_blank" rel="noopener">Source ↗</a>${r.datePrices ? ` · <a href="${esc(r.datePrices.source)}" target="_blank" rel="noopener">Prices by date ↗</a>` : ''}</div></details></dd>
     </dl>
     ${r.hoursTentative ? `<p class="warnline">${esc(r.hoursTentative)}</p>` : ''}
 
@@ -679,12 +679,13 @@ function bindControls() {
 async function init() {
   const fromParam = loadPrefs();
   try {
-    const [data, cond] = await Promise.all([
+    const [data, cond, prices] = await Promise.all([
       fetch('data/resorts.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('resorts.json ' + r.status); return r.json(); }),
       fetch('data/conditions.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('data/prices.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
     ]);
     state.data = data;
-    state.resorts = data.resorts;
+    state.resorts = S.attachPrices(data.resorts, prices);
     state.cond = cond?.resorts || {};
     state.condMeta = cond ? { updatedAt: cond.updatedAt, source: cond.source } : null;
   } catch (err) {

@@ -92,6 +92,27 @@ test('dynamic-price resorts show "varies" on weekends and holidays instead of gu
   for (const r of data.resorts) for (const rule of r.schedule) for (const sess of rule.sessions || []) assert.ok(!sess.est, `${r.id} ${rule.label}`);
 });
 
+test('store prices by date replace the "from"/"varies" prices and keep the "from" label', () => {
+  const prices = JSON.parse(readFileSync(new URL('../data/prices.json', import.meta.url), 'utf8'));
+  const resorts = S.attachPrices(structuredClone(data.resorts), prices);
+  const day = (id, date) => S.resolveDay(resorts.find(r => r.id === id), date, OPEN, '2026-12-21');
+  const sr = S.cheapestFor(day('sunday-river', '2026-12-26'), []);
+  assert.equal(sr.price, 148);
+  assert.ok(sr.from && !sr.est);
+  assert.equal(S.priceVaries(day('sunday-river', '2026-12-26')), null);
+  assert.equal(S.cheapestFor(day('sunday-river', '2027-03-30'), []).price, 49);
+  assert.equal(S.cheapestFor(day('saddleback', '2027-01-16'), []).price, 128);
+  // Pleasant: weekday day $62 vs night $37, so the night ticket is cheapest
+  const pm = S.cheapestFor(day('pleasant-mountain', '2027-01-12'), []);
+  assert.equal(pm.price, 37);
+  assert.equal(pm.label, 'Night');
+  // Every priced date is a real date with a positive price
+  for (const r of Object.values(prices.resorts)) for (const m of Object.values(r.sessions)) for (const [d, p] of Object.entries(m)) {
+    assert.match(d, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(p > 0);
+  }
+});
+
 test('Pleasant Mountain deals: Monday Night Madness, no Sunday PM on holiday Sundays', () => {
   assert.equal(at('pleasant-mountain', '2027-01-11').cheapest.price, 26);
   assert.ok(at('pleasant-mountain', '2027-01-10').deals.some(d => d.id === 'pm-sunday-pm'));

@@ -8,7 +8,7 @@
   },
   "notes": [
     "Prices, hours and deals are researched by hand from each resort's own website and stamped with the date they were checked.",
-    "Fields marked est: true are estimates. priceVaries: true means the resort prices that day by date and does not publish it; priceFloor is the published 'from' price and is shown but never used for ranking.",
+    "priceVaries: true means the resort prices that day by date; priceFloor is its lowest 'from' price, shown but never used for ranking. data/prices.json holds each date's store price where we have it, and replaces these.",
     "Schedule rules are applied in order: a later matching rule replaces earlier ones for that date, unless it has add: true (then its sessions are added).",
     "Dates may be single days (YYYY-MM-DD) or ranges (YYYY-MM-DD..YYYY-MM-DD). Days of week: 0 = Sunday ... 6 = Saturday."
   ],
@@ -545,10 +545,10 @@
           "label": "No ticket window: tickets are sold online only"
         },
         "online": {
-          "price": 69,
-          "label": "Online from $69 (official). The price changes by date and rises closer to the day; buying ahead saves up to 30% vs day-of"
+          "price": 94,
+          "label": "Online, priced by date (store, Dec 21): $94–$101 most midweek days, $115–$148 weekends and holidays, $49–$77 late March, $69 in April. The price goes up closer to the day, so buy ahead"
         },
-        "other": "Weekend and holiday prices are not published; check the ticket page for your date.",
+        "other": "Each date's price on the planner comes from Sunday River's online store as of Dec 21.",
         "source": "https://www.sundayriver.com/lift-tickets/full-day"
       },
       "schedule": [
@@ -584,7 +584,7 @@
               "start": "08:00",
               "end": "16:00",
               "price": null,
-              "priceNote": "Price varies by date and is not published. $69 is the lowest online price (usually midweek, bought early); weekend prices run higher. Check the ticket page for this date",
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
               "priceVaries": true,
               "priceFloor": 69
             }
@@ -603,7 +603,7 @@
               "start": "08:00",
               "end": "16:00",
               "price": null,
-              "priceNote": "Holiday price varies by date and is not published; expect well above the $69 'from' price. Check the ticket page for this date",
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
               "priceVaries": true,
               "priceFloor": 69
             }
@@ -706,10 +706,10 @@
         },
         "online": {
           "price": 62,
-          "label": "Online starting at $62 (Boston.com ski guide, Dec 9, 2026). Price varies by date; buy early to save"
+          "label": "Online (store, Dec 21): $62 weekdays, $89 weekends and holidays. Night $37 ($42 Saturdays and holidays), Monday Night Madness $26, Sunday afternoon $40"
         },
-        "other": "Night skiing is included with a day ticket. The resort's ticket page still shows last season (2025/26 night ticket was $49).",
-        "source": "https://www.pleasantmountain.com/lift-tickets"
+        "other": "Night skiing is included with a day ticket. Each date's price on the planner comes from Pleasant Mountain's online store as of Dec 21.",
+        "source": "https://shop.pleasantmountain.com/s/ticket-packs"
       },
       "schedule": [
         {
@@ -751,7 +751,7 @@
               "start": "08:30",
               "end": "16:00",
               "price": null,
-              "priceNote": "Weekend/holiday price varies by date and is not published. Check the ticket page for this date",
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
               "priceVaries": true,
               "priceFloor": 62
             },
@@ -776,7 +776,7 @@
               "start": "08:30",
               "end": "16:30",
               "price": null,
-              "priceNote": "Weekend/holiday price varies by date and is not published. Check the ticket page for this date",
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
               "priceVaries": true,
               "priceFloor": 62
             }
@@ -795,7 +795,7 @@
               "start": "08:30",
               "end": "16:00",
               "price": null,
-              "priceNote": "Weekend/holiday price varies by date and is not published. Check the ticket page for this date",
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
               "priceVaries": true,
               "priceFloor": 62
             },
@@ -815,32 +815,35 @@
           "id": "pm-mnm",
           "type": "night",
           "title": "Monday Night Madness",
-          "summary": "$26 for unlimited night laps, 3:30–9 PM, every Monday (valid on holidays).",
+          "summary": "$26 night ticket, 3:30 PM to close, every Monday Dec 28–Mar 22 (holiday Mondays too).",
           "price": 26,
           "audience": "all",
           "days": [
             1
           ],
-          "url": "https://www.pleasantmountain.com/tickets-and-ticket-packs/daily-lift-tickets"
+          "url": "https://shop.pleasantmountain.com/s/ticket-packs",
+          "dates": [
+            "2026-12-28..2027-03-22"
+          ]
         },
         {
           "id": "pm-sunday-pm",
           "type": "special",
           "title": "Sunday PM Savings",
-          "summary": "$49 to ski Sunday afternoon, 12:30–4:30 PM, on non-holiday Sundays.",
-          "price": 49,
+          "summary": "$40 to ski Sunday afternoon, 12:30–4:30 PM. Sold for most Sundays Jan 3–Apr 4; not Dec 27, Jan 17 or Feb 14.",
+          "price": 40,
           "audience": "all",
           "days": [
             0
           ],
           "exclude": [
-            "2026-12-27",
-            "2027-01-03",
             "2027-01-17",
-            "2027-02-14",
-            "2027-02-21"
+            "2027-02-14"
           ],
-          "url": "https://www.pleasantmountain.com/tickets-and-ticket-packs/daily-lift-tickets"
+          "url": "https://shop.pleasantmountain.com/s/ticket-packs",
+          "dates": [
+            "2027-01-03..2027-04-04"
+          ]
         }
       ]
     },
@@ -881,10 +884,10 @@
           "label": "Day-of window price, adult 1 day"
         },
         "online": {
-          "price": 63,
-          "label": "Online starting at $63 (Boston.com ski guide, Dec 9, 2026). Always below the $140 window, and cheaper the earlier you buy"
+          "price": 76,
+          "label": "Online, priced by date (store, Dec 21): $76 most midweek days, $115–$132 weekends and holidays, $49–$60 from mid-March. Always below the $140 window"
         },
-        "other": "Online tickets are always priced below the window, even on the day you ski. Weekend and holiday online prices are not published.",
+        "other": "Each date's price on the planner comes from Saddleback's online store as of Dec 21. Online tickets are always priced below the window, even on the day you ski.",
         "source": "https://www.saddlebackmaine.com/lift-tickets/"
       },
       "schedule": [
@@ -920,7 +923,7 @@
               "start": "08:30",
               "end": "16:00",
               "price": null,
-              "priceNote": "Online price varies by date and is not published; always under the $140 window. Check the ticket page for this date",
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
               "priceVaries": true,
               "priceFloor": 63,
               "priceCap": 140
@@ -940,7 +943,7 @@
               "start": "08:30",
               "end": "16:00",
               "price": null,
-              "priceNote": "Online price varies by date and is not published; always under the $140 window. Check the ticket page for this date",
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
               "priceVaries": true,
               "priceFloor": 63,
               "priceCap": 140
