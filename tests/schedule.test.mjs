@@ -203,6 +203,32 @@ test('group 3 additions: store prices, McIntyre and Waterville calendars, Gunsto
   assert.equal(day('gunstock', '2026-12-22').status, 'before-season');
 });
 
+test('group 4 additions: Big Moose, Mt. Jefferson, Big Rock, Quoggy Jo, Lonesome Pine', () => {
+  const day = (id, date, cond = OPEN) => S.resolveDay(R(id), date, cond, TODAY);
+  const cheapest = (id, date) => S.cheapestFor(day(id, date), [])?.price;
+  // Big Moose: Wed, Sat and Sun only, $45 online
+  assert.equal(cheapest('big-moose', '2027-01-13'), 45);
+  assert.equal(day('big-moose', '2027-01-12').status, 'closed');
+  // Big Rock: opens Dec 26; Wed–Fri 2–8 PM night skiing; 9–4 every day in vacation weeks
+  assert.equal(day('big-rock', '2026-12-23').status, 'before-season');
+  assert.ok(S.hasNight(day('big-rock', '2027-01-13')));
+  assert.equal(cheapest('big-rock', '2027-01-13'), 45);
+  assert.equal(cheapest('big-rock', '2027-01-16'), 45); // half day
+  assert.equal(day('big-rock', '2027-01-12').status, 'closed');
+  assert.equal(day('big-rock', '2027-02-16').sessions[0].start, '09:00');
+  assert.ok(!S.hasNight(day('big-rock', '2027-02-17')));
+  // Opening TBD while there's no feed and no posted date
+  for (const id of ['mt-jefferson', 'quoggy-jo', 'lonesome-pine']) assert.equal(S.resolveDay(R(id), '2027-01-16', undefined, TODAY).status, 'tbd', id);
+  // Lonesome Pine, once open: closed Christmas, short Christmas Eve, Saturday evening ticket
+  const lp = structuredClone(R('lonesome-pine'));
+  delete lp.season.openingTbd;
+  const lpDay = date => S.resolveDay(lp, date, undefined, TODAY);
+  assert.equal(lpDay('2026-12-25').status, 'closed');
+  assert.equal(lpDay('2026-12-24').sessions[0].end, '14:00');
+  assert.equal(S.cheapestFor(lpDay('2027-01-16'), []).price, 30);
+  assert.equal(lpDay('2027-01-14').status, 'closed'); // Thursday
+});
+
 test('sessions with hours the resort has not posted read as open–close', () => {
   assert.equal(S.fmtSpan(null, null), 'open–close');
   assert.equal(S.fmtSpan('16:00', null), '4 PM–close');

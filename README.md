@@ -51,11 +51,13 @@ Lost Valley, Sunday River, Mt. Abram, Saddleback, Pleasant Mountain and Black Mo
 - Group 1 (under 2 hours): Spruce Mountain (Jay), Titcomb Mountain, Powderhouse Hill, Camden Snow Bowl, Cranmore, King Pine
 - Group 2 (about 2 hours): Attitash, Hermon Mountain, Baker Mountain, Black Mountain (Jackson), Wildcat, Sugarloaf
 - Group 3 (2.5–3.5 hours): McIntyre, Bretton Woods, Loon, Gunstock, Cannon, Waterville Valley
+- Group 4 (northern Maine, 3–6 hours): Big Moose, Mt. Jefferson, Big Rock, Quoggy Jo, Lonesome Pine Trails
 
 Spruce Mountain, Powderhouse Hill and Hermon Mountain aren't in the conditions feed and haven't confirmed their 2026–27 opening, so they show "Opening TBD" until that changes. Hermon posts its rates but not its ski hours, so its sessions read "open–close". Baker Mountain (natural snow only) shows "Opening TBD" until the feed says it's open. McIntyre's and Waterville's hours come day by day from their own calendars; Gunstock hasn't posted 2026–27 lift hours, so its hours are last season's. Eaton Mountain (Skowhegan) is left out: it didn't run in 2025–26 and there's no sign it will reopen.
 
-**Next to add, in groups by drive time from 04210:**
-- Group 4 (northern Maine): Big Moose, Mt. Jefferson, Big Rock, Quoggy Jo, Lonesome Pine Trails
+In group 4, Big Moose and Big Rock are in the conditions feed and post 2026–27 prices (Big Rock's come from its online store). Mt. Jefferson, Quoggy Jo and Lonesome Pine aren't in the feed and haven't confirmed an opening, so they show "Opening TBD". Mt. Jefferson is for sale and its own site blocks automated visits, so its $30 ticket is last season's and its hours come from an undated tourism listing. Lonesome Pine's $40/$30 rates are the last ones it posted, and its school-vacation dates are assumed.
+
+That covers every mountain in scope (all of Maine, and New Hampshire on or east of I-93).
 
 ## Adding or updating a mountain
 Edit `data/resorts.json`. Each resort has:

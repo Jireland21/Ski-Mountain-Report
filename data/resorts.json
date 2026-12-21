@@ -3823,6 +3823,511 @@
         }
       ],
       "deals": []
+    },
+    {
+      "id": "big-moose",
+      "name": "Big Moose Mountain",
+      "town": "Greenville (Big Moose Twp), ME",
+      "state": "ME",
+      "lat": 45.503103,
+      "lon": -69.702898,
+      "snocountryId": "207010",
+      "nws": {
+        "office": "CAR",
+        "x": 30,
+        "y": 101
+      },
+      "driveFromDefault": {
+        "minutes": 188,
+        "miles": 139
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://skibigmoose.com/",
+        "report": "https://snocountry.com/snow-report/maine/big-moose-mountain/",
+        "tickets": "https://skibigmoose.com/ticket-and-pricing",
+        "hours": "https://skibigmoose.com/calendar"
+      },
+      "season": {
+        "opening": "2026-12-19",
+        "openingNote": "Opened Dec 19",
+        "closing": null
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 50,
+          "label": "Adult lift ticket (no half-day tickets)"
+        },
+        "online": {
+          "price": 45,
+          "label": "Order online ahead to save $5"
+        },
+        "other": "Students (1st grade through college) $45 at the window, $40 online; kindergarten and under, and 70 and over, ski free. Beginner-area ticket $10; cat rides to the upper mountain $40 for day-ticket holders. Non-profit hill above Moosehead Lake run by Friends of the Mountain. Hours are from the conditions report (Wed, Sat and Sun 9–4); holiday-week hours aren't in it, so check the calendar.",
+        "source": "https://skibigmoose.com/ticket-and-pricing"
+      },
+      "schedule": [
+        {
+          "days": [
+            3,
+            0,
+            6
+          ],
+          "label": "Wed, Sat and Sun",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 45,
+              "priceNote": "Online price; $50 at the window"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "mt-jefferson",
+      "name": "Mt. Jefferson Ski Area",
+      "town": "Lee, ME",
+      "state": "ME",
+      "lat": 45.3539,
+      "lon": -68.2827,
+      "nws": {
+        "office": "CAR",
+        "x": 77,
+        "y": 103
+      },
+      "driveFromDefault": {
+        "minutes": 194,
+        "miles": 167
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://skimtjefferson.com/",
+        "report": "https://skimtjefferson.com/",
+        "tickets": "https://skimtjefferson.com/"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "No 2026–27 opening date posted. The area has been for sale since September; the owner said he'll open for skiing and tubing this winter if it doesn't sell. Natural snow only, so call (207) 738-2377 before you go"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 30,
+          "label": "Daily lift ticket (2025–26 rate; 2026–27 prices not posted)"
+        },
+        "online": {
+          "price": null,
+          "label": "No online prices found"
+        },
+        "other": "Two-hour tubing $25 and rental package $30 (2025–26). T-bar hill with no snowmaking. The hours shown are from an undated Maine tourism listing; not in the conditions feed, so check before you go.",
+        "source": "https://unofficialnetworks.com/2025/11/17/mt-jefferson-price-reduction/"
+      },
+      "schedule": [
+        {
+          "days": [
+            3,
+            4
+          ],
+          "label": "Wed and Thu",
+          "sessions": [
+            {
+              "name": "Afternoon & night",
+              "start": "12:00",
+              "end": "19:00",
+              "price": 30,
+              "night": true,
+              "tentative": true,
+              "priceNote": "Last posted rate"
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 30,
+              "tentative": true,
+              "priceNote": "Last posted rate"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "big-rock",
+      "name": "Big Rock Mountain",
+      "town": "Mars Hill, ME",
+      "state": "ME",
+      "lat": 46.524551,
+      "lon": -67.822301,
+      "snocountryId": "207014",
+      "nws": {
+        "office": "CAR",
+        "x": 81,
+        "y": 160
+      },
+      "driveFromDefault": {
+        "minutes": 288,
+        "miles": 251
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://bigrockmaine.com/",
+        "report": "https://bigrockmaine.com/mountain/trail-report/",
+        "tickets": "https://bigrockmaine.com/plan-your-visit/tickets-passes/",
+        "hours": "https://bigrockmaine.com/plan-your-visit/hours-operations/",
+        "store": "https://estore.bigrockmaine.com/products/lift-tickets-1"
+      },
+      "season": {
+        "opening": "2026-12-26",
+        "openingNote": "Plans to open Dec 26",
+        "closing": null
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 65,
+          "label": "Window, adult 18+: $65 day on weekends, holidays and vacation weeks; $50 Wed–Fri 2–8 PM; $50 half day from noon"
+        },
+        "online": {
+          "price": 60,
+          "label": "Online store: $60 day, $45 Wed–Fri afternoon and night, $45 half day"
+        },
+        "other": "Youth 5–17: $55 day / $40 night at the window ($50 / $36 online). Lower-mountain ticket $35 ($32 online), Magic Carpet $15. Kids 4 and under and guests 75 and over ski free. One-time $5 RFID card. Non-profit community mountain with night skiing Wednesday to Friday.",
+        "source": "https://estore.bigrockmaine.com/products/lift-tickets-1"
+      },
+      "schedule": [
+        {
+          "days": [
+            3,
+            4,
+            5
+          ],
+          "label": "Wed–Fri",
+          "sessions": [
+            {
+              "name": "Afternoon & night",
+              "start": "14:00",
+              "end": "20:00",
+              "price": 45,
+              "night": true,
+              "priceNote": "Online price; $50 at the window"
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 60,
+              "priceNote": "Online price; $65 at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "12:00",
+              "end": "16:00",
+              "price": 45,
+              "priceNote": "Online price; $50 at the window"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2027-01-03",
+            "2027-01-18",
+            "2027-02-13..2027-02-21"
+          ],
+          "label": "Holiday and vacation week",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 60,
+              "priceNote": "Online price; $65 at the window"
+            },
+            {
+              "name": "Half day",
+              "start": "12:00",
+              "end": "16:00",
+              "price": 45,
+              "priceNote": "Online price; $50 at the window"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "quoggy-jo",
+      "name": "Quoggy Jo Ski Center",
+      "town": "Presque Isle, ME",
+      "state": "ME",
+      "lat": 46.7226,
+      "lon": -67.9291,
+      "nws": {
+        "office": "CAR",
+        "x": 76,
+        "y": 168
+      },
+      "driveFromDefault": {
+        "minutes": 310,
+        "miles": 269
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://www.skiquoggyjo.org/",
+        "report": "https://www.skiquoggyjo.org/",
+        "tickets": "https://www.skiquoggyjo.org/category/tickets"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "Planned a tentative opening Sat Dec 19, but its ski report still says closed. Volunteer-run, so call (207) 762-7140 before you go"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 25,
+          "label": "All ages, from $25 a day"
+        },
+        "online": {
+          "price": null,
+          "label": "The online shop lists a $30 Lift Day Pass and a $20 day pass without saying which days each covers"
+        },
+        "other": "Rentals $20 more. Non-profit, family hill run by the Quoggy Jo Ski Club; not in the conditions feed, so check its ski report before you go.",
+        "source": "https://www.skiquoggyjo.org/"
+      },
+      "schedule": [
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "16:00",
+              "price": 25,
+              "priceNote": "All ages"
+            }
+          ]
+        },
+        {
+          "days": [
+            3
+          ],
+          "label": "Wednesday night",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "20:00",
+              "price": 25,
+              "night": true,
+              "est": true,
+              "priceNote": "Night price not posted; day price shown"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-01",
+            "2027-01-18",
+            "2027-02-15"
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "16:00",
+              "price": 25,
+              "priceNote": "All ages"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "lonesome-pine",
+      "name": "Lonesome Pine Trails",
+      "town": "Fort Kent, ME",
+      "state": "ME",
+      "lat": 47.2458,
+      "lon": -68.5946,
+      "nws": {
+        "office": "CAR",
+        "x": 50,
+        "y": 188
+      },
+      "driveFromDefault": {
+        "minutes": 361,
+        "miles": 291
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://www.lonesomepines.org/",
+        "report": "https://www.facebook.com/profile.php?id=100063452446756",
+        "tickets": "https://www.lonesomepines.org/rentals"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "No opening date posted. Volunteer-run; updates are on Facebook, or call the lodge at (207) 834-5202"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 40,
+          "label": "Adult: $40 full day, $30 half day or evening (last posted rates)"
+        },
+        "online": {
+          "price": null,
+          "label": "No online lift tickets"
+        },
+        "other": "Students $30 full day / $20 half day; pre-K and under free. A March 2026 article put lift tickets at $35, so call to confirm. New England's northernmost ski area, with a T-bar and three lit trails for night skiing.",
+        "source": "https://www.lonesomepines.org/rentals"
+      },
+      "schedule": [
+        {
+          "days": [
+            3,
+            5
+          ],
+          "label": "Wed and Fri",
+          "sessions": [
+            {
+              "name": "Afternoon & night",
+              "start": "15:00",
+              "end": "20:00",
+              "price": 30,
+              "night": true,
+              "priceNote": "Half-day/evening rate"
+            }
+          ]
+        },
+        {
+          "days": [
+            6
+          ],
+          "label": "Saturday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "20:00",
+              "price": 40,
+              "priceNote": "Full-day rate; lights on in the evening"
+            },
+            {
+              "name": "Evening",
+              "start": "15:00",
+              "end": "20:00",
+              "price": 30,
+              "night": true,
+              "est": true,
+              "priceNote": "Half-day/evening rate; when the evening ticket starts isn't posted"
+            }
+          ]
+        },
+        {
+          "days": [
+            0
+          ],
+          "label": "Sunday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "16:00",
+              "price": 40
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-28..2026-12-31",
+            "2027-02-15..2027-02-19"
+          ],
+          "label": "School vacation",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "16:00",
+              "price": 40,
+              "tentative": true,
+              "priceNote": "School-vacation hours; vacation dates assumed"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-24"
+          ],
+          "label": "Christmas Eve",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "11:00",
+              "end": "14:00",
+              "price": 40,
+              "est": true,
+              "priceNote": "Short day; price not posted, full-day rate shown"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-25"
+          ],
+          "closed": true,
+          "label": "Christmas"
+        },
+        {
+          "dates": [
+            "2027-01-01",
+            "2027-01-18"
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "11:00",
+              "end": "16:00",
+              "price": 40
+            }
+          ]
+        }
+      ],
+      "deals": []
     }
   ]
 }
