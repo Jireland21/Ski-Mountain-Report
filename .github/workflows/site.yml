@@ -6,8 +6,15 @@ on:
   schedule:
     # Times are UTC: about 5:20 AM, 7:20 AM, 10:20 AM and 2:20 PM Eastern (standard time),
     # catching the early-morning resort reports plus midday updates.
-    - cron: '20 10,12,15,19 * * *'
+    # The first run of the day also refreshes ticket prices (see "Refresh ticket prices").
+    - cron: '20 10 * * *'
+    - cron: '20 12,15,19 * * *'
   workflow_dispatch:
+    inputs:
+      refresh_prices:
+        description: 'Also refresh ticket prices from the resort stores (adds a few minutes)'
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -39,9 +46,22 @@ jobs:
           SNOCOUNTRY_API_KEY: ${{ secrets.SNOCOUNTRY_API_KEY }}
         run: node scripts/update-conditions.mjs
 
-      # conditions.json is fully regenerated each run, so instead of merging it with
-      # whatever landed on main meanwhile, put the fresh copy on top of the latest main.
-      - name: Commit conditions if they changed
+      # Once a day: read each date's online price from the resort stores into data/prices.json.
+      # A store that blocks or fails keeps its last good prices; a failure here never stops the site.
+      - name: Refresh ticket prices
+        id: prices
+        if: github.event.schedule == '20 10 * * *' || (github.event_name == 'workflow_dispatch' && inputs.refresh_prices)
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+          node scripts/update-prices.mjs
+          cp data/prices.json "$RUNNER_TEMP/prices.json"
+
+      # conditions.json (and prices.json, on price days) are fully regenerated, so instead of
+      # merging them with whatever landed on main meanwhile, put the fresh copies on top of the latest main.
+      - name: Commit conditions and prices if they changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -51,11 +71,19 @@ jobs:
             git reset --hard origin/main
             cp "$RUNNER_TEMP/conditions.json" data/conditions.json
             git add data/conditions.json
+            if [ -f "$RUNNER_TEMP/prices.json" ]; then
+              cp "$RUNNER_TEMP/prices.json" data/prices.json
+              git add data/prices.json
+            fi
             if git diff --cached --quiet; then
               echo "No changes."
               break
             fi
-            git commit -m "Update mountain conditions"
+            if git diff --cached --quiet -- data/prices.json; then
+              git commit -m "Update mountain conditions"
+            else
+              git commit -m "Update mountain conditions and ticket prices"
+            fi
             if git push origin HEAD:main; then
               break
             fi

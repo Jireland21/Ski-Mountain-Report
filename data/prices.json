@@ -121,7 +121,8 @@
           "2027-04-17": 69,
           "2027-04-18": 69
         }
-      }
+      },
+      "checked": "2026-12-21"
     },
     "saddleback": {
       "source": "https://shop.saddlebackmaine.com/s/lift-tickets",
@@ -242,7 +243,8 @@
           "2027-04-17": 49,
           "2027-04-18": 49
         }
-      }
+      },
+      "checked": "2026-12-21"
     },
     "pleasant-mountain": {
       "source": "https://shop.pleasantmountain.com/s/ticket-packs",
@@ -420,7 +422,8 @@
           "2027-03-19": 37,
           "2027-03-20": 42
         }
-      }
+      },
+      "checked": "2026-12-21"
     },
     "cranmore": {
       "source": "https://cranmoremtn.store.cranmore.com/packageList/keyword/Sub_Lift",
@@ -520,7 +523,8 @@
           "2027-03-27": 104,
           "2027-03-28": 104
         }
-      }
+      },
+      "checked": "2026-12-21"
     },
     "sugarloaf": {
       "source": "https://shop.sugarloaf.com/l/lift-ticket/full-mountain/c/sugarloaf-lift-ticket?1165=2876&1164=2871",
@@ -660,7 +664,8 @@
           "2027-05-01": 44,
           "2027-05-02": 44
         }
-      }
+      },
+      "checked": "2026-12-21"
     },
     "attitash": {
       "source": "https://www.attitash.com/plan-your-trip/lift-access/tickets.aspx",
@@ -772,7 +777,8 @@
           "2027-04-03": 119,
           "2027-04-04": 119
         }
-      }
+      },
+      "checked": "2026-12-21"
     },
     "wildcat": {
       "source": "https://www.skiwildcat.com/plan-your-trip/lift-access/tickets.aspx",
@@ -891,7 +897,8 @@
           "2027-04-10": 99,
           "2027-04-11": 99
         }
-      }
+      },
+      "checked": "2026-12-21"
     },
     "black-mountain-nh": {
       "source": "https://estore.blackmt.com/products/lift-tickets",
@@ -1027,9 +1034,21 @@
           "2027-04-27": 49,
           "2027-04-28": 49,
           "2027-04-29": 49,
-          "2027-04-30": 49
+          "2027-04-30": 49,
+          "2027-05-01": 49,
+          "2027-05-02": 49,
+          "2027-05-08": 49,
+          "2027-05-09": 49,
+          "2027-05-15": 49,
+          "2027-05-16": 49,
+          "2027-05-22": 49,
+          "2027-05-23": 49,
+          "2027-05-29": 49,
+          "2027-05-30": 49,
+          "2027-05-31": 49
         }
-      }
+      },
+      "checked": "2026-12-21"
     }
   }
 }

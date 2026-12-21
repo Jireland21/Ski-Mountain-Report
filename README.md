@@ -16,15 +16,20 @@ The **Planner** tab ranks the open mountains in your drive range for each of the
 | What | Where it comes from | How often |
 | --- | --- | --- |
 | Trails/lifts open, totals, report date, surface, base depth | SnoCountry snow-report feed (the resorts post to it) | Automatically, 4× a day via GitHub Actions (`scripts/update-conditions.mjs` → `data/conditions.json`) |
-| Lift hours, ticket prices, deals, season dates | Researched by hand from each resort's website (`data/resorts.json`, with a `lastChecked` date and source link) | When re-checked |
+| Each date's online ticket price at the 8 date-priced mountains | Each resort's online store, read by a headless browser (`scripts/update-prices.mjs` → `data/prices.json`) | Automatically, once a day (the first scheduled run, about 5:20 AM Eastern) |
+| Lift hours, fixed ticket prices, deals, season dates | Researched by hand from each resort's website (`data/resorts.json`, with a `lastChecked` date and source link) | When re-checked |
 | Weather | National Weather Service API (live, in the browser) | Every page load, cached 30 min |
 | Drive time and distance | OSRM routing on OpenStreetMap (live, in the browser, no live traffic) | When the starting point changes, cached 7 days |
 | Starting point lookup | Zippopotam.us (ZIP codes) and OpenStreetMap Nominatim (towns/addresses) | On demand |
 
 No API keys are needed. The conditions updater uses SnoCountry's public sample key by default. If you get your own key, add it as a repository secret named `SNOCOUNTRY_API_KEY` and the workflow will use it.
 
+The daily price refresh reads the same pages a shopper sees. These stores use bot protection and can change without notice, so a store may block GitHub's servers or stop working; when that happens, that mountain keeps its last good prices, labeled with the date they were read, and the rest of the site updates normally. Automated reading may also go against a store's terms of use. To turn it off, remove the "Refresh ticket prices" step from `.github/workflows/site.yml`.
+
 ### Prices: what "from" and "Varies" mean
 Sunday River, Saddleback, Pleasant Mountain, Cranmore, Sugarloaf, Attitash, Wildcat and Black Mountain (Jackson) price every date differently, and raise the price as the date gets closer. `data/prices.json` holds each date's adult online price as listed in each resort's online store on the date it was checked (shown as "from $X", since it can only go up after that). Dates missing from that file fall back to the published "from" price on weekdays and **Varies** on weekends and holidays, and a "Varies" day gets no price points in the ranking. The other mountains post fixed prices, which are used as-is.
+
+Price ranges as of the first check (the daily refresh keeps `data/prices.json` current):
 
 | Mountain | Adult online price (store, Dec 21, 2026) | Window |
 | --- | --- | --- |
@@ -69,4 +74,4 @@ python3 -m http.server 8000
 Then open http://localhost:8000.
 
 ## Hosting
-`.github/workflows/site.yml` runs the tests, refreshes `data/conditions.json`, commits it, and publishes the site to GitHub Pages. It runs on every push to `main`, four times a day on a schedule, and on demand. GitHub Pages must be set to **Source: GitHub Actions** in the repository settings.
+`.github/workflows/site.yml` runs the tests, refreshes `data/conditions.json` (and once a day `data/prices.json`), commits them, and publishes the site to GitHub Pages. It runs on every push to `main`, four times a day on a schedule, and on demand (a manual run refreshes prices too unless you untick the box). GitHub Pages must be set to **Source: GitHub Actions** in the repository settings.

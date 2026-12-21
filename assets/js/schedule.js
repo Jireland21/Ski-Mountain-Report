@@ -147,7 +147,7 @@ export function attachPrices(resorts, prices) {
   if (!prices?.resorts) return resorts;
   for (const r of resorts) {
     const p = prices.resorts[r.id];
-    if (p) r.datePrices = { checked: prices.checked, source: p.source, sessions: p.sessions };
+    if (p) r.datePrices = { checked: p.checked || prices.checked, source: p.source, sessions: p.sessions };
   }
   return resorts;
 }

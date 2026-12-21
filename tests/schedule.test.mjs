@@ -210,3 +210,17 @@ test('season state from conditions', () => {
   assert.equal(S.seasonState({ status: '1', trailsOpen: 3 }).open, true);
   assert.equal(S.seasonState({ status: '4', operatingStatus: 'Closed for Season' }).closedForSeason, true);
 });
+
+test('daily price refresh: every store matches a resort session, and each resort keeps its own check date', async () => {
+  const { STORES } = await import('../scripts/update-prices.mjs');
+  for (const [id, store] of Object.entries(STORES)) {
+    const r = R(id);
+    assert.ok(r, `${id} is not a resort`);
+    const names = new Set(r.schedule.flatMap(rule => (rule.sessions || []).map(s => s.name)));
+    for (const name of Object.keys(store.sessions)) assert.ok(names.has(name), `${id} has no "${name}" session`);
+  }
+  const prices = { checked: '2026-12-25', resorts: { attitash: { checked: '2026-12-21', source: 'x', sessions: { Day: { '2027-01-05': 119 } } } } };
+  const resorts = S.attachPrices(structuredClone(data.resorts), prices);
+  const day = S.resolveDay(resorts.find(r => r.id === 'attitash'), '2027-01-05', OPEN, TODAY);
+  assert.match(day.sessions[0].priceNote, /as of Dec 21/);
+});
