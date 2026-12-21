@@ -34,6 +34,16 @@ export function dateRange(start, count) {
   return Array.from({ length: count }, (_, i) => addDays(start, i));
 }
 
+/** Monday-first calendar weeks covering `count` days from `start`; cells outside those days are null. */
+export function calendarWeeks(start, count) {
+  const lead = (dayOfWeek(start) + 6) % 7;
+  const cells = [...Array(lead).fill(null), ...dateRange(start, count)];
+  while (cells.length % 7) cells.push(null);
+  const weeks = [];
+  for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
+  return weeks;
+}
+
 /** Does `date` match a spec like "2027-01-04" or "2027-01-04..2027-03-08"? */
 export function matchesSpec(date, spec) {
   const [from, to] = spec.split('..');

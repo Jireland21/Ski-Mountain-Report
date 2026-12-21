@@ -1,0 +1,30 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { haversineMiles, rangeRadiusMiles } from '../assets/js/geo.js';
+
+const origin = { lat: 44.0911, lon: -70.2441 };
+// Points due north of the start, 10 to 100 straight-line miles away.
+const resorts = [10, 25, 40, 55, 70, 85, 100].map((mi, k) => ({ id: `r${k}`, lat: origin.lat + mi / 69.05, lon: origin.lon }));
+
+test('range radius scales the max drive by the straight-line share of nearby drives', () => {
+  for (const r of resorts) assert.ok(Math.abs(haversineMiles(origin, r) - Number(r.id.slice(1)) * 15 - 10) < 0.5);
+  // Every drive is 2 minutes per straight-line mile, so 60 minutes reaches about 30 miles.
+  const drives = Object.fromEntries(resorts.map(r => [r.id, { minutes: haversineMiles(origin, r) * 2, miles: haversineMiles(origin, r) * 1.25 }]));
+  assert.ok(Math.abs(rangeRadiusMiles(origin, resorts, drives, 'minutes', 60) - 30) < 0.1);
+  assert.ok(Math.abs(rangeRadiusMiles(origin, resorts, drives, 'miles', 50) - 40) < 0.1);
+});
+
+test('range radius uses the drives near the max when there are enough', () => {
+  // Short drives are slow (town roads), long ones fast (highway): the 120-minute ring follows the long ones.
+  const drives = Object.fromEntries(resorts.map(r => {
+    const mi = haversineMiles(origin, r);
+    return [r.id, { minutes: mi <= 40 ? mi * 3 : mi * 1.5, miles: mi * 1.3 }];
+  }));
+  assert.ok(Math.abs(rangeRadiusMiles(origin, resorts, drives, 'minutes', 120) - 80) < 0.1);
+});
+
+test('no range ring without a max, a start or any drives', () => {
+  assert.equal(rangeRadiusMiles(origin, resorts, {}, 'minutes', null), null);
+  assert.equal(rangeRadiusMiles(null, resorts, {}, 'minutes', 60), null);
+  assert.equal(rangeRadiusMiles(origin, resorts, {}, 'minutes', 60), null);
+});

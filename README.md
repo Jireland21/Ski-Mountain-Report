@@ -9,7 +9,12 @@ A personal, shareable website for ski areas in **Maine and eastern New Hampshire
 - Drive time and miles from your starting point (default: Auburn, ME 04210), filterable by minutes or miles
 - National Weather Service forecast for the base area: current temperature, highs and lows, and expected snow or rain with timing and amounts
 
-The **Planner** tab ranks the open mountains in your drive range for each of the next 14 days. It uses the cheapest full-day adult ticket (weight 5), the share of trails open (weight 3), and night skiing or deals (weight 1). A full-day ticket is one that starts when the mountain opens, so half-day, twilight and night tickets and deals don't count toward price (on a night-only day, the night ticket is the full day). You can adjust the weights in the page. It has a "Best by day" list and a calendar grid. The **Deals** tab lists every deal and night-skiing session by date.
+The page has four tabs:
+
+- **Today** lists the mountains in your drive range, one short row each: name, whether it's open, today's full-day adult price and the drive time. Tap a row for everything else: hours and every ticket, the walk-up and online price, deals, trails and lifts open, the mountain report, the weather and directions. Mountains that haven't started their season (or have ended it) and mountains outside your range are folded away at the bottom.
+- **Planner** ranks the open mountains in your drive range for each of the next 14 days. It uses the cheapest full-day adult ticket (weight 5), the share of trails open (weight 3), and night skiing or deals (weight 1). A full-day ticket is one that starts when the mountain opens, so half-day, twilight and night tickets and deals don't count toward price (on a night-only day, the night ticket is the full day). "Best by day" shows each day's top 3, with the rest a tap away; "Calendar" shows each day's best pick and price, and tapping a day shows its top 3. The weights are under **⚙ Ranking**.
+- **Map** puts every mountain on an OpenStreetMap map for the day you pick. Open mountains show their full-day price (★ marks the day's best pick), closed ones are gray dots, and ones not open yet are hollow. It also shows your starting point and, when you set a max drive, a dashed circle for its rough reach. Mountains beyond your range are faded. Tap a pin for details and directions. Where price labels would overlap, the better pick keeps its label and the other shows as a dot until you zoom in.
+- **Deals** lists every deal and night-skiing session by date.
 
 ## How the data stays current
 
@@ -21,6 +26,7 @@ The **Planner** tab ranks the open mountains in your drive range for each of the
 | Weather | National Weather Service API (live, in the browser) | Every page load, cached 30 min |
 | Drive time and distance | OSRM routing on OpenStreetMap (live, in the browser, no live traffic) | When the starting point changes, cached 7 days |
 | Starting point lookup | Zippopotam.us (ZIP codes) and OpenStreetMap Nominatim (towns/addresses) | On demand |
+| Map | OpenStreetMap's standard tiles, drawn with [Leaflet](https://leafletjs.com) 1.9.4 (included in `assets/vendor/leaflet`, BSD-2 license) | Tiles load as you pan the map; Leaflet loads only when you open the Map tab |
 
 No API keys are needed. The conditions updater uses SnoCountry's public sample key by default. If you get your own key, add it as a repository secret named `SNOCOUNTRY_API_KEY` and the workflow will use it.
 

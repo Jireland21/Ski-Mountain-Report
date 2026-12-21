@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ski Mountain Report: Maine &amp; eastern NH</title>
-  <meta name="description" content="Lift hours, adult ticket prices, deals like L.L.Bean days, mountain reports, drive times and weather for ski areas in Maine and eastern New Hampshire, plus a planner for the best-value days.">
+  <meta name="description" content="Lift hours, adult ticket prices, deals like L.L.Bean days, mountain reports, drive times and weather for ski areas in Maine and eastern New Hampshire, plus a planner and a map of the best-value days.">
   <meta name="theme-color" content="#0f2a44">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
@@ -65,6 +65,7 @@
     <div class="wrap tabs-inner">
       <button role="tab" id="tab-btn-today" data-tab="today" aria-controls="tab-today">Today</button>
       <button role="tab" id="tab-btn-planner" data-tab="planner" aria-controls="tab-planner">Planner</button>
+      <button role="tab" id="tab-btn-map" data-tab="map" aria-controls="tab-map">Map</button>
       <button role="tab" id="tab-btn-deals" data-tab="deals" aria-controls="tab-deals">Deals</button>
     </div>
   </nav>
@@ -74,13 +75,12 @@
       <p class="loading">Loading mountains…</p>
     </section>
     <section id="tab-planner" role="tabpanel" aria-labelledby="tab-btn-planner" data-panel="planner" hidden></section>
+    <section id="tab-map" role="tabpanel" aria-labelledby="tab-btn-map" data-panel="map" hidden></section>
     <section id="tab-deals" role="tabpanel" aria-labelledby="tab-btn-deals" data-panel="deals" hidden></section>
   </main>
 
-  <dialog id="detail" aria-labelledby="detail-title">
-    <form method="dialog" class="dialog-close"><button class="btn ghost" aria-label="Close">✕</button></form>
-    <div id="detail-body"></div>
-  </dialog>
+  <dialog id="detail" class="sheet" aria-labelledby="detail-title"><div id="detail-body"></div></dialog>
+  <dialog id="settings" class="sheet" aria-labelledby="settings-title"><div id="settings-body"></div></dialog>
 
   <footer class="foot wrap" id="foot"></footer>
 </body>
