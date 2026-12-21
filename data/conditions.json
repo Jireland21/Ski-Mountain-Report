@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T17:25:25.365Z",
+  "updatedAt": "2026-12-21T17:33:28.362Z",
   "source": "SnoCountry snow-report feed (feeds.snocountry.net)",
   "resorts": {
     "black-mountain": {
@@ -25,7 +25,7 @@
       "weekdayHours": "",
       "weekendHours": "",
       "nightTrails": null,
-      "fetchedAt": "2026-12-21T17:25:25.365Z"
+      "fetchedAt": "2026-12-21T17:33:28.362Z"
     },
     "lost-valley": {
       "name": "Lost Valley",
@@ -50,7 +50,7 @@
       "weekdayHours": "Mon-Wed 9a-4p",
       "weekendHours": "Sat/Sun: 9a-4p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-21T17:25:25.365Z"
+      "fetchedAt": "2026-12-21T17:33:28.362Z"
     },
     "mt-abram": {
       "name": "Mt Abram",
@@ -75,7 +75,7 @@
       "weekdayHours": "",
       "weekendHours": "",
       "nightTrails": null,
-      "fetchedAt": "2026-12-21T17:25:25.365Z"
+      "fetchedAt": "2026-12-21T17:33:28.362Z"
     },
     "pleasant-mountain": {
       "name": "Pleasant Mountain",
@@ -100,7 +100,7 @@
       "weekdayHours": "",
       "weekendHours": "",
       "nightTrails": null,
-      "fetchedAt": "2026-12-21T17:25:25.365Z"
+      "fetchedAt": "2026-12-21T17:33:28.362Z"
     },
     "saddleback": {
       "name": "Saddleback Mountain Resort",
@@ -125,7 +125,7 @@
       "weekdayHours": "Mon-Fri: 9a-4p",
       "weekendHours": "Sat/Sun: 8:30a-4p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-21T17:25:25.365Z"
+      "fetchedAt": "2026-12-21T17:33:28.362Z"
     },
     "sunday-river": {
       "name": "Sunday River",
@@ -150,7 +150,7 @@
       "weekdayHours": "Mon-Fri: 9a-4p",
       "weekendHours": "Sat/Sun: 8a-4p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-21T17:25:25.365Z"
+      "fetchedAt": "2026-12-21T17:33:28.362Z"
     }
   }
 }
