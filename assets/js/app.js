@@ -288,7 +288,7 @@ function cardHTML(r, i, date, outOfRange = false) {
     <dl class="facts">
       <dt>Hours</dt>
       <dd>${day.status === 'open' ? `${esc(hours)}${day.label ? ` <span class="note">(${esc(day.label)})</span>` : ''}${tentative ? ' <span class="chip est">confirm</span>' : ''}`
-        : `${esc(day.label || 'Closed')}${next ? ` <span class="note">· next scheduled day ${S.formatDay(next)}</span>` : ''}`}</dd>
+        : `${esc(day.label || 'Closed')}${next ? ` <span class="note">· next scheduled day ${S.formatDay(next)}</span>` : ''}${day.status === 'tbd' && day.note && !c?.operatingStatus ? `<div class="note">${esc(day.note)}</div>` : ''}`}</dd>
       <dt>Today</dt>
       <dd>${i.cheapest ? `<span class="price">${priceText(i.cheapest)}</span> <span class="note">${esc(i.cheapest.label)}${i.cheapest.kind === 'ticket' && i.cheapest.note ? ' · ' + esc(i.cheapest.note) : ''}</span>` : (i.varies ? `<span class="price">${variesText(i.varies)}</span> <span class="note">${esc(variesNote(i.varies))}</span>` : '<span class="note">No ticket price for today</span>')}</dd>
       <dt>Adult ticket</dt>

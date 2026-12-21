@@ -47,6 +47,7 @@ export function matchesAny(date, specs) {
 function ruleMatches(rule, date) {
   if (rule.dates && !matchesAny(date, rule.dates)) return false;
   if (rule.days && !rule.days.includes(dayOfWeek(date))) return false;
+  if (rule.exclude && matchesAny(date, rule.exclude)) return false;
   return true;
 }
 
@@ -55,12 +56,14 @@ function ruleMatches(rule, date) {
  * preSeason: the resort says it hasn't opened yet ("Opening soon", "Plan to open 12/26").
  */
 export function seasonState(cond) {
-  if (!cond) return { known: false, open: false, preSeason: false, closedForSeason: false };
+  if (!cond) return { known: false, open: false, preSeason: false, closedForSeason: false, tempClosed: false };
   const text = `${cond.operatingStatus || ''}`.toLowerCase();
   const closedForSeason = cond.status === '4' || /closed for (the )?season/.test(text);
   const preSeason = !closedForSeason && (cond.status === '5' || cond.status === '6' || /open(ing)? soon|plan to open|opening day/.test(text));
   const open = cond.status === '1' || (cond.trailsOpen ?? 0) > 0;
-  return { known: true, open: open && !preSeason && !closedForSeason, preSeason, closedForSeason };
+  // Status 2 ("Reopen 12/26"): open for the season but shut for now.
+  const tempClosed = !closedForSeason && !preSeason && (cond.status === '2' || /re-?open/.test(text));
+  return { known: true, open: open && !preSeason && !closedForSeason && !tempClosed, preSeason, closedForSeason, tempClosed };
 }
 
 /**
@@ -78,11 +81,18 @@ export function resolveDay(resort, date, cond, today = todayET()) {
   if (state.closedForSeason) {
     return { status: 'after-season', sessions: [], label: 'Closed for season', note: cond.operatingStatus || '' };
   }
+  if (season.openingTbd && !(state.known && state.open)) {
+    // Hills not in the conditions feed that haven't announced their season.
+    return { status: 'tbd', sessions: [], label: 'Opening TBD', note: season.openingNote || '' };
+  }
   if (season.opening && date < season.opening) {
     return { status: 'before-season', sessions: [], label: `Opens ${formatShort(season.opening)}`, note: season.openingNote || '' };
   }
   if (!season.opening && state.known && state.preSeason) {
     return { status: 'tbd', sessions: [], label: 'Opening TBD', note: cond.operatingStatus || season.openingNote || '' };
+  }
+  if (date === today && state.tempClosed) {
+    return { status: 'closed', sessions: [], label: 'Closed today', note: cond.operatingStatus || '' };
   }
   if (season.opening && date === today && state.known && state.preSeason) {
     // Planned to be open today but the resort still reports pre-season (delayed opening).

@@ -24,18 +24,24 @@ The **Planner** tab ranks the open mountains in your drive range for each of the
 No API keys are needed. The conditions updater uses SnoCountry's public sample key by default. If you get your own key, add it as a repository secret named `SNOCOUNTRY_API_KEY` and the workflow will use it.
 
 ### Prices: what "from" and "Varies" mean
-Sunday River, Saddleback and Pleasant Mountain price every date differently, and raise the price as the date gets closer. `data/prices.json` holds each date's adult online price as listed in each resort's online store on the date it was checked (shown as "from $X", since it can only go up after that). Dates missing from that file fall back to the published "from" price on weekdays and **Varies** on weekends and holidays, and a "Varies" day gets no price points in the ranking. Lost Valley, Mt. Abram and Black Mountain post fixed prices, which are used as-is.
+Sunday River, Saddleback, Pleasant Mountain and Cranmore price every date differently, and raise the price as the date gets closer. `data/prices.json` holds each date's adult online price as listed in each resort's online store on the date it was checked (shown as "from $X", since it can only go up after that). Dates missing from that file fall back to the published "from" price on weekdays and **Varies** on weekends and holidays, and a "Varies" day gets no price points in the ranking. The other mountains post fixed prices, which are used as-is.
 
 | Mountain | Adult online price (store, Dec 21, 2026) | Window |
 | --- | --- | --- |
 | Sunday River | $94–$101 most midweek days, $115–$148 weekends and holidays, $49–$77 late March, $69 in April | none, online only |
 | Saddleback | $76 most midweek days, $115–$132 weekends and holidays, $49–$60 from mid-March | $140 |
 | Pleasant Mountain | $62 weekdays, $89 weekends and holidays; night $37 ($42 Saturdays and holidays); Monday Night Madness $26; Sunday afternoon $40 | not published |
+| Cranmore | $79 Christmas week, $85 most midweek days, $104 weekends, $119 holiday weekends and Presidents' week, $59 Sunday Deal Days | $104 midweek, $134 weekends/holidays |
 
 ## Mountains included so far
-Lost Valley, Sunday River, Mt. Abram, Saddleback, Pleasant Mountain and Black Mountain of Maine.
+Lost Valley, Sunday River, Mt. Abram, Saddleback, Pleasant Mountain and Black Mountain of Maine, plus group 1 of the additions (closest to 04210): Spruce Mountain (Jay), Titcomb Mountain, Powderhouse Hill, Camden Snow Bowl, Cranmore and King Pine.
 
-**Next to add:** the rest of Maine (Sugarloaf, Camden Snow Bowl, Big Moose, Big Rock, Titcomb, Spruce Mountain, Lonesome Pine, Hermon, Baker, Eaton, Mt. Jefferson and others) and NH resorts east of or on I-93 (Wildcat, Attitash, Cranmore, Black Mountain (Jackson), King Pine, Bretton Woods, Cannon, Loon, Waterville Valley, Gunstock, McIntyre). Most already report to the same conditions feed.
+Spruce Mountain and Powderhouse Hill aren't in the conditions feed and haven't announced their 2026–27 season, so they show "Opening TBD" with last season's hours until that changes. Eaton Mountain (Skowhegan) is left out: it didn't run in 2025–26 and there's no sign it will reopen.
+
+**Next to add, in groups by drive time from 04210:**
+- Group 2 (about 2 hours): Attitash, Hermon Mountain, Baker Mountain, Black Mountain (Jackson), Wildcat, Sugarloaf
+- Group 3 (2.5–3.5 hours): McIntyre, Bretton Woods, Loon, Gunstock, Cannon, Waterville Valley
+- Group 4 (northern Maine): Big Moose, Mt. Jefferson, Big Rock, Quoggy Jo, Lonesome Pine Trails
 
 ## Adding or updating a mountain
 Edit `data/resorts.json`. Each resort has:

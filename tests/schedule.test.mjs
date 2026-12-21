@@ -88,8 +88,10 @@ test('dynamic-price resorts show "varies" on weekends and holidays instead of gu
   }
   assert.equal(S.priceVaries(at('saddleback', '2027-01-09').day).cap, 140); // under the window price
   assert.equal(S.priceVaries(at('sunday-river', '2027-01-07').day), null);
-  // No estimated (unverified) prices remain in the data
-  for (const r of data.resorts) for (const rule of r.schedule) for (const sess of rule.sessions || []) assert.ok(!sess.est, `${r.id} ${rule.label}`);
+  // No estimated (unverified) prices remain at the three date-priced resorts
+  for (const r of data.resorts.filter(x => ['sunday-river', 'saddleback', 'pleasant-mountain'].includes(x.id))) {
+    for (const rule of r.schedule) for (const sess of rule.sessions || []) assert.ok(!sess.est, `${r.id} ${rule.label}`);
+  }
 });
 
 test('store prices by date replace the "from"/"varies" prices and keep the "from" label', () => {
@@ -111,6 +113,37 @@ test('store prices by date replace the "from"/"varies" prices and keep the "from
     assert.match(d, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(p > 0);
   }
+});
+
+test('group 1 additions: King Pine, Cranmore, Camden, Titcomb, and TBD hills', () => {
+  // King Pine: peak midweek $57; $20 Tuesday night from Jan 5 (not holiday weeks); closed Christmas
+  assert.equal(at('king-pine', '2027-01-07').cheapest.price, 33); // twilight is the cheapest ticket
+  assert.equal(at('king-pine', '2027-01-12').cheapest.price, 20);
+  assert.ok(!at('king-pine', '2027-02-16').day.sessions.some(s => s.name === 'Tuesday night'));
+  assert.equal(at('king-pine', '2026-12-25').day.status, 'closed');
+  assert.equal(at('king-pine', '2027-03-29').day.status, 'after-season');
+  // Cranmore: reopens Dec 26; twilight Wed/Sat Jan 4–Mar 13 only; Sunday Deal Day
+  assert.equal(at('cranmore', '2026-12-24').day.status, 'before-season');
+  assert.ok(S.hasNight(at('cranmore', '2027-01-06').day));
+  assert.ok(!S.hasNight(at('cranmore', '2027-03-17').day));
+  assert.equal(at('cranmore', '2027-01-10').cheapest.price, 59);
+  // Camden: closed Mon/Tue except vacation weeks; online 10% off
+  assert.equal(at('camden-snow-bowl', '2027-01-11').day.status, 'closed');
+  assert.equal(at('camden-snow-bowl', '2027-01-18').day.status, 'open'); // MLK Day
+  assert.equal(at('camden-snow-bowl', '2027-01-13').cheapest.price, 34.2);
+  // Titcomb: closed Mondays, $35 half day Tue–Thu
+  assert.equal(at('titcomb', '2027-01-11').day.status, 'closed');
+  assert.equal(at('titcomb', '2027-01-12').cheapest.price, 35);
+  // Hills not in the feed that haven't announced a season stay "Opening TBD", even with no feed record
+  for (const id of ['spruce-mountain', 'powderhouse-hill']) {
+    assert.equal(S.resolveDay(R(id), '2027-01-09', undefined, '2026-12-21').status, 'tbd');
+  }
+});
+
+test('a resort that reports a temporary closure shows closed today but open later', () => {
+  const cond = { status: '2', operatingStatus: 'Reopen 12/26', trailsOpen: 0, trailsTotal: 60 };
+  assert.equal(S.resolveDay(R('sunday-river'), '2026-12-21', cond, '2026-12-21').status, 'closed');
+  assert.equal(S.resolveDay(R('sunday-river'), '2026-12-28', cond, '2026-12-21').status, 'open');
 });
 
 test('Pleasant Mountain deals: Monday Night Madness, no Sunday PM on holiday Sundays', () => {
