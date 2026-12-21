@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T17:54:10.497Z",
+  "updatedAt": "2026-12-21T19:57:58.599Z",
   "source": "SnoCountry snow-report feed (feeds.snocountry.net)",
   "resorts": {
     "black-mountain": {
@@ -25,14 +25,14 @@
       "weekdayHours": "",
       "weekendHours": "",
       "nightTrails": null,
-      "fetchedAt": "2026-12-21T17:54:10.497Z"
+      "fetchedAt": "2026-12-21T19:57:58.599Z"
     },
     "lost-valley": {
       "name": "Lost Valley",
       "status": "1",
       "operatingStatus": "",
-      "reportDate": "2026-12-20",
-      "reportTime": "04:54",
+      "reportDate": "2026-12-21",
+      "reportTime": "14:40",
       "trailsOpen": 3,
       "trailsTotal": 31,
       "liftsOpen": 2,
@@ -42,7 +42,7 @@
       "surface2": "Variable Conditions",
       "baseMin": 12,
       "baseMax": 12,
-      "newSnowIn": null,
+      "newSnowIn": 3,
       "snowComments": "",
       "lastSnowDate": "Feb 25, 2026",
       "lastSnowIn": 2,
@@ -50,7 +50,7 @@
       "weekdayHours": "Mon-Wed 9a-4p",
       "weekendHours": "Sat/Sun: 9a-4p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-21T17:54:10.497Z"
+      "fetchedAt": "2026-12-21T19:57:58.599Z"
     },
     "mt-abram": {
       "name": "Mt Abram",
@@ -75,7 +75,7 @@
       "weekdayHours": "",
       "weekendHours": "",
       "nightTrails": null,
-      "fetchedAt": "2026-12-21T17:54:10.497Z"
+      "fetchedAt": "2026-12-21T19:57:58.599Z"
     },
     "pleasant-mountain": {
       "name": "Pleasant Mountain",
@@ -100,14 +100,14 @@
       "weekdayHours": "",
       "weekendHours": "",
       "nightTrails": null,
-      "fetchedAt": "2026-12-21T17:54:10.497Z"
+      "fetchedAt": "2026-12-21T19:57:58.599Z"
     },
     "saddleback": {
       "name": "Saddleback Mountain Resort",
       "status": "1",
       "operatingStatus": "",
       "reportDate": "2026-12-21",
-      "reportTime": "06:39",
+      "reportTime": "13:15",
       "trailsOpen": 14,
       "trailsTotal": 74,
       "liftsOpen": 2,
@@ -117,15 +117,15 @@
       "surface2": "Machine Groomed",
       "baseMin": 8,
       "baseMax": 28,
-      "newSnowIn": null,
-      "snowComments": "17 - 19\" past 4 days",
+      "newSnowIn": 0,
+      "snowComments": "",
       "lastSnowDate": "Dec 19, 2026",
       "lastSnowIn": 1,
       "seasonTotalIn": 23,
       "weekdayHours": "Mon-Fri: 9a-4p",
       "weekendHours": "Sat/Sun: 8:30a-4p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-21T17:54:10.497Z"
+      "fetchedAt": "2026-12-21T19:57:58.599Z"
     },
     "sunday-river": {
       "name": "Sunday River",
@@ -150,7 +150,7 @@
       "weekdayHours": "Mon-Fri: 9a-4p",
       "weekendHours": "Sat/Sun: 8a-4p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-21T17:54:10.497Z"
+      "fetchedAt": "2026-12-21T19:57:58.599Z"
     }
   }
 }
