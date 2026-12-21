@@ -78,7 +78,7 @@ function info(r, date) {
   // Packages (lodging, multi-day packs) are listed but don't count as a day's lift-ticket deal.
   const deals = allDeals.filter(d => d.type !== 'package' && S.dealEligible(d, { mainer: state.mainer }));
   const cheapest = S.cheapestFor(day, allDeals, { mainer: state.mainer });
-  return { day, allDeals, deals, cheapest, night: S.hasNight(day) };
+  return { day, allDeals, deals, cheapest, varies: S.priceVaries(day), night: S.hasNight(day) };
 }
 
 function driveOf(r) { return state.drives[r.id] || null; }
@@ -112,7 +112,8 @@ function nextOpen(r, fromDate, maxDays = 30) {
 }
 
 function upcomingDeals(r, fromDate, days = 21, limit = 2) {
-  const seen = new Set();
+  // Skip deals already running on fromDate: the card lists those above.
+  const seen = new Set(S.dealsFor(r, fromDate, S.resolveDay(r, fromDate, state.cond[r.id], state.today)).map(d => d.id));
   const out = [];
   for (let i = 1; i <= days && out.length < limit; i++) {
     const date = S.addDays(fromDate, i);
@@ -131,6 +132,17 @@ function upcomingDeals(r, fromDate, days = 21, limit = 2) {
 function priceText(opt) {
   if (!opt) return '—';
   return `${opt.from ? 'from ' : ''}${opt.est ? '~' : ''}${S.fmtPrice(opt.price)}`;
+}
+
+// The resort prices this date but doesn't publish it: say so rather than guess.
+function variesText(v) {
+  return v?.cap ? `Varies (under ${S.fmtPrice(v.cap)})` : 'Varies';
+}
+
+function variesNote(v) {
+  const parts = ['Priced by date and not published'];
+  if (v.floor != null) parts.push(`lowest online price is ${S.fmtPrice(v.floor)}, usually midweek bought early`);
+  return `${parts.join('; ')}. Check Tickets for this date.`;
 }
 
 function driveText(r) {
@@ -278,7 +290,7 @@ function cardHTML(r, i, date, outOfRange = false) {
       <dd>${day.status === 'open' ? `${esc(hours)}${day.label ? ` <span class="note">(${esc(day.label)})</span>` : ''}${tentative ? ' <span class="chip est">confirm</span>' : ''}`
         : `${esc(day.label || 'Closed')}${next ? ` <span class="note">· next scheduled day ${S.formatDay(next)}</span>` : ''}`}</dd>
       <dt>Today</dt>
-      <dd>${i.cheapest ? `<span class="price">${priceText(i.cheapest)}</span> <span class="note">${esc(i.cheapest.label)}${i.cheapest.kind === 'ticket' && i.cheapest.note ? ' · ' + esc(i.cheapest.note) : ''}</span>` : '<span class="note">No ticket price for today</span>'}</dd>
+      <dd>${i.cheapest ? `<span class="price">${priceText(i.cheapest)}</span> <span class="note">${esc(i.cheapest.label)}${i.cheapest.kind === 'ticket' && i.cheapest.note ? ' · ' + esc(i.cheapest.note) : ''}</span>` : (i.varies ? `<span class="price">${variesText(i.varies)}</span> <span class="note">${esc(variesNote(i.varies))}</span>` : '<span class="note">No ticket price for today</span>')}</dd>
       <dt>Adult ticket</dt>
       <dd>${walk} · ${online}
         <details class="more"><summary>Ticket details · checked ${S.formatShort(r.lastChecked)}</summary>
@@ -352,10 +364,11 @@ function renderPlanner() {
         ${weightRow('trails', 'Trails open %', w.trails)}
         ${weightRow('extras', 'Night & deals', w.extras)}
         <p class="note">Each open mountain in your drive range is scored on its cheapest adult price that day (deals included${state.mainer ? ', with Maine-resident deals' : ''}),
-          the share of its trails open right now, and whether it has night skiing or a deal. Ties go to the closer mountain.</p>
+          the share of its trails open right now, and whether it has night skiing or a deal. Ties go to the closer mountain.
+          A mountain whose price that day isn't published ("Varies") gets no price points, since the site won't guess it.</p>
       </details>
     </div>
-    <p class="explain">Next ${PLAN_DAYS} days · <b>~</b> estimated price · <b>from</b>/<b>+</b> lowest online price if you buy early · tap a mountain for details</p>
+    <p class="explain">Next ${PLAN_DAYS} days · <b>from</b>/<b>+</b> lowest online price if you buy early · <b>Varies</b> priced by date, not published · tap a mountain for details</p>
     <div id="plan-body">${state.plannerView === 'calendar' ? calendarHTML(dates) : bestByDayHTML(dates)}</div>`;
 
   $$('#plan-seg button', el).forEach(b => b.addEventListener('click', () => { state.plannerView = b.dataset.view; savePrefs(); renderPlanner(); }));
@@ -387,7 +400,7 @@ function rankItemHTML(c, idx, date) {
     <span class="pos">${idx + 1}</span>
     <span><span class="name">${esc(r.name)}</span><span class="tags">${dealTags(i)}</span>
       <span class="meta" style="display:block">${esc(S.hoursText(c.day))} · ${trails}${d ? ` · ${d.approx ? '~' : ''}${d.minutes} min` : ''}${c.day.sessions.some(s => s.tentative) ? ' · confirm hours' : ''}</span></span>
-    <span class="right"><span class="price">${priceText(c.cheapest)}</span><span class="score">score ${c.score}</span></span>
+    <span class="right"><span class="price">${c.cheapest ? priceText(c.cheapest) : i.varies ? 'Varies' : '—'}</span><span class="score">score ${c.score}</span></span>
   </button></li>`;
 }
 
@@ -434,7 +447,7 @@ function calendarHTML(dates) {
       const isBest = best.get(date) === r.id;
       const icons = `${i.night ? '🌙' : ''}${i.deals.length ? '🏷️' : ''}${i.day.sessions.some(s => s.tentative) ? '?' : ''}`;
       return `<td class="cell ${isBest ? 'best' : ''}" data-r="${esc(r.id)}" data-d="${date}" title="${esc(r.name)} · ${S.formatDay(date)}">
-        <span class="p">${isBest ? '★ ' : ''}${i.cheapest ? cellPrice(i.cheapest) : 'Open'}</span><span class="ic">${icons}</span></td>`;
+        <span class="p">${isBest ? '★ ' : ''}${i.cheapest ? cellPrice(i.cheapest) : i.varies ? 'Varies' : 'Open'}</span><span class="ic">${icons}</span></td>`;
     }).join('');
     return `<tr><th class="rcol" scope="row">${esc(r.name)}<small class="note">${d ? `${d.approx ? '~' : ''}${d.minutes} min` : ''}</small></th>${cells}</tr>`;
   }).join('');
@@ -444,7 +457,7 @@ function calendarHTML(dates) {
     </table></div>
     <div class="legend">
       <span><span class="sw" style="background:var(--good-soft)"></span>★ Best-ranked that day</span>
-      <span>🌙 Night/twilight skiing</span><span>🏷️ Deal or special</span><span>~ estimated price</span><span>$69+ lowest online price if you buy early</span><span>? hours not confirmed</span>
+      <span>🌙 Night/twilight skiing</span><span>🏷️ Deal or special</span><span>$69+ lowest online price if you buy early</span><span>Varies: priced by date, not published</span><span>? hours not confirmed</span>
       <span>Tap a day for details</span>
     </div>`;
 }
@@ -493,14 +506,15 @@ function openDetail(id, date) {
   const c = ranked[idx];
   const cond = state.cond[r.id];
   const sessions = i.day.sessions.map(s => `<li><span class="t">${esc(s.name)}</span> ${S.fmtTime(s.start)}–${S.fmtTime(s.end)}
-      ${s.price != null ? ` · <b>${s.priceFrom ? 'from ' : ''}${s.est ? '~' : ''}${S.fmtPrice(s.price)}</b>` : ''}
+      ${s.price != null ? ` · <b>${s.priceFrom ? 'from ' : ''}${s.est ? '~' : ''}${S.fmtPrice(s.price)}</b>` : s.priceVaries ? ' · <b>price varies</b>' : ''}
       ${s.tentative ? ' <span class="chip est">confirm</span>' : ''}${s.priceNote ? `<div class="note">${esc(s.priceNote)}</div>` : ''}</li>`).join('');
   $('#detail-body').innerHTML = `
     <h2 id="detail-title">${esc(r.name)}</h2>
     <p class="sub">${S.formatDay(date)} · ${esc(r.town)}${driveOf(r) ? ' · ' + driveText(r) : ''}</p>
     <p>${statusChip(r, i.day, date)} ${i.day.label && i.day.status === 'open' ? `<span class="note">${esc(i.day.label)}</span>` : ''}</p>
     ${i.day.status === 'open' ? `<ul class="sessions">${sessions}</ul>` : `<p class="note">${esc(i.day.note || '')}</p>`}
-    ${i.cheapest ? `<p>Cheapest adult option: <b>${priceText(i.cheapest)}</b> <span class="note">(${esc(i.cheapest.label)})</span></p>` : ''}
+    ${i.cheapest ? `<p>Cheapest adult option: <b>${priceText(i.cheapest)}</b> <span class="note">(${esc(i.cheapest.label)})</span></p>`
+      : i.varies ? `<p>Adult price: <b>${variesText(i.varies)}</b> <span class="note">${esc(variesNote(i.varies))}</span></p>` : ''}
     ${i.allDeals.length ? `<ul class="deal-list">${i.allDeals.map(d => dealItem(d)).join('')}</ul>` : ''}
     ${c ? `<p class="note">Rank #${idx + 1} of ${ranked.length} open that day · score ${c.score}
         (price ${Math.round(c.parts.priceScore * 100)}%, trails ${Math.round(c.parts.trailScore * 100)}%, night/deals ${Math.round(c.parts.extras * 100)}%)</p>` : ''}

@@ -154,6 +154,17 @@ export function cheapestFor(day, deals, opts = {}) {
   return options[0];
 }
 
+/**
+ * When the day's main ticket is priced by date and not published, return
+ * { floor, cap, note } so the page can say "varies" instead of guessing.
+ * The floor is shown for context only and never used for ranking.
+ */
+export function priceVaries(day) {
+  if (!day || day.status !== 'open') return null;
+  const s = day.sessions.find(x => x.priceVaries);
+  return s ? { floor: s.priceFloor ?? null, cap: s.priceCap ?? null, note: s.priceNote || '' } : null;
+}
+
 export function hasNight(day) {
   return !!day && day.status === 'open' && day.sessions.some(s => s.night);
 }

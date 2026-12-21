@@ -24,7 +24,15 @@ The **Planner** tab ranks the open mountains in your drive range for each of the
 No API keys are needed. The conditions updater uses SnoCountry's public sample key by default. If you get your own key, add it as a repository secret named `SNOCOUNTRY_API_KEY` and the workflow will use it.
 
 ### Prices: what "~" and "from" mean
-Sunday River, Saddleback and Pleasant Mountain price every date differently, and their online stores can't be read automatically. For those, the site shows the official "from" price where one is published, and labels other numbers as estimates (`~`). Lost Valley, Mt. Abram and Black Mountain post fixed prices, which are used as-is.
+Sunday River, Saddleback and Pleasant Mountain price every date differently, and their online stores can't be read automatically. For those, the site shows the lowest published "from" price on weekdays, and shows **Varies** on weekends and holidays rather than guessing (Saddleback's adds "under $140", its window price). A "Varies" day gets no price points in the ranking. Lost Valley, Mt. Abram and Black Mountain post fixed prices, which are used as-is.
+
+Where each "from" price comes from (checked Dec 21, 2026):
+
+| Mountain | Price | Source |
+| --- | --- | --- |
+| Sunday River | from $69 online, no ticket window | sundayriver.com (official) |
+| Saddleback | from $63 online; $140 at the window | Boston.com ski guide, Dec 9, 2026; window price from saddlebackmaine.com |
+| Pleasant Mountain | from $62 online | Boston.com ski guide, Dec 9, 2026 (the resort's page still shows last season) |
 
 ## Mountains included so far
 Lost Valley, Sunday River, Mt. Abram, Saddleback, Pleasant Mountain and Black Mountain of Maine.
