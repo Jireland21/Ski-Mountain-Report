@@ -4332,6 +4332,540 @@
         }
       ],
       "deals": []
+    },
+    {
+      "id": "abenaki",
+      "name": "Abenaki Ski Area",
+      "town": "Wolfeboro, NH",
+      "state": "NH",
+      "lat": 43.6097,
+      "lon": -71.2302,
+      "nws": {
+        "office": "GYX",
+        "x": 41,
+        "y": 50
+      },
+      "driveFromDefault": {
+        "minutes": 132,
+        "miles": 83
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://www.wolfeboronh.us/245/Abenaki-Ski-Area",
+        "report": "https://www.facebook.com/AbenakiPopWhalen",
+        "tickets": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes",
+        "hours": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "Tentative opening Dec 26, weather permitting. Not in the conditions feed, so check Facebook or call (603) 569-5639"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 30,
+          "label": "Non-resident day pass: $20 weekdays, $30 weekends, holidays and vacation weeks (Wolfeboro residents $10 / $15)"
+        },
+        "online": {
+          "price": null,
+          "label": "Day passes are sold at the base lodge"
+        },
+        "other": "Kiddie tow $5. Town-run rope-tow hill from 1936 with snowmaking, night skiing, seven trails and a terrain park; rentals this season. December and February vacation-week hours are still to be announced.",
+        "source": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes"
+      },
+      "schedule": [
+        {
+          "days": [
+            3,
+            4,
+            5
+          ],
+          "label": "Wed–Fri",
+          "sessions": [
+            {
+              "name": "Afternoon & night",
+              "start": "16:00",
+              "end": "19:00",
+              "price": 20,
+              "night": true,
+              "priceNote": "Non-resident weekday pass"
+            }
+          ]
+        },
+        {
+          "days": [
+            6
+          ],
+          "label": "Saturday",
+          "sessions": [
+            {
+              "name": "Day & night",
+              "start": "11:00",
+              "end": "19:00",
+              "price": 30,
+              "night": true,
+              "priceNote": "Non-resident weekend pass"
+            }
+          ]
+        },
+        {
+          "days": [
+            0
+          ],
+          "label": "Sunday",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "11:00",
+              "end": "18:00",
+              "price": 30,
+              "priceNote": "Non-resident weekend pass"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-31"
+          ],
+          "label": "New Year's Eve",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "11:00",
+              "end": "17:00",
+              "price": 30,
+              "priceNote": "Non-resident holiday pass"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-01",
+            "2027-01-18",
+            "2027-02-15"
+          ],
+          "label": "Holiday",
+          "sessions": [
+            {
+              "name": "Day & night",
+              "start": "11:00",
+              "end": "19:00",
+              "price": 30,
+              "night": true,
+              "priceNote": "Non-resident holiday pass"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "mt-eustis",
+      "name": "Mt. Eustis Ski Hill",
+      "town": "Littleton, NH",
+      "state": "NH",
+      "lat": 44.2968,
+      "lon": -71.775,
+      "nws": {
+        "office": "GYX",
+        "x": 17,
+        "y": 78
+      },
+      "driveFromDefault": {
+        "minutes": 165,
+        "miles": 103
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://www.mteustis.org/",
+        "report": "https://www.mteustis.org/snow-report",
+        "tickets": "https://www.mteustis.org/experience"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "Volunteer-run rope tow on natural snow; it opens when there's enough snow and volunteers. Check the snow report or Facebook"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 5,
+          "label": "Skiing is free; $5 suggested donation for a day"
+        },
+        "online": {
+          "price": null,
+          "label": "No tickets; everyone signs a waiver online first"
+        },
+        "other": "Suggested season donations: $50 adult, $100 family. One rope tow and a warming hut. Hours vary with weather and volunteers.",
+        "source": "https://www.mteustis.org/experience"
+      },
+      "schedule": [
+        {
+          "days": [
+            3,
+            4,
+            5
+          ],
+          "label": "Wed–Fri nights",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "17:00",
+              "end": "20:00",
+              "price": 5,
+              "night": true,
+              "priceNote": "Suggested donation; skiing is free"
+            }
+          ]
+        },
+        {
+          "days": [
+            6
+          ],
+          "label": "Saturday morning",
+          "sessions": [
+            {
+              "name": "Morning",
+              "start": "10:00",
+              "end": "14:00",
+              "price": 5,
+              "priceNote": "Suggested donation; skiing is free"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "kanc",
+      "name": "Kanc Recreation Area",
+      "town": "Lincoln, NH",
+      "state": "NH",
+      "lat": 44.0537,
+      "lon": -71.6629,
+      "nws": {
+        "office": "GYX",
+        "x": 23,
+        "y": 68
+      },
+      "driveFromDefault": {
+        "minutes": 155,
+        "miles": 93
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://www.lincolnnh.gov/1680/Kanc-Rec-Area-Guidelines-for-Use",
+        "report": "https://www.lincolnnh.gov/1680/Kanc-Rec-Area-Guidelines-for-Use",
+        "tickets": "https://linwood.recdesk.com/"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "No 2026–27 opening date posted (it opened Dec 26 last season). Run by the Lincoln–Woodstock Recreation Department, (603) 745-8958"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": null,
+          "label": "Day and season passes are sold through Lincoln–Woodstock Rec; rates aren't posted online"
+        },
+        "online": {
+          "price": null,
+          "label": "Passes at linwood.recdesk.com"
+        },
+        "other": "Town-owned hill with a fast rope tow, snowmaking and lights on the main slope. Hours shown are from the 2024–25 flyer: Mon–Thu 3–5 PM, weekends 10–3 (the rope stops 12–12:30).",
+        "source": "https://www.lincolnnh.gov/1680/Kanc-Rec-Area-Guidelines-for-Use"
+      },
+      "schedule": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "label": "Mon–Thu",
+          "sessions": [
+            {
+              "name": "Afternoon",
+              "start": "15:00",
+              "end": "17:00",
+              "price": null,
+              "tentative": true,
+              "priceNote": "Last posted hours; rates not posted"
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "10:00",
+              "end": "15:00",
+              "price": null,
+              "tentative": true,
+              "priceNote": "Last posted hours; the rope stops 12–12:30. Rates not posted"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "red-hill",
+      "name": "Red Hill Ski Club",
+      "town": "Moultonborough, NH",
+      "state": "NH",
+      "lat": 43.7592,
+      "lon": -71.4207,
+      "nws": {
+        "office": "GYX",
+        "x": 33,
+        "y": 55
+      },
+      "driveFromDefault": {
+        "minutes": 142,
+        "miles": 87
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/",
+        "report": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/",
+        "tickets": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "Members-only club: it sells no lift tickets, and the rope tow runs on natural snow when certified volunteers are there. Days are announced on Facebook"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": null,
+          "label": "Members only; the club doesn't sell lift tickets"
+        },
+        "online": {
+          "price": null,
+          "label": "Join the club for a season membership"
+        },
+        "other": "One rope tow on Sheridan Road, run by volunteers. No lessons or rentals. Saturday hours shown are from a past Facebook post.",
+        "source": "https://newenglandskihistory.com/NewHampshire/redhilloutingclub.php"
+      },
+      "schedule": [
+        {
+          "days": [
+            6
+          ],
+          "label": "Saturday (when announced)",
+          "sessions": [
+            {
+              "name": "Members",
+              "start": "10:00",
+              "end": "13:30",
+              "price": null,
+              "tentative": true,
+              "priceNote": "Members only"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "mt-prospect",
+      "name": "Mount Prospect Ski Tow",
+      "town": "Lancaster, NH",
+      "state": "NH",
+      "lat": 44.4556,
+      "lon": -71.5736,
+      "nws": {
+        "office": "GYX",
+        "x": 22,
+        "y": 87
+      },
+      "driveFromDefault": {
+        "minutes": 144,
+        "miles": 91
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://skiprospect.com/",
+        "report": "https://www.facebook.com/p/Mount-Prospect-Ski-Tow-100069245925950/",
+        "tickets": "https://skiprospect.com/"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "Volunteer rope tow at Weeks State Park. It hasn't run since the 2020–21 season, and there's no word on this winter"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": 7,
+          "label": "Suggested donation: $7 adults, $5 children (last posted, 2017)"
+        },
+        "online": {
+          "price": null,
+          "label": "No online tickets"
+        },
+        "other": "Natural snow only; it ran weekend afternoons when it last operated.",
+        "source": "https://en.wikipedia.org/wiki/Mount_Prospect_Ski_Tow"
+      },
+      "schedule": [
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend afternoons",
+          "sessions": [
+            {
+              "name": "Afternoon",
+              "start": null,
+              "end": null,
+              "price": 7,
+              "est": true,
+              "tentative": true,
+              "priceNote": "Suggested donation when it last ran"
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "pinnacle",
+      "name": "Pinnacle Ski Club",
+      "town": "Pittsfield, ME",
+      "state": "ME",
+      "lat": 44.7957,
+      "lon": -69.3888,
+      "nws": {
+        "office": "GYX",
+        "x": 91,
+        "y": 115
+      },
+      "driveFromDefault": {
+        "minutes": 85,
+        "miles": 73
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://www.pittsfield.org/playrecreationpinnacle",
+        "report": "https://www.pittsfield.org/playrecreationpinnacle",
+        "tickets": "https://www.pittsfield.org/playrecreationpinnacle"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "Membership club with two rope tows on natural snow; it opens when snow allows. Email pinnacleskiclub@live.com or check its Facebook page"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": null,
+          "label": "Membership club; day rates aren't posted"
+        },
+        "online": {
+          "price": null,
+          "label": "No online tickets"
+        },
+        "other": "Skiing is through club membership (family memberships available). Night skiing under lights. Hours shown are from the town's undated listing (Wed–Fri 6–8 PM, weekend afternoons).",
+        "source": "https://www.pittsfield.org/playrecreationpinnacle"
+      },
+      "schedule": [
+        {
+          "days": [
+            3,
+            4,
+            5
+          ],
+          "label": "Wed–Fri nights",
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "18:00",
+              "end": "20:00",
+              "price": null,
+              "night": true,
+              "tentative": true
+            }
+          ]
+        },
+        {
+          "days": [
+            0,
+            6
+          ],
+          "label": "Weekend afternoons",
+          "sessions": [
+            {
+              "name": "Afternoon",
+              "start": "12:00",
+              "end": "16:00",
+              "price": null,
+              "tentative": true
+            }
+          ]
+        }
+      ],
+      "deals": []
+    },
+    {
+      "id": "eaton-mountain",
+      "name": "Eaton Mountain",
+      "town": "Skowhegan, ME",
+      "state": "ME",
+      "lat": 44.7655,
+      "lon": -69.6225,
+      "nws": {
+        "office": "GYX",
+        "x": 84,
+        "y": 112
+      },
+      "driveFromDefault": {
+        "minutes": 93,
+        "miles": 72
+      },
+      "lastChecked": "2026-12-21",
+      "links": {
+        "site": "https://mainstreetskowhegan.org/eaton-mountain/",
+        "report": "https://mainstreetskowhegan.org/eaton-mountain/",
+        "tickets": "https://mainstreetskowhegan.org/eaton-mountain/"
+      },
+      "season": {
+        "opening": null,
+        "openingTbd": true,
+        "closing": null,
+        "openingNote": "Didn't operate in 2025–26, and there's no announcement for this winter. The owners say they're working toward an eventual reopening"
+      },
+      "tickets": {
+        "kind": "fixed",
+        "walkUp": {
+          "price": null,
+          "label": "No prices posted while it's closed"
+        },
+        "online": {
+          "price": null,
+          "label": "No online tickets"
+        },
+        "other": "Listed so it's on the map if it reopens; no hours are posted.",
+        "source": "https://mainstreetskowhegan.org/eaton-mountain/"
+      },
+      "schedule": [],
+      "deals": []
     }
   ]
 }

@@ -52,10 +52,13 @@ Lost Valley, Sunday River, Mt. Abram, Saddleback, Pleasant Mountain and Black Mo
 - Group 2 (about 2 hours): Attitash, Hermon Mountain, Baker Mountain, Black Mountain (Jackson), Wildcat, Sugarloaf
 - Group 3 (2.5–3.5 hours): McIntyre, Bretton Woods, Loon, Gunstock, Cannon, Waterville Valley
 - Group 4 (northern Maine, 3–6 hours): Big Moose, Mt. Jefferson, Big Rock, Quoggy Jo, Lonesome Pine Trails
+- Small community hills: Pinnacle Ski Club (Pittsfield, ME), Eaton Mountain (Skowhegan, ME), Abenaki (Wolfeboro, NH), Red Hill Ski Club (Moultonborough, NH), Mount Prospect Ski Tow (Lancaster, NH), Kanc Recreation Area (Lincoln, NH), Mt. Eustis (Littleton, NH)
 
-Spruce Mountain, Powderhouse Hill and Hermon Mountain aren't in the conditions feed and haven't confirmed their 2026–27 opening, so they show "Opening TBD" until that changes. Hermon posts its rates but not its ski hours, so its sessions read "open–close". Baker Mountain (natural snow only) shows "Opening TBD" until the feed says it's open. McIntyre's and Waterville's hours come day by day from their own calendars; Gunstock hasn't posted 2026–27 lift hours, so its hours are last season's. Eaton Mountain (Skowhegan) is left out: it didn't run in 2025–26 and there's no sign it will reopen.
+Spruce Mountain, Powderhouse Hill and Hermon Mountain aren't in the conditions feed and haven't confirmed their 2026–27 opening, so they show "Opening TBD" until that changes. Hermon posts its rates but not its ski hours, so its sessions read "open–close". Baker Mountain (natural snow only) shows "Opening TBD" until the feed says it's open. McIntyre's and Waterville's hours come day by day from their own calendars; Gunstock hasn't posted 2026–27 lift hours, so its hours are last season's.
 
 In group 4, Big Moose and Big Rock are in the conditions feed and post 2026–27 prices (Big Rock's come from its online store). Mt. Jefferson, Quoggy Jo and Lonesome Pine aren't in the feed and haven't confirmed an opening, so they show "Opening TBD". Mt. Jefferson is for sale and its own site blocks automated visits, so its $30 ticket is last season's and its hours come from an undated tourism listing. Lonesome Pine's $40/$30 rates are the last ones it posted, and its school-vacation dates are assumed.
+
+The small community hills aren't in the conditions feed, so they all show "Opening TBD" with whatever hours and prices they've posted. Abenaki (tentative opening Dec 26) and Mt. Eustis have posted 2026–27 hours; the Kanc's hours are from its 2024–25 flyer and its rates aren't online. Red Hill and Pinnacle are membership clubs (Red Hill sells no lift tickets). Mount Prospect hasn't run since 2020–21 and Eaton Mountain didn't run in 2025–26; they're listed in case they reopen.
 
 That covers every mountain in scope (all of Maine, and New Hampshire on or east of I-93).
 

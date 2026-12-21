@@ -229,6 +229,26 @@ test('group 4 additions: Big Moose, Mt. Jefferson, Big Rock, Quoggy Jo, Lonesome
   assert.equal(lpDay('2027-01-14').status, 'closed'); // Thursday
 });
 
+test('small community hills show Opening TBD, with their posted hours once open', () => {
+  const ids = ['abenaki', 'mt-eustis', 'kanc', 'red-hill', 'mt-prospect', 'pinnacle', 'eaton-mountain'];
+  for (const id of ids) assert.equal(S.resolveDay(R(id), '2027-01-16', undefined, TODAY).status, 'tbd', id);
+  const open = (id, date) => { const r = structuredClone(R(id)); delete r.season.openingTbd; return S.resolveDay(r, date, undefined, TODAY); };
+  // Abenaki: non-resident $20 weekday evenings, $30 weekends and holidays; New Year's Eve closes at 5
+  assert.equal(S.cheapestFor(open('abenaki', '2027-01-13'), [], { fullDay: true }).price, 20);
+  assert.ok(S.hasNight(open('abenaki', '2027-01-13')));
+  assert.equal(S.cheapestFor(open('abenaki', '2027-01-16'), [], { fullDay: true }).price, 30);
+  assert.equal(open('abenaki', '2026-12-31').sessions[0].end, '17:00');
+  assert.equal(open('abenaki', '2027-01-18').status, 'open'); // MLK Monday
+  assert.equal(open('abenaki', '2027-01-12').status, 'closed');
+  // Mt. Eustis: Wed–Fri nights and Saturday morning
+  assert.ok(S.hasNight(open('mt-eustis', '2027-01-14')));
+  assert.equal(open('mt-eustis', '2027-01-16').sessions[0].end, '14:00');
+  // Red Hill sells no tickets, so it has no price to rank on
+  assert.equal(S.cheapestFor(open('red-hill', '2027-01-16'), []), null);
+  // Eaton has no posted hours at all
+  assert.equal(open('eaton-mountain', '2027-01-16').status, 'closed');
+});
+
 test('full-day price: tickets that start at opening; partial deals and later sessions are left out', () => {
   const full = (id, date, r = R(id)) => {
     const day = S.resolveDay(r, date, OPEN, TODAY);
