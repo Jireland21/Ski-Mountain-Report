@@ -4,84 +4,70 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ski Mountain Report: Maine &amp; eastern NH</title>
-  <meta name="description" content="Lift hours, adult ticket prices, deals like L.L.Bean days, mountain reports, drive times and weather for ski areas in Maine and eastern New Hampshire, plus a planner and a map of the best-value days.">
-  <meta name="theme-color" content="#0f2a44">
+  <meta name="description" content="Lift hours, adult ticket prices, deals like L.L.Bean days, mountain reports, drive times and weather for ski areas in Maine and eastern New Hampshire, with a map and a planner for the best-value days.">
+  <meta name="theme-color" content="#fcfaf4">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
   <script type="module" src="assets/js/app.js"></script>
 </head>
 <body>
   <header class="masthead">
-    <div class="wrap masthead-inner">
-      <img src="assets/icon.svg" alt="" width="36" height="36">
-      <div>
-        <h1>Ski Mountain Report</h1>
-        <p class="tagline">Maine &amp; eastern New Hampshire</p>
-      </div>
-    </div>
+    <a class="brand" href="./">
+      <svg class="logo" viewBox="0 0 44 30" aria-hidden="true"><circle cx="31" cy="7" r="5.5" fill="#f36d3f"/><path d="M1 28 15 7l6 8.5 5-6L43 28Z" fill="#102f40"/><path d="M15 7l3.6 5.3-2.4-1.2-2.3 2.2-1.9-1.8Z" fill="#fcfaf4"/></svg>
+      <span class="brand-name">Ski Mountain Report</span>
+    </a>
+    <span class="region"><i data-icon="map"></i>Maine &amp; eastern NH</span>
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button role="tab" id="tab-btn-mountains" data-tab="mountains" aria-controls="tab-mountains"><i data-icon="mountain"></i>Mountains</button>
+      <button role="tab" id="tab-btn-planner" data-tab="planner" aria-controls="tab-planner"><i data-icon="calendar"></i>Planner</button>
+      <button role="tab" id="tab-btn-deals" data-tab="deals" aria-controls="tab-deals"><i data-icon="tag"></i>Deals</button>
+    </nav>
+    <button type="button" class="sources-pill" id="sources-btn"><i data-icon="info"></i>Sources</button>
   </header>
 
-  <details class="controls wrap" id="controls">
-    <summary>
-      <span class="summary-text"><span class="k">From</span> <b id="sum-origin">…</b> <span class="dot">·</span> <span id="sum-range">Any distance</span></span>
-      <span class="summary-edit">Edit</span>
-    </summary>
-    <div class="controls-body">
-      <form id="origin-form" class="origin" autocomplete="off">
-        <label for="origin-input">Starting point</label>
-        <div class="origin-row">
-          <input id="origin-input" type="text" inputmode="search" placeholder="ZIP, town or address" enterkeyhint="go">
-          <button type="submit" class="btn primary">Go</button>
-          <button type="button" id="locate-btn" class="btn" title="Use my location">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
-            <span class="sr-only">Use my location</span>
-          </button>
-        </div>
-        <p id="origin-status" class="hint" role="status"></p>
-      </form>
-
-      <div class="filter">
-        <div class="filter-head">
-          <label for="max-range">Max drive</label>
-          <div class="seg" id="unit-seg" role="group" aria-label="Filter by">
-            <button type="button" data-unit="minutes">Minutes</button>
-            <button type="button" data-unit="miles">Miles</button>
-          </div>
-        </div>
-        <div class="range-row">
-          <input id="max-range" type="range">
-          <output id="max-out" for="max-range">Any</output>
-        </div>
-      </div>
-
-      <div class="controls-foot">
-        <label class="toggle"><input type="checkbox" id="resident"> <span>I'm a Maine resident</span></label>
-        <button type="button" class="btn ghost" id="share-btn">Copy link</button>
+  <form id="search" class="search" autocomplete="off">
+    <div class="field address">
+      <i data-icon="pin"></i>
+      <label for="origin-input" class="flabel">Starting point</label>
+      <input id="origin-input" type="text" inputmode="search" placeholder="ZIP, town or address" enterkeyhint="search">
+      <button type="button" id="locate-btn" class="field-btn" title="Use my location"><i data-icon="target"></i><span class="sr-only">Use my location</span></button>
+    </div>
+    <div class="field drive">
+      <i data-icon="gauge"></i>
+      <label for="max-input" class="flabel">Max drive</label>
+      <input id="max-input" type="number" inputmode="numeric" min="5" step="5" placeholder="Any">
+      <div class="units" id="unit-seg" role="group" aria-label="Measure the drive in">
+        <button type="button" data-unit="miles"><span class="long">Miles</span><span class="short">mi</span></button>
+        <button type="button" data-unit="minutes"><span class="long">Min</span><span class="short">min</span></button>
       </div>
     </div>
-  </details>
-
-  <nav class="tabs" role="tablist" aria-label="Views">
-    <div class="wrap tabs-inner">
-      <button role="tab" id="tab-btn-today" data-tab="today" aria-controls="tab-today">Today</button>
-      <button role="tab" id="tab-btn-planner" data-tab="planner" aria-controls="tab-planner">Planner</button>
-      <button role="tab" id="tab-btn-map" data-tab="map" aria-controls="tab-map">Map</button>
-      <button role="tab" id="tab-btn-deals" data-tab="deals" aria-controls="tab-deals">Deals</button>
+    <div class="field date">
+      <i data-icon="calendar"></i>
+      <label for="date-input" class="flabel">Ski date</label>
+      <input id="date-input" type="date">
     </div>
-  </nav>
+    <button type="submit" class="search-btn"><i data-icon="search"></i><span>Search mountains</span></button>
+    <p id="origin-status" class="status" role="status"></p>
+  </form>
 
-  <main class="wrap">
-    <section id="tab-today" role="tabpanel" aria-labelledby="tab-btn-today" data-panel="today">
-      <p class="loading">Loading mountains…</p>
+  <main>
+    <section id="tab-mountains" role="tabpanel" aria-labelledby="tab-btn-mountains" data-panel="mountains">
+      <div class="split">
+        <section class="list-pane" id="list-pane" aria-label="Mountain list"><p class="loading">Loading mountains…</p></section>
+        <section class="map-pane" aria-label="Map">
+          <div id="map" class="map"></div>
+          <button type="button" id="set-start" class="map-btn"><i data-icon="target"></i><span>Set start on map</span></button>
+          <div class="map-legend" id="map-legend"></div>
+          <article id="pane-detail" class="detail-pane" hidden></article>
+        </section>
+      </div>
     </section>
     <section id="tab-planner" role="tabpanel" aria-labelledby="tab-btn-planner" data-panel="planner" hidden></section>
-    <section id="tab-map" role="tabpanel" aria-labelledby="tab-btn-map" data-panel="map" hidden></section>
     <section id="tab-deals" role="tabpanel" aria-labelledby="tab-btn-deals" data-panel="deals" hidden></section>
   </main>
 
-  <dialog id="detail" class="sheet" aria-labelledby="detail-title"><div id="detail-body"></div></dialog>
-  <dialog id="settings" class="sheet" aria-labelledby="settings-title"><div id="settings-body"></div></dialog>
-
-  <footer class="foot wrap" id="foot"></footer>
+  <dialog id="detail" class="sheet full" aria-labelledby="detail-title"><div id="detail-body"></div></dialog>
+  <dialog id="options" class="sheet" aria-labelledby="options-title"><div id="options-body"></div></dialog>
+  <dialog id="sources" class="sheet" aria-labelledby="sources-title"><div id="sources-body"></div></dialog>
 </body>
 </html>
