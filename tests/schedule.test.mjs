@@ -229,6 +229,34 @@ test('group 4 additions: Big Moose, Mt. Jefferson, Big Rock, Quoggy Jo, Lonesome
   assert.equal(lpDay('2027-01-14').status, 'closed'); // Thursday
 });
 
+test('full-day price: tickets that start at opening; partial deals and later sessions are left out', () => {
+  const full = (id, date, r = R(id)) => {
+    const day = S.resolveDay(r, date, OPEN, TODAY);
+    return { full: S.cheapestFor(day, S.dealsFor(r, date, day), { fullDay: true }), any: S.cheapestFor(day, S.dealsFor(r, date, day)) };
+  };
+  // King Pine Tuesday: $57 day ticket, though $20 Twilight Tuesdays is cheaper
+  assert.equal(full('king-pine', '2027-01-12').full.price, 57);
+  assert.equal(full('king-pine', '2027-01-12').any.price, 20);
+  // Pleasant Mountain Monday: Monday Night Madness is a night deal, not a full day
+  assert.equal(full('pleasant-mountain', '2027-01-11').any.price, 26);
+  assert.notEqual(full('pleasant-mountain', '2027-01-11').full?.price, 26);
+  // Gunstock: the all-day ticket, not the night-only one
+  assert.equal(full('gunstock', '2027-01-12').full.price, 99);
+  // Night-only days: the night ticket is the full day (Lost Valley's L.L.Bean deal covers all of 3–8 PM)
+  assert.equal(full('lost-valley', '2027-01-11').full.price, 25);
+  assert.equal(full('big-rock', '2027-01-13').full.price, 45);
+  // Weekend: Big Rock's $45 half day doesn't count; the $60 day ticket does
+  assert.equal(full('big-rock', '2027-01-16').full.price, 60);
+  assert.equal(full('big-rock', '2027-01-16').any.price, 45);
+  // Unposted start times count as opening time
+  const hermon = structuredClone(R('hermon-mountain'));
+  delete hermon.season.openingTbd;
+  assert.equal(full('hermon-mountain', '2027-01-09', hermon).full.label, 'Day');
+  assert.deepEqual(S.fullDaySessions(S.resolveDay(R('mcintyre'), '2027-01-16', OPEN, TODAY)).map(s => s.name), ['Day']);
+  // Every deal marked partial is one the site would otherwise count as a cheaper full day
+  for (const r of data.resorts) for (const d of r.deals) if (d.partial) assert.ok(d.price != null, `${d.id} partial but unpriced`);
+});
+
 test('sessions with hours the resort has not posted read as open–close', () => {
   assert.equal(S.fmtSpan(null, null), 'open–close');
   assert.equal(S.fmtSpan('16:00', null), '4 PM–close');

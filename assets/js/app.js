@@ -78,7 +78,9 @@ function info(r, date) {
   // Packages (lodging, multi-day packs) are listed but don't count as a day's lift-ticket deal.
   const deals = allDeals.filter(d => d.type !== 'package' && S.dealEligible(d, { mainer: state.mainer }));
   const cheapest = S.cheapestFor(day, allDeals, { mainer: state.mainer });
-  return { day, allDeals, deals, cheapest, varies: S.priceVaries(day), night: S.hasNight(day) };
+  // Ranking, sorting and the calendar use the cheapest full-day ticket; cards also show cheaper partial-day tickets.
+  const fullDay = S.cheapestFor(day, allDeals, { mainer: state.mainer, fullDay: true });
+  return { day, allDeals, deals, cheapest, fullDay, varies: S.priceVaries(day), night: S.hasNight(day) };
 }
 
 function driveOf(r) { return state.drives[r.id] || null; }
@@ -96,7 +98,7 @@ function rankFor(date) {
   if (rankCache.has(key)) return rankCache.get(key);
   const candidates = state.resorts.filter(inRange).map(resort => {
     const i = info(resort, date);
-    return { resort, day: i.day, cheapest: i.cheapest, deals: i.deals, ratio: S.trailRatio(state.cond[resort.id]), drive: driveOf(resort) };
+    return { resort, day: i.day, cheapest: i.fullDay, deals: i.deals, ratio: S.trailRatio(state.cond[resort.id]), drive: driveOf(resort) };
   });
   const ranked = S.rankCandidates(candidates, state.weights);
   rankCache.set(key, ranked);
@@ -132,6 +134,22 @@ function upcomingDeals(r, fromDate, days = 21, limit = 2) {
 function priceText(opt) {
   if (!opt) return '—';
   return `${opt.from ? 'from ' : ''}${opt.est ? '~' : ''}${S.fmtPrice(opt.price)}`;
+}
+
+// A half-day, twilight or night ticket (or deal) that costs less than the full-day ticket.
+function cheaperPartial(i) {
+  return i.cheapest && (!i.fullDay || i.cheapest.price < i.fullDay.price) ? i.cheapest : null;
+}
+
+// The card's "Today" line: the full-day price, then any cheaper partial-day ticket.
+function todayPriceHTML(i) {
+  const opt = i.fullDay;
+  const main = opt
+    ? `<span class="price">${priceText(opt)}</span> <span class="note">${esc(opt.label)}${opt.kind === 'ticket' && opt.note ? ' · ' + esc(opt.note) : ''}</span>`
+    : i.varies ? `<span class="price">${variesText(i.varies)}</span> <span class="note">${esc(variesNote(i.varies))}</span>`
+      : i.cheapest ? '<span class="note">Full-day price not posted</span>' : '<span class="note">No ticket price for today</span>';
+  const p = cheaperPartial(i);
+  return main + (p ? `<div class="note">or ${priceText(p)} ${esc(p.label)}</div>` : '');
 }
 
 // The resort prices this date but doesn't publish it: say so rather than guess.
@@ -219,7 +237,7 @@ function renderToday() {
   const sorters = {
     best: (a, b) => (pos.get(a.r.id) ?? 1e6) - (pos.get(b.r.id) ?? 1e6) || driveMin(a) - driveMin(b),
     drive: (a, b) => driveMin(a) - driveMin(b),
-    price: (a, b) => (a.i.cheapest?.price ?? 1e6) - (b.i.cheapest?.price ?? 1e6) || driveMin(a) - driveMin(b),
+    price: (a, b) => (a.i.fullDay?.price ?? 1e6) - (b.i.fullDay?.price ?? 1e6) || driveMin(a) - driveMin(b),
     trails: (a, b) => (S.trailRatio(state.cond[b.r.id]) ?? -1) - (S.trailRatio(state.cond[a.r.id]) ?? -1),
     name: (a, b) => a.r.name.localeCompare(b.r.name),
   };
@@ -291,7 +309,7 @@ function cardHTML(r, i, date, outOfRange = false) {
       <dd>${day.status === 'open' ? `${esc(hours)}${day.label ? ` <span class="note">(${esc(day.label)})</span>` : ''}${tentative ? ' <span class="chip est">confirm</span>' : ''}`
         : `${esc(day.label || 'Closed')}${next ? ` <span class="note">· next scheduled day ${S.formatDay(next)}</span>` : ''}${day.status === 'tbd' && day.note && !c?.operatingStatus ? `<div class="note">${esc(day.note)}</div>` : ''}`}</dd>
       <dt>Today</dt>
-      <dd>${i.cheapest ? `<span class="price">${priceText(i.cheapest)}</span> <span class="note">${esc(i.cheapest.label)}${i.cheapest.kind === 'ticket' && i.cheapest.note ? ' · ' + esc(i.cheapest.note) : ''}</span>` : (i.varies ? `<span class="price">${variesText(i.varies)}</span> <span class="note">${esc(variesNote(i.varies))}</span>` : '<span class="note">No ticket price for today</span>')}</dd>
+      <dd>${todayPriceHTML(i)}</dd>
       <dt>Adult ticket</dt>
       <dd>${walk} · ${online}
         <details class="more"><summary>Ticket details · checked ${S.formatShort(r.lastChecked)}</summary>
@@ -364,9 +382,10 @@ function renderPlanner() {
         ${weightRow('price', 'Cheapest price', w.price)}
         ${weightRow('trails', 'Trails open %', w.trails)}
         ${weightRow('extras', 'Night & deals', w.extras)}
-        <p class="note">Each open mountain in your drive range is scored on its cheapest adult price that day (deals included${state.mainer ? ', with Maine-resident deals' : ''}),
+        <p class="note">Each open mountain in your drive range is scored on its cheapest full-day adult ticket that day (deals included${state.mainer ? ', with Maine-resident deals' : ''}),
           the share of its trails open right now, and whether it has night skiing or a deal. Ties go to the closer mountain.
-          A mountain whose price that day isn't published ("Varies") gets no price points, since the site won't guess it.</p>
+          A mountain whose price that day isn't published ("Varies") gets no price points, since the site won't guess it.
+          Half-day, twilight and night tickets still show on each mountain but don't count toward price; on a night-only day, the night ticket is the full day.</p>
       </details>
     </div>
     <p class="explain">Next ${PLAN_DAYS} days · <b>from</b>/<b>+</b> lowest online price if you buy early · <b>Varies</b> priced by date, not published · tap a mountain for details</p>
@@ -448,7 +467,7 @@ function calendarHTML(dates) {
       const isBest = best.get(date) === r.id;
       const icons = `${i.night ? '🌙' : ''}${i.deals.length ? '🏷️' : ''}${i.day.sessions.some(s => s.tentative) ? '?' : ''}`;
       return `<td class="cell ${isBest ? 'best' : ''}" data-r="${esc(r.id)}" data-d="${date}" title="${esc(r.name)} · ${S.formatDay(date)}">
-        <span class="p">${isBest ? '★ ' : ''}${i.cheapest ? cellPrice(i.cheapest) : i.varies ? 'Varies' : 'Open'}</span><span class="ic">${icons}</span></td>`;
+        <span class="p">${isBest ? '★ ' : ''}${i.fullDay ? cellPrice(i.fullDay) : i.varies ? 'Varies' : 'Open'}</span><span class="ic">${icons}</span></td>`;
     }).join('');
     return `<tr><th class="rcol" scope="row">${esc(r.name)}<small class="note">${d ? `${d.approx ? '~' : ''}${d.minutes} min` : ''}</small></th>${cells}</tr>`;
   }).join('');
@@ -514,8 +533,9 @@ function openDetail(id, date) {
     <p class="sub">${S.formatDay(date)} · ${esc(r.town)}${driveOf(r) ? ' · ' + driveText(r) : ''}</p>
     <p>${statusChip(r, i.day, date)} ${i.day.label && i.day.status === 'open' ? `<span class="note">${esc(i.day.label)}</span>` : ''}</p>
     ${i.day.status === 'open' ? `<ul class="sessions">${sessions}</ul>` : `<p class="note">${esc(i.day.note || '')}</p>`}
-    ${i.cheapest ? `<p>Cheapest adult option: <b>${priceText(i.cheapest)}</b> <span class="note">(${esc(i.cheapest.label)})</span></p>`
-      : i.varies ? `<p>Adult price: <b>${variesText(i.varies)}</b> <span class="note">${esc(variesNote(i.varies))}</span></p>` : ''}
+    ${i.fullDay ? `<p>Full-day adult ticket: <b>${priceText(i.fullDay)}</b> <span class="note">(${esc(i.fullDay.label)})</span></p>`
+      : i.varies ? `<p>Full-day adult price: <b>${variesText(i.varies)}</b> <span class="note">${esc(variesNote(i.varies))}</span></p>` : ''}
+    ${cheaperPartial(i) ? `<p>Cheapest ticket of any kind: <b>${priceText(i.cheapest)}</b> <span class="note">(${esc(i.cheapest.label)})</span></p>` : ''}
     ${i.allDeals.length ? `<ul class="deal-list">${i.allDeals.map(d => dealItem(d)).join('')}</ul>` : ''}
     ${c ? `<p class="note">Rank #${idx + 1} of ${ranked.length} open that day · score ${c.score}
         (price ${Math.round(c.parts.priceScore * 100)}%, trails ${Math.round(c.parts.trailScore * 100)}%, night/deals ${Math.round(c.parts.extras * 100)}%)</p>` : ''}

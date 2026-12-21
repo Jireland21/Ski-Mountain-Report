@@ -3,13 +3,13 @@
 A personal, shareable website for ski areas in **Maine and eastern New Hampshire**. It shows, for each mountain:
 
 - Today's lift hours, including night and twilight skiing
-- The standard adult lift ticket price (walk-up and online) and today's cheapest option
+- The standard adult lift ticket price (walk-up and online), today's full-day price, and any cheaper half-day, twilight or night ticket
 - Date-specific deals and specials, such as L.L.Bean days, Monday Night Madness and Maine-resident Thursdays
 - Trails and lifts open, plus the date of the latest mountain report, with a one-tap link to the resort's own report
 - Drive time and miles from your starting point (default: Auburn, ME 04210), filterable by minutes or miles
 - National Weather Service forecast for the base area: current temperature, highs and lows, and expected snow or rain with timing and amounts
 
-The **Planner** tab ranks the open mountains in your drive range for each of the next 14 days. It uses the cheapest adult price (weight 5), the share of trails open (weight 3), and night skiing or deals (weight 1). You can adjust the weights in the page. It has a "Best by day" list and a calendar grid. The **Deals** tab lists every deal and night-skiing session by date.
+The **Planner** tab ranks the open mountains in your drive range for each of the next 14 days. It uses the cheapest full-day adult ticket (weight 5), the share of trails open (weight 3), and night skiing or deals (weight 1). A full-day ticket is one that starts when the mountain opens, so half-day, twilight and night tickets and deals don't count toward price (on a night-only day, the night ticket is the full day). You can adjust the weights in the page. It has a "Best by day" list and a calendar grid. The **Deals** tab lists every deal and night-skiing session by date.
 
 ## How the data stays current
 
@@ -62,7 +62,7 @@ That covers every mountain in scope (all of Maine, and New Hampshire on or east 
 ## Adding or updating a mountain
 Edit `data/resorts.json`. Each resort has:
 - `schedule`: rules applied in order, where a later matching rule replaces earlier ones for that date unless it has `"add": true`. Dates are `YYYY-MM-DD` or ranges `YYYY-MM-DD..YYYY-MM-DD`; `days` uses 0 = Sunday … 6 = Saturday.
-- `deals`: dated or weekly specials, with optional `exclude` dates and `requires: "maine-resident"`.
+- `deals`: dated or weekly specials, with optional `exclude` dates and `requires: "maine-resident"`. Mark a deal that covers only part of the day (a night or afternoon ticket) `partial: true`, so it isn't counted as a full-day price.
 - `snocountryId` for automatic conditions, and `nws` grid coordinates for weather (looked up automatically if missing).
 
 Run the checks with:

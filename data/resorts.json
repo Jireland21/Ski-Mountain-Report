@@ -492,6 +492,7 @@
           "title": "Free Ski Nights",
           "summary": "Free skiing, riding and tubing on selected Wednesday nights, 5–9 PM (rentals $40). 2026–27 dates not announced yet.",
           "price": 0,
+          "partial": true,
           "audience": "all",
           "tba": true,
           "url": "https://www.skiblackmountain.org/free-ski-nights"
@@ -817,6 +818,7 @@
           "title": "Monday Night Madness",
           "summary": "$26 night ticket, 3:30 PM to close, every Monday Dec 28–Mar 22 (holiday Mondays too).",
           "price": 26,
+          "partial": true,
           "audience": "all",
           "days": [
             1
@@ -832,6 +834,7 @@
           "title": "Sunday PM Savings",
           "summary": "$40 to ski Sunday afternoon, 12:30–4:30 PM. Sold for most Sundays Jan 3–Apr 4; not Dec 27, Jan 17 or Feb 14.",
           "price": 40,
+          "partial": true,
           "audience": "all",
           "days": [
             0
@@ -1991,6 +1994,7 @@
           "title": "$20 Twilight Tuesdays",
           "summary": "$20 lift tickets 3:30–8 PM for all ages, plus $20 rentals and tubing. Starts Jan 5; not on holiday or vacation weeks.",
           "price": 20,
+          "partial": true,
           "audience": "all",
           "days": [
             2

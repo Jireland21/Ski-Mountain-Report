@@ -172,18 +172,32 @@ export function dealEligible(deal, { mainer = true } = {}) {
 }
 
 /**
+ * The day's full-day tickets: the sessions that start when the mountain opens
+ * (a session with no posted start counts as starting at opening). Half-day,
+ * twilight and night tickets start later, so they're left out. On a day with
+ * one session, such as a night-only weekday, that session is the full day.
+ */
+export function fullDaySessions(day) {
+  if (!day || day.status !== 'open' || !day.sessions.length) return [];
+  const first = day.sessions.map(s => s.start || '').sort()[0];
+  return day.sessions.filter(s => (s.start || '') === first);
+}
+
+/**
  * Cheapest adult option on a day, from scheduled session prices and eligible deal prices.
+ * With { fullDay: true }, only full-day tickets count: later-starting sessions and
+ * deals marked `partial` (a night or afternoon ticket) are skipped.
  * Returns null when no price is known.
  */
 export function cheapestFor(day, deals, opts = {}) {
   if (!day || day.status !== 'open') return null;
   const options = [];
-  for (const s of day.sessions) {
+  for (const s of opts.fullDay ? fullDaySessions(day) : day.sessions) {
     if (s.price == null) continue;
     options.push({ price: s.price, label: s.name, est: !!s.est, from: !!s.priceFrom, tentative: !!s.tentative, note: s.priceNote || '', kind: 'ticket' });
   }
   for (const d of deals) {
-    if (d.price == null || !dealEligible(d, opts)) continue;
+    if (d.price == null || !dealEligible(d, opts) || (opts.fullDay && d.partial)) continue;
     options.push({ price: d.price, label: d.title, est: false, from: false, tentative: false, note: d.summary, kind: 'deal', dealId: d.id, requires: d.requires });
   }
   if (!options.length) return null;
