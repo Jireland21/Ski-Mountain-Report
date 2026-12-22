@@ -867,7 +867,7 @@
         "minutes": 138,
         "miles": 90.9
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.saddlebackmaine.com/",
         "report": "https://www.saddlebackmaine.com/mountain-report/",
@@ -877,7 +877,7 @@
       },
       "season": {
         "opening": null,
-        "openingNote": "Open for the season",
+        "openingNote": "Open for the season (opened Dec 4)",
         "closing": null
       },
       "tickets": {
@@ -890,7 +890,7 @@
           "price": 63,
           "label": "Online, priced by date (store, Dec 21): $63 most midweek days, $68–$132 weekends and holidays, $54 mid-March, $44 from Mar 29. Tickets sell in price tiers, so the cheapest go first. Always below the $140 window"
         },
-        "other": "Each date's price on the planner comes from Saddleback's online store as of Dec 21. Online tickets are always priced below the window, even on the day you ski.",
+        "other": "Each date's price on the planner comes from Saddleback's online store as of Dec 21. Online tickets are always priced below the window, even on the day you ski. Indy Pass partner with no blackouts: reserve online and sign the waiver ahead, or expect a 30–50 minute window line on busy days.",
         "source": "https://www.saddlebackmaine.com/lift-tickets/"
       },
       "schedule": [
@@ -1266,7 +1266,7 @@
         "minutes": 95,
         "miles": 74
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.powderhousehill.com/",
         "report": "https://www.powderhousehill.com/",
@@ -1276,20 +1276,20 @@
       "season": {
         "opening": null,
         "openingTbd": true,
-        "openingNote": "Hours and opening for 2026–27 not confirmed (its website was down Dec 21). Last reported: Wed & Fri 7–9 PM, Sat & Sun noon–4 PM",
+        "openingNote": "Opens when there's natural snow. Hours from its Google Maps listing (Dec 2026): Wed & Fri 7–9 PM, Sat & Sun noon–4 PM, snow permitting",
         "closing": null
       },
       "tickets": {
         "kind": "fixed",
         "walkUp": {
           "price": 5,
-          "label": "Rope tow, $5 (long-standing price, not confirmed for this season)"
+          "label": "Rope tow, $5 all day (the 2025–26 rate, per reviewers)"
         },
         "online": {
           "price": null,
           "label": "No online sales"
         },
-        "other": "Maine's southernmost ski area: 3 trails and 175 feet of vertical on a volunteer-run rope tow.",
+        "other": "Maine's southernmost ski area: 3 short trails on one volunteer-run rope tow, with a free sledding hill next door. Its own website wasn't reachable, so check before driving.",
         "source": "https://visitmaine.com/organization/powderhouse-hill-ski-area/4607/"
       },
       "schedule": [
@@ -1298,7 +1298,7 @@
             3,
             5
           ],
-          "label": "Weeknight (last reported)",
+          "label": "Wed & Fri nights",
           "sessions": [
             {
               "name": "Night",
@@ -1315,7 +1315,7 @@
             0,
             6
           ],
-          "label": "Weekend (last reported)",
+          "label": "Weekend afternoons",
           "sessions": [
             {
               "name": "Day",
@@ -1695,7 +1695,7 @@
           "price": 87,
           "label": "Same posted rates online (buy 24 hours ahead recommended)"
         },
-        "other": "Afternoon half day from 1:30 PM in peak season (12:30 PM early/late). Twilight from 3:30 PM: $33 midweek, $38 weekends/holidays. $20 Twilight Tuesdays 3:30–8 PM from Jan 5, not on holiday weeks. Closed Christmas Day. The Black Bear lift closes at 4 PM daily.",
+        "other": "Afternoon half day from 1:30 PM in peak season (12:30 PM early/late). Twilight from 3:30 PM: $33 midweek, $38 weekends/holidays. $20 Twilight Tuesdays 3:30–8 PM from Jan 5, not on holiday weeks. Closed Christmas Day. The Black Bear lift closes at 4 PM daily. Indy Pass accepted.",
         "source": "https://www.kingpine.com/tickets-passes/ticket-rates/"
       },
       "schedule": [
@@ -2026,7 +2026,7 @@
         "minutes": 115,
         "miles": 71
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.attitash.com/",
         "report": "https://www.attitash.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
@@ -2047,7 +2047,7 @@
           "price": 119,
           "label": "Online, priced by date (store, Dec 21): $119 most days, $149 weekends, holidays, Christmas week and Presidents' week. Tickets are limited and the price can rise closer to the day"
         },
-        "other": "A Vail resort: Epic Pass and Epic Day Pass are valid. Each date's price on the planner comes from Attitash's online store as of Dec 21. The store sells tickets through Apr 4, the planned last day.",
+        "other": "A Vail resort: Epic Pass and Epic Day Pass are valid. Each date's price on the planner comes from Attitash's online store as of Dec 21. The store sells tickets through Apr 4, the planned last day. Google may label it temporarily closed, but it's open for the season.",
         "source": "https://www.attitash.com/plan-your-trip/lift-access/tickets.aspx"
       },
       "schedule": [
@@ -2105,7 +2105,7 @@
         "minutes": 115,
         "miles": 98
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://skihermonmountain.com/",
         "report": "https://skihermonmountain.com/",
@@ -2116,7 +2116,7 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "Projected to open Dec 18, not confirmed, and ski hours aren't posted yet. The new owners say it will be open every day this season. Updates are posted on Facebook, or call (207) 848-5192"
+        "openingNote": "Projected to open Dec 26, weather permitting (not confirmed). Weekday skiing starts at 4 PM and it's closed Wednesdays. Updates are posted on Facebook, or call (207) 848-5192"
       },
       "tickets": {
         "kind": "fixed",
@@ -2128,7 +2128,7 @@
           "price": 60,
           "label": "Same prices in the online store: $60 weekends, $45 weekdays"
         },
-        "other": "Weekend half day from 1 PM $45; weekend evening from 4 PM $35. Family-owned hill 10 minutes from Bangor, with night skiing. Not in the conditions feed, so check before you go.",
+        "other": "Weekend half day from 1 PM $45; weekend evening from 4 PM $35. Juniors pay $40 weekdays, $55 weekends. Adult season pass $615. Bought by two local couples in April 2026; 10–15 minutes from Bangor, with night skiing. Not in the conditions feed, so check before you go.",
         "source": "https://skihermonmountain.com/rates/"
       },
       "schedule": [
@@ -2136,19 +2136,19 @@
           "days": [
             1,
             2,
-            3,
             4,
             5
           ],
-          "label": "Weekday",
+          "label": "Weekday evenings (closed Wed)",
           "sessions": [
             {
-              "name": "Day",
-              "start": null,
+              "name": "Evening",
+              "start": "16:00",
               "end": null,
               "price": 45,
+              "night": true,
               "tentative": true,
-              "priceNote": "Valid open to close; hours not posted"
+              "priceNote": "Weekday ticket; skiing starts at 4 PM"
             }
           ]
         },
@@ -2206,7 +2206,7 @@
         "minutes": 117,
         "miles": 95
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.facebook.com/p/Baker-Mt-Ski-Tow-Club-100063670898460/",
         "report": "https://snocountry.com/snow-report/maine/baker-mountain/",
@@ -2221,14 +2221,14 @@
       "tickets": {
         "kind": "fixed",
         "walkUp": {
-          "price": 15,
-          "label": "Day or night ticket (last posted rate)"
+          "price": 20,
+          "label": "Day or night ticket: $20 (Ski Maine and a February 2026 visit; the town's page still shows $15)"
         },
         "online": {
           "price": null,
           "label": "No online sales"
         },
-        "other": "One T-bar and five trails, run by the non-profit Baker Mt. Ski Tow Club. Rentals $14; free lessons by appointment. Rates and hours are from the Town of Bingham's page; call 207-612-9300 to confirm.",
+        "other": "One T-bar and 5–6 trails, run by the volunteer nonprofit Baker Mt. Ski Tow Club. Rentals $14; free lessons by appointment; lodge lunches about $4.75. Check the club's Facebook page or call (207) 717-0404 before going.",
         "source": "https://binghammaine.gov/index.asp?DE=8CF4C6CB-E013-4842-B26C-3E14A2797933&SEC=6772A20F-27D3-40FE-9D91-45758083B2FE"
       },
       "schedule": [
@@ -2243,7 +2243,7 @@
               "name": "Day",
               "start": "11:00",
               "end": "16:00",
-              "price": 15,
+              "price": 20,
               "tentative": true
             }
           ]
@@ -2259,7 +2259,7 @@
               "name": "Night",
               "start": "16:30",
               "end": "20:30",
-              "price": 15,
+              "price": 20,
               "night": true,
               "tentative": true,
               "priceNote": "Only on some Saturdays"
@@ -2276,7 +2276,7 @@
               "name": "Day",
               "start": "11:00",
               "end": "16:00",
-              "price": 15,
+              "price": 20,
               "tentative": true,
               "priceNote": "Open during February vacation; weekday hours not posted, weekend hours shown"
             }
@@ -2324,7 +2324,7 @@
           "price": 49,
           "label": "Online, priced by date (store, Dec 21): $49 most days, $69–$99 many weekends and Presidents' week, $119 Dec 26–29, Dec 31 and Jan 16. The cheapest tickets for each day sell first"
         },
-        "other": "Each skier needs a reusable RFID card ($5). Each date's price on the planner comes from Black Mountain's online store as of Dec 21.",
+        "other": "Each skier needs a reusable RFID card ($5). Each date's price on the planner comes from Black Mountain's online store as of Dec 21. Indy Pass partner. Daily ticket sales are capped, so busy weekends and holidays can sell out.",
         "source": "https://www.blackmt.com/tickets"
       },
       "schedule": [
@@ -2357,7 +2357,7 @@
           "id": "bmnh-fnl",
           "type": "info",
           "title": "Friday Night Lights",
-          "summary": "Uphill party every Friday: skin up the lit trail, champagne at the Alpine Cabin, ski down, then après in the Lostbo Pub 7–10 PM (open to all). Separate uphill ticket, priced by date.",
+          "summary": "Uphill party every Friday: skin up the lit trail (or ride the heated snowcat), champagne and fondue at the Alpine Cabin, ski down, then après in the Lostbo Pub 7–10 PM (open to all). Separate uphill ticket, priced by date.",
           "audience": "all",
           "days": [
             5
@@ -2463,7 +2463,7 @@
         "minutes": 128,
         "miles": 86
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.sugarloaf.com/",
         "report": "https://www.sugarloaf.com/mountain-report",
@@ -2485,7 +2485,7 @@
           "price": 62,
           "label": "Online, priced by date (store, Dec 21; adult 19–64): $62 most January and February midweek days, $88–$112 weekends, $127 Christmas week, $105 Presidents' week, $57 March midweek, $44 from Apr 26"
         },
-        "other": "Half-day tickets start at noon. Multi-day packs have no blackout dates. Each date's price on the planner comes from Sugarloaf's online store as of Dec 21.",
+        "other": "Half-day tickets start at noon. Multi-day packs have no blackout dates. Each date's price on the planner comes from Sugarloaf's online store as of Dec 21. On the Ikon Pass, Mountain Collective and the New England Pass. New for 2026–27: snow tubing and a relocated beginner area at The Landing.",
         "source": "https://www.sugarloaf.com/lift-tickets"
       },
       "schedule": [
@@ -2552,7 +2552,7 @@
         "minutes": 146,
         "miles": 123
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.mcintyreskiarea.com/",
         "report": "https://www.mcintyreskiarea.com/hours-mountain-report/",
@@ -2574,7 +2574,7 @@
           "price": 48,
           "label": "Online ($5 less): $48 weekdays, $62 weekends and holidays; half day $40 / $54; night 4–9 PM $47 (Wed–Fri and weekends); One Great Rate 3:30–9 PM $75 on Saturdays, New Year's Eve and February vacation"
         },
-        "other": "One-time $5 RFID card. Seniors 65+ ski free. One Great Rate includes skiing, tubing and rentals, at the same price online and in person. Hours for every day come from McIntyre's season calendar.",
+        "other": "One-time $5 RFID card. Seniors 65+ ski free. One Great Rate includes skiing, tubing and rentals, at the same price online and in person. Hours for every day come from McIntyre's season calendar. Indy Pass (2 days) and Freedom Pass partner. Uphill skinning isn't allowed.",
         "source": "https://www.mcintyreskiarea.com/hours-mountain-report/lift-tickets/"
       },
       "schedule": [
@@ -3036,7 +3036,7 @@
         "minutes": 149,
         "miles": 92
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.brettonwoods.com/",
         "report": "https://www.brettonwoods.com/snow-trail-report/",
@@ -3058,7 +3058,7 @@
           "price": 129,
           "label": "Online, priced by date (store, Dec 21; adult 18–64): $129 Monday–Thursday, $169 Friday–Sunday, holidays and Presidents' week. The store sells dates through Mar 18 so far"
         },
-        "other": "Each date's price on the planner comes from Bretton Woods' online store as of Dec 21.",
+        "other": "Each date's price on the planner comes from Bretton Woods' online store as of Dec 21. Not on Ikon or Epic; the White Mountain Superpass covers it, along with Cannon, Cranmore and Waterville Valley.",
         "source": "https://store.brettonwoods.com/s/tickets"
       },
       "schedule": [
@@ -3157,7 +3157,7 @@
         "minutes": 154,
         "miles": 92
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.loonmtn.com/",
         "report": "https://www.loonmtn.com/mountain-report",
@@ -3179,7 +3179,7 @@
           "price": 91,
           "label": "Online, priced by date (store, Dec 21; adult 19–64): $91–$121 most midweek days, $159 most weekends and holidays, $60–$99 from late March. Each date sells in price tiers, so the cheapest go first"
         },
-        "other": "Afternoon tickets are sold too. Each date's price on the planner comes from Loon's online store as of Dec 21.",
+        "other": "Afternoon tickets are sold too. Each date's price on the planner comes from Loon's online store as of Dec 21. Ikon Pass holders must reserve their dates ahead. The New England Pass works here too.",
         "source": "https://www.loonmtn.com/lift-tickets"
       },
       "schedule": [
@@ -3261,7 +3261,7 @@
         "minutes": 156,
         "miles": 109
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.gunstock.com/",
         "report": "https://snocountry.com/snow-report/new-hampshire/gunstock-mountain-resort/",
@@ -3283,7 +3283,7 @@
           "price": 99,
           "label": "Same prices online; buy ahead, since Gunstock caps daily sales and can sell out"
         },
-        "other": "All-day tickets include night skiing. Night-only tickets from 3 PM include rentals: $52 Tue–Thu, $69 Fri, Sat and holidays (Dec 18–Mar 13). Lift hours shown are from last season's listing; Gunstock hasn't posted 2026–27 hours yet.",
+        "other": "All-day tickets include night skiing. Night-only tickets from 3 PM include rentals: $52 Tue–Thu, $69 Fri, Sat and holidays (Dec 18–Mar 13). Lift hours shown are from last season's listing; Gunstock hasn't posted 2026–27 hours yet. Tickets can't be refunded, and Saturday lots can fill by 9–10 AM.",
         "source": "https://www.gunstock.com/winter/tickets-passes/"
       },
       "schedule": [
@@ -3488,7 +3488,7 @@
         "minutes": 163,
         "miles": 102
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.cannonmt.com/",
         "report": "https://www.cannonmt.com/mountain-report",
@@ -3511,7 +3511,7 @@
           "price": 104,
           "label": "Online (store, Dec 21): $104 off-peak, $119 peak (weekends Dec 26–Mar 7, March Saturdays, holidays), $84 from Mar 29"
         },
-        "other": "One-time $5 RFID card. Beginner-area (Tuckerbrook) ticket $59 off-peak / $64 peak online. Children 5 and under ski free; NH seniors free midweek. Each date's price on the planner comes from Cannon's online store as of Dec 21.",
+        "other": "One-time $5 RFID card. Beginner-area (Tuckerbrook) ticket $59 off-peak / $64 peak online. Children 5 and under ski free; NH seniors free midweek. Each date's price on the planner comes from Cannon's online store as of Dec 21. The aerial tram has retired and won't run this winter. Indy Pass accepted (the 2026–27 pass is sold out).",
         "source": "https://www.cannonmt.com/tickets"
       },
       "schedule": [
@@ -3603,7 +3603,7 @@
         "minutes": 205,
         "miles": 110
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.waterville.com/",
         "report": "https://www.waterville.com/snow-report-maps",
@@ -3626,7 +3626,7 @@
           "price": 92,
           "label": "Online, priced by date (store, Dec 21; adult 18–64): $92 most midweek days, $124 weekends and holidays, $131–$143 Christmas week, $67 from Mar 29"
         },
-        "other": "Night skiing on Fridays and Saturdays until 8 PM from mid-January: included with a full-day ticket, or $25 night-only. Hours and prices for each date come from Waterville's online store as of Dec 21; it sells tickets through Apr 10.",
+        "other": "Night skiing 4–8 PM Thursday to Saturday from Jan 21: $25, or included with a full-day Friday or Saturday ticket. Thursday college nights are $20 for ages 18–29 or with a college ID. Hours and prices for each date come from Waterville's online store as of Dec 21; it sells tickets through Apr 10. Indy Pass accepted with no blackouts; the White Mountain Superpass works here too.",
         "source": "https://www.waterville.com/lift-tickets"
       },
       "schedule": [
@@ -3801,7 +3801,8 @@
               "end": "20:00",
               "night": true,
               "price": 25,
-              "priceNote": "Night-only ticket; included with a full-day ticket on Fridays and Saturdays"
+              "priceNote": "Waterville's pages disagree about this night, so check first",
+              "tentative": true
             }
           ]
         },
@@ -3822,6 +3823,54 @@
               "priceNote": "Not in the store's price list for this date. Check the ticket page",
               "priceVaries": true,
               "priceFloor": 67
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-16"
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "20:00",
+              "night": true,
+              "price": 25,
+              "priceNote": "Waterville's pages disagree about this night, so check first",
+              "tentative": true
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-21",
+            "2027-01-28",
+            "2027-02-04",
+            "2027-02-11",
+            "2027-02-18",
+            "2027-02-25",
+            "2027-03-04"
+          ],
+          "add": true,
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "20:00",
+              "price": 25,
+              "night": true,
+              "priceNote": "College night: $20 for ages 18–29 or with a college ID, bought in person"
             }
           ]
         }
@@ -3845,7 +3894,7 @@
         "minutes": 188,
         "miles": 139
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://skibigmoose.com/",
         "report": "https://snocountry.com/snow-report/maine/big-moose-mountain/",
@@ -3854,7 +3903,7 @@
       },
       "season": {
         "opening": "2026-12-19",
-        "openingNote": "Opened Dec 19",
+        "openingNote": "Opened Dec 19; back open Wed Dec 23",
         "closing": null
       },
       "tickets": {
@@ -3867,7 +3916,7 @@
           "price": 45,
           "label": "Order online ahead to save $5"
         },
-        "other": "Students (1st grade through college) $45 at the window, $40 online; kindergarten and under, and 70 and over, ski free. Beginner-area ticket $10; cat rides to the upper mountain $40 for day-ticket holders. Non-profit hill above Moosehead Lake run by Friends of the Mountain. Hours are from the conditions report (Wed, Sat and Sun 9–4); holiday-week hours aren't in it, so check the calendar.",
+        "other": "Students (1st grade through college) $45 at the window, $40 online; kindergarten and under, and 70 and over, ski free. Beginner-area ticket $10; cat rides to the upper mountain $40 for day-ticket holders. Non-profit hill above Moosehead Lake run by Friends of the Mountain. Usually open Wed, Sat and Sun 9–4, and daily 9–4 from Dec 27 to Jan 3. Its schedule lists Dec 26 as TBD and leaves out Dec 24 and 25.",
         "source": "https://skibigmoose.com/ticket-and-pricing"
       },
       "schedule": [
@@ -3887,9 +3936,53 @@
               "priceNote": "Online price; $50 at the window"
             }
           ]
+        },
+        {
+          "dates": [
+            "2026-12-27..2027-01-03"
+          ],
+          "label": "Holiday week",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 45,
+              "priceNote": "Online price; $50 at the window"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26"
+          ],
+          "label": "To be confirmed",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 45,
+              "tentative": true,
+              "priceNote": "Online price; $50 at the window. The hill's schedule lists this day as TBD"
+            }
+          ]
         }
       ],
-      "deals": []
+      "deals": [
+        {
+          "id": "bmo-dec23",
+          "type": "special",
+          "title": "$26 Wednesday",
+          "summary": "$26 lift tickets and $26 rentals on Wednesday, Dec 23.",
+          "price": 26,
+          "audience": "all",
+          "dates": [
+            "2026-12-23"
+          ],
+          "url": "https://skibigmoose.com/"
+        }
+      ]
     },
     {
       "id": "mt-jefferson",
@@ -3907,7 +4000,7 @@
         "minutes": 194,
         "miles": 167
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://skimtjefferson.com/",
         "report": "https://skimtjefferson.com/",
@@ -3917,7 +4010,7 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "No 2026–27 opening date posted. The area has been for sale since September; the owner said he'll open for skiing and tubing this winter if it doesn't sell. Natural snow only, so call (207) 738-2377 before you go"
+        "openingNote": "No 2026–27 opening date posted. The area has been for sale since August; the owner said he'll open for skiing and tubing this winter if it doesn't sell. Natural snow only (last season started Jan 31), so call (207) 738-2377 before you go"
       },
       "tickets": {
         "kind": "fixed",
@@ -3988,7 +4081,7 @@
         "minutes": 288,
         "miles": 251
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://bigrockmaine.com/",
         "report": "https://bigrockmaine.com/mountain/trail-report/",
@@ -4011,7 +4104,7 @@
           "price": 60,
           "label": "Online store: $60 day, $45 Wed–Fri afternoon and night, $45 half day"
         },
-        "other": "Youth 5–17: $55 day / $40 night at the window ($50 / $36 online). Lower-mountain ticket $35 ($32 online), Magic Carpet $15. Kids 4 and under and guests 75 and over ski free. One-time $5 RFID card. Non-profit community mountain with night skiing Wednesday to Friday.",
+        "other": "Youth 5–17: $55 day / $40 night at the window ($50 / $36 online). Lower-mountain ticket $35 ($32 online), Magic Carpet $15. Kids 4 and under and guests 75 and over ski free. One-time $5 RFID card. Non-profit community mountain with night skiing Wednesday to Friday. Indy Pass accepted with no blackouts.",
         "source": "https://estore.bigrockmaine.com/products/lift-tickets-1"
       },
       "schedule": [
@@ -4099,7 +4192,7 @@
         "minutes": 310,
         "miles": 269
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.skiquoggyjo.org/",
         "report": "https://www.skiquoggyjo.org/",
@@ -4194,17 +4287,16 @@
         "minutes": 361,
         "miles": 291
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.lonesomepines.org/",
         "report": "https://www.facebook.com/profile.php?id=100063452446756",
         "tickets": "https://www.lonesomepines.org/rentals"
       },
       "season": {
-        "opening": null,
-        "openingTbd": true,
+        "opening": "2026-12-12",
         "closing": null,
-        "openingNote": "No opening date posted. Volunteer-run; updates are on Facebook, or call the lodge at (207) 834-5202"
+        "openingNote": "Opened Dec 12, according to New England Ski History. Volunteer-run, so check Facebook or call the lodge at (207) 834-5202 before you go"
       },
       "tickets": {
         "kind": "fixed",
@@ -4216,7 +4308,7 @@
           "price": null,
           "label": "No online lift tickets"
         },
-        "other": "Students $30 full day / $20 half day; pre-K and under free. A March 2026 article put lift tickets at $35, so call to confirm. New England's northernmost ski area, with a T-bar and three lit trails for night skiing.",
+        "other": "Students $30 full day / $20 half day; pre-K and under free. New England Ski History also lists $40 for this season, and a $299 season pass. New England's northernmost ski area, with a T-bar and three lit trails for night skiing.",
         "source": "https://www.lonesomepines.org/rentals"
       },
       "schedule": [
@@ -4349,7 +4441,7 @@
         "minutes": 132,
         "miles": 83
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.wolfeboronh.us/245/Abenaki-Ski-Area",
         "report": "https://www.facebook.com/AbenakiPopWhalen",
@@ -4360,7 +4452,7 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "Tentative opening Dec 26, weather permitting. Not in the conditions feed, so check Facebook or call (603) 569-5639"
+        "openingNote": "Tentative opening Dec 26, weather permitting. The town's page still showed it closed on Dec 21, so check Facebook or call (603) 569-5639"
       },
       "tickets": {
         "kind": "fixed",
@@ -4372,7 +4464,7 @@
           "price": null,
           "label": "Day passes are sold at the base lodge"
         },
-        "other": "Kiddie tow $5. Town-run rope-tow hill from 1936 with snowmaking, night skiing, seven trails and a terrain park; rentals this season. December and February vacation-week hours are still to be announced.",
+        "other": "Kiddie tow $5. Season passes $75–200 ($275–400 family). Town-run rope-tow hill from 1936 with snowmaking, night skiing, seven trails and a terrain park; cheap rentals and snacks this season. Bring leather gloves for the fast rope tow (the lodge sells them). December and February vacation-week hours are still to be announced.",
         "source": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes"
       },
       "schedule": [
@@ -4477,7 +4569,7 @@
         "minutes": 165,
         "miles": 103
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.mteustis.org/",
         "report": "https://www.mteustis.org/snow-report",
@@ -4499,7 +4591,7 @@
           "price": null,
           "label": "No tickets; everyone signs a waiver online first"
         },
-        "other": "Suggested season donations: $50 adult, $100 family. One rope tow and a warming hut. Hours vary with weather and volunteers.",
+        "other": "Suggested season donations: $50 adult, $100 family. One rope tow and a warming hut. Hours vary with weather and volunteers. No snowmaking, so the season can be short: Jan 7 to Mar 4 last winter.",
         "source": "https://www.mteustis.org/experience"
       },
       "schedule": [
@@ -4555,7 +4647,7 @@
         "minutes": 155,
         "miles": 93
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.lincolnnh.gov/1680/Kanc-Rec-Area-Guidelines-for-Use",
         "report": "https://www.lincolnnh.gov/1680/Kanc-Rec-Area-Guidelines-for-Use",
@@ -4565,19 +4657,19 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "No 2026–27 opening date posted (it opened Dec 26 last season). Run by the Lincoln–Woodstock Recreation Department, (603) 745-8958"
+        "openingNote": "Projected to open Jan 2, 2027, but no official date is posted (it opened Dec 26 last season). Run by the Lincoln–Woodstock Recreation Department, (603) 745-8958; cancellations go on Facebook"
       },
       "tickets": {
         "kind": "fixed",
         "walkUp": {
           "price": null,
-          "label": "Day and season passes are sold through Lincoln–Woodstock Rec; rates aren't posted online"
+          "label": "Rates aren't posted online; New England Ski History lists $40 a day and $200 a season for 2024–25. Passes are sold through Lincoln–Woodstock Rec"
         },
         "online": {
           "price": null,
           "label": "Passes at linwood.recdesk.com"
         },
-        "other": "Town-owned hill with a fast rope tow, snowmaking and lights on the main slope. Hours shown are from the 2024–25 flyer: Mon–Thu 3–5 PM, weekends 10–3 (the rope stops 12–12:30).",
+        "other": "Town-owned hill with a fast rope tow on a 221 ft slope, snowmaking and lights, plus an unlifted novice and sledding slope. It usually opens Dec 26. Hours shown are from the 2024–25 flyer: Mon–Thu 3–5 PM, weekends 10–3 (the rope stops 12–12:30).",
         "source": "https://www.lincolnnh.gov/1680/Kanc-Rec-Area-Guidelines-for-Use"
       },
       "schedule": [
@@ -4636,7 +4728,7 @@
         "minutes": 142,
         "miles": 87
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/",
         "report": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/",
@@ -4646,19 +4738,19 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "Members-only club: it sells no lift tickets, and the rope tow runs on natural snow when certified volunteers are there. Days are announced on Facebook"
+        "openingNote": "Members-only club: it sells no lift tickets, and the rope tow runs on natural snow when volunteers are there (recent seasons opened mid-January to early February). Days are posted on Facebook; email SkiRedHill@gmail.com"
       },
       "tickets": {
         "kind": "fixed",
         "walkUp": {
           "price": null,
-          "label": "Members only; the club doesn't sell lift tickets"
+          "label": "Members only: season membership about $25 (2024–26), sold at the lodge or by mail"
         },
         "online": {
           "price": null,
           "label": "Join the club for a season membership"
         },
-        "other": "One rope tow on Sheridan Road, run by volunteers. No lessons or rentals. Saturday hours shown are from a past Facebook post.",
+        "other": "One 686 ft rope tow on Sheridan Road, run by volunteers, on about 12 acres. No lessons or rentals, and the lodge has no running water. Saturday hours shown are from a past Facebook post.",
         "source": "https://newenglandskihistory.com/NewHampshire/redhilloutingclub.php"
       },
       "schedule": [
@@ -4697,7 +4789,7 @@
         "minutes": 144,
         "miles": 91
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://skiprospect.com/",
         "report": "https://www.facebook.com/p/Mount-Prospect-Ski-Tow-100069245925950/",
@@ -4707,7 +4799,7 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "Volunteer rope tow at Weeks State Park. It hasn't run since the 2020–21 season, and there's no word on this winter"
+        "openingNote": "Volunteer rope tow at Weeks State Park. It last ran in March 2021; Google lists it as temporarily closed, and there's no word on this winter"
       },
       "tickets": {
         "kind": "fixed",
@@ -4719,7 +4811,7 @@
           "price": null,
           "label": "No online tickets"
         },
-        "other": "Natural snow only; it ran weekend afternoons when it last operated.",
+        "other": "Natural snow only; it ran weekend afternoons when it last operated. Bring insulated leather gloves for the tow.",
         "source": "https://en.wikipedia.org/wiki/Mount_Prospect_Ski_Tow"
       },
       "schedule": [
@@ -4760,45 +4852,44 @@
         "minutes": 85,
         "miles": 73
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
-        "site": "https://www.pittsfield.org/playrecreationpinnacle",
-        "report": "https://www.pittsfield.org/playrecreationpinnacle",
-        "tickets": "https://www.pittsfield.org/playrecreationpinnacle"
+        "site": "https://www.pinnacleskiclub.com/",
+        "report": "https://www.pinnacleskiclub.com/",
+        "tickets": "https://www.pinnacleskiclub.com/",
+        "hours": "https://www.pinnacleskiclub.com/"
       },
       "season": {
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "Membership club with two rope tows on natural snow; it opens when snow allows. Email pinnacleskiclub@live.com or check its Facebook page"
+        "openingNote": "Volunteer club hill with two rope tows on natural snow; it opens when snow allows. Check the club's Facebook page or email pinnacleskiclub@live.com before going"
       },
       "tickets": {
         "kind": "fixed",
         "walkUp": {
-          "price": null,
-          "label": "Membership club; day rates aren't posted"
+          "price": 20,
+          "label": "Day pass: $20 single, $50 family"
         },
         "online": {
           "price": null,
           "label": "No online tickets"
         },
-        "other": "Skiing is through club membership (family memberships available). Night skiing under lights. Hours shown are from the town's undated listing (Wed–Fri 6–8 PM, weekend afternoons).",
-        "source": "https://www.pittsfield.org/playrecreationpinnacle"
+        "other": "Season membership $40 single or $100 family, with free lessons; members are expected to give 10 volunteer hours. Night skiing under lights. Posted hours differ: the club's site says Fri 6–9 PM and weekends 10 AM–4 PM, the town's listing says Wed–Fri 6–8 PM and weekends noon–4 PM. The planner uses the club's hours.",
+        "source": "https://www.pinnacleskiclub.com/"
       },
       "schedule": [
         {
           "days": [
-            3,
-            4,
             5
           ],
-          "label": "Wed–Fri nights",
+          "label": "Friday night",
           "sessions": [
             {
               "name": "Night",
               "start": "18:00",
-              "end": "20:00",
-              "price": null,
+              "end": "21:00",
+              "price": 20,
               "night": true,
               "tentative": true
             }
@@ -4809,13 +4900,13 @@
             0,
             6
           ],
-          "label": "Weekend afternoons",
+          "label": "Weekend",
           "sessions": [
             {
-              "name": "Afternoon",
-              "start": "12:00",
+              "name": "Day",
+              "start": "10:00",
               "end": "16:00",
-              "price": null,
+              "price": 20,
               "tentative": true
             }
           ]

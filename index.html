@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Ski Mountain Report: Maine &amp; eastern NH</title>
-  <meta name="description" content="Lift hours, adult ticket prices, deals like L.L.Bean days, mountain reports, drive times and weather for ski areas in Maine and eastern New Hampshire, with a map and a planner for the best-value days.">
+  <meta name="description" content="Lift hours, adult ticket prices, deals like L.L.Bean days, mountain reports, drive times, weather and review guides for ski areas in Maine and eastern New Hampshire, with a map and a planner for the best-value days.">
   <meta name="theme-color" content="#fcfaf4">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
@@ -20,6 +20,7 @@
     <nav class="tabs" role="tablist" aria-label="Views">
       <button role="tab" id="tab-btn-mountains" data-tab="mountains" aria-controls="tab-mountains"><i data-icon="mountain"></i>Mountains</button>
       <button role="tab" id="tab-btn-planner" data-tab="planner" aria-controls="tab-planner"><i data-icon="calendar"></i>Planner</button>
+      <button role="tab" id="tab-btn-reviews" data-tab="reviews" aria-controls="tab-reviews"><i data-icon="chat"></i>Reviews</button>
       <button role="tab" id="tab-btn-deals" data-tab="deals" aria-controls="tab-deals"><i data-icon="tag"></i>Deals</button>
     </nav>
     <button type="button" class="sources-pill" id="sources-btn"><i data-icon="info"></i>Sources</button>
@@ -52,6 +53,7 @@
 
   <main>
     <section id="tab-mountains" role="tabpanel" aria-labelledby="tab-btn-mountains" data-panel="mountains">
+      <nav class="favbar" id="favbar" aria-label="Favorite mountains" hidden></nav>
       <div class="split">
         <section class="list-pane" id="list-pane" aria-label="Mountain list"><p class="loading">Loading mountains…</p></section>
         <section class="map-pane" aria-label="Map">
@@ -63,10 +65,12 @@
       </div>
     </section>
     <section id="tab-planner" role="tabpanel" aria-labelledby="tab-btn-planner" data-panel="planner" hidden></section>
+    <section id="tab-reviews" role="tabpanel" aria-labelledby="tab-btn-reviews" data-panel="reviews" hidden></section>
     <section id="tab-deals" role="tabpanel" aria-labelledby="tab-btn-deals" data-panel="deals" hidden></section>
   </main>
 
   <dialog id="detail" class="sheet full" aria-labelledby="detail-title"><div id="detail-body"></div></dialog>
+  <dialog id="guide" class="sheet full" aria-labelledby="guide-title"><div id="guide-body"></div></dialog>
   <dialog id="options" class="sheet" aria-labelledby="options-title"><div id="options-body"></div></dialog>
   <dialog id="sources" class="sheet" aria-labelledby="sources-title"><div id="sources-body"></div></dialog>
 </body>
