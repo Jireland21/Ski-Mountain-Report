@@ -2206,7 +2206,7 @@
         "minutes": 117,
         "miles": 95
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.facebook.com/p/Baker-Mt-Ski-Tow-Club-100063670898460/",
         "report": "https://snocountry.com/snow-report/maine/baker-mountain/",
@@ -2221,8 +2221,8 @@
       "tickets": {
         "kind": "fixed",
         "walkUp": {
-          "price": 15,
-          "label": "Day or night ticket (last posted rate)"
+          "price": 20,
+          "label": "Day or night ticket: $20, the 2025–26 rate per New England Ski History (the town's page still shows $15)"
         },
         "online": {
           "price": null,
@@ -2243,7 +2243,7 @@
               "name": "Day",
               "start": "11:00",
               "end": "16:00",
-              "price": 15,
+              "price": 20,
               "tentative": true
             }
           ]
@@ -2259,7 +2259,7 @@
               "name": "Night",
               "start": "16:30",
               "end": "20:30",
-              "price": 15,
+              "price": 20,
               "night": true,
               "tentative": true,
               "priceNote": "Only on some Saturdays"
@@ -2276,7 +2276,7 @@
               "name": "Day",
               "start": "11:00",
               "end": "16:00",
-              "price": 15,
+              "price": 20,
               "tentative": true,
               "priceNote": "Open during February vacation; weekday hours not posted, weekend hours shown"
             }

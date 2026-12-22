@@ -1308,6 +1308,617 @@
         { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Cranmore_Mountain_Resort", "note": "History and lifts" }
       ],
       "unread": "Full TripAdvisor reviews."
+    },
+
+    "king-pine": {
+      "researched": "2026-12-22",
+      "short": false,
+      "summary": "A small, family-run hill at Purity Spring Resort: 350 ft of vertical, 17 short trails on about 50 acres, three triple chairs and carpets for first-timers. It's built around learning, with a $15 carpet ticket, lessons for every age, Tuesday night skiing, covered skating and tubing. Reviewers like the family feel; the gripes are long rental lines, old chairs and little for experts.",
+      "bestFor": ["beginner"],
+      "ability": { "beginner": 3, "intermediate": 2, "advanced": 1 },
+      "lean": "both",
+      "stats": [
+        ["Vertical", "350 ft"],
+        ["Trails", "17 on about 50 acres"],
+        ["Lifts", "3 triple chairs plus carpets"],
+        ["Snowmaking", "Most trails (Ski NH says all)"],
+        ["Night skiing", "Tuesdays until 8 PM from Jan 5"],
+        ["Carpet ticket", "$15"],
+        ["Adult day", "$87 peak weekends, $57 peak midweek"]
+      ],
+      "kit": {
+        "carpet": [true, "Carpet lifts for learners, with a $15 carpet-only ticket"],
+        "ropeTow": [null, "None listed"],
+        "surface": [null, "None listed besides the carpets"],
+        "learningArea": [true, "Carpet learning terrain; the youngest lesson groups use a dedicated beginner area"],
+        "greenTop": [null, "Not confirmed; we couldn't read the trail map"],
+        "lessons": [true, "Group lessons by age (4–6, 7–12, 13+) for ski or board, privates, and a Beginner Package"],
+        "rentals": [true, "Adult package $52 a day, junior $43; reviewers report long waits"]
+      },
+      "amenities": {
+        "lodge": [true, "Slopeside base lodge, plus Milt's Lodge for changing; bags can't be left inside"],
+        "food": [true, "Pine Cone Cafe, with online ordering"],
+        "bar": [true, "Evergreen Café and Bar in the base lodge"],
+        "storage": [true, "No lockers; outdoor cubby racks, or keep gear in your car"],
+        "childcare": [false, "No nursery or daycare (resort FAQ)"],
+        "lodging": [true, "Slopeside, ski-in/ski-out rooms through Purity Spring Resort"]
+      },
+      "sections": {
+        "trails": {
+          "verdict": "A compact hill with 17 short trails over 350 ft of vertical: mostly gentle, with a few steeper North Side runs and some trees.",
+          "points": [
+            "350 ft of vertical (summit about 850 ft) on roughly 50 acres; the longest run is about a third of a mile.",
+            "Mostly beginner and intermediate terrain; the North Side, added in 1968, holds the steeper runs (New England Ski History).",
+            "Snowmaking covers most of the hill (Ski NH says all of it), and about 30 acres are lit for night skiing.",
+            "Ski NH lists a small terrain park and some tree skiing; a 2025 reviewer found the parks weak."
+          ]
+        },
+        "lifts": {
+          "verdict": "Three older fixed-grip triple chairs plus carpets. Lines are rarely the problem, but the chairs don't slow down at the top.",
+          "points": [
+            "Black Bear (2006–07), Polar Bear (1987–88) and Powder Bear (1996–97) triples, per New England Ski History.",
+            "Black Bear closes at 4 PM every day, and Powder Bear runs only on weekends and vacation weeks.",
+            "A 2024 reviewer said the older chairs don't slow down for unloading, which tripped up snowboarders.",
+            "Weekday visitors report few lines."
+          ]
+        },
+        "ability": {
+          "verdict": "Best for first-timers and families. Intermediates get a pleasant day but may find it easy, and experts will run out of challenge quickly.",
+          "points": [
+            "Reviewers keep calling it a great first mountain for kids and new skiers.",
+            "Several reviewers say the black trails ski like blues elsewhere.",
+            "A race series and season-long ski school programs run through the winter."
+          ]
+        },
+        "beginners": {
+          "verdict": "One of the friendlier places around to learn: a $15 carpet ticket, lessons for every age, and a Beginner Package that bundles it all.",
+          "points": [
+            "Carpet-only tickets are $15 (free midweek for kids 5 and under and seniors 80+).",
+            "Knee-Hi lessons for ages 4–6 run 90 minutes in a dedicated beginner area; juniors (7–12) and adults (13+) get 2-hour groups, on skis or a snowboard.",
+            "The resort recommends its Beginner Package (lesson, carpet ticket and rentals) for first-timers.",
+            "Rentals run $52 a day for adults and $43 for juniors; reviewers warn of long rental lines, so arrive early."
+          ]
+        },
+        "riders": {
+          "verdict": "Works for snowboarders too, with carpets to learn on, though the old chairs and small parks are drawbacks.",
+          "points": [
+            "Snowboard lessons and rental packages cost the same as ski ones.",
+            "A 2024 reviewer said the chairs don't slow down at the unload, which is hard on new riders.",
+            "One reviewer called the terrain parks weak."
+          ]
+        },
+        "amenities": {
+          "verdict": "A resort setup for a small hill: café and bar, covered skating, tubing, Nordic trails and lodging at Purity Spring, but no lockers or childcare.",
+          "points": [
+            "Pine Cone Cafe takes online orders; the Evergreen Café and Bar is in the base lodge, with windows onto the lesson area.",
+            "No lockers: use the outdoor cubby racks or your car, since bags can't be left in the lodges.",
+            "Pine Meadows tubing ($24 for an hour), covered ice skating, and cross-country and snowshoe trails along Purity Lake.",
+            "Slopeside rooms through Purity Spring Resort; no nursery or daycare."
+          ]
+        }
+      },
+      "reviews": {
+        "verdict": "Reviewers like King Pine as a friendly, affordable family hill for learning, with good lessons, skating and tubing. The common complaints: very long rental lines, online ticketing hassles, old chairs and little for experienced skiers.",
+        "liked": ["Great place to learn", "Family-friendly, friendly staff", "Good lessons", "Few lines midweek", "Skating, tubing and Nordic on site"],
+        "disliked": ["Rental lines of an hour or more", "Online ticket and account problems", "Old chairs that don't slow down", "Little challenge for experts", "Weak terrain parks"],
+        "basis": "OnTheSnow reviews (10 of 17 read, 2014–2026), the resort's own pages and ski directories."
+      },
+      "sources": [
+        { "name": "King Pine", "url": "https://www.kingpine.com/", "note": "Rates, hours, lessons, rentals and FAQ pages" },
+        { "name": "OnTheSnow reviews", "url": "https://www.onthesnow.com/new-hampshire/king-pine/reviews", "note": "10 of 17 reviews read, 2014–2026" },
+        { "name": "New England Ski History", "url": "https://newenglandskihistory.com/NewHampshire/kingpine.php", "note": "Lifts, history and prices" },
+        { "name": "Ski NH", "url": "https://www.skinh.com/resorts/king-pine", "note": "Stats, parks and terrain" },
+        { "name": "OnTheSnow resort page", "url": "https://www.onthesnow.com/new-hampshire/king-pine/ski-resort.html", "note": "Vertical, acres and lifts" }
+      ],
+      "unread": "Google Maps, TripAdvisor and Reddit reviews, and the trail map image."
+    },
+
+    "attitash": {
+      "researched": "2026-12-22",
+      "short": false,
+      "summary": "Two connected peaks in Bartlett: Attitash, with classic narrow trails and 1,750 ft of vertical, and Bear Peak, with wider cruisers and most of the glades. Beginners get a carpet, their own triple and a newer Progression Quad. Reviewers like the variety and short weekday lines, and complain about icy low-snow seasons, lift breakdowns and Vail's upkeep.",
+      "bestFor": ["intermediate"],
+      "ability": { "beginner": 2, "intermediate": 3, "advanced": 2 },
+      "lean": "both",
+      "stats": [
+        ["Vertical", "1,750 ft (Attitash), 1,450 ft (Bear Peak)"],
+        ["Trails", "76 by the resort's count (Wikipedia: 68)"],
+        ["Skiable area", "311 acres"],
+        ["Lifts", "8, incl. 3 high-speed quads"],
+        ["Snowmaking", "About 98% (Wikipedia)"],
+        ["Terrain parks", "3"],
+        ["Lift hours", "9–3:30 weekdays, 8:30–3:30 weekends"]
+      ],
+      "mix": { "beginner": 29, "intermediate": 44, "advanced": 27, "from": "Attitash and Wikipedia" },
+      "kit": {
+        "carpet": [true, "Snowbelt carpet at the Adventure Center"],
+        "ropeTow": [false, "None"],
+        "surface": [false, "None; the carpet is the only surface lift"],
+        "learningArea": [true, "Adventure Center carpet, then the Learning Center Triple and the Progression Quad"],
+        "greenTop": [null, "Greens like Counselor's Run and Inside Out exist; reviewers say the summit is mostly blues and blacks"],
+        "lessons": [true, "First Timer and Beginner groups for kids (3–6, 7–14) and adults, plus privates"],
+        "rentals": [true, "Rental shops at the main base and the Adventure Center"]
+      },
+      "amenities": {
+        "lodge": [true, "Attitash Base Lodge, Adventure Center Lodge and Bear Peak Lodge"],
+        "food": [true, "Cafeterias, Frostbites, The Cantina, Brats and Brews and a food truck"],
+        "bar": [true, "Ptarmigans Pub (live music Saturdays), The Den at Bear Peak, and more"],
+        "storage": [true, "Seasonal lockers at the main lodge; lockers or cubbies in the rental areas"],
+        "childcare": [null, "None listed on the resort site"],
+        "lodging": [true, "Grand Summit Hotel at Bear Peak and Attitash Mountain Village condos"]
+      },
+      "sections": {
+        "trails": {
+          "verdict": "Two different mountains on one ticket: Attitash for classic, narrow New England trails and steeps, Bear Peak for wide groomers, glades and race slopes.",
+          "points": [
+            "1,750 ft of vertical on Attitash (summit 2,350 ft) and 1,450 ft on Bear Peak; 311 acres in all.",
+            "76 trails by the resort's count (68 per Wikipedia), about 29% easy, 44% intermediate and 27% advanced.",
+            "Roughly 60 acres of glades, most of them on Bear Peak; Grandma's Glade is a new beginner glade.",
+            "Three terrain parks: Ptarmigans Pop Up Park, Family Cross and Arcade Park.",
+            "Snowmaking covers about 98% of the terrain per Wikipedia, with new guns and pipe in recent seasons.",
+            "No night skiing; the lifts stop at 3:30 PM."
+          ]
+        },
+        "lifts": {
+          "verdict": "Better than a few years ago: the Mountaineer high-speed quad replaced the slow Summit Triple in 2023, but breakdowns still come up in reviews.",
+          "points": [
+            "Eight lifts: high-speed quads to both summits (the Mountaineer on Attitash, Flying Bear on Bear Peak) plus the Flying Yankee to mid-mountain.",
+            "Beginners have the Snowbelt carpet, the Learning Center Triple and the Progression Quad (2022).",
+            "A Flying Bear chair came loose in early 2025 and a rider fell; the lift reopened that March after repairs (Wikipedia).",
+            "Before 2023, reviewers called the old Summit Triple painfully slow; a December 2024 reviewer said two lifts were down for long stretches.",
+            "Weekday lines are usually short."
+          ]
+        },
+        "ability": {
+          "verdict": "Best for intermediates, with plenty for advanced skiers on Attitash's steeps and Bear Peak's glades. Beginners are well served at the base but have few greens from the top.",
+          "points": [
+            "Beginners: Counselor's Run and Inside Out are greens, and Grandma's Glade is a gentle first tree run.",
+            "Intermediates: Ammonoosuc and Upper and Lower Cathedral on Attitash, and Bear Peak's wide groomers.",
+            "Advanced: Upper and Middle Ptarmigan and Tim's Trauma, plus Wandering Skis, a long steady pitch on Bear Peak.",
+            "One reviewer said it suits intermediates better than beginners or experts."
+          ]
+        },
+        "beginners": {
+          "verdict": "A proper learning setup with a carpet, a dedicated triple and the Progression Quad, though even the learning areas need a lift ticket.",
+          "points": [
+            "Start on the Snowbelt carpet at the Adventure Center, then move to the Learning Center Triple and the Progression Quad.",
+            "Group lessons have First Timer and Beginner levels for kids (3–6, 7–14) and adults; lift tickets and rentals aren't included unless you add them.",
+            "Rentals are at Attitash Sports and the Adventure Center, and the resort's beginner guide suggests renting the first time.",
+            "Lessons cancelled 48 hours ahead are refunded in full; Epic pass holders get 20% off group lessons."
+          ]
+        },
+        "riders": {
+          "verdict": "Good for both: three parks, no T-bars, and the only surface lift is a carpet.",
+          "points": [
+            "Ptarmigans Pop Up Park, Family Cross and Arcade Park; a reviewer called the park small but good for beginners and intermediates.",
+            "We found no reports of long flat traverses; a 2023 reviewer mentions walking gear through the tunnel to Bear Peak.",
+            "Snowboard lessons follow the same levels as ski lessons."
+          ]
+        },
+        "amenities": {
+          "verdict": "Lots of choice: three base lodges, several bars led by Ptarmigans Pub, and a slopeside hotel, though there's no childcare and no cash.",
+          "points": [
+            "Ptarmigans Pub has a full bar and live music on Saturdays; The Den is the restaurant and bar at Bear Peak.",
+            "Food at the Attitash and Bear Peak cafeterias, Frostbites, The Cantina, Brats and Brews and a food truck; card only.",
+            "Seasonal lockers at the main base lodge; day lockers or cubbies in the rental areas.",
+            "Grand Summit Hotel (pool and hot tubs) at Bear Peak and condos at Attitash Mountain Village.",
+            "No childcare is listed, and kids' lessons require potty training.",
+            "When we checked, Bear Peak's lodge, The Den and its ticket office weren't open yet for the season."
+          ]
+        }
+      },
+      "reviews": {
+        "verdict": "Reviewers enjoy the two-peak variety, the classic New England trails and short weekday lines. The complaints, mostly from thin-snow seasons, are icy surfaces with few trails open, lift breakdowns, weak service and a sense that Vail underinvests.",
+        "liked": ["Two peaks with lots of variety", "Classic New England trails", "Short weekday lines", "Progression Quad for beginners", "Ptarmigans Pub après", "Close to North Conway"],
+        "disliked": ["Icy, thin conditions in low-snow years", "Lift breakdowns", "Few greens from the top", "Service and communication", "Small terrain park", "Pricey for what's open"],
+        "basis": "OnTheSnow reviews (10 read, 2022–2025, mostly from thin-snow seasons), the resort's own pages and Wikipedia."
+      },
+      "sources": [
+        { "name": "Attitash", "url": "https://www.attitash.com/", "note": "Mountain info, trail map, parks, lessons, beginner guide, dining, lodging and hours" },
+        { "name": "OnTheSnow reviews", "url": "https://www.onthesnow.com/new-hampshire/attitash/reviews", "note": "10 reviews read, 2022–2025" },
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Attitash_Mountain_Resort", "note": "Lifts, trails, glades and history" }
+      ],
+      "unread": "Google Maps, TripAdvisor and Reddit reviews; Attitash's ticket and rental pages sat behind a queue page."
+    },
+
+    "hermon-mountain": {
+      "researched": "2026-12-22",
+      "short": true,
+      "summary": "A small hill 15 minutes from Bangor: 350 ft of vertical, 20 trails and glades, a double chair and a T-bar, weekend evening skiing and tubing. Tickets are $45 weekdays and $60 weekends, with $50 private lessons and $42 rentals. Sources call it a friendly, low-key place to learn. It changed hands in 2026, so check what's open before going.",
+      "bestFor": ["beginner", "intermediate"],
+      "ability": { "beginner": 2, "intermediate": 2, "advanced": 1 },
+      "lean": "skiers",
+      "stats": [
+        ["Vertical", "350 ft"],
+        ["Trails", "20 trails and glades"],
+        ["Lifts", "1 double chair, 1 T-bar"],
+        ["Night skiing", "Weekend evenings from 4 PM"],
+        ["Snowmaking", "Yes"],
+        ["Terrain park", "1"],
+        ["Adult day", "$45 weekdays, $60 weekends"]
+      ],
+      "mix": { "beginner": 30, "intermediate": 35, "advanced": 35, "from": "Ski Maine" },
+      "kit": {
+        "carpet": [null, "None listed"],
+        "ropeTow": [null, "None listed"],
+        "surface": [true, "East Side T-bar (Ski Maine lists two surface lifts)"],
+        "learningArea": [null, "Beginner slopes, but no named learning area"],
+        "greenTop": [null, "Not confirmed"],
+        "lessons": [true, "Private $50 an hour, semi-private $45 each (5+), and a 4-week kids program"],
+        "rentals": [true, "$37 half day, $42 full day"]
+      },
+      "amenities": {
+        "lodge": [true, "Base lodge, expanded in 2005–06"],
+        "food": [true, "Scenic Eats, with indoor seating, a deck and call-ahead orders"],
+        "bar": [null, "A lounge is mentioned in its history; not confirmed now"],
+        "storage": [null, "Not mentioned"],
+        "childcare": [null, "Not mentioned"],
+        "lodging": [false, "None; Bangor is about 15 minutes away"]
+      },
+      "sections": {
+        "trails": {
+          "verdict": "A small hill with 20 trails and glades over 350 ft of vertical, split fairly evenly between easy, intermediate and harder runs.",
+          "points": [
+            "350 ft of vertical; Ski Maine counts 20 trails and glades, about 30% beginner, 35% intermediate and 35% advanced, plus a terrain park.",
+            "Snowmaking on the main trails, and lights for evening skiing on weekends.",
+            "The website doesn't show open trails or conditions, and one reviewer wished it did."
+          ]
+        },
+        "lifts": {
+          "verdict": "A double chair from 1998 and an older Poma T-bar.",
+          "points": [
+            "The Stadeli double went in for 1998–99; the East Side T-bar dates to 1966 (New England Ski History).",
+            "Ski Maine lists one double and two surface lifts; we could confirm only the one T-bar.",
+            "Tubing has its own lift."
+          ]
+        },
+        "ability": {
+          "verdict": "Best for beginners and families; intermediates get a fun evening, and the advanced runs are short.",
+          "points": [
+            "The resort pitches it to novices and experts alike; reviewers mostly praise the beginner slopes.",
+            "A reviewer reminds visitors that it's a small hill, not a Sugarloaf."
+          ]
+        },
+        "beginners": {
+          "verdict": "Affordable lessons and rentals and plenty of gentle terrain, though there's no carpet that we found and the T-bar takes practice.",
+          "points": [
+            "Private lessons are $50 an hour for any age; semi-private lessons are $45 per person (ages 5+); group lessons are offered too. All need a lift ticket.",
+            "A four-week kids' learn-to-ski program starts at $267, with January and February sessions.",
+            "Rental packages are $37 for a half day or $42 for a full day."
+          ]
+        },
+        "riders": {
+          "verdict": "Both are welcome, with snowboard rentals and a terrain park, but the T-bar is harder on a board than a chair.",
+          "points": [
+            "Ski Maine lists one terrain park; we found no details on its features."
+          ]
+        },
+        "amenities": {
+          "verdict": "A simple lodge with a snack bar, plus tubing, skating and disc golf; no lodging on site.",
+          "points": [
+            "Scenic Eats serves food inside and on the deck, with call-ahead and takeout orders.",
+            "Snow tubing on a 600 ft slope ($25 for two hours, ages 3+); it was aiming to open for Christmas vacation.",
+            "Ice skating in winter and an 18-hole disc golf course; parking for about 300 cars.",
+            "The hill was sold in 2026 after the longtime owners said they might close; the new owners plan to open every day this season."
+          ]
+        }
+      },
+      "reviews": {
+        "verdict": "The reviews we could read praise the friendly staff, family feel, lessons and prices. The only complaint was that the website doesn't show conditions or open trails. Independent reviews were thin, so treat this as a starting point.",
+        "liked": ["Friendly staff", "Family-friendly and casual", "Good lessons", "Affordable", "Clean and well kept"],
+        "disliked": ["No conditions or open-trail info online", "Small hill"],
+        "basis": "The resort's own testimonials (about 8, undated), ski-history visitor memories (2016–2022) and TripAdvisor search excerpts."
+      },
+      "sources": [
+        { "name": "Hermon Mountain", "url": "https://skihermonmountain.com/", "note": "Rates, lessons, rentals, tubing and FAQ pages" },
+        { "name": "Ski Maine", "url": "https://skimaine.com/hermonmountain/", "note": "Vertical, trails, terrain mix and lifts" },
+        { "name": "New England Ski History", "url": "https://www.newenglandskihistory.com/Maine/hermonmtn.php", "note": "Lifts, history, prices and the 2026 sale" },
+        { "name": "TripAdvisor", "url": "https://www.tripadvisor.com/Attraction_Review-g40672-d274255-Reviews-New_Hermon_Mountain-Hermon_Maine.html", "note": "Seen through search excerpts only" }
+      ],
+      "unread": "Google Maps, Reddit and full TripAdvisor reviews."
+    },
+
+    "baker-mountain": {
+      "researched": "2026-12-22",
+      "short": true,
+      "summary": "A tiny volunteer-run club hill in Moscow, near Bingham: one T-bar, about 460 ft of vertical on natural snow only, and tickets around $15–20. The season is short and depends on snowfall. Locals love it as the community hill where generations learned, though the T-bar can rattle first-timers.",
+      "bestFor": ["beginner"],
+      "ability": { "beginner": 2, "intermediate": 2, "advanced": 1 },
+      "lean": "skiers",
+      "stats": [
+        ["Vertical", "About 460 ft (sources differ)"],
+        ["Lifts", "1 Poma T-bar (1968)"],
+        ["Trails", "5 (town listing)"],
+        ["Snowmaking", "None; natural snow only"],
+        ["Day ticket", "$15 on the town page; $20 for 2025–26 per NESH"],
+        ["Run by", "Baker Mt. Ski Tow Club, since 1959"]
+      ],
+      "kit": {
+        "carpet": [false, "No carpet"],
+        "ropeTow": [null, "A beginner rope tow ran in past decades; not confirmed now"],
+        "surface": [true, "One Poma T-bar from 1968, the only lift"],
+        "learningArea": [null, "Older sources mention a small bunny slope"],
+        "greenTop": [null, "Not confirmed"],
+        "lessons": [true, "Free lessons by appointment (town listing)"],
+        "rentals": [true, "Rentals $14 (town listing)"]
+      },
+      "amenities": {
+        "lodge": [true, "Base lodge built in 1968–69"],
+        "food": [null, "A snack bar in past years; not confirmed now"],
+        "bar": [null, "None mentioned"],
+        "storage": [null, "Not mentioned"],
+        "childcare": [null, "Not mentioned"],
+        "lodging": [false, "None at the hill"]
+      },
+      "sections": {
+        "trails": {
+          "verdict": "A small natural-snow hill with a handful of trails and a big open slope at the top of the T-bar.",
+          "points": [
+            "About 460 ft of vertical by New England Ski History's count (a 1968 plan said 430 ft).",
+            "Five trails on the town's listing, including The Sluice; in 1969 the open slope at the top was billed as Maine's largest.",
+            "No snowmaking, so it opens only after enough natural snow: recent seasons started anywhere from early January to mid-February.",
+            "Lights went in for 1998–99, and the town's listing shows some Saturday night sessions."
+          ]
+        },
+        "lifts": {
+          "verdict": "One Poma T-bar, running since 1968, that takes some practice.",
+          "points": [
+            "Visitors in 2018–19 said the T-bar scared beginners and took several tries to learn.",
+            "No chairlift or carpet."
+          ]
+        },
+        "ability": {
+          "verdict": "A local learning and practice hill with enough pitch for intermediates, but not much for experienced skiers.",
+          "points": [
+            "Sources describe a low-key community hill where many local kids learned."
+          ]
+        },
+        "beginners": {
+          "verdict": "Cheap and welcoming, with free lessons, but beginners have to manage a T-bar.",
+          "points": [
+            "Free lessons by appointment and $14 rentals, per the town's listing; call ahead to confirm.",
+            "A free School on Skis program ran for decades; we couldn't confirm it still does."
+          ]
+        },
+        "riders": {
+          "verdict": "Better for skiers: the only lift is a T-bar, and no source mentions snowboarding.",
+          "points": [
+            "Riding a T-bar on a snowboard is doable but awkward for beginners."
+          ]
+        },
+        "amenities": {
+          "verdict": "A basic base lodge and not much else; it's a volunteer-run club hill.",
+          "points": [
+            "Run by the non-profit Baker Mt. Ski Tow Club with volunteers, grants and donations.",
+            "The town's listing shows weekend hours of 11 AM–4 PM; call 207-612-9300 before going."
+          ]
+        }
+      },
+      "reviews": {
+        "verdict": "Visitor comments are fond: a community hill where generations learned and that people want kept open. The main cautions are the T-bar for first-timers and a short, snow-dependent season.",
+        "liked": ["Community hill run by volunteers", "Where many locals learned", "Very cheap", "Free lessons"],
+        "disliked": ["T-bar is tough for beginners", "Natural snow only; short seasons", "Little information online"],
+        "basis": "Visitor comments on New England Ski History (2018–2019), its season and price records, and the Town of Bingham listing."
+      },
+      "sources": [
+        { "name": "New England Ski History", "url": "https://www.newenglandskihistory.com/Maine/bakermtn.php", "note": "Lift, history, seasons, prices and visitor comments" },
+        { "name": "Town of Bingham", "url": "https://binghammaine.gov/index.asp?DE=8CF4C6CB-E013-4842-B26C-3E14A2797933&SEC=6772A20F-27D3-40FE-9D91-45758083B2FE", "note": "Rates, hours, trails, lessons and rentals" }
+      ],
+      "unread": "The club's Facebook page and Google Maps reviews."
+    },
+
+    "black-mountain-nh": {
+      "researched": "2026-12-22",
+      "short": false,
+      "summary": "New Hampshire's oldest ski area, in Jackson: 1,100 ft of vertical on a sunny south face, about 140 acres with glades, and an old-school feel. Beginners get a lighted rope-tow area and a platter. Online tickets can be very cheap, and reviewers love the empty lift lines and friendly vibe, but the chairs are old and slow and the snow depends on the weather.",
+      "bestFor": ["intermediate"],
+      "ability": { "beginner": 2, "intermediate": 3, "advanced": 2 },
+      "lean": "skiers",
+      "stats": [
+        ["Vertical", "1,100 ft"],
+        ["Skiable area", "About 140 acres"],
+        ["Trails", "45 trails plus about 15 glades"],
+        ["Lifts", "2 chairs, a platter, a rope tow and a J-bar"],
+        ["Exposure", "South-facing"],
+        ["Snowmaking", "98% of terrain"],
+        ["Lift hours", "9 AM–4 PM daily"]
+      ],
+      "mix": { "beginner": 33, "intermediate": 34, "advanced": 33, "from": "SkiBum (older guide)" },
+      "kit": {
+        "carpet": [false, "None listed; beginners start on a rope tow"],
+        "ropeTow": [true, "Rope tow in a new, lighted beginner area"],
+        "surface": [true, "Platter for Ninow and Jubilee; the historic J-bar runs on special days"],
+        "learningArea": [true, "Lighted rope-tow learning area, then the platter"],
+        "greenTop": [true, "Upper Black Beauty from the summit is the mellow way down"],
+        "lessons": [true, "First-Time Beginner Special (lesson, ticket, rentals), groups and privates"],
+        "rentals": [true, "Ski and snowboard packages with a helmet; touring gear too"]
+      },
+      "amenities": {
+        "lodge": [true, "Base lodge with a cafeteria and fireplace"],
+        "food": [true, "Base lodge cafeteria, Lostbo Pub and the Alpine Cabin"],
+        "bar": [true, "Lostbo Pub and the Alpine Cabin; the Shovel Handle Pub at Whitney's Inn nightly"],
+        "storage": [null, "Not mentioned"],
+        "childcare": [null, "No daycare listed; Snowplay lessons for ages 3–6"],
+        "lodging": [true, "Whitney's Inn at the base, now under the same owner"]
+      },
+      "sections": {
+        "trails": {
+          "verdict": "Classic, narrow New England trails on a sunny south face, from gentle cruisers to summit steeps and about 15 glades.",
+          "points": [
+            "1,100 ft of vertical from a 2,350 ft summit, on about 140 acres.",
+            "45 trails plus glades (the site's fact box counts 61 in all); an older guide splits the terrain about evenly between easy, intermediate and expert.",
+            "Snowmaking covers 98% of the terrain, but some steeper glades still need natural snow.",
+            "The south face means sun and soft snow, and a shorter season in thin winters; even so, 2025–26 ran from mid-November to mid-May, a record.",
+            "Favorites include Juniper, Sugarbush and Jackson Standard off the triple, and Upper Maple Slalom into the Carter Notch glades from the summit."
+          ]
+        },
+        "lifts": {
+          "verdict": "Old-school and slow but rarely crowded: a 1984 triple covers most of the mountain, and a 1965 double reaches the summit.",
+          "points": [
+            "East Bowl Triple: serves most of the terrain (the resort says about 80%).",
+            "Summit Double: the historic chair to the top, with views of Mount Washington.",
+            "Beginners use a rope tow and then the platter; the J-bar, which began as the Shovel Handle, runs only on occasion.",
+            "Reviewers call the chairs old and slow, and older reviews mention breakdowns, but lines are short or nonexistent."
+          ]
+        },
+        "ability": {
+          "verdict": "Good for every level and best for intermediates: beginners have their own area, and advanced skiers get summit steeps and glades on good snow.",
+          "points": [
+            "Beginners: the rope-tow area, then Jubilee and Ninow off the platter and Black Beauty off the triple; an older guide warns that Jubilee ends with a steeper pitch.",
+            "Intermediates: Jackson Standard, Juniper, Sugarbush, Runaway and Valley View.",
+            "Advanced: Upper Maple Slalom, Lostbo, White Knuckle and glades such as Carter Notch, Sugar and Maple; several rely on natural snow."
+          ]
+        },
+        "beginners": {
+          "verdict": "A good place to learn, with a lighted rope-tow area and all-in-one beginner deals, though the beginner lifts are tows rather than a carpet.",
+          "points": [
+            "The First-Time Beginner Special bundles a three-hour lesson, lift ticket and rentals for adults (15+) and kids (6–14), mornings or afternoons.",
+            "Snowplay lessons for ages 3–6 run at 9:30 AM and 1 PM, and the Black Sheep weekend program covers ages 3–13.",
+            "Rental packages include a helmet.",
+            "Upper Black Beauty gives confident beginners a mellow way down from the summit."
+          ]
+        },
+        "riders": {
+          "verdict": "Fine for riders once they're off the beginner tows, but the rope tow, the platter and a few flat spots favor skiers.",
+          "points": [
+            "An older guide notes flat stretches on Breezeway, Out Back and Quick Way, and a short uphill on Bob-A-Link.",
+            "The platter takes practice on a snowboard.",
+            "An older guide mentions a small park by the platter; we couldn't confirm a current one.",
+            "Rentals include Jones splitboards for uphill riding."
+          ]
+        },
+        "amenities": {
+          "verdict": "Cozy and social: Lostbo Pub and the Alpine Cabin on the hill, the Shovel Handle Pub and Whitney's Inn at the base, and live music on weekends.",
+          "points": [
+            "Lostbo Pub and the remodeled Alpine Cabin serve food and drinks, with live entertainment on weekends and holidays.",
+            "The Shovel Handle Pub at Whitney's Inn is open every evening; the inn and pub came under the mountain's ownership in July 2026.",
+            "Friday Night Lights is an uphill party: skin up under headlamps, then music at the Alpine Cabin; tickets can include touring rentals.",
+            "No childcare or lockers are mentioned.",
+            "Each skier needs a reusable $5 RFID card for lift tickets."
+          ]
+        }
+      },
+      "reviews": {
+        "verdict": "Reviewers love the quiet slopes, missing lift lines, friendly staff, low prices and the sunny south face. The downsides: snow quality depends on the weather, the chairs are old and slow, and thin-snow days can be rough.",
+        "liked": ["No lift lines", "Friendly, local feel", "Cheap online tickets", "Sunny south-facing slopes", "Glades on powder days", "Fun pubs and live music"],
+        "disliked": ["Snow depends on the weather", "Old, slow chairs", "Thin, icy days", "Shorter season in poor winters"],
+        "basis": "OnTheSnow reviews (8 read, 2015–2025), a visitor note in an older SkiBum guide, and the resort's own pages."
+      },
+      "sources": [
+        { "name": "Black Mountain", "url": "https://www.blackmt.com/the-mountain", "note": "Facts, lifts, trails, pubs and history" },
+        { "name": "Black Mountain Snowsports School", "url": "https://www.blackmt.com/snowschool", "note": "Lessons and programs" },
+        { "name": "Black Mountain tickets", "url": "https://www.blackmt.com/tickets", "note": "Ticket pricing and Friday Night Lights" },
+        { "name": "OnTheSnow reviews", "url": "https://www.onthesnow.com/new-hampshire/black-mountain/reviews", "note": "8 reviews read, 2015–2025" },
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Black_Mountain_Ski_Area", "note": "Trails, glades and ownership" },
+        { "name": "SkiBum", "url": "https://www.skibum.net/new-england/new-hampshire-ski-areas/ski-snowboard-guide-to-black-mountain-new-hampshire/", "note": "Older trail-by-trail guide" },
+        { "name": "New England Ski History", "url": "https://www.newenglandskihistory.com/NewHampshire/blackmtn.php", "note": "Lift history and recent news" }
+      ],
+      "unread": "Google Maps, TripAdvisor and Reddit reviews, and the resort's dining and trail-map pages."
+    },
+
+    "wildcat": {
+      "researched": "2026-12-22",
+      "short": false,
+      "summary": "A big, steep mountain across from Mount Washington: 2,112 ft of vertical, a high-speed quad to the 4,062 ft summit, and the 2.75-mile Polecat, an easy trail from the top. Strong skiers love the views, bumps and trees; beginners have a learning area but few other greens. Reviewers warn of icy, rocky days, and there's no terrain park.",
+      "bestFor": ["intermediate", "advanced"],
+      "ability": { "beginner": 1, "intermediate": 3, "advanced": 3 },
+      "lean": "skiers",
+      "stats": [
+        ["Vertical", "2,112 ft"],
+        ["Summit", "4,062 ft"],
+        ["Trails", "48 (Wikipedia: 49)"],
+        ["Skiable area", "225 acres"],
+        ["Lifts", "5, incl. the Wildcat Express quad"],
+        ["Snowmaking", "About 90% (Wikipedia)"],
+        ["Snowfall", "200+ inches a year (resort)"],
+        ["Terrain park", "None"]
+      ],
+      "mix": { "beginner": 20, "intermediate": 47, "advanced": 33, "from": "Wildcat" },
+      "kit": {
+        "carpet": [true, "Wonder Carpet in the learning area (Wikipedia)"],
+        "ropeTow": [false, "None"],
+        "surface": [false, "None"],
+        "learningArea": [true, "Snowbelt learning terrain and the Snowcat Slope, on the Snowcat triple"],
+        "greenTop": [true, "Polecat, a 2.75-mile green from the summit"],
+        "lessons": [true, "First Timer to Advanced groups for kids (3–6, 7–14) and adults, plus privates"],
+        "rentals": [true, "Rental shop at the base lodge"]
+      },
+      "amenities": {
+        "lodge": [true, "Main base lodge, recently refreshed"],
+        "food": [true, "Wildcat Cafeteria and a Waffle Cabin; nothing at the summit"],
+        "bar": [true, "Wildcat Pub (live music Fridays and Saturdays) and the Bobcat Bar"],
+        "storage": [null, "Lockers are mentioned only in Vail's general beginner guide"],
+        "childcare": [true, "Kitten Club (18 months–6 years) and Tiger Tykes; closed Tuesdays and Wednesdays"],
+        "lodging": [false, "None at the base; AMC's Joe Dodge Lodge and the Glen House are close"]
+      },
+      "sections": {
+        "trails": {
+          "verdict": "Big-mountain terrain with huge views of Mount Washington: steep classic trails, bumps and trees, plus the long, gentle Polecat from the summit.",
+          "points": [
+            "2,112 ft of vertical from a 4,062 ft summit, on 225 acres; 48 trails by the resort's count.",
+            "About 20% easy, 47% intermediate and 33% advanced (Wikipedia says 25/45/30).",
+            "Polecat runs 2.75 miles from the summit to the base: New Hampshire's longest trail, and a green.",
+            "Snowmaking covers about 90% (Wikipedia); the resort cites 200+ inches of snow a year and new pipe on Catnap.",
+            "Reviewers praise the moguls and tree skiing; the resort lists no official glades, and there's no terrain park.",
+            "The season often runs from mid-November into May."
+          ]
+        },
+        "lifts": {
+          "verdict": "One fast quad does most of the work, top to bottom in about six minutes; the other chairs are older triples.",
+          "points": [
+            "Wildcat Express: a 1997 high-speed quad from the base to the summit.",
+            "Tomcat (1987) and Bobcat (1982) triples; Bobcat mostly serves race training.",
+            "The Snowcat triple (1974) serves the beginner area, with the Wonder Carpet nearby.",
+            "The original 1958 gondola, the first in the U.S., ran until 1999; its cabins are now on display."
+          ]
+        },
+        "ability": {
+          "verdict": "Made for intermediates and experts. Beginners can learn at the base and ski Polecat once they can turn, but reviewers say there's little else for them.",
+          "points": [
+            "Beginners: the Snowbelt area and Snowcat Slope, then Polecat from the top once they can link turns.",
+            "Intermediates: long cruisers and Polecat from the summit, with the views as a bonus.",
+            "Advanced: bumps, trees and steeper runs such as Upper Wildcat, Elevator Shaft and Thompsons Falls (named by reviewers).",
+            "Reviewers in 2023 and 2025 called it a poor choice for beginners, with few easy trails off the top."
+          ]
+        },
+        "beginners": {
+          "verdict": "A beginner area with a triple chair and carpet, lessons and childcare, but once off the learning terrain, Polecat is the only easy way down.",
+          "points": [
+            "Group lessons from First Timer up, for kids (3–6, 7–14) and adults; lift tickets and rentals can be added at a discount.",
+            "Lessons cancelled 48 hours ahead are refunded in full; within 48 hours there's a 50% fee.",
+            "At 2.75 miles, Polecat is a long run for new legs, so plan a rest stop or two."
+          ]
+        },
+        "riders": {
+          "verdict": "Better for skiers: there's no terrain park, though there are no surface lifts to fight with either.",
+          "points": [
+            "Wikipedia says there's no terrain park, and the resort lists none.",
+            "Snowboard lessons run at every level.",
+            "The only surface lift is the beginner carpet."
+          ]
+        },
+        "amenities": {
+          "verdict": "A straightforward base lodge with a pub and childcare, close to AMC's Joe Dodge Lodge and the Glen House; no food at the summit.",
+          "points": [
+            "Wildcat Pub has pub food, a mug club and live music on Fridays and Saturdays; the Bobcat Bar serves beer and pretzels.",
+            "Wildcat Cafeteria serves breakfast and lunch, and there's a Waffle Cabin at the base; card only, no cash.",
+            "Kitten Club childcare (18 months–6 years) and Tiger Tykes (3–5, with lessons) are on the lodge's bottom floor; closed Tuesdays and Wednesdays.",
+            "No lodging at the base: Joe Dodge Lodge is under a mile away, and the Glen House offers ski-and-stay deals."
+          ]
+        }
+      },
+      "reviews": {
+        "verdict": "Reviewers rave about the views, terrain variety, moguls and trees, and fast top-to-bottom laps; one called it the best all-mountain area in the Whites. The complaints: icy, rocky or under-groomed days, few trails open early in the season, and little for beginners.",
+        "liked": ["Views of Mount Washington", "Terrain variety, bumps and trees", "Fast quad and long top-to-bottom runs", "Polecat from the summit", "Friendly crowd and après"],
+        "disliked": ["Icy or rocky days", "Grooming and snowmaking lag nearby areas", "Few trails open early season", "Hard for beginners", "No terrain park"],
+        "basis": "OnTheSnow reviews (about 10 read, 2020–2026), the resort's own pages and Wikipedia."
+      },
+      "sources": [
+        { "name": "Wildcat", "url": "https://www.skiwildcat.com/", "note": "Mountain info, lessons, dining, childcare, hours and lodging pages" },
+        { "name": "OnTheSnow reviews", "url": "https://www.onthesnow.com/new-hampshire/wildcat-mountain/reviews", "note": "About 10 reviews read, 2020–2026" },
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Wildcat_Mountain_Ski_Area", "note": "Lifts, trails, history" }
+      ],
+      "unread": "Google Maps, TripAdvisor and Reddit reviews; Wildcat's ticket and rental pages sat behind a queue page."
     }
   }
 }
