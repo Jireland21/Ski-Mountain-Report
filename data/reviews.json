@@ -3265,11 +3265,11 @@
       ],
       "mix": { "beginner": 15, "intermediate": 59, "advanced": 26, "from": "Waterville Valley stats (advanced includes 3% expert)" },
       "kit": {
-        "carpet": [true, "Lower Pasture Carpet; Wikipedia lists two conveyor lifts"],
+        "carpet": [true, "Two carpets at The Pasture, beside the base lodge"],
         "ropeTow": [null, "None listed, though a 2025 reviewer mentions a fun pull rope"],
         "surface": [true, "High Country and Exhibition T-bars, plus a platter"],
-        "learningArea": [true, "Learning area near the base with its own surface lifts (OnTheSnow)"],
-        "greenTop": [null, "Not confirmed; we couldn't read the trail map"],
+        "learningArea": [true, "The Pasture and Kinderpark, beside the base lodge"],
+        "greenTop": [false, "Not from the main chair, where the easiest way down is blue. Green Peak's triple has a green route"],
         "lessons": [true, "Kids Kamp (4–12), first-timer groups on weekends and holidays, privates; prices not posted"],
         "rentals": [true, "Ski or snowboard package $62 a day, $49 ages 6–12, $42 for 5 and under; helmet $15"]
       },
@@ -3277,7 +3277,7 @@
         "lodge": [true, "Three-floor base lodge"],
         "food": [true, "Marketplace, T-Bars Restaurant, a waffle cabin and Schwendi Hutte up top"],
         "bar": [true, "Freestyle Lounge (live music on weekends) and T-Bars pub"],
-        "storage": [true, "Lockers, bag check and a free bag drop"],
+        "storage": [true, "Card-only day lockers, a free outdoor bag drop, and a bag check on weekends and holidays"],
         "childcare": [true, "In the base lodge for ages 1–3 (pages differ); book ahead"],
         "lodging": [true, "Inns and condos in the village, with a free shuttle (OnTheSnow)"]
       },
@@ -3296,11 +3296,12 @@
         "lifts": {
           "verdict": "Better than its old reputation: a fast six-person bubble chair now does the heavy lifting, though older chairs and T-bars fill in the rest.",
           "points": [
-            "Tecumseh Express: a six-person high-speed bubble chair, about six minutes from the base, replacing the old quad in 2022–23. In high wind it can slow to about 20 minutes, and it has had some reliability trouble (Reddit).",
+            "Tecumseh Express: a six-person high-speed bubble chair, about six minutes from the base, replacing the old quad in 2022–23. In high wind it can slow to about 20 minutes (Reddit).",
             "The High Country T-bar covers the very top; an earlier chair's upper section was removed because of wind (Wikipedia).",
             "The Exhibition T-bar, opened in January 2026, serves the main terrain park and night skiing.",
             "Green Peak is a slow triple. The World Cup triple and two doubles complete the chairs.",
-            "Reviewers from 2021 to 2023 complained of breakdowns and dated lifts; a December 2023 reviewer praised the new six-person chair and found lines only on Saturdays and holidays."
+            "Breakdowns are the main worry: reviewers in February 2026 said the six-person chair was down all day, and not for the first time. The resort sends text alerts for closures and wind holds.",
+            "Lines usually run 10 minutes or less, apart from busy Saturdays, holidays and big events."
           ]
         },
         "ability": {
@@ -3319,7 +3320,8 @@
             "First-timer groups (7+ and 13+) run two hours from 10 AM on weekends and holidays.",
             "Indy Pass's Learn to Turn package bundles three lessons, tickets and rentals for true beginners.",
             "Kids 5 and under ski free. Lower-mountain tickets are sold only at the window.",
-            "The resort's hours page lists the rental shop as open weekends only, so check before a weekday trip."
+            "The rental shop's posted hours are weekends only (7:30–4), so call (603) 236-8311 before a weekday trip. Some 2026 reviewers found renting confusing.",
+            "Natural progression: the two carpets, then the Lower Meadows double's short greens, then Green Peak's longer route on Chandler's Way, Bourbon Street and Baseway."
           ]
         },
         "riders": {
@@ -3327,7 +3329,8 @@
           "points": [
             "Six parks, from the small Pasture Mini to the large Exhibition park and a boardercross course.",
             "It built New Hampshire's first terrain park (Wikipedia) and hosts the Freestyle World Cup January 21–23, 2027.",
-            "A March 2025 reviewer praised the parks and groomers."
+            "A March 2025 reviewer praised the parks and groomers.",
+            "One snowboarder liked having small and large features to progress on."
           ]
         },
         "amenities": {
@@ -3339,19 +3342,19 @@
             "Village lodging includes Golden Eagle Lodge, Black Bear Lodge, Snowy Owl Inn, Silver Fox Inn and Town Square Condos.",
             "Indy Pass is accepted with no blackouts; the White Mountain Superpass adds Bretton Woods, Cannon and Cranmore.",
             "Two older reviews complain about specific lodging stays (cleaning and damage charges), so read recent reviews of where you book.",
-            "Parking lots are unpaved and leave you an uphill walk to the lifts.",
+            "Parking lots are unpaved, fill early on busy days and leave you an uphill walk to the lifts.",
             "Night skiing starts January 21 on Exhibition, Lower White Caps and Lower Pasture. It's $25, or free with a full-day Friday or Saturday ticket. Thursdays are college and race nights."
           ]
         }
       },
       "reviews": {
-        "verdict": "Reviewers describe a friendly family mountain with a local feel, good groomers and snowmaking, strong parks and a fast new bubble chair, at a fair price for its size. The complaints: Saturday and holiday crowds, a chair that crawls in high wind, icy days, the uphill walk from the parking lots and too little steep terrain.",
-        "liked": ["Good intermediate groomers", "Fast six-person bubble chair", "Strong terrain parks", "Good value, with no Indy Pass blackouts", "Family-friendly, local feel", "Lots to do in the village", "Good snowmaking and grooming"],
-        "disliked": ["Crowded Saturdays and holidays", "Main chair slows in high wind", "Little for experts", "Icy, hard-packed days", "Uphill walk from unpaved lots", "Few beginner trails"],
-        "basis": "Google Maps reviews (1,284), Reddit threads and PeakRankings read by hand in December 2026, OnTheSnow reviews (10 read, Jul 2021–Mar 2025), the resort's own pages and Wikipedia."
+        "verdict": "Reviewers describe a friendly family mountain with a local feel, good groomers and snowmaking, strong parks and a fast new bubble chair, at a fair price for its size. The complaints: Saturday and holiday crowds, main-chair outages and wind slowdowns, icy days, parking that fills early and too little steep terrain.",
+        "liked": ["Good intermediate groomers", "Fast six-person bubble chair", "Strong terrain parks", "Good value, with no Indy Pass blackouts", "Family-friendly, with well-liked instructors", "Lots to do in the village", "Good snowmaking and grooming"],
+        "disliked": ["Crowded Saturdays and holidays", "Main chair outages and wind slowdowns", "Little for experts", "Icy, hard-packed days", "Parking fills early, with an uphill walk", "Few beginner trails"],
+        "basis": "Google Maps reviews (the 80 newest of 1,284), Reddit threads and PeakRankings read by hand in December 2026, OnTheSnow reviews (10 read, Jul 2021–Mar 2025), the resort's own pages and trail map and Wikipedia."
       },
       "sources": [
-        { "name": "Google Maps reviews", "url": "https://www.google.com/maps/search/?api=1&query=Waterville+Valley+Resort+NH", "note": "1,284 reviews; read by hand, Dec 2026" },
+        { "name": "Google Maps reviews", "url": "https://www.google.com/maps/search/?api=1&query=Waterville+Valley+Resort+NH", "note": "80 newest of 1,284 reviews; read by hand, Dec 2026" },
         { "name": "Reddit", "url": "https://www.reddit.com/r/icecoast/comments/1hpqc91/waterville_valley/", "note": "r/icecoast threads; read by hand, Dec 2026" },
         { "name": "PeakRankings", "url": "https://www.peakrankings.com/content/waterville-valley", "note": "In-depth review; read by hand, Dec 2026" },
         { "name": "Waterville Valley stats", "url": "https://www.waterville.com/mountain-stats", "note": "Vertical, trails, lifts and parks" },
@@ -3367,7 +3370,7 @@
         { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Waterville_Valley_Resort", "note": "Lifts, Green Peak, snowfall and history" },
         { "name": "Waterville Valley night skiing", "url": "https://www.waterville.com/night-skiing", "note": "Start date, trails and price" }
       ],
-      "unread": "TripAdvisor (blocked); the trail map and lesson prices."
+      "unread": "TripAdvisor (blocked) and lesson prices."
     },
 
     "big-moose": {
@@ -3397,9 +3400,9 @@
         "rentals": [true, "Ski or snowboard package $40 adult, $35 student"]
       },
       "amenities": {
-        "lodge": [true, "Base lodge, renovated in 2017–18"],
+        "lodge": [true, "Simple, friendly base lodge, renovated in 2017–18"],
         "food": [true, "Big Moose Kitchen in the base lodge; reviewers call it good and affordable"],
-        "bar": [null, "Not mentioned"],
+        "bar": [null, "Reviewers mention beer in the lodge, but we found no separate pub"],
         "storage": [null, "Not mentioned"],
         "childcare": [null, "Not mentioned"],
         "lodging": [false, "None at the hill now; about 20 partner inns and cabins around Moosehead Lake"]
@@ -3420,9 +3423,10 @@
           "points": [
             "The Donaher Triple runs from the base lodge to the top of the lower mountain.",
             "The old summit double hasn't run since a 2004 accident that injured four people.",
-            "The snowcat leaves from the top of the triple about every 30 minutes when conditions allow: $40 with a day ticket, $30 with a season pass, $50 for sightseers.",
+            "The 13-seat snowcat leaves from the top of the triple about every 30 minutes when snow allows: $40 with a day ticket, $30 with a season pass, $50 for sightseers. Reserve up to 72 hours ahead.",
             "Reviewers rarely wait. A February 2026 writer found a full parking lot and lodge on a Sunday, but still a short lift line.",
-            "Some walk up to the summit from the top of the chair for the view."
+            "Some walk up to the summit from the top of the chair for the view.",
+            "Big Moose's own pages disagree on who the snowcat suits: one says all levels, another says confident intermediates and up."
           ]
         },
         "ability": {
@@ -3447,7 +3451,8 @@
           "verdict": "Fine for both: a chair and a conveyor with no T-bars, plus a terrain park run by the base lodge.",
           "points": [
             "The 2024 trail map marks a terrain park on the lower slope beside the lodge.",
-            "Snowboard packages cost the same as skis, and group lessons cover both."
+            "Snowboard packages cost the same as skis, and group lessons cover both.",
+            "Several reviewers learned to snowboard here, and one called the park fun for beginners and intermediates."
           ]
         },
         "amenities": {
@@ -3486,14 +3491,14 @@
       "researched": "2026-12-22",
       "short": true,
       "status": { "label": "For sale", "note": "The ski area has been on the market since August 2026. The owner has said he'll open for skiing and tubing this winter if it doesn't sell, but no opening date is posted." },
-      "summary": "A small 1960s-style hill in Lee: 432 ft of vertical, 10–12 trails, two T-bars and a handle tow, all on natural snow. Reviewers love being treated like family, the homemade chili and donuts, and the tubing. Tickets were $30 last season. It's for sale, and the season often starts in late January or later, so call before you drive.",
+      "summary": "A small 1960s-style hill in Lee: 432 ft of vertical, 10–12 trails, two T-bars and a tubing tow, all on natural snow. Reviewers love being treated like family, the homemade food and the tubing. Tickets were $30 last season. It's for sale, and the season often starts in late January or later, so call before you drive.",
       "bestFor": ["beginner", "intermediate"],
       "ability": { "beginner": 2, "intermediate": 2, "advanced": 1 },
       "lean": "skiers",
       "stats": [
         ["Vertical", "432 ft"],
         ["Trails", "10–12 (sources differ)"],
-        ["Lifts", "Two T-bars and a handle tow"],
+        ["Lifts", "Two T-bars, plus a tow for tubing"],
         ["Snowmaking", "None"],
         ["Day ticket", "$30 (2025–26)"],
         ["Tubing", "$25 for two hours (2025–26)"],
@@ -3502,17 +3507,17 @@
       "mix": { "beginner": 32, "intermediate": 42, "advanced": 26, "from": "SnowBrains, Aug 2026" },
       "kit": {
         "carpet": [false, "None"],
-        "ropeTow": [null, "None listed besides the handle tow"],
-        "surface": [true, "Two T-bars (1964 and 1994) and a 2007 handle tow"],
-        "learningArea": [null, "The old bunny slope is now the tubing area"],
+        "ropeTow": [false, "None for skiing; a handle tow serves the tubing hill"],
+        "surface": [true, "Two T-bars (1964 and 1994); the 2007 handle tow is for tubing"],
+        "learningArea": [null, "The old bunny slope is now for tubing; reviewers mention an easy green called Granny"],
         "greenTop": [null, "Not confirmed"],
-        "lessons": [null, "Not found"],
-        "rentals": [true, "Package $30 (2025–26)"]
+        "lessons": [true, "Praised by reviewers in early 2026; prices not posted"],
+        "rentals": [true, "Package $30 (2025–26); arrive early on busy days"]
       },
       "amenities": {
         "lodge": [true, "Small, cozy base lodge"],
-        "food": [true, "Homemade chili and donuts in the warming hut"],
-        "bar": [null, "Not mentioned"],
+        "food": [true, "Homemade chili and donuts, pizza, burgers and breakfast, per reviewers"],
+        "bar": [null, "A reviewer from about 2023 describes a small bar with TVs"],
         "storage": [null, "Not mentioned"],
         "childcare": [null, "Not mentioned"],
         "lodging": [false, "None at the hill"]
@@ -3527,10 +3532,10 @@
           ]
         },
         "lifts": {
-          "verdict": "All surface lifts: T-bars from 1964 and 1994 and a handle tow from 2007.",
+          "verdict": "T-bars from 1964 and 1994 for skiing, and a handle tow from 2007 for tubing.",
           "points": [
             "T-bars take a little practice, more so on a snowboard.",
-            "Reviewers mention friendly, helpful tow operators."
+            "Several first-timers say the lift crew coached them on and off the T-bar."
           ]
         },
         "ability": {
@@ -3540,9 +3545,10 @@
           ]
         },
         "beginners": {
-          "verdict": "Cheap, but bring some patience: we found no lessons listed, and every lift is a surface lift.",
+          "verdict": "Cheap and friendly, with well-liked lessons and an easy green run, but the only way up is a T-bar.",
           "points": [
-            "Tubing on the old bunny slope is an easy alternative for anyone not ready to ski."
+            "Tubing on the old bunny slope is an easy alternative for anyone not ready to ski.",
+            "Reviewers from early 2026 praise the lessons, including one arranged at the last minute."
           ]
         },
         "riders": {
@@ -3552,19 +3558,20 @@
           ]
         },
         "amenities": {
-          "verdict": "A cozy lodge known for homemade chili and donuts, plus a popular tubing park.",
+          "verdict": "A cozy lodge known for homemade food, plus a popular tubing park.",
           "points": [
             "Kevin Zimmerman bought it from the Delano family, longtime owners, in 2016.",
             "The 152-acre property was listed at $3.5 million in August 2026. If it doesn't sell, the owner may turn it into a nonprofit and seek grants for snowmaking and a chairlift.",
             "Call (207) 738-2377 before you go.",
-            "It usually runs only on weekends and in vacation weeks, once there's enough snow."
+            "It usually runs only on weekends and in vacation weeks, once there's enough snow.",
+            "Families enjoy the tubing and a bubble hockey game in the lodge."
           ]
         }
       },
       "reviews": {
         "verdict": "Google reviewers treasure it as a throwback: friendly owners and tow operators, homemade food, easygoing family skiing and fun tubing. The catch is reliability. With no snowmaking, seasons are short, and its future depends on a sale.",
         "liked": ["Visitors treated like family", "Homemade chili and donuts", "Snow tubing", "Relaxed, old-time skiing", "Some of Maine's cheapest tickets", "Katahdin views"],
-        "disliked": ["No snowmaking, so short seasons", "Uncertain future", "Surface lifts only", "Weekends and vacation weeks only", "Remote"],
+        "disliked": ["No snowmaking, so short seasons", "Uncertain future", "Surface lifts only", "Weekends and vacation weeks only", "Remote, and pricey to one 2026 visitor"],
         "basis": "Google Maps reviews (50) and a Reddit thread read by hand in December 2026, New England Ski History's records and visitor comments, and 2026 news coverage of the sale."
       },
       "sources": [
@@ -3600,7 +3607,7 @@
         "ropeTow": [false, "None listed"],
         "surface": [true, "Mercury handle tow"],
         "learningArea": [true, "Beginner area with the carpet and the Apollo triple"],
-        "greenTop": [false, "Not yet; the resort says a beginner trail from the top is coming soon"],
+        "greenTop": [false, "Not yet: every summit route is blue or black. A beginner trail from the top is planned"],
         "lessons": [true, "Group $50, private $80 (ticket extra), plus free adaptive lessons on Sundays"],
         "rentals": [true, "Ski or snowboard packages with a helmet; prices not posted"]
       },
@@ -3644,7 +3651,7 @@
           "verdict": "Good value and well liked: a $15 carpet ticket, $50 group lessons and a beginner hill with its own chairlift, though few trails are green.",
           "points": [
             "Group lessons are $50 on weekends at 11 AM; privates are $80, plus $40 per extra person. Lift tickets are separate.",
-            "A lower-mountain ticket (triple and carpet) is $35, or $32 online.",
+            "A lower-mountain ticket (triple and carpet) is $35, or $32 online. The Apollo triple serves the green Wendell's Way.",
             "Eight-week Rockers programs take kids from age 6, and Ski4Life brings in local students.",
             "Free adaptive lessons on Sunday afternoons include a ticket and gear."
           ]
@@ -3653,7 +3660,8 @@
           "verdict": "Good for both, with a terrain park built for progression and no T-bars to wrestle with.",
           "points": [
             "The park runs from first features to bigger ones, and helmets are required there.",
-            "Snowboard lessons and rentals are offered alongside skis."
+            "Snowboard lessons and rentals are offered alongside skis.",
+            "Two Google reviewers praise their snowboard lessons."
           ]
         },
         "amenities": {
@@ -3662,16 +3670,16 @@
             "You can bring your own food, but not large coolers or outside alcohol.",
             "Lockers are sold by the day or season.",
             "Kids 4 and under and guests 75 and over ski free; a $5 RFID card is required.",
-            "A tubing park opened in 2006–07, but no current page mentions tubing.",
+            "There's no tubing now, though Google still lists it; one family drove 2.5 hours for it in early 2026.",
             "It's run by a local nonprofit that took over in 2013."
           ]
         }
       },
       "reviews": {
-        "verdict": "Reviewers call it an underrated mountain that skis bigger than its size, one comparing it to a blend of Saddleback and Mt. Abram. They praise the grooming, the new quad, empty lift lines, the beginner hill and the lodge food. The drawbacks are the long drive, Monday and Tuesday closures, and snowmaking on only part of the hill.",
-        "liked": ["Excellent grooming", "Little or no wait for lifts", "New summit quad", "Great beginner hill with its own chair", "Good lodge food", "Night skiing three evenings a week", "Indy Pass with no blackouts"],
-        "disliked": ["Very long drive from southern Maine", "Closed Mondays and Tuesdays outside holidays", "Snowmaking covers only part of the hill", "No green run from the summit yet", "Ticket prices a worry for some locals"],
-        "basis": "Google Maps reviews (189) and a Reddit ranking of Maine ski areas read by hand in December 2026, a February 2024 trip report, a November 2025 Bangor Daily News article and Big Rock's own pages."
+        "verdict": "Reviewers call it an underrated mountain that skis bigger than its size, one comparing it to a blend of Saddleback and Mt. Abram. They praise the grooming, short lift lines, patient staff, the beginner hill and the lodge food. The drawbacks are the long drive, Monday and Tuesday closures, and snowmaking on only part of the hill.",
+        "liked": ["Excellent grooming", "Little or no wait for lifts", "Friendly, patient staff", "Great beginner hill with its own chair", "Good lodge food", "Night skiing three evenings a week", "Indy Pass with no blackouts"],
+        "disliked": ["Very long drive from southern Maine", "Closed Mondays and Tuesdays outside holidays", "Snowmaking covers only part of the hill", "No green run from the summit yet", "Ticket prices a worry for some locals", "No tubing, though Google still lists it"],
+        "basis": "Google Maps reviews (189) and a Reddit ranking of Maine ski areas read by hand in December 2026, a February 2024 trip report, a November 2025 Bangor Daily News article and Big Rock's own pages and trail map."
       },
       "sources": [
         { "name": "Google Maps reviews", "url": "https://www.google.com/maps/search/?api=1&query=BigRock+Mountain+Mars+Hill+ME", "note": "189 reviews; read by hand, Dec 2026" },
@@ -3710,15 +3718,15 @@
       "kit": {
         "carpet": [false, "None listed"],
         "ropeTow": [false, "None; the T-bar replaced it in 2000–01"],
-        "surface": [true, "One Hall T-bar, which reviewers call quick"],
+        "surface": [true, "One Hall T-bar; reviewers disagree on how easy it is for small children"],
         "learningArea": [null, "Not mentioned"],
         "greenTop": [null, "Not confirmed"],
         "lessons": [true, "After-school Ski 4 Life program: six weeks for $100 (one night) or $150 (two)"],
         "rentals": [true, "$20 on top of a ticket"]
       },
       "amenities": {
-        "lodge": [true, "Community-built lodge (about 1986) with a kitchen; it can be rented"],
-        "food": [null, "Not confirmed"],
+        "lodge": [true, "Community-built lodge (about 1986) with a full kitchen; rents from $250 a day"],
+        "food": [true, "Lodge snack bar, called good by a recent reviewer"],
         "bar": [null, "None mentioned"],
         "storage": [null, "Not mentioned"],
         "childcare": [null, "Not mentioned"],
@@ -3736,7 +3744,8 @@
           "verdict": "One Hall T-bar serves the main slope.",
           "points": [
             "It went in for 2000–01, replacing a rope tow that a 1950s visitor remembered as hard to hold.",
-            "Waits are usually short; the 2024 report found brief T-bar lines at times."
+            "Waits are usually short; the 2024 report found brief T-bar lines at times.",
+            "A 2026 reviewer likes that it's slow enough for small children. One from about 2017 found it hard for them and the line slow."
           ]
         },
         "ability": {
@@ -3748,7 +3757,7 @@
         "beginners": {
           "verdict": "Cheap, mild and well groomed, with a kids' program reviewers love, though first-timers have to learn the T-bar.",
           "points": [
-            "Ski 4 Life starts Jan 11, 2027, with lessons and gear included, for all levels from never-skied up.",
+            "Ski 4 Life starts Jan 11, 2027, with lessons and gear included, for all levels from never-skied up. Parents must attend a meeting on Jan 4.",
             "We found no walk-in lessons listed, so call ahead if you need one."
           ]
         },
@@ -3806,17 +3815,17 @@
       "kit": {
         "carpet": [false, "None"],
         "ropeTow": [false, "None now; the original rope tow is gone"],
-        "surface": [true, "T-bar for the upper slopes, plus a handle tow"],
-        "learningArea": [null, "Not mentioned"],
-        "greenTop": [null, "Not confirmed"],
+        "surface": [true, "T-bar for the main slopes, plus a handle tow on the bunny slope"],
+        "learningArea": [true, "Bunny slope with its own handle tow, beside the lodge"],
+        "greenTop": [null, "Not confirmed; the trail map doesn't show difficulty"],
         "lessons": [null, "Junior program from late February; no other lessons confirmed"],
-        "rentals": [true, "Yes; prices are only on an image we could not read"]
+        "rentals": [true, "Full ski set $33 adult, $26 child; helmet $5 (price sheet from 2023)"]
       },
       "amenities": {
-        "lodge": [true, "Base lodge"],
+        "lodge": [true, "Clean, warm and roomy, and popular for weddings and events"],
         "food": [null, "Not confirmed"],
-        "bar": [null, "Not confirmed"],
-        "storage": [null, "Not mentioned"],
+        "bar": [null, "A reviewer from about 2020 praised its beer selection; not on its site"],
+        "storage": [true, "Season lockers, $55"],
         "childcare": [null, "Not mentioned"],
         "lodging": [false, "None at the hill; downtown Fort Kent is a short walk away"]
       },
@@ -3844,17 +3853,17 @@
           ]
         },
         "beginners": {
-          "verdict": "Not the easiest place to start: about one easy run, surface lifts only, and we couldn't confirm lessons for walk-ins.",
+          "verdict": "A bunny slope with its own handle tow and cheap rentals make a start, but there's only about one easy trail and no confirmed walk-in lessons.",
           "points": [
             "Pre-K kids and under ski free, and students pay $30 for a full day.",
-            "Call the lodge at (207) 834-5202 about lessons and rentals.",
+            "Skis or a snowboard rent for $20 ($15 for children), boots $10 and poles $3; half days cost less. The price sheet dates from 2023, so call (207) 834-5202 to confirm.",
             "A junior ski program is on the calendar for Feb 27 to Mar 28, 2027."
           ]
         },
         "riders": {
           "verdict": "Snowboarders are welcome, but both lifts are surface lifts, which favor skiers.",
           "points": [
-            "No terrain park is mentioned."
+            "No terrain park is mentioned. The trail map labels a half-pipe, but the map looks old, so don't count on it."
           ]
         },
         "amenities": {
@@ -3868,15 +3877,15 @@
       },
       "reviews": {
         "verdict": "Google reviewers are devoted to it: a friendly volunteer hill with quiet powder days and steeper runs than you'd expect, right above town. The worry is the T-bar, which is more than 60 years old. A 2021 visitor also wished for a chairlift, more trails and a hotel nearby.",
-        "liked": ["Strong volunteer community", "Quiet powder days", "Steeper than its size suggests", "Long season for a small hill", "Night skiing", "Walk to downtown Fort Kent"],
+        "liked": ["Strong volunteer community", "Quiet powder days", "Steeper than its size suggests", "Long season for a small hill", "Night skiing", "Walk to downtown Fort Kent", "Clean, roomy lodge"],
         "disliked": ["Aging T-bar that needs replacing", "No chairlift", "Little easy terrain", "Closed Mondays, Tuesdays and Thursdays", "Very remote, with few places to stay"],
-        "basis": "Google Maps reviews (77) and a Reddit thread read by hand in December 2026, the club's own pages, Ski Maine, Visit Maine and New England Ski History (including a 2021 visitor comment)."
+        "basis": "Google Maps reviews (77) and a Reddit thread read by hand in December 2026, the club's own pages, trail map and rental prices, Ski Maine, Visit Maine and New England Ski History (including a 2021 visitor comment)."
       },
       "sources": [
         { "name": "Google Maps reviews", "url": "https://www.google.com/maps/search/?api=1&query=Lonesome+Pine+Trails+Fort+Kent+ME", "note": "77 reviews; read by hand, Dec 2026" },
         { "name": "Reddit", "url": "https://www.reddit.com/r/skiing/comments/wp40kh/show_some_love_for_the_little_guys_what_is_your/", "note": "r/skiing thread on small hills; read by hand, Dec 2026" },
         { "name": "Lonesome Pine Trails", "url": "https://www.lonesomepines.org/", "note": "Trails, night skiing and lift fundraiser" },
-        { "name": "Lonesome Pine rates and hours", "url": "https://www.lonesomepines.org/rentals", "note": "Hours; the rate card is an image" },
+        { "name": "Lonesome Pine rates and hours", "url": "https://www.lonesomepines.org/rentals", "note": "Hours and rental prices; the price image was read by hand, Dec 2026" },
         { "name": "Visit Maine", "url": "https://visitmaine.com/organization/lonesome-pine-trails/3712/", "note": "Snowmaking, location and trail links" },
         { "name": "New England Ski History", "url": "https://www.newenglandskihistory.com/Maine/lonesomepine.php", "note": "Vertical, lift, seasons and visitor comment" },
         { "name": "Lonesome Pine fundraiser", "url": "https://www.zeffy.com/en-US/organizations/lonesome-pine-trails-inc", "note": "T-bar replacement; seen through search excerpts only" },
@@ -3884,7 +3893,7 @@
         { "name": "Lonesome Pine events", "url": "https://www.lonesomepines.org/events", "note": "2026–27 calendar" },
         { "name": "Ski Maine", "url": "https://skimaine.com/lonesomepinetrails/", "note": "Trail count, difficulty mix and vertical" }
       ],
-      "unread": "Its Facebook page and the rental price image.",
+      "unread": "Its Facebook page.",
       "mix": { "beginner": 8, "intermediate": 54, "advanced": 38, "from": "Ski Maine" }
     }
   }
