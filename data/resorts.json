@@ -3036,7 +3036,7 @@
         "minutes": 149,
         "miles": 92
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.brettonwoods.com/",
         "report": "https://www.brettonwoods.com/snow-trail-report/",
@@ -3058,7 +3058,7 @@
           "price": 129,
           "label": "Online, priced by date (store, Dec 21; adult 18–64): $129 Monday–Thursday, $169 Friday–Sunday, holidays and Presidents' week. The store sells dates through Mar 18 so far"
         },
-        "other": "Each date's price on the planner comes from Bretton Woods' online store as of Dec 21.",
+        "other": "Each date's price on the planner comes from Bretton Woods' online store as of Dec 21. Not on Ikon or Epic; the White Mountain Superpass covers it, along with Cannon, Cranmore and Waterville Valley.",
         "source": "https://store.brettonwoods.com/s/tickets"
       },
       "schedule": [
@@ -3157,7 +3157,7 @@
         "minutes": 154,
         "miles": 92
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.loonmtn.com/",
         "report": "https://www.loonmtn.com/mountain-report",
@@ -3179,7 +3179,7 @@
           "price": 91,
           "label": "Online, priced by date (store, Dec 21; adult 19–64): $91–$121 most midweek days, $159 most weekends and holidays, $60–$99 from late March. Each date sells in price tiers, so the cheapest go first"
         },
-        "other": "Afternoon tickets are sold too. Each date's price on the planner comes from Loon's online store as of Dec 21.",
+        "other": "Afternoon tickets are sold too. Each date's price on the planner comes from Loon's online store as of Dec 21. Ikon Pass holders must reserve their dates ahead. The New England Pass works here too.",
         "source": "https://www.loonmtn.com/lift-tickets"
       },
       "schedule": [
@@ -3261,7 +3261,7 @@
         "minutes": 156,
         "miles": 109
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.gunstock.com/",
         "report": "https://snocountry.com/snow-report/new-hampshire/gunstock-mountain-resort/",
@@ -3283,7 +3283,7 @@
           "price": 99,
           "label": "Same prices online; buy ahead, since Gunstock caps daily sales and can sell out"
         },
-        "other": "All-day tickets include night skiing. Night-only tickets from 3 PM include rentals: $52 Tue–Thu, $69 Fri, Sat and holidays (Dec 18–Mar 13). Lift hours shown are from last season's listing; Gunstock hasn't posted 2026–27 hours yet.",
+        "other": "All-day tickets include night skiing. Night-only tickets from 3 PM include rentals: $52 Tue–Thu, $69 Fri, Sat and holidays (Dec 18–Mar 13). Lift hours shown are from last season's listing; Gunstock hasn't posted 2026–27 hours yet. Tickets can't be refunded, and Saturday lots can fill by 9–10 AM.",
         "source": "https://www.gunstock.com/winter/tickets-passes/"
       },
       "schedule": [
@@ -3488,7 +3488,7 @@
         "minutes": 163,
         "miles": 102
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.cannonmt.com/",
         "report": "https://www.cannonmt.com/mountain-report",
@@ -3511,7 +3511,7 @@
           "price": 104,
           "label": "Online (store, Dec 21): $104 off-peak, $119 peak (weekends Dec 26–Mar 7, March Saturdays, holidays), $84 from Mar 29"
         },
-        "other": "One-time $5 RFID card. Beginner-area (Tuckerbrook) ticket $59 off-peak / $64 peak online. Children 5 and under ski free; NH seniors free midweek. Each date's price on the planner comes from Cannon's online store as of Dec 21.",
+        "other": "One-time $5 RFID card. Beginner-area (Tuckerbrook) ticket $59 off-peak / $64 peak online. Children 5 and under ski free; NH seniors free midweek. Each date's price on the planner comes from Cannon's online store as of Dec 21. The aerial tram has retired and won't run this winter. Indy Pass accepted (the 2026–27 pass is sold out).",
         "source": "https://www.cannonmt.com/tickets"
       },
       "schedule": [
@@ -4477,7 +4477,7 @@
         "minutes": 165,
         "miles": 103
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.mteustis.org/",
         "report": "https://www.mteustis.org/snow-report",
@@ -4499,7 +4499,7 @@
           "price": null,
           "label": "No tickets; everyone signs a waiver online first"
         },
-        "other": "Suggested season donations: $50 adult, $100 family. One rope tow and a warming hut. Hours vary with weather and volunteers.",
+        "other": "Suggested season donations: $50 adult, $100 family. One rope tow and a warming hut. Hours vary with weather and volunteers. No snowmaking, so the season can be short: Jan 7 to Mar 4 last winter.",
         "source": "https://www.mteustis.org/experience"
       },
       "schedule": [
@@ -4565,7 +4565,7 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "No 2026–27 opening date posted (it opened Dec 26 last season). Run by the Lincoln–Woodstock Recreation Department, (603) 745-8958"
+        "openingNote": "Projected to open Jan 2, 2027, but no official date is posted (it opened Dec 26 last season). Run by the Lincoln–Woodstock Recreation Department, (603) 745-8958; cancellations go on Facebook"
       },
       "tickets": {
         "kind": "fixed",
