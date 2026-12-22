@@ -977,7 +977,7 @@ function reviewRowHTML(r, g, far) {
       <span class="mrow-name">${esc(r.name)}</span>
       <span class="mrow-town">${esc(r.town)}</span>
       ${drive ? `<span class="mrow-line">${icon('car')}${drive}</span>` : ''}
-      <span class="bestfor"><span class="sr-only">Best for </span>${bestForChips(g)}${g.short ? '<span class="chip est">Short guide</span>' : ''}</span>
+      <span class="bestfor"><span class="sr-only">Best for </span>${bestForChips(g)}${g.short ? '<span class="chip est">Short guide</span>' : ''}${g.status ? `<span class="chip tbd">${esc(g.status.label)}</span>` : ''}</span>
     </span>
     <span class="abmini" role="img" aria-label="${esc(abilityWords(g))}">${RV.LEVELS.map(l => `<span class="abmini-row">${levelMark(l)}${pips(g.ability[l])}</span>`).join('')}</span>
     ${icon('chev', 'chev')}
@@ -1055,6 +1055,7 @@ function guideHTML(r, g, kind) {
       <h1 class="serif" id="${kind}-title">${esc(r.name)}</h1>
       <p class="sub">${esc(r.town)}${drive ? ` · ${drive}` : ''}</p>
       <div class="g-badges"><span class="k">Best for</span>${bestForChips(g)}${g.short ? '<span class="chip est" title="Few reviews exist online for this hill">Short guide · few reviews online</span>' : ''}</div>
+      ${g.status ? `<p class="warnline g-status">${icon('info')}<span><b>${esc(g.status.label)}.</b> ${esc(g.status.note)}</span></p>` : ''}
       <p class="lede">${esc(g.summary)}</p>
 
       <div class="actions">

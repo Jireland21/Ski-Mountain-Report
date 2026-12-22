@@ -533,6 +533,8 @@ dialog.sheet::backdrop { background: rgba(16, 47, 64, .45); }
 .g-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
 .g-badges .k { color: var(--muted); font-size: 13px; font-weight: bold; }
 .lede { margin: 12px 0 16px; font-size: 16.5px; line-height: 1.5; }
+.g-status { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; line-height: 1.45; }
+.g-status .ic { flex: none; width: 17px; height: 17px; margin-top: 1px; }
 .meter { display: grid; gap: 9px; max-width: 560px; }
 .ab-row { display: grid; grid-template-columns: 132px minmax(0, 1fr) 92px; align-items: center; gap: 12px; }
 .ab-name { display: flex; align-items: center; gap: 7px; font-weight: bold; font-size: 14px; }

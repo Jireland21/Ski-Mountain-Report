@@ -27,7 +27,8 @@ test('guideProblems catches a broken guide', () => {
   g.reviews.liked = [];
   g.sources = [{ name: 'x', url: 'not a link' }];
   g.summary = 'They said "' + 'a'.repeat(70) + '" about it, which is a long quote.';
+  g.status = { label: 'x' };
   const problems = guideProblems('lost-valley', g, ids).join('\n');
-  for (const bit of ['bestFor', 'ability', 'sections.lifts', 'reviews.liked', 'sources', 'quoted passage']) assert.match(problems, new RegExp(bit.replace('.', '\\.')));
+  for (const bit of ['bestFor', 'ability', 'sections.lifts', 'reviews.liked', 'sources', 'quoted passage', 'status']) assert.match(problems, new RegExp(bit.replace('.', '\\.')));
   assert.equal(matchesLevel(g, ''), true);
 });
