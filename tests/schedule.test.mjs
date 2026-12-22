@@ -199,6 +199,9 @@ test('group 3 additions: store prices, McIntyre and Waterville calendars, Gunsto
   // Waterville: night skiing Fridays and Saturdays from mid-January, $25 night-only
   assert.ok(S.hasNight(day('waterville-valley', '2027-01-22')));
   assert.ok(!S.hasNight(day('waterville-valley', '2027-01-08')));
+  assert.ok(S.hasNight(day('waterville-valley', '2027-01-21'))); // Thursday college night
+  assert.ok(!S.hasNight(day('waterville-valley', '2027-01-14')));
+  assert.ok(day('waterville-valley', '2027-01-16').sessions.find(s => s.night).tentative);
   assert.equal(cheapest('waterville-valley', '2027-01-22'), 25);
   assert.equal(day('waterville-valley', '2027-04-11').status, 'after-season');
   // McIntyre: reopens Dec 23, closed Christmas, One Great Rate on Saturdays, half day is cheapest midweek
@@ -232,11 +235,11 @@ test('group 4 additions: Big Moose, Mt. Jefferson, Big Rock, Quoggy Jo, Lonesome
   assert.equal(day('big-rock', '2027-02-16').sessions[0].start, '09:00');
   assert.ok(!S.hasNight(day('big-rock', '2027-02-17')));
   // Opening TBD while there's no feed and no posted date
-  for (const id of ['mt-jefferson', 'quoggy-jo', 'lonesome-pine']) assert.equal(S.resolveDay(R(id), '2027-01-16', undefined, TODAY).status, 'tbd', id);
-  // Lonesome Pine, once open: closed Christmas, short Christmas Eve, Saturday evening ticket
-  const lp = structuredClone(R('lonesome-pine'));
-  delete lp.season.openingTbd;
-  const lpDay = date => S.resolveDay(lp, date, undefined, TODAY);
+  for (const id of ['mt-jefferson', 'quoggy-jo']) assert.equal(S.resolveDay(R(id), '2027-01-16', undefined, TODAY).status, 'tbd', id);
+  // Lonesome Pine opened Dec 12: closed Christmas, short Christmas Eve, Saturday evening ticket
+  const lpDay = date => S.resolveDay(R('lonesome-pine'), date, undefined, TODAY);
+  assert.equal(lpDay('2026-12-11').status, 'before-season');
+  assert.equal(lpDay('2026-12-23').status, 'open');
   assert.equal(lpDay('2026-12-25').status, 'closed');
   assert.equal(lpDay('2026-12-24').sessions[0].end, '14:00');
   assert.equal(S.cheapestFor(lpDay('2027-01-16'), []).price, 30);

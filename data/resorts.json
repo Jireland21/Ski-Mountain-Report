@@ -3626,7 +3626,7 @@
           "price": 92,
           "label": "Online, priced by date (store, Dec 21; adult 18–64): $92 most midweek days, $124 weekends and holidays, $131–$143 Christmas week, $67 from Mar 29"
         },
-        "other": "Night skiing on Fridays and Saturdays until 8 PM from mid-January: included with a full-day ticket, or $25 night-only. Hours and prices for each date come from Waterville's online store as of Dec 21; it sells tickets through Apr 10. Indy Pass accepted with no blackouts; the White Mountain Superpass works here too.",
+        "other": "Night skiing 4–8 PM Thursday to Saturday from Jan 21: $25, or included with a full-day Friday or Saturday ticket. Thursday college nights are $20 for ages 18–29 or with a college ID. Hours and prices for each date come from Waterville's online store as of Dec 21; it sells tickets through Apr 10. Indy Pass accepted with no blackouts; the White Mountain Superpass works here too.",
         "source": "https://www.waterville.com/lift-tickets"
       },
       "schedule": [
@@ -3801,7 +3801,8 @@
               "end": "20:00",
               "night": true,
               "price": 25,
-              "priceNote": "Night-only ticket; included with a full-day ticket on Fridays and Saturdays"
+              "priceNote": "Waterville's pages disagree about this night, so check first",
+              "tentative": true
             }
           ]
         },
@@ -3822,6 +3823,54 @@
               "priceNote": "Not in the store's price list for this date. Check the ticket page",
               "priceVaries": true,
               "priceFloor": 67
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-16"
+          ],
+          "label": "Weekend",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:00",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 67
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "20:00",
+              "night": true,
+              "price": 25,
+              "priceNote": "Waterville's pages disagree about this night, so check first",
+              "tentative": true
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2027-01-21",
+            "2027-01-28",
+            "2027-02-04",
+            "2027-02-11",
+            "2027-02-18",
+            "2027-02-25",
+            "2027-03-04"
+          ],
+          "add": true,
+          "sessions": [
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "20:00",
+              "price": 25,
+              "night": true,
+              "priceNote": "College night: $20 for ages 18–29 or with a college ID, bought in person"
             }
           ]
         }
@@ -3961,7 +4010,7 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "No 2026–27 opening date posted. The area has been for sale since August; the owner said he'll open for skiing and tubing this winter if it doesn't sell. Natural snow only, so call (207) 738-2377 before you go"
+        "openingNote": "No 2026–27 opening date posted. The area has been for sale since August; the owner said he'll open for skiing and tubing this winter if it doesn't sell. Natural snow only (last season started Jan 31), so call (207) 738-2377 before you go"
       },
       "tickets": {
         "kind": "fixed",
@@ -4055,7 +4104,7 @@
           "price": 60,
           "label": "Online store: $60 day, $45 Wed–Fri afternoon and night, $45 half day"
         },
-        "other": "Youth 5–17: $55 day / $40 night at the window ($50 / $36 online). Lower-mountain ticket $35 ($32 online), Magic Carpet $15. Kids 4 and under and guests 75 and over ski free. One-time $5 RFID card. Non-profit community mountain with night skiing Wednesday to Friday.",
+        "other": "Youth 5–17: $55 day / $40 night at the window ($50 / $36 online). Lower-mountain ticket $35 ($32 online), Magic Carpet $15. Kids 4 and under and guests 75 and over ski free. One-time $5 RFID card. Non-profit community mountain with night skiing Wednesday to Friday. Indy Pass accepted with no blackouts.",
         "source": "https://estore.bigrockmaine.com/products/lift-tickets-1"
       },
       "schedule": [
@@ -4245,10 +4294,9 @@
         "tickets": "https://www.lonesomepines.org/rentals"
       },
       "season": {
-        "opening": null,
-        "openingTbd": true,
+        "opening": "2026-12-12",
         "closing": null,
-        "openingNote": "No opening date confirmed (New England Ski History lists Dec 12). Volunteer-run; updates are on Facebook, or call the lodge at (207) 834-5202"
+        "openingNote": "Opened Dec 12, according to New England Ski History. Volunteer-run, so check Facebook or call the lodge at (207) 834-5202 before you go"
       },
       "tickets": {
         "kind": "fixed",
@@ -4260,7 +4308,7 @@
           "price": null,
           "label": "No online lift tickets"
         },
-        "other": "Students $30 full day / $20 half day; pre-K and under free. A March 2026 article put lift tickets at $35, so call to confirm. New England's northernmost ski area, with a T-bar and three lit trails for night skiing.",
+        "other": "Students $30 full day / $20 half day; pre-K and under free. New England Ski History also lists $40 for this season, and a $299 season pass. New England's northernmost ski area, with a T-bar and three lit trails for night skiing.",
         "source": "https://www.lonesomepines.org/rentals"
       },
       "schedule": [

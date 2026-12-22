@@ -3249,7 +3249,7 @@
     "waterville-valley": {
       "researched": "2026-12-22",
       "short": false,
-      "summary": "A self-contained resort a short drive from I-93: 2,020 ft of vertical, 62 trails on 265 acres, full snowmaking and six terrain parks, with a village of inns and shops nearby. It's strongest for intermediates and park riders. Reviewers like the six-person bubble chair, groomers, parks and family feel; they grumble about weekend crowds, lift trouble in past seasons and little to challenge experts.",
+      "summary": "A family resort a short drive from I-93: 2,020 ft of vertical, 62 trails on 265 acres, full snowmaking and six terrain parks, with a village of inns and shops about two miles away. It's strongest for intermediates and park riders. Reviewers like the six-person bubble chair, groomers, value and family feel; they grumble about weekend crowds, wind, ice and little to challenge experts.",
       "bestFor": ["intermediate"],
       "ability": { "beginner": 2, "intermediate": 3, "advanced": 2 },
       "lean": "both",
@@ -3259,13 +3259,13 @@
         ["Lifts", "10, led by a six-person bubble chair"],
         ["Terrain parks", "6"],
         ["Snowmaking", "100%"],
-        ["Night skiing", "Fri and Sat to 8 PM from mid-January"],
+        ["Night skiing", "Thu–Sat, 4–8 PM, from Jan 21"],
         ["Adult day", "$92 most midweek days, $124 weekends (online)"],
         ["Passes", "Indy Pass, White Mountain Superpass"]
       ],
       "mix": { "beginner": 15, "intermediate": 59, "advanced": 26, "from": "Waterville Valley stats (advanced includes 3% expert)" },
       "kit": {
-        "carpet": [true, "Two conveyor lifts (Wikipedia)"],
+        "carpet": [true, "Lower Pasture Carpet; Wikipedia lists two conveyor lifts"],
         "ropeTow": [null, "None listed, though a 2025 reviewer mentions a fun pull rope"],
         "surface": [true, "High Country and Exhibition T-bars, plus a platter"],
         "learningArea": [true, "Learning area near the base with its own surface lifts (OnTheSnow)"],
@@ -3289,16 +3289,17 @@
             "15% easy, 59% intermediate, 23% advanced and 3% expert by the resort's count.",
             "The 45-acre Green Peak area opened in 2016–17, and a 2023 reviewer singled it out for praise.",
             "Tree runs include Old T Trees, True Grit Trees, Sugar Shack Glades and Psycho Glades.",
-            "Snowmaking covers all 265 acres; Wikipedia puts natural snowfall at 148 inches a year."
+            "Snowmaking covers all 265 acres; Wikipedia puts natural snowfall at 148 inches a year.",
+            "Ice and hardpack come up often in reviews. Race training can also close trails on busy mornings."
           ]
         },
         "lifts": {
           "verdict": "Better than its old reputation: a fast six-person bubble chair now does the heavy lifting, though older chairs and T-bars fill in the rest.",
           "points": [
-            "Tecumseh Express: a six-person high-speed bubble chair, about six minutes to the upper mountain, replacing the old quad in 2022–23.",
+            "Tecumseh Express: a six-person high-speed bubble chair, about six minutes from the base, replacing the old quad in 2022–23. In high wind it can slow to about 20 minutes, and it has had some reliability trouble (Reddit).",
             "The High Country T-bar covers the very top; an earlier chair's upper section was removed because of wind (Wikipedia).",
             "The Exhibition T-bar, opened in January 2026, serves the main terrain park and night skiing.",
-            "Green Peak and World Cup triples and two doubles complete the chairs.",
+            "Green Peak is a slow triple. The World Cup triple and two doubles complete the chairs.",
             "Reviewers from 2021 to 2023 complained of breakdowns and dated lifts; a December 2023 reviewer praised the new six-person chair and found lines only on Saturdays and holidays."
           ]
         },
@@ -3333,21 +3334,26 @@
           "verdict": "Lots to do for a family: a full base lodge, summit café, childcare and a village with an arcade, ice arena, tubing and Nordic trails.",
           "points": [
             "Base lodge: Marketplace, a coffee bar, the Freestyle Lounge with a full bar, and childcare on the first floor.",
-            "Schwendi Hutte serves breakfast and lunch near the 4,000 ft summit; T-Bars is a sit-down pub at the base of Valley Run.",
-            "The village has bowling, an arcade, an ice arena, walk-up tubing and 46 miles of Nordic trails (Wikipedia).",
+            "Two on-mountain stops, Schwendi Hutte near the 4,000 ft summit and Sunnyside Timberlodge, plus T-Bars, a sit-down pub at the base of Valley Run.",
+            "Town Square, about two miles away by free shuttle, has shops, food and skating. The valley also has bowling, an arcade, tubing and 46 miles of Nordic trails (Wikipedia).",
             "Village lodging includes Golden Eagle Lodge, Black Bear Lodge, Snowy Owl Inn, Silver Fox Inn and Town Square Condos.",
             "Indy Pass is accepted with no blackouts; the White Mountain Superpass adds Bretton Woods, Cannon and Cranmore.",
-            "Two older reviews complain about specific lodging stays (cleaning and damage charges), so read recent reviews of where you book."
+            "Two older reviews complain about specific lodging stays (cleaning and damage charges), so read recent reviews of where you book.",
+            "Parking lots are unpaved and leave you an uphill walk to the lifts.",
+            "Night skiing starts January 21 on Exhibition, Lower White Caps and Lower Pasture. It's $25, or free with a full-day Friday or Saturday ticket. Thursdays are college and race nights."
           ]
         }
       },
       "reviews": {
-        "verdict": "Reviewers describe a friendly family mountain with good groomers, parks and snowmaking, a welcome new six-person chair and plenty to do in the village. The complaints: crowds on Saturdays and holidays, lift breakdowns and dated lifts in past seasons, icy days and too little challenge for experts.",
-        "liked": ["Good intermediate groomers", "Strong terrain parks", "New six-person bubble chair", "Family-friendly, friendly staff", "Lots to do in the village", "Good snowmaking"],
-        "disliked": ["Crowded Saturdays and holidays", "Past lift breakdowns", "Little for experts", "Few beginner trails", "Icy days"],
-        "basis": "OnTheSnow reviews (10 read, Jul 2021–Mar 2025), the resort's own pages and Wikipedia."
+        "verdict": "Reviewers describe a friendly family mountain with a local feel, good groomers and snowmaking, strong parks and a fast new bubble chair, at a fair price for its size. The complaints: Saturday and holiday crowds, a chair that crawls in high wind, icy days, the uphill walk from the parking lots and too little steep terrain.",
+        "liked": ["Good intermediate groomers", "Fast six-person bubble chair", "Strong terrain parks", "Good value, with no Indy Pass blackouts", "Family-friendly, local feel", "Lots to do in the village", "Good snowmaking and grooming"],
+        "disliked": ["Crowded Saturdays and holidays", "Main chair slows in high wind", "Little for experts", "Icy, hard-packed days", "Uphill walk from unpaved lots", "Few beginner trails"],
+        "basis": "Google Maps reviews (1,284), Reddit threads and PeakRankings read by hand in December 2026, OnTheSnow reviews (10 read, Jul 2021–Mar 2025), the resort's own pages and Wikipedia."
       },
       "sources": [
+        { "name": "Google Maps reviews", "url": "https://www.google.com/maps/search/?api=1&query=Waterville+Valley+Resort+NH", "note": "1,284 reviews; read by hand, Dec 2026" },
+        { "name": "Reddit", "url": "https://www.reddit.com/r/icecoast/comments/1hpqc91/waterville_valley/", "note": "r/icecoast threads; read by hand, Dec 2026" },
+        { "name": "PeakRankings", "url": "https://www.peakrankings.com/content/waterville-valley", "note": "In-depth review; read by hand, Dec 2026" },
         { "name": "Waterville Valley stats", "url": "https://www.waterville.com/mountain-stats", "note": "Vertical, trails, lifts and parks" },
         { "name": "Tecumseh Express", "url": "https://www.waterville.com/tecumseh-express", "note": "The six-person chair" },
         { "name": "Exhibition T-bar", "url": "https://www.waterville.com/2025-t-bar-project", "note": "The new park and night-skiing lift" },
@@ -3358,15 +3364,16 @@
         { "name": "Waterville Valley passes", "url": "https://www.waterville.com/top-season-passes", "note": "Indy Pass and Superpass" },
         { "name": "OnTheSnow reviews", "url": "https://www.onthesnow.com/new-hampshire/waterville-valley/reviews", "note": "10 reviews read, Jul 2021–Mar 2025" },
         { "name": "OnTheSnow resort page", "url": "https://www.onthesnow.com/new-hampshire/waterville-valley/ski-resort", "note": "Trail names by level" },
-        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Waterville_Valley_Resort", "note": "Lifts, Green Peak, snowfall and history" }
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Waterville_Valley_Resort", "note": "Lifts, Green Peak, snowfall and history" },
+        { "name": "Waterville Valley night skiing", "url": "https://www.waterville.com/night-skiing", "note": "Start date, trails and price" }
       ],
-      "unread": "Google Maps, TripAdvisor and Reddit reviews; the trail map and lesson prices."
+      "unread": "TripAdvisor (blocked); the trail map and lesson prices."
     },
 
     "big-moose": {
       "researched": "2026-12-22",
       "short": false,
-      "summary": "A nonprofit community hill above Moosehead Lake near Greenville. A triple chair covers 660 ft of vertical on the lower mountain, with a $10 beginner lift, a green run from the top of the chair and a terrain park. Snowcat rides reach the big, lift-less upper mountain when there's enough natural snow. Visitors love the lake views and the comeback; the chair is from 1986.",
+      "summary": "A nonprofit community hill above Moosehead Lake near Greenville. A triple chair covers 660 ft of vertical on the lower mountain, with a $10 beginner lift, a green run from the top of the chair and a terrain park. Snowcat rides reach the big, lift-less upper mountain when there's enough natural snow. Reviewers rave about the lake views, friendly staff and cheap, good lodge food.",
       "bestFor": ["beginner", "intermediate"],
       "ability": { "beginner": 3, "intermediate": 2, "advanced": 2 },
       "lean": "both",
@@ -3391,7 +3398,7 @@
       },
       "amenities": {
         "lodge": [true, "Base lodge, renovated in 2017–18"],
-        "food": [true, "Big Moose Kitchen in the base lodge (trail map)"],
+        "food": [true, "Big Moose Kitchen in the base lodge; reviewers call it good and affordable"],
         "bar": [null, "Not mentioned"],
         "storage": [null, "Not mentioned"],
         "childcare": [null, "Not mentioned"],
@@ -3403,8 +3410,9 @@
           "points": [
             "Lower mountain: 660 ft of vertical and about 20 trails on the 2024 map, including a terrain park run.",
             "Upper mountain: Penobscot and East Branch (blue), Moose River, Piscataquis and St. Croix (black) and Seboomook (double black). It's groomed only as conditions and money allow.",
-            "The lower mountain has snowmaking, with 30 snow guns added in 2017–18. The upper mountain needs natural snow.",
-            "Skiing in the woods inside the boundary is allowed but not patrolled."
+            "The lower mountain has snowmaking, but it's limited; one parent sticks to January and February because March gets icy. The upper mountain needs natural snow.",
+            "Skiing in the woods inside the boundary is allowed but not patrolled.",
+            "A $50,000 grant in December 2026 will buy two efficient snow guns, meant to add about half again to snowmaking capacity (Mainebiz)."
           ]
         },
         "lifts": {
@@ -3412,7 +3420,9 @@
           "points": [
             "The Donaher Triple runs from the base lodge to the top of the lower mountain.",
             "The old summit double hasn't run since a 2004 accident that injured four people.",
-            "The snowcat leaves from the top of the triple about every 30 minutes when conditions allow: $40 with a day ticket, $30 with a season pass, $50 for sightseers."
+            "The snowcat leaves from the top of the triple about every 30 minutes when conditions allow: $40 with a day ticket, $30 with a season pass, $50 for sightseers.",
+            "Reviewers rarely wait. A February 2026 writer found a full parking lot and lodge on a Sunday, but still a short lift line.",
+            "Some walk up to the summit from the top of the chair for the view."
           ]
         },
         "ability": {
@@ -3429,7 +3439,8 @@
             "The $75 group lesson for first-timers includes rentals and the beginner lift, on Saturdays and Sundays at 10 AM and noon.",
             "Ready for the chair? Upgrade your beginner ticket for $35 (adult) or $30 (student).",
             "Private lessons are $45 an hour, plus $40 for each extra person.",
-            "Kids in kindergarten and under ski free; there are no half-day tickets."
+            "Kids in kindergarten and under ski free; there are no half-day tickets.",
+            "One Google reviewer brings kids from newborn to age 7 and calls it their favorite Maine mountain. A Bangor Daily News writer in her second season enjoyed the greens and blues."
           ]
         },
         "riders": {
@@ -3444,35 +3455,38 @@
           "points": [
             "Run by the nonprofit Friends of the Mountain, which reopened it in 2013 after it closed around 2010.",
             "The group is raising $5.95 million to buy the mountain, with $3 million raised so far; upper-mountain lifts would come later.",
-            "Partner lodging includes Blair Hill Inn, Moose Mountain Inn, Kineo View Lodge and Leisure Life Resort.",
+            "Partner lodging includes Blair Hill Inn, Moose Mountain Inn, Kineo View Lodge and Leisure Life Resort, but winter choices around Greenville are limited, so book ahead.",
             "There are 9 km of Nordic trails, and an uphill day pass is $10. Sledding isn't allowed.",
             "The old hotel on the mountain is abandoned."
           ]
         }
       },
       "reviews": {
-        "verdict": "Visitors on New England Ski History love the Moosehead Lake views, low prices and low-key feel, and they're rooting for the volunteers bringing the mountain back. The regrets: no chair to the summit since 2004 and the sight of the abandoned hotel.",
-        "liked": ["Moosehead Lake views", "Affordable and low-key", "Volunteer-driven comeback", "Cheap, easy place to learn", "Snowcat rides to the summit"],
-        "disliked": ["No lift to the upper mountain", "Upper trails need natural snow", "Open only three days most weeks", "Abandoned hotel on the mountain"],
-        "basis": "Visitor comments on New England Ski History (2013–2023) and Big Moose's own pages and trail map. We found no recent written reviews."
+        "verdict": "Google reviewers love it: huge Moosehead Lake views, friendly people, good cheap food, hardly any lines and no corporate feel. A Bangor Daily News writer who was new to skiing had the same experience in January 2026. The regrets: no chair to the summit, limited snowmaking and icy March days.",
+        "liked": ["Moosehead Lake and Katahdin views", "Great for young families and beginners", "Good, affordable lodge food", "Little or no lift line", "Friendly, volunteer-run and low-key", "Snowcat rides to the summit"],
+        "disliked": ["No chair to the upper mountain", "Limited snowmaking, icy by March", "Open only three days most weeks", "Remote, with few places to stay in winter", "Abandoned hotel on the mountain"],
+        "basis": "Google Maps reviews (195) read by hand in December 2026, a February 2026 Bangor Daily News piece, visitor comments on New England Ski History (2013–2023) and Big Moose's own pages and trail map."
       },
       "sources": [
+        { "name": "Google Maps reviews", "url": "https://www.google.com/maps/search/?api=1&query=Big+Moose+Mountain+Ski+Area+Greenville+ME", "note": "195 reviews; read by hand, Dec 2026" },
+        { "name": "Bangor Daily News", "url": "https://www.bangordailynews.com/2026/02/01/outdoors/outdoors-contributors/big-moose-mountain-skiing-joam40zk0w/", "note": "First-hand visit by a newer skier, Jan 2026" },
         { "name": "Big Moose Mountain", "url": "https://skibigmoose.com/", "note": "Lifts, snowcat and holiday schedule" },
         { "name": "Big Moose trail map", "url": "https://skibigmoose.com/trail-map", "note": "Trails by level, park and lodge (2024 map)" },
         { "name": "Big Moose tickets", "url": "https://skibigmoose.com/ticket-and-pricing", "note": "Ticket, rental and pass prices" },
         { "name": "Big Moose ski school", "url": "https://skibigmoose.com/ski-%26-snowboard-school", "note": "Lesson types and prices" },
         { "name": "Big Moose cat skiing", "url": "https://skibigmoose.com/cat-skiing-in-maine", "note": "Snowcat rides" },
         { "name": "Ski the View campaign", "url": "https://skitheview.org/faq", "note": "The plan to buy the mountain" },
-        { "name": "New England Ski History", "url": "https://www.newenglandskihistory.com/Maine/squawmtn.php", "note": "Lifts, history, prices and visitor comments" }
+        { "name": "New England Ski History", "url": "https://www.newenglandskihistory.com/Maine/squawmtn.php", "note": "Lifts, history, prices and visitor comments" },
+        { "name": "Mainebiz", "url": "https://mainebiz.biz/article/outdoor-recreation-is-focus-of-grants-in-moosehead-region/", "note": "Snowmaking grant, Dec 15, 2026; read by hand, Dec 2026" }
       ],
-      "unread": "Google Maps, TripAdvisor and Reddit reviews, and Facebook."
+      "unread": "Facebook and TripAdvisor."
     },
 
     "mt-jefferson": {
       "researched": "2026-12-22",
       "short": true,
       "status": { "label": "For sale", "note": "The ski area has been on the market since August 2026. The owner has said he'll open for skiing and tubing this winter if it doesn't sell, but no opening date is posted." },
-      "summary": "A small hill in Lee, open since 1964: 432 ft of vertical, 10–12 trails, two T-bars and a handle tow, all on natural snow. It's known for some of Maine's cheapest tickets ($30 last season) and a tubing park. It's for sale, and the owner has said skiing doesn't pay its way, so call before you drive.",
+      "summary": "A small 1960s-style hill in Lee: 432 ft of vertical, 10–12 trails, two T-bars and a handle tow, all on natural snow. Reviewers love being treated like family, the homemade chili and donuts, and the tubing. Tickets were $30 last season. It's for sale, and the season often starts in late January or later, so call before you drive.",
       "bestFor": ["beginner", "intermediate"],
       "ability": { "beginner": 2, "intermediate": 2, "advanced": 1 },
       "lean": "skiers",
@@ -3496,8 +3510,8 @@
         "rentals": [true, "Package $30 (2025–26)"]
       },
       "amenities": {
-        "lodge": [true, "Base lodge"],
-        "food": [null, "Not mentioned"],
+        "lodge": [true, "Small, cozy base lodge"],
+        "food": [true, "Homemade chili and donuts in the warming hut"],
         "bar": [null, "Not mentioned"],
         "storage": [null, "Not mentioned"],
         "childcare": [null, "Not mentioned"],
@@ -3508,19 +3522,21 @@
           "verdict": "A small natural-snow hill with an even spread of easy, medium and harder runs.",
           "points": [
             "About a third easy, 42% intermediate and a quarter expert (SnowBrains).",
-            "With no snowmaking, seasons are short: Jan 31 to Mar 8 last winter, and 2019–20 was cancelled."
+            "With no snowmaking, seasons are short: Jan 31 to Mar 8 last winter, and 2019–20 was cancelled.",
+            "Juniper Trail has views of Katahdin."
           ]
         },
         "lifts": {
           "verdict": "All surface lifts: T-bars from 1964 and 1994 and a handle tow from 2007.",
           "points": [
-            "T-bars take a little practice, more so on a snowboard."
+            "T-bars take a little practice, more so on a snowboard.",
+            "Reviewers mention friendly, helpful tow operators."
           ]
         },
         "ability": {
           "verdict": "Suited to families, beginners and intermediates; there isn't much to hold experts.",
           "points": [
-            "One of the founders said it was meant for intermediate skiers and families."
+            "A founder said it was meant for intermediate skiers and families."
           ]
         },
         "beginners": {
@@ -3536,32 +3552,36 @@
           ]
         },
         "amenities": {
-          "verdict": "A base lodge and a tubing park, with disc golf and mountain biking in summer.",
+          "verdict": "A cozy lodge known for homemade chili and donuts, plus a popular tubing park.",
           "points": [
             "Kevin Zimmerman bought it from the Delano family, longtime owners, in 2016.",
-            "The 152-acre property was listed at $3.5 million in August 2026, along with a firewood business and house lots.",
-            "Call (207) 738-2377 before you go."
+            "The 152-acre property was listed at $3.5 million in August 2026. If it doesn't sell, the owner may turn it into a nonprofit and seek grants for snowmaking and a chairlift.",
+            "Call (207) 738-2377 before you go.",
+            "It usually runs only on weekends and in vacation weeks, once there's enough snow."
           ]
         }
       },
       "reviews": {
-        "verdict": "We found only one recent visitor comment, a family that loved snowboarding there in 2024. News coverage describes a low-cost community favorite that depends on natural snow and struggles to break even.",
-        "liked": ["Some of the cheapest tickets in Maine", "Family fun, tubing included", "Decades of local history"],
-        "disliked": ["No snowmaking", "Uncertain future", "No posted opening date", "Surface lifts only"],
-        "basis": "New England Ski History's records and visitor comments, and 2026 news coverage of the sale."
+        "verdict": "Google reviewers treasure it as a throwback: friendly owners and tow operators, homemade food, easygoing family skiing and fun tubing. The catch is reliability. With no snowmaking, seasons are short, and its future depends on a sale.",
+        "liked": ["Visitors treated like family", "Homemade chili and donuts", "Snow tubing", "Relaxed, old-time skiing", "Some of Maine's cheapest tickets", "Katahdin views"],
+        "disliked": ["No snowmaking, so short seasons", "Uncertain future", "Surface lifts only", "Weekends and vacation weeks only", "Remote"],
+        "basis": "Google Maps reviews (50) and a Reddit thread read by hand in December 2026, New England Ski History's records and visitor comments, and 2026 news coverage of the sale."
       },
       "sources": [
+        { "name": "Google Maps reviews", "url": "https://www.google.com/maps/search/?api=1&query=Mt+Jefferson+Ski+Area+Lee+ME", "note": "50 reviews; read by hand, Dec 2026" },
+        { "name": "Reddit", "url": "https://www.reddit.com/r/skiing/comments/1fjgpix/mt_jefferson_maine/", "note": "r/skiing thread; read by hand, Dec 2026" },
         { "name": "New England Ski History", "url": "https://www.newenglandskihistory.com/Maine/mtjefferson.php", "note": "Lifts, seasons, history and visitor comments" },
         { "name": "SnowBrains", "url": "https://snowbrains.com/mount-jefferson-ski-area-me-up-for-sale-for-3-5-million/", "note": "August 2026 article on the sale" },
-        { "name": "Unofficial Networks", "url": "https://unofficialnetworks.com/2026/09/09/mt-jefferson-owner-sale/", "note": "Sale and winter plans; seen through search excerpts only" }
+        { "name": "Unofficial Networks", "url": "https://unofficialnetworks.com/2026/09/09/mt-jefferson-owner-sale/", "note": "Sale and winter plans, Sep 2026; read by hand, Dec 2026" },
+        { "name": "New England Ski Industry", "url": "https://www.newenglandskiindustry.com/viewstory.php?storyid=1151", "note": "August 2026 article on the listing" }
       ],
-      "unread": "The ski area's own website (blocked) and Facebook page, plus Google Maps and Reddit reviews."
+      "unread": "The ski area's own website (blocked) and Facebook page."
     },
 
     "big-rock": {
       "researched": "2026-12-22",
       "short": false,
-      "summary": "Aroostook County's big hill: a nonprofit mountain in Mars Hill with 980 ft of vertical, about 26 mostly intermediate trails, a new summit quad, a beginner triple and carpet, a terrain park and night skiing Wednesday through Friday. Snowmaking is expanding. We couldn't find recent independent reviews, so this guide leans on the mountain's own pages and local news.",
+      "summary": "Aroostook County's big hill: a nonprofit mountain in Mars Hill with 980 ft of vertical, about 26 mostly intermediate trails, a new summit quad, a beginner triple and carpet, a terrain park and night skiing Wednesday through Friday. Reviewers say it skis bigger than it looks, with great grooming, almost no lines and good lodge food. The catch is the drive.",
       "bestFor": ["beginner", "intermediate"],
       "ability": { "beginner": 2, "intermediate": 3, "advanced": 2 },
       "lean": "both",
@@ -3572,7 +3592,7 @@
         ["Night skiing", "Wed–Fri until 8 PM"],
         ["Adult day", "$60 online, $65 window"],
         ["Magic Carpet ticket", "$15"],
-        ["Owner", "Community nonprofit"],
+        ["Passes", "Indy Pass, no blackouts"],
         ["Opening", "Dec 26, 2026 (planned)"]
       ],
       "kit": {
@@ -3586,7 +3606,7 @@
       },
       "amenities": {
         "lodge": [true, "Base lodge, with an accessible entrance"],
-        "food": [true, "Café & Pub, or bring your own food"],
+        "food": [true, "Café & Pub; reviewers praise the food. You can also bring your own"],
         "bar": [true, "Café & Pub; hours still to be announced"],
         "storage": [true, "Cubbies, plus day and season lockers"],
         "childcare": [false, "None listed; kids 6 and under need a parent in the base area"],
@@ -3599,7 +3619,8 @@
             "980 ft of vertical from a 1,748 ft summit, with 26 trails by the resort's count (the snow report lists 35).",
             "The trail report names 2 greens, 18 blues and 5 blacks; the blacks are Hooch, Orion, Chair Trail, Daz's Way and Don't Panic.",
             "Lower Snake Glades offers some tree skiing.",
-            "A $400,000 award announced in December 2026 will pay for more snowmaking."
+            "Snowmaking covers about 38 acres. A $400,000 grant announced in December 2026 will raise that to about 58, including the new beginner trail from the top, with work planned for May to October 2027.",
+            "A February 2024 trip report found good groomed snow, thin spots on natural trails and light crowds, and picked Galaxy as a favorite."
           ]
         },
         "lifts": {
@@ -3607,19 +3628,20 @@
           "points": [
             "The Summit Quad (Sunrise on the trail report) replaced a used double from the 1990s.",
             "The Apollo triple serves the beginner and lower-mountain terrain.",
-            "The quad and snowmaking work cost $5.4 million, about half from a federal grant and the rest raised locally (Bangor Daily News)."
+            "The quad and snowmaking work cost $5.4 million, about half from a federal grant and the rest raised locally (Bangor Daily News).",
+            "Reviewers report short or no lift lines, even on cheap Wednesday nights."
           ]
         },
         "ability": {
           "verdict": "Best for intermediates, with a good beginner setup at the bottom and a handful of blacks for stronger skiers.",
           "points": [
-            "Beginners: Space Walk and Wendell's Way are the greens.",
+            "Beginners: Space Walk and Wendell's Way are the greens. A Google reviewer loves the beginner hill because its chairlift runs stay fun as you improve.",
             "Intermediates: Comet, Milky Way, Aurora, Plunge, Galaxy and many more blues, some reached from the summit.",
             "Advanced: the five blacks and Lower Snake Glades."
           ]
         },
         "beginners": {
-          "verdict": "Good value: a $15 carpet ticket, $50 group lessons and a beginner area with its own triple, though few trails are green.",
+          "verdict": "Good value and well liked: a $15 carpet ticket, $50 group lessons and a beginner hill with its own chairlift, though few trails are green.",
           "points": [
             "Group lessons are $50 on weekends at 11 AM; privates are $80, plus $40 per extra person. Lift tickets are separate.",
             "A lower-mountain ticket (triple and carpet) is $35, or $32 online.",
@@ -3635,7 +3657,7 @@
           ]
         },
         "amenities": {
-          "verdict": "A friendly nonprofit base: lodge, café and pub, cubbies and lockers, but no childcare that we found.",
+          "verdict": "A friendly nonprofit base: a lodge with well-liked food, a pub, cubbies and lockers, but no childcare that we found.",
           "points": [
             "You can bring your own food, but not large coolers or outside alcohol.",
             "Lockers are sold by the day or season.",
@@ -3646,12 +3668,15 @@
         }
       },
       "reviews": {
-        "verdict": "We found no recent visitor reviews on the sites we could read. Local reporting shows a community that raised money for a new summit quad and better snowmaking and gave it about 16,900 visits in 2025–26, with ticket prices a recurring worry.",
-        "liked": ["New summit quad", "Strong community support", "Night skiing three evenings a week", "Cheap carpet ticket for learners", "Plenty of blue cruisers"],
-        "disliked": ["Ticket prices a local concern", "No green run from the summit yet", "Closed Mondays and Tuesdays outside holidays", "Long drive from southern Maine"],
-        "basis": "Big Rock's own pages, a November 2025 Bangor Daily News article and New England Ski History. No independent reviews found."
+        "verdict": "Reviewers call it an underrated mountain that skis bigger than its size, one comparing it to a blend of Saddleback and Mt. Abram. They praise the grooming, the new quad, empty lift lines, the beginner hill and the lodge food. The drawbacks are the long drive, Monday and Tuesday closures, and snowmaking on only part of the hill.",
+        "liked": ["Excellent grooming", "Little or no wait for lifts", "New summit quad", "Great beginner hill with its own chair", "Good lodge food", "Night skiing three evenings a week", "Indy Pass with no blackouts"],
+        "disliked": ["Very long drive from southern Maine", "Closed Mondays and Tuesdays outside holidays", "Snowmaking covers only part of the hill", "No green run from the summit yet", "Ticket prices a worry for some locals"],
+        "basis": "Google Maps reviews (189) and a Reddit ranking of Maine ski areas read by hand in December 2026, a February 2024 trip report, a November 2025 Bangor Daily News article and Big Rock's own pages."
       },
       "sources": [
+        { "name": "Google Maps reviews", "url": "https://www.google.com/maps/search/?api=1&query=BigRock+Mountain+Mars+Hill+ME", "note": "189 reviews; read by hand, Dec 2026" },
+        { "name": "Reddit", "url": "https://www.reddit.com/r/icecoast/comments/11ka59c/i_ranked_all_10_of_the_maine_ski_areas_i_have/", "note": "r/icecoast post ranking Maine ski areas; read by hand, Dec 2026" },
+        { "name": "Maine Ski Family", "url": "https://www.maineskifamily.com/2024/02/maine-skiing-trip-report-bigrock-quoggy-aroostook-county.html", "note": "Trip report, visited Feb 18, 2024" },
         { "name": "Big Rock: the mountain", "url": "https://bigrockmaine.com/mountain/", "note": "Vertical, trails and lifts" },
         { "name": "Big Rock trail report", "url": "https://bigrockmaine.com/mountain/trail-report/", "note": "Trails by difficulty" },
         { "name": "Big Rock terrain park", "url": "https://bigrockmaine.com/mountain/terrain-park/", "note": "Park features and rules" },
@@ -3659,22 +3684,24 @@
         { "name": "Big Rock tickets", "url": "https://bigrockmaine.com/plan-your-visit/tickets-passes/", "note": "Tickets, passes and free ages" },
         { "name": "Big Rock FAQ", "url": "https://bigrockmaine.com/plan-your-visit/faqs/", "note": "Lodge, lockers, food and camping" },
         { "name": "Bangor Daily News", "url": "https://www.bangordailynews.com/2025/11/29/business/small-maine-ski-areas-beat-odds-struggle-to-survive/", "note": "November 2025 article on small Maine ski areas" },
-        { "name": "New England Ski History", "url": "https://www.newenglandskihistory.com/Maine/bigrock.php", "note": "Lift history, ownership and past seasons" }
+        { "name": "New England Ski History", "url": "https://www.newenglandskihistory.com/Maine/bigrock.php", "note": "Lift history, ownership and past seasons" },
+        { "name": "Big Rock snowmaking grant", "url": "https://bigrockmaine.com/news/big-rock-awarded-400000-to-expand-snowmaking/", "note": "Dec 9, 2026: acres and timing" },
+        { "name": "Indy Pass", "url": "https://www.indyskipass.com/our-resorts/big-rock-mountain", "note": "Pass access with no blackout dates" }
       ],
-      "unread": "Google Maps, TripAdvisor and Reddit reviews, and Facebook; rental prices."
+      "unread": "TripAdvisor (not listed), Facebook and rental prices."
     },
 
     "quoggy-jo": {
       "researched": "2026-12-22",
       "short": true,
-      "summary": "Presque Isle's volunteer-run hill, going since 1957–58: 215 ft of vertical, a T-bar, and a handful of beginner and intermediate trails for $25 a day, plus $20 for rentals. It opens weekends, holidays and Wednesday evenings when there's enough snow, and its after-school program is a cheap way for local kids to learn.",
+      "summary": "Presque Isle's volunteer-run hill, going since 1957–58: 215 ft of vertical, one T-bar and three wide, mild slopes plus a few narrow woods trails. It's $25 a day for all ages, with $20 rentals. Reviewers praise the grooming, low prices and kids' program. There's no snowmaking, so it often can't open until January.",
       "bestFor": ["beginner"],
       "ability": { "beginner": 2, "intermediate": 1, "advanced": 0 },
       "lean": "skiers",
       "stats": [
         ["Vertical", "215 ft"],
         ["Lifts", "1 T-bar"],
-        ["Terrain", "A handful of green and blue trails"],
+        ["Terrain", "3 wide slopes and 4 woods trails"],
         ["Day ticket", "From $25, all ages"],
         ["Rentals", "$20"],
         ["Hours", "Weekends and holidays 10–4, Wed 4–8 PM"],
@@ -3683,7 +3710,7 @@
       "kit": {
         "carpet": [false, "None listed"],
         "ropeTow": [false, "None; the T-bar replaced it in 2000–01"],
-        "surface": [true, "Hall T-bar on the main slope"],
+        "surface": [true, "One Hall T-bar, which reviewers call quick"],
         "learningArea": [null, "Not mentioned"],
         "greenTop": [null, "Not confirmed"],
         "lessons": [true, "After-school Ski 4 Life program: six weeks for $100 (one night) or $150 (two)"],
@@ -3699,16 +3726,17 @@
       },
       "sections": {
         "trails": {
-          "verdict": "A small, gentle hill with a few easy and intermediate runs.",
+          "verdict": "A small, mild hill: three wide, well-groomed slopes, one of them a terrain park, and four narrow trails through the woods.",
           "points": [
-            "215 ft of vertical (New England Ski History).",
-            "No snowmaking is mentioned, so the season follows the weather: Jan 7 to Mar 4 last winter."
+            "215 ft of vertical. A February 2024 trip report rated nothing harder than intermediate and found only three trails signed.",
+            "No snowmaking, so the season follows the weather: Jan 7 to Mar 4 last winter."
           ]
         },
         "lifts": {
           "verdict": "One Hall T-bar serves the main slope.",
           "points": [
-            "It went in for 2000–01, replacing a rope tow that a 1950s visitor remembered as hard to hold."
+            "It went in for 2000–01, replacing a rope tow that a 1950s visitor remembered as hard to hold.",
+            "Waits are usually short; the 2024 report found brief T-bar lines at times."
           ]
         },
         "ability": {
@@ -3718,15 +3746,16 @@
           ]
         },
         "beginners": {
-          "verdict": "Cheap and local, especially for school kids, though first-timers have to learn the T-bar.",
+          "verdict": "Cheap, mild and well groomed, with a kids' program reviewers love, though first-timers have to learn the T-bar.",
           "points": [
             "Ski 4 Life starts Jan 11, 2027, with lessons and gear included, for all levels from never-skied up.",
             "We found no walk-in lessons listed, so call ahead if you need one."
           ]
         },
         "riders": {
-          "verdict": "Snowboarders are welcome, but the only lift is a T-bar, and no park is mentioned.",
+          "verdict": "There's a terrain park on one of the three main slopes, but the only lift is a T-bar, which takes practice on a snowboard.",
           "points": [
+            "The 2024 trip report mentions a half-pipe in the park.",
             "Season passes cover both skiing and snowboarding."
           ]
         },
@@ -3734,39 +3763,44 @@
           "verdict": "A simple community lodge, run by volunteers.",
           "points": [
             "The nonprofit Quoggy Jo Ski Club has run it on its own since about 2014.",
-            "A five-visit punch card is $100. Call (207) 762-7140 or check the ski report before you go."
+            "A five-visit punch card is $100. Call (207) 762-7140 or check the ski report before you go.",
+            "The Northern Maine Community Trails, a 20 km Nordic network, are about 1,000 feet away."
           ]
         }
       },
       "reviews": {
-        "verdict": "We found no recent reviews, only a visitor's memories of skiing here in the late 1950s. The draws are the low price and the community feel; the limits are its size, limited days and dependence on snow.",
-        "liked": ["Low, one-price tickets", "Volunteer community feel", "Cheap after-school program", "Wednesday evening skiing"],
-        "disliked": ["Very small", "T-bar only", "Limited days", "Short, weather-dependent season"],
-        "basis": "The club's own pages, New England Ski History (including a 2017 visitor comment) and local news."
+        "verdict": "Google reviewers love it as a cheap, friendly hill close to home, with well-groomed trails and a great kids' program. A 2024 trip report agrees. The limits are its size, a single T-bar, short public hours and the need for natural snow.",
+        "liked": ["Low, one-price tickets", "Great, affordable kids' program", "Well-groomed trails", "Community feel", "Wednesday evening skiing"],
+        "disliked": ["Very small", "No snowmaking, so late starts", "T-bar only", "Few public hours", "Few trail signs"],
+        "basis": "Google Maps reviews (41) read by hand in December 2026, a February 2024 trip report, the club's own pages and New England Ski History."
       },
       "sources": [
+        { "name": "Google Maps reviews", "url": "https://www.google.com/maps/search/?api=1&query=Quoggy+Jo+Ski+Center+Presque+Isle+ME", "note": "41 reviews; read by hand, Dec 2026" },
+        { "name": "Maine Ski Family", "url": "https://www.maineskifamily.com/2024/02/maine-skiing-trip-report-bigrock-quoggy-aroostook-county.html", "note": "Trip report, visited Feb 17, 2024" },
         { "name": "Quoggy Jo Ski Center", "url": "https://www.skiquoggyjo.org/", "note": "Prices, hours and status" },
         { "name": "Quoggy Jo season passes", "url": "https://www.skiquoggyjo.org/season-passes", "note": "Passes and punch card" },
         { "name": "New England Ski History", "url": "https://www.newenglandskihistory.com/Maine/quoggyjo.php", "note": "Vertical, lift, history and visitor comment" },
-        { "name": "The County", "url": "https://thecounty.me/?p=151331", "note": "December 2017 article on hill upgrades" }
+        { "name": "The County", "url": "https://thecounty.me/?p=151331", "note": "December 2017 article on hill upgrades" },
+        { "name": "Ski Maine", "url": "https://skimaine.com/quoggyjoskiarea/", "note": "Terrain park, night skiing, no snowmaking" }
       ],
-      "unread": "Google Maps and Reddit reviews, and Facebook."
+      "unread": "Facebook."
     },
 
     "lonesome-pine": {
       "researched": "2026-12-22",
       "short": true,
-      "summary": "New England's northernmost ski area, steps from downtown Fort Kent: 440 ft of vertical, 12 trails from beginner to expert, a T-bar, snowmaking on four trails and three lit for night skiing. A nonprofit has run it since the 1960s and is raising money to replace the aging lift. Its last posted price was $40 for a full day.",
-      "bestFor": ["beginner", "intermediate"],
-      "ability": { "beginner": 2, "intermediate": 2, "advanced": 1 },
+      "summary": "New England's northernmost ski area, steps from downtown Fort Kent: about 440–500 ft of vertical, 12–13 trails, a T-bar, snowmaking and three lit trails. It's steeper than its size suggests, with few true beginner runs. Reviewers love the community feel and quiet powder days. The nonprofit that runs it is raising money to replace the aging T-bar.",
+      "bestFor": ["intermediate"],
+      "ability": { "beginner": 1, "intermediate": 3, "advanced": 2 },
       "lean": "skiers",
       "stats": [
-        ["Vertical", "440 ft"],
-        ["Trails", "12, beginner to expert"],
+        ["Vertical", "440–500 ft (sources differ)"],
+        ["Trails", "12–13"],
         ["Lifts", "T-bar, plus a handle tow"],
         ["Snowmaking", "On 4 trails"],
         ["Night skiing", "3 lit trails"],
-        ["Adult day", "$40, or $30 half day or evening (last posted)"],
+        ["Adult day", "$40, or $30 half day or evening"],
+        ["Season pass", "$299"],
         ["Last season", "Dec 13 to Apr 5, 2026"]
       ],
       "kit": {
@@ -3775,7 +3809,7 @@
         "surface": [true, "T-bar for the upper slopes, plus a handle tow"],
         "learningArea": [null, "Not mentioned"],
         "greenTop": [null, "Not confirmed"],
-        "lessons": [null, "None listed on the pages we could read"],
+        "lessons": [null, "Junior program from late February; no other lessons confirmed"],
         "rentals": [true, "Yes; prices are only on an image we could not read"]
       },
       "amenities": {
@@ -3788,10 +3822,12 @@
       },
       "sections": {
         "trails": {
-          "verdict": "Plenty for a small hill: 12 trails for every level, with snowmaking on the main ones and three lit at night.",
+          "verdict": "Surprisingly steep for its size: over a third of its 12–13 trails are rated advanced, and only one is easy.",
           "points": [
+            "Ski Maine rates 8% of the trails beginner, 54% intermediate and 38% advanced.",
             "Snowmaking covers the Founders, Garbonstingle, Maine and Reservoir trails.",
-            "Being this far north helps: last season ran from Dec 13 to Apr 5."
+            "A north-facing slope and snowmaking keep seasons long: Dec 13 to Apr 5 last winter.",
+            "Three lit trails for night skiing."
           ]
         },
         "lifts": {
@@ -3802,16 +3838,17 @@
           ]
         },
         "ability": {
-          "verdict": "Good for beginners and intermediates, with a few harder runs.",
+          "verdict": "Best for intermediates, with real steeps for stronger skiers and only a little easy terrain.",
           "points": [
-            "The club rates its trails from beginner to expert; the Founders slope is the centerpiece."
+            "Most of the hill is blue or harder, so true beginners will repeat the same easy run."
           ]
         },
         "beginners": {
-          "verdict": "Workable, but we couldn't confirm lessons, and new skiers will need to learn the tow or T-bar.",
+          "verdict": "Not the easiest place to start: about one easy run, surface lifts only, and we couldn't confirm lessons for walk-ins.",
           "points": [
             "Pre-K kids and under ski free, and students pay $30 for a full day.",
-            "Call the lodge at (207) 834-5202 about lessons and rentals."
+            "Call the lodge at (207) 834-5202 about lessons and rentals.",
+            "A junior ski program is on the calendar for Feb 27 to Mar 28, 2027."
           ]
         },
         "riders": {
@@ -3824,25 +3861,31 @@
           "verdict": "A base lodge within walking distance of downtown shops and restaurants.",
           "points": [
             "Trails link to the Fort Kent Outdoor Center's Nordic network and back.",
-            "It's run by the nonprofit Lonesome Pine Trails, Inc.; season news goes on Facebook."
+            "It's run by the nonprofit Lonesome Pine Trails, Inc.; season news goes on Facebook.",
+            "The calendar also lists a midnight ski on Jan 2 and a family fun day on Apr 4, 2027."
           ]
         }
       },
       "reviews": {
-        "verdict": "We found just one recent visitor comment: a nice place to ski that could use a chairlift, more trails and a hotel nearby. Its long season, night skiing and in-town location stand out for a hill this size.",
-        "liked": ["Long season for a small hill", "Night skiing", "Walk to downtown Fort Kent", "Trails for every level"],
-        "disliked": ["Aging T-bar", "No chairlift", "Few places to stay nearby", "Far from the rest of Maine"],
-        "basis": "The club's own pages, Visit Maine and New England Ski History (including a 2021 visitor comment)."
+        "verdict": "Google reviewers are devoted to it: a friendly volunteer hill with quiet powder days and steeper runs than you'd expect, right above town. The worry is the T-bar, which is more than 60 years old. A 2021 visitor also wished for a chairlift, more trails and a hotel nearby.",
+        "liked": ["Strong volunteer community", "Quiet powder days", "Steeper than its size suggests", "Long season for a small hill", "Night skiing", "Walk to downtown Fort Kent"],
+        "disliked": ["Aging T-bar that needs replacing", "No chairlift", "Little easy terrain", "Closed Mondays, Tuesdays and Thursdays", "Very remote, with few places to stay"],
+        "basis": "Google Maps reviews (77) and a Reddit thread read by hand in December 2026, the club's own pages, Ski Maine, Visit Maine and New England Ski History (including a 2021 visitor comment)."
       },
       "sources": [
+        { "name": "Google Maps reviews", "url": "https://www.google.com/maps/search/?api=1&query=Lonesome+Pine+Trails+Fort+Kent+ME", "note": "77 reviews; read by hand, Dec 2026" },
+        { "name": "Reddit", "url": "https://www.reddit.com/r/skiing/comments/wp40kh/show_some_love_for_the_little_guys_what_is_your/", "note": "r/skiing thread on small hills; read by hand, Dec 2026" },
         { "name": "Lonesome Pine Trails", "url": "https://www.lonesomepines.org/", "note": "Trails, night skiing and lift fundraiser" },
         { "name": "Lonesome Pine rates and hours", "url": "https://www.lonesomepines.org/rentals", "note": "Hours; the rate card is an image" },
         { "name": "Visit Maine", "url": "https://visitmaine.com/organization/lonesome-pine-trails/3712/", "note": "Snowmaking, location and trail links" },
         { "name": "New England Ski History", "url": "https://www.newenglandskihistory.com/Maine/lonesomepine.php", "note": "Vertical, lift, seasons and visitor comment" },
         { "name": "Lonesome Pine fundraiser", "url": "https://www.zeffy.com/en-US/organizations/lonesome-pine-trails-inc", "note": "T-bar replacement; seen through search excerpts only" },
-        { "name": "Unofficial Networks", "url": "https://unofficialnetworks.com/2026/03/27/northernmost-maine-new-lift/", "note": "March 2026 article on the lift; seen through search excerpts only" }
+        { "name": "Unofficial Networks", "url": "https://unofficialnetworks.com/2026/03/27/northernmost-maine-new-lift/", "note": "March 2026 article on the lift; read by hand, Dec 2026" },
+        { "name": "Lonesome Pine events", "url": "https://www.lonesomepines.org/events", "note": "2026–27 calendar" },
+        { "name": "Ski Maine", "url": "https://skimaine.com/lonesomepinetrails/", "note": "Trail count, difficulty mix and vertical" }
       ],
-      "unread": "Google Maps and Reddit reviews, Facebook, and the rental price image."
+      "unread": "Its Facebook page and the rental price image.",
+      "mix": { "beginner": 8, "intermediate": 54, "advanced": 38, "from": "Ski Maine" }
     }
   }
 }
