@@ -15,6 +15,8 @@ Across the top are the search fields: your **starting point** (ZIP, town or addr
 - **Planner** ranks the open mountains in your drive range for each of the next 14 days. It uses the cheapest full-day adult ticket (weight 5), the share of trails open (weight 3), and night skiing or deals (weight 1). A full-day ticket is one that starts when the mountain opens, so half-day, twilight and night tickets and deals don't count toward price (on a night-only day, the night ticket is the full day). A strip of day cards shows each day's best-pick price a week at a time; pick a day to see its top 3, with the rest a tap away.
 - **Deals** lists every deal and night-skiing session by date.
 
+**Favorites**: tap the ☆ on a mountain's postcard (or **Add to favorites** in its details) to star it. Starred mountains are pinned in a Favorites section at the top of the list, whatever the sort, drive range or season, and a favorites bar above the list and map has one-tap links to each one's mountain report, tickets and website. Favorites are saved in the browser on each device; they aren't put in share links.
+
 **Options** holds the Maine-resident setting, the ranking weights and a share link. **Sources** says where each piece of data comes from and when it last updated.
 
 ## How the data stays current

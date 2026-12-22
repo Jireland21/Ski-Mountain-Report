@@ -5,6 +5,7 @@ import { postcard } from './art.js';
 
 const PLAN_DAYS = 14;
 const PREFS_KEY = 'smr:prefs:v1';
+const FAVS_KEY = 'smr:favs:v1'; // favorites stay on this device: never in share links
 const TOP_N = 3;
 const TABS = ['mountains', 'planner', 'deals'];
 const DEFAULT_WEIGHTS = { price: 5, trails: 3, extras: 1 };
@@ -38,8 +39,14 @@ const ICONS = {
   external: 'M14 4h6v6 M20 4l-9 9 M18 14v6H4V6h6',
   moon: 'M19.5 14.5A8 8 0 1 1 9.5 4.5a6.3 6.3 0 0 0 10 10Z',
   close: 'M6 6l12 12 M18 6 6 18',
+  star: 'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9Z',
+  report: 'M8.5 4h7v3h-7Z M8.5 5.5H5.5V21h13V5.5h-3 M8.5 11.5h7 M8.5 15.5h5',
+  globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M3 12h18 M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z',
 };
-const FILLED = { mountain: 'M2 19.5 9.3 7.6l3.8 5.6 2.6-3.6 6.3 9.9Z' };
+const FILLED = {
+  mountain: 'M2 19.5 9.3 7.6l3.8 5.6 2.6-3.6 6.3 9.9Z',
+  starFill: 'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9Z',
+};
 
 function icon(name, cls = '') {
   const svg = FILLED[name]
@@ -68,6 +75,7 @@ const state = {
   folds: { notYet: false, outside: false },
   paneId: null, // the mountain open in the desktop detail pane
   picking: false, // waiting for a map tap to set the starting point
+  favs: [], // favorite mountain ids, in the order they were starred
 };
 
 // ---------------------------------------------------------------- prefs & URL
@@ -344,8 +352,60 @@ function sheetHead(id, title) {
     <button type="button" class="icon-btn" data-close="${id.replace('-title', '')}" aria-label="Close">${icon('close')}</button></div>`;
 }
 
+// ---------------------------------------------------------------- favorites (saved on this device only)
+function loadFavs() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(FAVS_KEY) || '[]');
+    if (Array.isArray(ids)) state.favs = ids.filter(id => typeof id === 'string');
+  } catch { /* ignore */ }
+}
+
+const isFav = id => state.favs.includes(id);
+
+function toggleFav(id) {
+  const focused = document.activeElement?.closest?.('[data-fav]');
+  state.favs = isFav(id) ? state.favs.filter(f => f !== id) : [...state.favs, id];
+  try { localStorage.setItem(FAVS_KEY, JSON.stringify(state.favs)); } catch { /* ignore */ }
+  if (state.tab === 'mountains') { renderFavBar(); renderList(); }
+  $$(`.fav-toggle[data-fav="${CSS.escape(id)}"]`).forEach(b => { b.outerHTML = favToggleHTML(id); });
+  // Re-rendering replaced the button that was pressed; keep keyboard focus on its replacement.
+  if (focused) {
+    const where = focused.classList.contains('fav-toggle') ? `#${focused.closest('#pane-detail, dialog')?.id || 'detail'} .fav-toggle` : '#list-pane .fav-btn';
+    $(`${where}[data-fav="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
+  }
+}
+
+function favBtnHTML(r) {
+  const on = isFav(r.id);
+  return `<button type="button" class="fav-btn" data-fav="${esc(r.id)}" aria-pressed="${on}"
+    aria-label="${on ? 'Remove' : 'Add'} ${esc(r.name)} ${on ? 'from' : 'to'} favorites" title="${on ? 'Remove from favorites' : 'Add to favorites'}">${icon(on ? 'starFill' : 'star')}</button>`;
+}
+
+function favToggleHTML(id) {
+  const on = isFav(id);
+  return `<button type="button" class="fav-toggle" data-fav="${esc(id)}" aria-pressed="${on}">${icon(on ? 'starFill' : 'star')}${on ? 'Favorite' : 'Add to favorites'}</button>`;
+}
+
+// The bar of shortcuts at the top of the Mountains view: each favorite's name (opens its details)
+// and links straight to its mountain report, tickets and website.
+function renderFavBar() {
+  const el = $('#favbar');
+  const favs = state.favs.map(byId).filter(Boolean);
+  const wasHidden = el.hidden;
+  el.hidden = !favs.length;
+  const link = (href, ic, text, r) => `<a class="fav-link" href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(r.name)} ${text.toLowerCase()} (opens the resort's site)">${icon(ic)}${text}</a>`;
+  el.innerHTML = favs.length ? `<span class="favbar-label">${icon('starFill')}<span class="favbar-text">Favorites</span></span>
+    ${favs.map(r => `<div class="fav-card">
+      <button type="button" class="fav-name" data-r="${esc(r.id)}" data-d="${state.date}">${esc(shortName(r.name))}</button>
+      ${link(r.links.report, 'report', 'Report', r)}${link(r.links.tickets, 'ticket', 'Tickets', r)}${link(r.links.site, 'globe', 'Website', r)}
+    </div>`).join('')}` : '';
+  // On a computer the bar takes room from the map, so let the map re-measure itself.
+  if (wasHidden !== el.hidden && mapUI.map) setTimeout(() => mapUI.map.invalidateSize(), 0);
+}
+
 // ---------------------------------------------------------------- Mountains: list
 function renderMountains() {
+  renderFavBar();
   renderList();
   if (state.paneId && isDesktop()) renderPane();
   renderMap();
@@ -367,11 +427,15 @@ function renderList() {
     name: (a, b) => a.r.name.localeCompare(b.r.name),
   };
   rows.sort(sorters[state.sort] || sorters.best);
-  const main = rows.filter(x => x.inR && !NOT_IN_SEASON.has(x.i.day.status));
-  const notYet = rows.filter(x => x.inR && NOT_IN_SEASON.has(x.i.day.status));
-  const outside = rows.filter(x => !x.inR);
-  const openCount = main.filter(x => x.i.day.status === 'open').length;
-  const list = (xs, cls = '') => `<ul class="mlist ${cls}">${xs.map(x => rowHTML(x.r, x.i, date)).join('')}</ul>`;
+  const openCount = rows.filter(x => x.inR && x.i.day.status === 'open').length;
+  // Favorites are pinned in their own section, whatever their range or season, and left out of the rest.
+  const favs = rows.filter(x => isFav(x.r.id));
+  const rest = rows.filter(x => !isFav(x.r.id));
+  const main = rest.filter(x => x.inR && !NOT_IN_SEASON.has(x.i.day.status));
+  const notYet = rest.filter(x => x.inR && NOT_IN_SEASON.has(x.i.day.status));
+  const outside = rest.filter(x => !x.inR);
+  const favsCoverRange = favs.some(x => x.inR && !NOT_IN_SEASON.has(x.i.day.status));
+  const list = (xs, cls = '') => `<ul class="mlist ${cls}">${xs.map(x => rowHTML(x.r, x.i, date, cls === 'far' || !x.inR)).join('')}</ul>`;
   const overSeason = notYet.some(x => x.i.day.status === 'after-season');
 
   el.innerHTML = `
@@ -390,7 +454,8 @@ function renderList() {
       </div>
       <p class="sub">${whereText()}${state.drivesLive ? '' : ' · estimated drives'}</p>
     </div>
-    ${main.length ? list(main) : notYet.length ? '<p class="empty">No mountain in your range has started its season yet.</p>' : emptyRange()}
+    ${favs.length ? `<h2 class="sec-head">${icon('starFill')}Favorites</h2>${list(favs)}${main.length ? '<h2 class="sec-head">Other mountains</h2>' : ''}` : ''}
+    ${main.length ? list(main) : favsCoverRange ? '' : notYet.length ? '<p class="empty">No mountain in your range has started its season yet.</p>' : emptyRange()}
     ${notYet.length ? `<details class="fold" data-fold="notYet" ${state.folds.notYet ? 'open' : ''}>
       <summary>${overSeason ? 'Not open this season' : 'Not open yet'} <span class="n">${notYet.length}</span></summary>${list(notYet)}</details>` : ''}
     ${outside.length ? `<details class="fold" data-fold="outside" ${state.folds.outside ? 'open' : ''}>
@@ -398,10 +463,10 @@ function renderList() {
     <p class="list-foot">Prices are full-day adult lift tickets. <b>$94+</b> is the lowest online price if you buy early; <b>Varies</b> means the resort prices that date but doesn't publish it.</p>`;
 }
 
-function rowHTML(r, i, date) {
+function rowHTML(r, i, date, far = false) {
   const price = shortPrice(i);
   const drive = driveFull(r);
-  return `<li><button type="button" class="mrow${state.paneId === r.id ? ' selected' : ''}" data-r="${esc(r.id)}" data-d="${date}">
+  return `<li><button type="button" class="mrow${state.paneId === r.id ? ' selected' : ''}${far ? ' far' : ''}" data-r="${esc(r.id)}" data-d="${date}">
     <span class="thumb">${postcard(r.id)}</span>
     <span class="mrow-main">
       <span class="mrow-name">${esc(r.name)}</span>
@@ -411,7 +476,7 @@ function rowHTML(r, i, date) {
     </span>
     <span class="mrow-side">${price ? `<span class="mrow-price">${price}</span><span class="mrow-plabel">full day</span>` : '<span class="mrow-price none">—</span>'}</span>
     ${icon('chev', 'chev')}
-  </button></li>`;
+  </button>${favBtnHTML(r)}</li>`;
 }
 
 function markSelectedRow() {
@@ -477,7 +542,7 @@ function detailHTML(r, date, kind) {
 
   return `
     <div class="banner">${postcard(r.id, { wide: true })}
-      <button type="button" class="back-btn" data-close="${kind}">${icon('back')}${back}</button></div>
+      <button type="button" class="back-btn" data-close="${kind}">${icon('back')}${back}</button>${favToggleHTML(r.id)}</div>
     <div class="article">
       <h1 class="serif" id="${kind}-title">${esc(r.name)}</h1>
       <p class="sub">${whenTag ? `${whenTag}, ` : ''}${S.formatDay(date)} · ${esc(r.town)}</p>
@@ -1082,8 +1147,10 @@ function bindControls() {
   document.addEventListener('click', e => {
     const closer = e.target.closest('[data-close]');
     if (closer) { navClose(closer.dataset.close); return; }
+    const fav = e.target.closest('[data-fav]');
+    if (fav) { toggleFav(fav.dataset.fav); return; }
     if (e.target.closest('[data-open="options"]')) { openOptions(); return; }
-    const t = e.target.closest('.mrow[data-r], .pick[data-r]');
+    const t = e.target.closest('.mrow[data-r], .pick[data-r], .fav-name[data-r]');
     if (t) openDetail(t.dataset.r, t.dataset.d);
   });
 
@@ -1133,6 +1200,7 @@ function bindControls() {
 // ---------------------------------------------------------------- boot
 async function init() {
   const fromParam = loadPrefs();
+  loadFavs();
   try {
     const [data, cond, prices] = await Promise.all([
       fetch('data/resorts.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('resorts.json ' + r.status); return r.json(); }),
