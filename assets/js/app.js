@@ -943,14 +943,14 @@ function renderReviews() {
   const list = (rs, isFar = false) => `<ul class="mlist">${rs.map(r => reviewRowHTML(r, guides[r.id], isFar)).join('')}</ul>`;
   const levelName = state.level ? RV.LEVEL_NAME[state.level].toLowerCase() : '';
   const empty = !shown.length
-    ? `<p class="empty">No guide so far says it's best for ${levelName} skiers. More guides are on the way.</p>`
+    ? `<p class="empty">No guide says it's best for ${levelName} skiers.${soon.length ? ' More guides are on the way.' : ''}</p>`
     : !near.length ? '<p class="empty">None of these guides is within your drive range. Raise the max drive, or open the list below.</p>' : '';
 
   el.innerHTML = `<div class="rsplit">
     <section class="list-pane" id="review-list" aria-label="Review guides">
       <div class="list-head">
         <div class="list-title"><h1 class="serif">Review guides</h1></div>
-        <p class="sub">${withGuide.length} of ${all.length} mountains so far · ${whereText()}</p>
+        <p class="sub">${soon.length ? `${withGuide.length} of ${all.length} mountains so far` : `All ${all.length} mountains`} · ${whereText()}</p>
         <div class="chips" role="group" aria-label="Best for">
           <span class="chips-label">Best for</span>
           ${[['', 'All'], ...RV.LEVELS.map(l => [l, RV.LEVEL_NAME[l]])].map(([v, t]) =>

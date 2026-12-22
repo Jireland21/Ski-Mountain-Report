@@ -2026,7 +2026,7 @@
         "minutes": 115,
         "miles": 71
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.attitash.com/",
         "report": "https://www.attitash.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
@@ -2047,7 +2047,7 @@
           "price": 119,
           "label": "Online, priced by date (store, Dec 21): $119 most days, $149 weekends, holidays, Christmas week and Presidents' week. Tickets are limited and the price can rise closer to the day"
         },
-        "other": "A Vail resort: Epic Pass and Epic Day Pass are valid. Each date's price on the planner comes from Attitash's online store as of Dec 21. The store sells tickets through Apr 4, the planned last day.",
+        "other": "A Vail resort: Epic Pass and Epic Day Pass are valid. Each date's price on the planner comes from Attitash's online store as of Dec 21. The store sells tickets through Apr 4, the planned last day. Google may label it temporarily closed, but it's open for the season.",
         "source": "https://www.attitash.com/plan-your-trip/lift-access/tickets.aspx"
       },
       "schedule": [
@@ -2128,7 +2128,7 @@
           "price": 60,
           "label": "Same prices in the online store: $60 weekends, $45 weekdays"
         },
-        "other": "Weekend half day from 1 PM $45; weekend evening from 4 PM $35. Adult season pass $615. Bought by two local couples in April 2026; 10–15 minutes from Bangor, with night skiing. Not in the conditions feed, so check before you go.",
+        "other": "Weekend half day from 1 PM $45; weekend evening from 4 PM $35. Juniors pay $40 weekdays, $55 weekends. Adult season pass $615. Bought by two local couples in April 2026; 10–15 minutes from Bangor, with night skiing. Not in the conditions feed, so check before you go.",
         "source": "https://skihermonmountain.com/rates/"
       },
       "schedule": [
@@ -3603,7 +3603,7 @@
         "minutes": 205,
         "miles": 110
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.waterville.com/",
         "report": "https://www.waterville.com/snow-report-maps",
@@ -3626,7 +3626,7 @@
           "price": 92,
           "label": "Online, priced by date (store, Dec 21; adult 18–64): $92 most midweek days, $124 weekends and holidays, $131–$143 Christmas week, $67 from Mar 29"
         },
-        "other": "Night skiing on Fridays and Saturdays until 8 PM from mid-January: included with a full-day ticket, or $25 night-only. Hours and prices for each date come from Waterville's online store as of Dec 21; it sells tickets through Apr 10.",
+        "other": "Night skiing on Fridays and Saturdays until 8 PM from mid-January: included with a full-day ticket, or $25 night-only. Hours and prices for each date come from Waterville's online store as of Dec 21; it sells tickets through Apr 10. Indy Pass accepted with no blackouts; the White Mountain Superpass works here too.",
         "source": "https://www.waterville.com/lift-tickets"
       },
       "schedule": [
@@ -3845,7 +3845,7 @@
         "minutes": 188,
         "miles": 139
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://skibigmoose.com/",
         "report": "https://snocountry.com/snow-report/maine/big-moose-mountain/",
@@ -3854,7 +3854,7 @@
       },
       "season": {
         "opening": "2026-12-19",
-        "openingNote": "Opened Dec 19",
+        "openingNote": "Opened Dec 19; back open Wed Dec 23",
         "closing": null
       },
       "tickets": {
@@ -3867,7 +3867,7 @@
           "price": 45,
           "label": "Order online ahead to save $5"
         },
-        "other": "Students (1st grade through college) $45 at the window, $40 online; kindergarten and under, and 70 and over, ski free. Beginner-area ticket $10; cat rides to the upper mountain $40 for day-ticket holders. Non-profit hill above Moosehead Lake run by Friends of the Mountain. Hours are from the conditions report (Wed, Sat and Sun 9–4); holiday-week hours aren't in it, so check the calendar.",
+        "other": "Students (1st grade through college) $45 at the window, $40 online; kindergarten and under, and 70 and over, ski free. Beginner-area ticket $10; cat rides to the upper mountain $40 for day-ticket holders. Non-profit hill above Moosehead Lake run by Friends of the Mountain. Usually open Wed, Sat and Sun 9–4, and daily 9–4 from Dec 27 to Jan 3. Its schedule lists Dec 26 as TBD and leaves out Dec 24 and 25.",
         "source": "https://skibigmoose.com/ticket-and-pricing"
       },
       "schedule": [
@@ -3887,9 +3887,53 @@
               "priceNote": "Online price; $50 at the window"
             }
           ]
+        },
+        {
+          "dates": [
+            "2026-12-27..2027-01-03"
+          ],
+          "label": "Holiday week",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 45,
+              "priceNote": "Online price; $50 at the window"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-26"
+          ],
+          "label": "To be confirmed",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 45,
+              "tentative": true,
+              "priceNote": "Online price; $50 at the window. The hill's schedule lists this day as TBD"
+            }
+          ]
         }
       ],
-      "deals": []
+      "deals": [
+        {
+          "id": "bmo-dec23",
+          "type": "special",
+          "title": "$26 Wednesday",
+          "summary": "$26 lift tickets and $26 rentals on Wednesday, Dec 23.",
+          "price": 26,
+          "audience": "all",
+          "dates": [
+            "2026-12-23"
+          ],
+          "url": "https://skibigmoose.com/"
+        }
+      ]
     },
     {
       "id": "mt-jefferson",
@@ -3907,7 +3951,7 @@
         "minutes": 194,
         "miles": 167
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://skimtjefferson.com/",
         "report": "https://skimtjefferson.com/",
@@ -3917,7 +3961,7 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "No 2026–27 opening date posted. The area has been for sale since September; the owner said he'll open for skiing and tubing this winter if it doesn't sell. Natural snow only, so call (207) 738-2377 before you go"
+        "openingNote": "No 2026–27 opening date posted. The area has been for sale since August; the owner said he'll open for skiing and tubing this winter if it doesn't sell. Natural snow only, so call (207) 738-2377 before you go"
       },
       "tickets": {
         "kind": "fixed",
@@ -3988,7 +4032,7 @@
         "minutes": 288,
         "miles": 251
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://bigrockmaine.com/",
         "report": "https://bigrockmaine.com/mountain/trail-report/",
@@ -4099,7 +4143,7 @@
         "minutes": 310,
         "miles": 269
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.skiquoggyjo.org/",
         "report": "https://www.skiquoggyjo.org/",
@@ -4194,7 +4238,7 @@
         "minutes": 361,
         "miles": 291
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.lonesomepines.org/",
         "report": "https://www.facebook.com/profile.php?id=100063452446756",
@@ -4204,7 +4248,7 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "No opening date posted. Volunteer-run; updates are on Facebook, or call the lodge at (207) 834-5202"
+        "openingNote": "No opening date confirmed (New England Ski History lists Dec 12). Volunteer-run; updates are on Facebook, or call the lodge at (207) 834-5202"
       },
       "tickets": {
         "kind": "fixed",
@@ -4360,7 +4404,7 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "Tentative opening Dec 26, weather permitting. Not in the conditions feed, so check Facebook or call (603) 569-5639"
+        "openingNote": "Tentative opening Dec 26, weather permitting. The town's page still showed it closed on Dec 21, so check Facebook or call (603) 569-5639"
       },
       "tickets": {
         "kind": "fixed",
