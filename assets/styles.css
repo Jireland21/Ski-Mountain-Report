@@ -522,10 +522,22 @@ dialog.sheet::backdrop { background: rgba(16, 47, 64, .45); }
 .guide-intro h3 { margin: 26px 0 8px; font: bold 18px Georgia, serif; letter-spacing: -0.03em; }
 .compare { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 14px; }
 .compare th, .compare td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; }
-.compare thead th { background: var(--teal-softer); font-size: 13px; white-space: nowrap; }
+.compare-note { margin: 0 0 8px; }
+.compare thead th { padding: 0; background: var(--teal-softer); font-size: 13px; white-space: nowrap; }
 .compare thead .lvl-mark { margin-right: 5px; vertical-align: -1px; }
+/* Column headers sort: both arrows are faint until a column is sorted, then its direction is dark. */
+.csort { width: 100%; padding: 9px 12px; border: 0; background: none; font-weight: bold; text-align: left; white-space: nowrap; }
+.csort:hover, .compare th:not([aria-sort="none"]) > .csort { background: var(--teal-soft); }
+.csort:focus-visible { outline: 2px solid var(--teal); outline-offset: -3px; }
+.sort-arrows { display: inline-block; margin-left: 6px; vertical-align: -1px; }
+.sort-arrows::before, .sort-arrows::after { content: ''; display: block; border: 4px solid transparent; opacity: .35; }
+.sort-arrows::before { margin-bottom: 2px; border-top: 0; border-bottom: 5px solid var(--teal); }
+.sort-arrows::after { border-bottom: 0; border-top: 5px solid var(--teal); }
+[aria-sort="ascending"] .sort-arrows::before, [aria-sort="descending"] .sort-arrows::after { opacity: 1; }
+[aria-sort="ascending"] .sort-arrows::after, [aria-sort="descending"] .sort-arrows::before { opacity: .2; }
 .compare td { white-space: nowrap; }
 .compare tbody tr:last-child > * { border-bottom: 0; }
+@media (max-width: 1000px) { .compare td, .compare tbody th, .csort { padding-left: 8px; padding-right: 8px; } }
 .rword { margin-left: 7px; color: var(--muted); font-size: 12.5px; }
 .linkish { padding: 0; border: 0; background: none; color: var(--teal); font-weight: bold; text-align: left; }
 .linkish:hover { text-decoration: underline; }

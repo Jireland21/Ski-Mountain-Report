@@ -94,6 +94,7 @@ const state = {
   reviewsMeta: null,
   level: '', // Reviews filter: '', 'beginner', 'intermediate' or 'advanced'
   guideId: null, // the review guide open now (desktop pane or phone sheet)
+  compareSort: null, // comparison table: null (nearest first) or { key: 'name' or a level, dir: 'asc' or 'desc' }
   folds2: { outside: false, soon: false }, // folds in the Reviews list
 };
 
@@ -923,6 +924,11 @@ const abilityWords = g => RV.LEVELS.map(l => `${RV.LEVEL_NAME[l]}: ${RV.RATING[g
 const pips = (n, cls = 'pips') => `<span class="${cls}" aria-hidden="true">${[1, 2, 3].map(k => `<span${k <= n ? ' class="on"' : ''}></span>`).join('')}</span>`;
 const bestForChips = g => g.bestFor.map(l => `<span class="lvl">${levelMark(l)}${RV.LEVEL_NAME[l]}</span>`).join('');
 
+function nearestFirst() {
+  const driveMin = r => driveOf(r)?.minutes ?? 1e9;
+  return [...state.resorts].sort((a, b) => driveMin(a) - driveMin(b) || a.name.localeCompare(b.name));
+}
+
 function renderReviews() {
   const el = $('#tab-reviews');
   if (!state.reviews) {
@@ -931,8 +937,7 @@ function renderReviews() {
     return;
   }
   const guides = state.reviews;
-  const driveMin = r => driveOf(r)?.minutes ?? 1e9;
-  const all = [...state.resorts].sort((a, b) => driveMin(a) - driveMin(b) || a.name.localeCompare(b.name));
+  const all = nearestFirst();
   const withGuide = all.filter(r => guides[r.id]);
   const shown = withGuide.filter(r => RV.matchesLevel(guides[r.id], state.level));
   const near = shown.filter(inRange);
@@ -997,6 +1002,45 @@ function soonRowHTML(r) {
   </div></li>`;
 }
 
+// The comparison table's columns, and what each sort order is called.
+const COMPARE_COLS = [['name', 'Mountain'], ...RV.LEVELS.map(l => [l, RV.LEVEL_NAME[l]])];
+const sortWords = ({ key, dir }) => (key === 'name' ? (dir === 'asc' ? 'A to Z' : 'Z to A') : (dir === 'asc' ? 'lowest first' : 'highest first'));
+
+// What a column's header shows now: its sort order (for the arrow and screen readers) and what a click does next.
+function compareHead(key) {
+  const now = state.compareSort?.key === key ? state.compareSort.dir : '';
+  const next = RV.nextSort(state.compareSort, key);
+  return { aria: now ? `${now}ending` : 'none', title: next ? `Sort ${sortWords(next)}` : 'Back to nearest first' };
+}
+
+function compareNote() {
+  const s = state.compareSort;
+  if (!s) return 'Nearest first. Click a column to sort by it.';
+  const name = COMPARE_COLS.find(([k]) => k === s.key)[1];
+  return `Sorted by ${name.toLowerCase()}${s.key === 'name' ? '' : ' rating'}, ${sortWords(s)}.`;
+}
+
+const compareRowsHTML = shown => RV.sortMountains(shown, state.reviews, state.compareSort).map(r => {
+  const g = state.reviews[r.id];
+  return `<tr>
+        <th scope="row"><button type="button" class="linkish" data-g="${esc(r.id)}">${esc(r.name)}</button></th>
+        ${RV.LEVELS.map(l => `<td><span class="sr-only">${RV.RATING[g.ability[l]]}</span>${pips(g.ability[l])}<span class="rword">${RV.RATING[g.ability[l]]}</span></td>`).join('')}
+      </tr>`;
+}).join('');
+
+// Re-sort in place, so the clicked header keeps keyboard focus and the pane keeps its scroll position.
+function sortCompare(key) {
+  state.compareSort = RV.nextSort(state.compareSort, key);
+  const shown = nearestFirst().filter(r => state.reviews[r.id] && RV.matchesLevel(state.reviews[r.id], state.level));
+  $('.compare tbody').innerHTML = compareRowsHTML(shown);
+  $$('.compare [data-csort]').forEach(b => {
+    const { aria, title } = compareHead(b.dataset.csort);
+    b.closest('th').setAttribute('aria-sort', aria);
+    b.title = title;
+  });
+  $('#compare-note').textContent = compareNote();
+}
+
 // The desktop pane before a guide is picked: how the guides work, and a side-by-side comparison.
 function guideIntroHTML(shown) {
   return `<div class="guide-intro">
@@ -1004,12 +1048,13 @@ function guideIntroHTML(shown) {
     <p>Each guide breaks a mountain down by trails, lifts, skier ability, beginner options, skiers vs. snowboarders and amenities,
       then sums up what reviewers like and complain about. It's written in our own words from the sources it lists, with no star scores.</p>
     ${shown.length ? `<h3>Quick compare</h3>
+    <p class="note compare-note" id="compare-note" aria-live="polite">${compareNote()}</p>
     <table class="compare">
-      <thead><tr><th scope="col">Mountain</th>${RV.LEVELS.map(l => `<th scope="col">${levelMark(l)}${RV.LEVEL_NAME[l]}</th>`).join('')}</tr></thead>
-      <tbody>${shown.map(r => { const g = state.reviews[r.id]; return `<tr>
-        <th scope="row"><button type="button" class="linkish" data-g="${esc(r.id)}">${esc(r.name)}</button></th>
-        ${RV.LEVELS.map(l => `<td><span class="sr-only">${RV.RATING[g.ability[l]]}</span>${pips(g.ability[l])}<span class="rword">${RV.RATING[g.ability[l]]}</span></td>`).join('')}
-      </tr>`; }).join('')}</tbody>
+      <thead><tr>${COMPARE_COLS.map(([key, label]) => {
+        const { aria, title } = compareHead(key);
+        return `<th scope="col" aria-sort="${aria}"><button type="button" class="csort" data-csort="${key}" title="${title}">${key === 'name' ? '' : levelMark(key)}${label}<span class="sort-arrows" aria-hidden="true"></span></button></th>`;
+      }).join('')}</tr></thead>
+      <tbody>${compareRowsHTML(shown)}</tbody>
     </table>` : ''}
     <p class="note">${levelMark('beginner')} Beginner &nbsp;${levelMark('intermediate')} Intermediate &nbsp;${levelMark('advanced')} Advanced, like trail signs.
       Three bars means great, two good, one limited.</p>
@@ -1410,6 +1455,8 @@ function bindControls() {
     if (e.target.closest('[data-open="options"]')) { openOptions(); return; }
     const lvl = e.target.closest('[data-level]');
     if (lvl) { state.level = lvl.dataset.level; savePrefs(); renderReviews(); return; }
+    const col = e.target.closest('[data-csort]');
+    if (col) { sortCompare(col.dataset.csort); return; }
     const g = e.target.closest('[data-g]');
     if (g) { openGuide(g.dataset.g); return; }
     const jump = e.target.closest('[data-jump]');

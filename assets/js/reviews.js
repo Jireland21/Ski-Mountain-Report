@@ -40,6 +40,23 @@ export const LEAN = { skiers: 'Better for skiers', both: 'Good for both', boarde
 
 export const matchesLevel = (g, level) => !level || g.bestFor.includes(level);
 
+// Sorting the comparison table. Clicking a column goes ascending, descending, then back to
+// the default order (null). A different column starts over at ascending.
+export function nextSort(sort, key) {
+  if (sort?.key !== key) return { key, dir: 'asc' };
+  return sort.dir === 'asc' ? { key, dir: 'desc' } : null;
+}
+
+// key is 'name' or a level. Ties keep the order the list came in.
+export function sortMountains(list, guides, sort) {
+  if (!sort) return list;
+  const { key, dir } = sort;
+  const compare = key === 'name'
+    ? (a, b) => a.name.localeCompare(b.name)
+    : (a, b) => guides[a.id].ability[key] - guides[b.id].ability[key];
+  return [...list].sort((a, b) => (dir === 'desc' ? -1 : 1) * compare(a, b));
+}
+
 // Everything wrong with one guide, as readable strings (an empty list means it's fine).
 export function guideProblems(id, g, resortIds = null) {
   const bad = [];
