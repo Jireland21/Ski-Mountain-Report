@@ -2596,6 +2596,614 @@
         { "name": "Ski NH", "url": "https://www.skinh.com/resorts/mcintyre-ski-area", "note": "Stats and snowmaking; read by hand, Dec 2026" }
       ],
       "unread": "TripAdvisor (blocked)."
+    },
+
+    "bretton-woods": {
+      "researched": "2026-12-22",
+      "short": false,
+      "summary": "A big resort below Mount Washington: 464 acres and about 100 trails and glades across Mount Rosebrook and West Mountain, next to the grand Omni hotel. Reviewers praise the grooming and snowmaking, short lines and family-friendly layout, and the many tree runs. Strong experts find the steep terrain limited, the park is small, and there's no night skiing.",
+      "bestFor": ["beginner", "intermediate"],
+      "ability": { "beginner": 3, "intermediate": 3, "advanced": 2 },
+      "lean": "both",
+      "stats": [
+        ["Vertical", "1,500 ft (Wikipedia)"],
+        ["Skiable area", "464 acres (resort)"],
+        ["Trails", "63 trails plus 36–40 glades"],
+        ["Lifts", "8–9, incl. a gondola and 4 high-speed quads"],
+        ["Snowmaking", "92% of trails"],
+        ["Snowfall", "200+ inches a year (Wikipedia)"],
+        ["Night skiing", "None"],
+        ["Adult day", "$129 Mon–Thu, $169 Fri–Sun (online)"]
+      ],
+      "kit": {
+        "carpet": [true, "Wonder Carpet, used by the ski school"],
+        "ropeTow": [false, "None"],
+        "surface": [true, "Telegraph T-bar"],
+        "learningArea": [true, "Learning Center Quad and its gentle slope"],
+        "greenTop": [null, "Not confirmed; reviewers say the greens are mostly lower down"],
+        "lessons": [true, "Daily from December; first-timer package (13+) $239 with rentals and a learning-area ticket"],
+        "rentals": [true, "Base Lodge rental shop; book 24–48 hours ahead"]
+      },
+      "amenities": {
+        "lodge": [true, "Base lodge with a food court, pub and grille"],
+        "food": [true, "Lucy Crawford's Food Court, Switchback Grille and Peaks Café at the summit"],
+        "bar": [true, "Slopeside Restaurant & Pub and Switchback Grille; Fabyan's Station nearby"],
+        "storage": [true, "Open cubbies in the lodge, per reviewers"],
+        "childcare": [null, "Not found on the pages we read"],
+        "lodging": [true, "Omni Mount Washington Resort, Bretton Arms Inn and townhomes"]
+      },
+      "sections": {
+        "trails": {
+          "verdict": "Lots of terrain for New Hampshire: wide groomers on two connected mountains and about 40 glades, with excellent snowmaking.",
+          "points": [
+            "464 acres by the resort's count, with 63 trails and 36–40 glades (the resort says 103 trails and glades in all).",
+            "About 1,500 ft of vertical from a 3,100 ft summit (Wikipedia).",
+            "The snow report lists glades in four zones: Mount Rosebrook (19), West Mountain (9), Zephyr (7) and Stickney (5).",
+            "Snowmaking covers 92% of trails, and reviewers single out the grooming.",
+            "No night skiing; one small terrain park."
+          ]
+        },
+        "lifts": {
+          "verdict": "Modern and fast: an eight-passenger gondola and four high-speed quads, including a new Bethlehem Express for 2025.",
+          "points": [
+            "Skyway, an eight-passenger gondola (2019), runs to the summit and Peaks Café.",
+            "High-speed quads: Bethlehem Express II (2025), Zephyr, Rosebrook Summit Express and West Mountain Express.",
+            "The Learning Center Quad serves the beginner area, the Wonder Carpet is for ski-school classes, and the Telegraph T-bar covers part of the mountain.",
+            "Reviewers praise the fast lifts and short lines."
+          ]
+        },
+        "ability": {
+          "verdict": "Best for families, beginners and intermediates; glade skiers find plenty in the trees, but steep expert terrain is limited.",
+          "points": [
+            "Reviewers describe greens near the bottom and groomed blues and blacks up top.",
+            "The resort uses color-coded learning zones, from the Red Zone for first-timers to the Black Zone for bumps, trees and steeps.",
+            "Reviewers like the tree runs, but several say expert skiers will run out of challenge."
+          ]
+        },
+        "beginners": {
+          "verdict": "Very good: a dedicated learning area with its own quad, a ski-school carpet and a first-timer package with rentals.",
+          "points": [
+            "The Adult Learn to Ski or Ride package (ages 13+, first-timers) is $239 for two hours, with rentals and a learning-area ticket.",
+            "Kids' group lessons (4–12) cost $299 for a half day or $329 for a full day with lunch, lift ticket included.",
+            "Snow Play privates for ages 4–6 are $179 for an hour; 90-minute privates start at $249.",
+            "Lessons run daily from December, with group lessons at 10 AM and 1 PM."
+          ]
+        },
+        "riders": {
+          "verdict": "Fine for both on the groomers, but the park is small and a few traverses link the zones.",
+          "points": [
+            "A 2024 reviewer found the terrain park small, with only a couple of rails.",
+            "Traverses such as Triple Traverse and Crawford Ridge connect parts of the mountain, so expect some flat spots.",
+            "The Telegraph T-bar is the only surface lift outside the ski-school carpet."
+          ]
+        },
+        "amenities": {
+          "verdict": "Resort-style: a full base lodge, summit café, the grand Omni hotel, Nordic trails and plenty to do off the slopes.",
+          "points": [
+            "Slopeside Restaurant & Pub, Lucy Crawford's Food Court, Switchback Grille and Peaks Café at the summit.",
+            "Fabyan's Station and the Omni Mount Washington Resort's restaurants are nearby.",
+            "About 80 km of Nordic trails, weekend snow tubing, fat biking, snowshoeing, sleigh rides, a climbing wall and a spa.",
+            "Reviewers mention plenty of open cubbies in the lodge; there's no overnight storage for rentals.",
+            "The White Mountain Superpass adds Cannon, Cranmore and Waterville Valley; skiers 80+ ski free, and local residents get Sunday-afternoon deals."
+          ]
+        }
+      },
+      "reviews": {
+        "verdict": "Reviewers praise the snow quality, grooming and snowmaking, short lift lines, Presidential Range views, tree runs and an easy-to-navigate, family-friendly layout. The complaints: limited expert terrain, a small park, a long drive for many, and minor lodge gripes.",
+        "liked": ["Excellent grooming and snowmaking", "Short lift lines", "Mount Washington views", "Good tree runs", "Family-friendly, easy to navigate", "Plenty of lodge storage"],
+        "disliked": ["Limited expert terrain", "Small terrain park", "Long drive", "No night skiing"],
+        "basis": "OnTheSnow reviews (10 read, Dec 2024–Nov 2026), the resort's own pages and Wikipedia."
+      },
+      "sources": [
+        { "name": "Bretton Woods alpine skiing", "url": "https://www.brettonwoods.com/experiences/alpine-ski/", "note": "Acres, trails, lifts and FAQ" },
+        { "name": "Bretton Woods lessons", "url": "https://www.brettonwoods.com/experiences/alpine-ski/lessons/", "note": "Lesson types and prices" },
+        { "name": "Bretton Woods snow report", "url": "https://www.brettonwoods.com/snow-trail-report/", "note": "Trails, glades and lifts by zone" },
+        { "name": "Bretton Woods food and drink", "url": "https://www.brettonwoods.com/plan-visit/food-drink/", "note": "Restaurants and bars" },
+        { "name": "Bretton Woods season passes", "url": "https://www.brettonwoods.com/experiences/alpine-ski/season-pass/", "note": "Passes and partner mountains" },
+        { "name": "OnTheSnow reviews", "url": "https://www.onthesnow.com/new-hampshire/bretton-woods/reviews", "note": "10 reviews read, Dec 2024–Nov 2026" },
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Bretton_Woods_Mountain_Resort", "note": "Vertical, lifts and snowfall" }
+      ],
+      "unread": "Google Maps, TripAdvisor and Reddit reviews; the ticket store (wouldn't load) and rental prices."
+    },
+
+    "loon": {
+      "researched": "2026-12-22",
+      "short": false,
+      "summary": "A busy resort just off I-93 in Lincoln: 2,190 ft of vertical over three peaks, 73 trails, six terrain parks, a gondola and the East's first eight-person chair. It's strongest for intermediates and park riders, with a separate beginner area on South Peak. Reviewers like the grooming and snowmaking, and complain about weekend crowds, parking, prices and limited expert terrain.",
+      "bestFor": ["intermediate"],
+      "ability": { "beginner": 2, "intermediate": 3, "advanced": 2 },
+      "lean": "both",
+      "stats": [
+        ["Vertical", "2,190 ft"],
+        ["Skiable area", "403 acres"],
+        ["Trails", "73 over 3 peaks"],
+        ["Lifts", "13, incl. a gondola and an 8-person chair"],
+        ["Terrain parks", "6"],
+        ["Snowmaking", "63 of 73 trails"],
+        ["Adult day", "$91–121 midweek, $159 weekends (online)"],
+        ["Passes", "Ikon (reservations), New England Pass"]
+      ],
+      "mix": { "beginner": 19, "intermediate": 53, "advanced": 28, "from": "Loon's own stats" },
+      "kit": {
+        "carpet": [true, "Three carpets"],
+        "ropeTow": [false, "None"],
+        "surface": [false, "None besides the carpets"],
+        "learningArea": [true, "South Peak learning area with its own quad and 11 easy trails"],
+        "greenTop": [null, "Not confirmed"],
+        "lessons": [true, "Intro package (lesson, rental, novice ticket) from $115 for ages 14+"],
+        "rentals": [true, "HEAD skis and Burton boards; reserve online"]
+      },
+      "amenities": {
+        "lodge": [true, "Octagon, Governor Adams and Pemi Base Camp lodges"],
+        "food": [true, "Base lodges, Camp III at North Peak and the Summit Café"],
+        "bar": [true, "Babe's Blue Ox Lounge, the Paul Bunyan Room and Boyle's Break House"],
+        "storage": [true, "Basket storage at the rental shop"],
+        "childcare": [null, "A Children's Center is mentioned; hours and ages weren't posted"],
+        "lodging": [true, "Mountain Club on Loon slopeside, plus hotels and condos in Lincoln"]
+      },
+      "sections": {
+        "trails": {
+          "verdict": "A cruiser's mountain: mostly groomed blues spread over Loon Peak, North Peak and South Peak, with big parks and a few steeper runs.",
+          "points": [
+            "2,190 ft of vertical, 403 acres and 73 trails (30 miles); Bear Claw is the longest run.",
+            "19% easiest, 53% more difficult and 28% most difficult by the resort's labels.",
+            "Snowmaking covers 63 trails, backed by a snow guarantee.",
+            "Black Ridge, a 272-acre expert glade area, is planned for winter 2027–28.",
+            "No night skiing."
+          ]
+        },
+        "lifts": {
+          "verdict": "Plenty of uphill capacity, led by the heated Kancamagus 8, though reviewers call the old gondola slow and lines long on weekends.",
+          "points": [
+            "Kancamagus 8 (2021): heated seats and bubbles, the first eight-person chair in the East, in the West Basin.",
+            "High-speed quads: Seven Brothers (2022), North Peak Express and Lincoln Express on South Peak.",
+            "The White Mountain Express Gondola dates to 1988; reviewers call it slow, with long lines on busy days.",
+            "The Timbertown Quad (2023) serves the South Peak learning area; Kissin' Cousin and East Basin are doubles.",
+            "Reviewers say weekend crowds and lines are the main drawback, and want more mid-mountain capacity."
+          ]
+        },
+        "ability": {
+          "verdict": "Ideal for intermediates; beginners have their own area, and experts get North Peak's steeper runs but not much more until Black Ridge opens.",
+          "points": [
+            "Beginners: the South Peak learning area and West Basin greens off the Kissin' Cousin double.",
+            "Intermediates: lots of groomed blues, including South Peak's long cruisers off the Lincoln Express.",
+            "Advanced: North Peak (Upper Walking Boss, Upper Flume, Sunset) and the East Basin; a 2024 reviewer found little for experts."
+          ]
+        },
+        "beginners": {
+          "verdict": "Good: a separate South Peak learning area with its own quad, a cheaper novice ticket and lesson packages.",
+          "points": [
+            "The Novice Ticket covers the lower-mountain beginner lifts; daily sales are limited.",
+            "The Intro Lesson Package (14+) bundles a half-day lesson, rentals and a novice ticket, from $115.",
+            "Adult group lessons start at $139 for a half day; kids' groups (4–13) from $205; privates from $189 an hour.",
+            "Quick Start privates for ages 2–3 and a Children's Center with its own learning space."
+          ]
+        },
+        "riders": {
+          "verdict": "One of the best park setups in New England, with six parks from beginner to pro and no T-bars.",
+          "points": [
+            "Parks include Loon Mountain Park (nearly 1,000 vertical feet of features), Springboard, Progression and Little Sister, and Lil' Stash, built with Burton.",
+            "Snowboard rentals are Burton, and the resort hosts park events like Cease and Desist.",
+            "A 2025 reviewer liked the park's mix of big and small jumps."
+          ]
+        },
+        "amenities": {
+          "verdict": "Lots of choice: several lodges and bars, a slopeside hotel, and the town of Lincoln a few minutes away.",
+          "points": [
+            "Paul Bunyan Room (Octagon Lodge), Babe's Blue Ox Lounge (Governor Adams Lodge), Boyle's Break House with live music, Pemi Base Camp on South Peak, the Summit Café and Camp III.",
+            "Mountain Club on Loon is slopeside; hotels and condos fill Lincoln and Woodstock.",
+            "Parking is free with local shuttles, but reviewers say lots fill early and shuttle service has been cut back.",
+            "Reviewers find food and tickets expensive.",
+            "East Ridge Nordic and snowshoe trails; uphill travel follows posted rules."
+          ]
+        }
+      },
+      "reviews": {
+        "verdict": "Reviewers like the groomed blues, strong snowmaking, the fast Kanc 8, good parks and the easy I-93 access. The complaints: weekend crowds and long gondola lines, parking that fills early, pricey food and tickets, and too little expert terrain.",
+        "liked": ["Lots of groomed blues", "Strong snowmaking", "Fast Kancamagus 8", "Six terrain parks", "Easy access off I-93", "Good for families"],
+        "disliked": ["Weekend crowds and lines", "Slow, aging gondola", "Parking fills early", "Pricey food and tickets", "Little expert terrain"],
+        "basis": "OnTheSnow reviews (10 read, Dec 2020–Mar 2025), the resort's own pages and Wikipedia."
+      },
+      "sources": [
+        { "name": "Loon mountain stats", "url": "https://www.loonmtn.com/mountain-stats", "note": "Vertical, acres, trails and lifts" },
+        { "name": "Loon lifts", "url": "https://www.loonmtn.com/lifts", "note": "Each lift and what it serves" },
+        { "name": "Loon lessons", "url": "https://www.loonmtn.com/lessons", "note": "Learning area, packages and prices" },
+        { "name": "Loon terrain parks", "url": "https://www.loonmtn.com/parks", "note": "Parks and events" },
+        { "name": "Loon lift tickets", "url": "https://www.loonmtn.com/lift-tickets", "note": "Novice ticket and packs" },
+        { "name": "Loon hours", "url": "https://www.loonmtn.com/hours", "note": "Hours, dining and parking" },
+        { "name": "OnTheSnow reviews", "url": "https://www.onthesnow.com/new-hampshire/loon-mountain/reviews", "note": "10 reviews read, Dec 2020–Mar 2025" },
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Loon_Mountain", "note": "Peaks and history" }
+      ],
+      "unread": "Google Maps, TripAdvisor and Reddit reviews; the trail map and rental prices."
+    },
+
+    "gunstock": {
+      "researched": "2026-12-22",
+      "short": false,
+      "summary": "Belknap County's mountain above Lake Winnipesaukee: 1,340 ft of vertical, about 49 trails and glades, 98% snowmaking, big terrain parks and night skiing Tuesday through Saturday. Reviewers praise the lake and Mount Washington views, friendly instructors, family feel and good-value food. The gripes: aging lifts and summit-lift outages, an unlit upper mountain, and capped ticket sales on busy days.",
+      "bestFor": ["beginner", "intermediate"],
+      "ability": { "beginner": 3, "intermediate": 3, "advanced": 2 },
+      "lean": "both",
+      "stats": [
+        ["Vertical", "1,340 ft"],
+        ["Trails", "44 plus 5 glades (resort stats)"],
+        ["Skiable area", "About 227 acres"],
+        ["Lifts", "1 high-speed quad, 2 quads, 2 triples, 3 carpets"],
+        ["Snowmaking", "98%"],
+        ["Night skiing", "Tue–Sat, 22–25 trails lit"],
+        ["Adult day", "$99 midweek, $114 weekends"],
+        ["Terrain parks", "22 acres"]
+      ],
+      "mix": { "beginner": 15, "intermediate": 52, "advanced": 33, "from": "Gunstock stats (advanced includes 2% double black)" },
+      "kit": {
+        "carpet": [true, "Three carpets"],
+        "ropeTow": [false, "None listed"],
+        "surface": [false, "None listed besides the carpets"],
+        "learningArea": [true, "Learning slopes and a beginner complex with its own quad, added in 2009"],
+        "greenTop": [null, "Not confirmed"],
+        "lessons": [true, "Group, private and kids' programs plus Burton Learn to Ride; prices not posted"],
+        "rentals": [true, "Package $55 adult, $48 youth and seniors; included with night tickets"]
+      },
+      "amenities": {
+        "lodge": [true, "Historic Lodge (1937) and Stockade Lodge"],
+        "food": [true, "Cobble Mountain Food Court, with sushi on weekends"],
+        "bar": [true, "Powder Keg Pub, Pistol Pub, Barrel Bar & Grille and the summit Panorama Pub"],
+        "storage": [true, "Bag check in the Historic Lodge"],
+        "childcare": [null, "Not found on the pages we read"],
+        "lodging": [null, "No slopeside hotel; partner lodging nearby and winter camping"]
+      },
+      "sections": {
+        "trails": {
+          "verdict": "Mostly blue cruisers with lake views, some steeper blacks and glades, and a lot of terrain-park acreage.",
+          "points": [
+            "1,340 ft of vertical; the resort's stats list 44 trails and 5 glades on about 227 acres, though its homepage says 49 trails and 8 glades.",
+            "15% green, 52% blue, 31% black and 2% double black; Hotshot is the hardest and Flintlock to Stonebar the longest at 1.5 miles.",
+            "98% snowmaking on about 120 inches of natural snow a year; a 2025 reviewer wanted more snow in the glades.",
+            "Night skiing Tuesday through Saturday on 22–25 trails, but not on the upper mountain served by Panorama."
+          ]
+        },
+        "lifts": {
+          "verdict": "A modest lineup: one high-speed quad to the summit plus fixed-grip chairs, and reviewers say the infrastructure is showing its age.",
+          "points": [
+            "Panorama, the detachable quad to the summit, had mechanical trouble in 2024–25, including a six-day outage; upgrades were planned for 2025 (Wikipedia).",
+            "Ramrod quad, the Pistol lift for the park, triples and three carpets round out the list.",
+            "Reviewers mention power outages in heavy snow and a reliance on one express lift.",
+            "Daily ticket sales stop at capacity, so weekends and holidays can sell out; buy ahead."
+          ]
+        },
+        "ability": {
+          "verdict": "Great for families, beginners and intermediates; experts will find the blacks short and a bit easy.",
+          "points": [
+            "A 2025 reviewer called it a small family mountain with a good spread of greens, blues and blacks.",
+            "The same reviewer found the blacks a bit easy for experts.",
+            "The unlit upper mountain closes at 4 PM, earlier on crowded days, a 2024 reviewer said."
+          ]
+        },
+        "beginners": {
+          "verdict": "Very good: three carpets, gentle learning slopes and a beginner complex with its own lift, plus a first-timers guide.",
+          "points": [
+            "Learning slopes end at a snow berm, and beginners graduate to green trails once they can turn and stop.",
+            "Kids 5 and under and skiers 70+ ski free; there's no separate beginner-area ticket.",
+            "Rental packages are $55 adult and $48 youth or senior, and night tickets from 3 PM include rentals.",
+            "Lessons include kids' daily programs, groups, privates and a women's clinic; call the snowsports desk for prices."
+          ]
+        },
+        "riders": {
+          "verdict": "Strong for riders: 22 acres of parks from beginner to big features, Burton Learn to Ride and night sessions.",
+          "points": [
+            "Side Arm's Progression Park for learning and Blundersmoke Terrain Park for bigger, rotating features.",
+            "Burton Learn to Ride rentals and lessons for first-time snowboarders.",
+            "Night contests such as Glow and Throw run in the park."
+          ]
+        },
+        "amenities": {
+          "verdict": "Plenty of food and drink across two lodges and a summit pub, plus tubing, Nordic trails and lake views.",
+          "points": [
+            "Historic Lodge: Cobble Mountain Food Court, Powder Keg Pub and the Pistol Pub; Stockade Lodge: Barrel Bar & Grille; Panorama Pub at the summit.",
+            "Reviewers call the food good value and the lodge spacious.",
+            "Nine-lane snow tubing, 22 km of Nordic trails, guided snowshoe tours, skijoring and winter camping.",
+            "The resort is owned by Belknap County; in July 2022 its managers quit in a dispute with the county commission, closing it for 13 days before they returned."
+          ]
+        }
+      },
+      "reviews": {
+        "verdict": "Reviewers like the family feel, friendly staff and instructors, views over Lake Winnipesaukee to Mount Washington, good-value food, terrain variety and the short drive from Boston. Complaints center on aging lifts and outages, an unlit upper mountain that closes early, parking and ticket-line hassles, and easy blacks for experts.",
+        "liked": ["Lake and Mount Washington views", "Friendly staff and instructors", "Family-friendly", "Good-value food", "Big terrain parks", "Night skiing Tue–Sat"],
+        "disliked": ["Aging lifts and outages", "Unlit upper mountain closes early", "Parking and ticket hassles", "Blacks easy for experts", "Glades need natural snow"],
+        "basis": "OnTheSnow reviews (10 read, 2020–2025), the resort's own pages and Wikipedia."
+      },
+      "sources": [
+        { "name": "Gunstock resort stats", "url": "https://www.gunstock.com/about-us/resort-stats/", "note": "Vertical, trails, lifts, parks and night skiing" },
+        { "name": "Gunstock tickets", "url": "https://www.gunstock.com/winter/tickets-passes/", "note": "2026–27 prices and sell-out policy" },
+        { "name": "Gunstock rentals", "url": "https://www.gunstock.com/winter/rentals/", "note": "Rental prices" },
+        { "name": "Gunstock first-timers guide", "url": "https://www.gunstock.com/winter/first-timers-guide/", "note": "Learning area and lodge" },
+        { "name": "Gunstock dining", "url": "https://www.gunstock.com/winter/dining/", "note": "Lodges, pubs and food court" },
+        { "name": "OnTheSnow reviews", "url": "https://www.onthesnow.com/new-hampshire/gunstock/reviews", "note": "10 reviews read, 2020–2025" },
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Gunstock_Mountain_Resort", "note": "Lifts, 2022 closure and 2025 lift issues" }
+      ],
+      "unread": "Google Maps, TripAdvisor and Reddit reviews; the trail map, hours page and lesson prices."
+    },
+
+    "cannon": {
+      "researched": "2026-12-22",
+      "short": false,
+      "summary": "A state-owned, no-frills classic in Franconia Notch: New Hampshire's biggest vertical (about 2,180 ft), an aerial tram to a 4,080 ft summit, and steep, demanding trails and glades. A separate Tuckerbrook family area keeps beginners well away from the steeps. Reviewers love the challenge, the views and the uncrowded, uncorporate feel; wind, ice and cold are the trade-offs.",
+      "bestFor": ["intermediate", "advanced"],
+      "ability": { "beginner": 2, "intermediate": 3, "advanced": 3 },
+      "lean": "skiers",
+      "stats": [
+        ["Vertical", "2,180 ft (2,230 with Mittersill)"],
+        ["Summit", "4,080 ft"],
+        ["Skiable area", "265 acres (Wikipedia)"],
+        ["Glades", "About 30 named"],
+        ["Lifts", "Aerial tram plus 9 chairs and tows"],
+        ["Snowfall", "About 160 inches a year"],
+        ["Adult day", "$104 off-peak, $119 peak (online)"],
+        ["Owner", "State of New Hampshire"]
+      ],
+      "mix": { "beginner": 21, "intermediate": 47, "advanced": 32, "from": "Wikipedia" },
+      "kit": {
+        "carpet": [null, "None listed; Brookside has a surface lift"],
+        "ropeTow": [true, "Huckerbrook handle tow in the Tuckerbrook family area"],
+        "surface": [true, "Valar T-bar on the Mittersill side"],
+        "learningArea": [true, "Brookside learning area plus the separate Tuckerbrook Family Area (14 trails)"],
+        "greenTop": [false, "No green from the summit; Tram Cutback, a blue, is the easiest way down"],
+        "lessons": [true, "Kids' half day $94–109 with lunch; adult group clinic $54–69"],
+        "rentals": [true, "$59 adult, $49 junior, $64 demo"]
+      },
+      "amenities": {
+        "lodge": [true, "Peabody Base Lodge, plus Cafe 4080' at the summit"],
+        "food": [true, "Lafayette Cafeteria, Notchview Cafe and Cafe 4080'"],
+        "bar": [true, "Cannonball Pub, 10 AM–6 PM"],
+        "storage": [null, "Not found on the pages we read"],
+        "childcare": [true, "Brookside Learning Center, from 6 months old (Wikipedia)"],
+        "lodging": [false, "None; it's inside a state park"]
+      },
+      "sections": {
+        "trails": {
+          "verdict": "Big, steep and old-school: the Front Five, long glades like Kinsman, and narrow trails that hold the wind and ice.",
+          "points": [
+            "About 2,180 ft of vertical from a 4,080 ft summit (2,230 ft including Mittersill), the most in New Hampshire.",
+            "265 acres and about 73 trails by Wikipedia's count, plus the 86-acre Mittersill backcountry area; about 30 named glades.",
+            "The Front Five (Avalanche, Paulie's Folly, Zoomer, Rocket and Gary's) are the signature steeps; Kinsman Glade is one of the East's longest.",
+            "Snowmaking covers about 168 acres; reviewers say wind leaves upper trails icy or thin, and openings can be conservative.",
+            "A mid-mountain choke point runs between blasted rock walls on Middle Cannon and Middle Ravine."
+          ]
+        },
+        "lifts": {
+          "verdict": "The aerial tram is the icon, with the Peabody high-speed quad doing most of the work; the other chairs are older and slower.",
+          "points": [
+            "The 1979 tram climbs about 2,000 ft to the summit; plans announced in 2025 would replace it with $27.2 million from the state (Wikipedia).",
+            "Peabody Express is the high-speed quad; Cannonball Express is a quad that isn't actually detachable.",
+            "Eagle Cliff, Zoomer and Brookside triples, the Tuckerbrook Quad, the Mittersill Double, the Valar T-bar and a handle tow complete the list.",
+            "Reviewers call some chairs slow but short, and the north-facing slopes cold."
+          ]
+        },
+        "ability": {
+          "verdict": "Best for strong intermediates and experts; beginners do well in Tuckerbrook but should expect greens that ski like blues elsewhere.",
+          "points": [
+            "Intermediates: Vista Way, Tramway and Upper Cannon from the summit into Middle Cannon and Middle Ravine.",
+            "Advanced: the Front Five, Cannonball, Skylight, Upper Ravine, Kinsman Glade and the rarely open DJ's Tramline.",
+            "Reviewers say the mountain is intimidating for first-timers, and one notes the greens ski like blues."
+          ]
+        },
+        "beginners": {
+          "verdict": "Surprisingly good, thanks to Tuckerbrook: a separate family area with three chairs, 14 trails and its own cheaper ticket.",
+          "points": [
+            "The Tuckerbrook ticket is $59 off-peak and $64 peak online.",
+            "The Brookside learning area has its own triple and surface lift, apart from the rest of the mountain.",
+            "Kids' group half days (3–14) are $94–109 with lunch; adult group clinics (14+) are $54–69.",
+            "Rentals: $59 adult, $49 junior; the shop carries Head skis and Rossignol boards."
+          ]
+        },
+        "riders": {
+          "verdict": "Better for skiers: steep, often icy terrain, few rolling runs, and parks with more jumps than rails.",
+          "points": [
+            "Toss-up freestyle terrain and the Huckerbrook park; a 2025 reviewer found few rails.",
+            "Reviewers say skiers far outnumber snowboarders."
+          ]
+        },
+        "amenities": {
+          "verdict": "No frills: a base lodge, a summit café and a pub, with the New England Ski Museum next door and no lodging on site.",
+          "points": [
+            "Cannonball Pub, Lafayette Cafeteria, Notchview Cafe (weekends) and Cafe 4080' at the summit.",
+            "Childcare from six months at the Brookside Learning Center (Wikipedia).",
+            "No lodging or fancy amenities, reviewers note; it's part of Franconia Notch State Park.",
+            "NH residents get $54 Wednesdays; kids 5 and under and NH seniors midweek ski free; the White Mountain Superpass also covers Bretton Woods."
+          ]
+        }
+      },
+      "reviews": {
+        "verdict": "Reviewers love the steep, challenging terrain, the tram, the views and natural snow on powder days, and the uncrowded, less corporate feel. The complaints: wind-blown, icy and sometimes thin upper trails, limited grooming and conservative openings some days, cold north-facing slopes, an intimidating layout for beginners, and few amenities.",
+        "liked": ["Steep, challenging terrain", "The aerial tram", "Big views and powder days", "Uncrowded, uncorporate feel", "Separate Tuckerbrook family area", "Fast Peabody quad"],
+        "disliked": ["Wind-blown, icy trails", "Thin upper cover at times", "Cold, north-facing slopes", "Intimidating for beginners", "Few amenities, no lodging", "Limited park variety"],
+        "basis": "OnTheSnow reviews (10 read, Feb 2024–Jan 2026), the resort's own pages and Wikipedia."
+      },
+      "sources": [
+        { "name": "Cannon trails and lifts", "url": "https://www.cannonmt.com/trails-lifts", "note": "Trails, glades and lift status" },
+        { "name": "Cannon tickets", "url": "https://www.cannonmt.com/tickets", "note": "Prices, Tuckerbrook ticket and discounts" },
+        { "name": "Cannon lessons", "url": "https://www.cannonmt.com/lessons", "note": "Lesson programs and prices" },
+        { "name": "Cannon rentals", "url": "https://www.cannonmt.com/rentals", "note": "Rental prices" },
+        { "name": "Cannon hours", "url": "https://www.cannonmt.com/hours", "note": "Lift, dining and learning-center hours" },
+        { "name": "OnTheSnow reviews", "url": "https://www.onthesnow.com/new-hampshire/cannon-mountain/reviews", "note": "10 reviews read, Feb 2024–Jan 2026" },
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Cannon_Mountain_Ski_Area", "note": "Stats, lifts, trails and tram plans" }
+      ],
+      "unread": "Google Maps, TripAdvisor and Reddit reviews; the Mittersill and childcare pages."
+    },
+
+    "kanc": {
+      "researched": "2026-12-22",
+      "short": true,
+      "summary": "Lincoln's town-owned hill, probably running since 1946: a 221 ft slope with a fast rope tow, a side trail, snowmaking and lights, plus an unlifted novice and sledding slope. Loon's race team has trained there on Friday nights. It's open short afternoon and weekend hours, usually from Dec 26, and current rates aren't posted online.",
+      "bestFor": ["intermediate"],
+      "ability": { "beginner": 1, "intermediate": 2, "advanced": 1 },
+      "lean": "skiers",
+      "stats": [
+        ["Vertical", "221 ft"],
+        ["Lifts", "1 high-speed rope tow"],
+        ["Snowmaking", "Yes, on the main slope"],
+        ["Night skiing", "Yes, on the main slope"],
+        ["Usual opening", "Dec 26"],
+        ["Last posted rates", "$40 day, $200 season (2024–25)"]
+      ],
+      "kit": {
+        "carpet": [false, "None"],
+        "ropeTow": [true, "One fast rope tow on the main slope"],
+        "surface": [false, "None"],
+        "learningArea": [true, "A separate novice and sledding slope, with no lift"],
+        "greenTop": [null, "Not confirmed"],
+        "lessons": [null, "None listed"],
+        "rentals": [null, "None listed"]
+      },
+      "amenities": {
+        "lodge": [true, "Small base lodge"],
+        "food": [null, "Not mentioned"],
+        "bar": [false, "None; alcohol needs written permission"],
+        "storage": [null, "Not mentioned"],
+        "childcare": [null, "Not mentioned"],
+        "lodging": [false, "None at the hill; Lincoln is next door"]
+      },
+      "sections": {
+        "trails": {
+          "verdict": "One big intermediate slope and a side trail, with snowmaking, grooming and lights.",
+          "points": [
+            "221 ft of vertical on a large main slope and a side trail.",
+            "A separate slope with no lift is set aside for novices and sledders.",
+            "Recent seasons ran from Dec 26 to late March or early April."
+          ]
+        },
+        "lifts": {
+          "verdict": "A single high-speed rope tow serves the main slope.",
+          "points": [
+            "Hours from the 2024–25 flyer: Mon–Thu 3–5 PM, weekends 10–3, with the rope stopped 12–12:30."
+          ]
+        },
+        "ability": {
+          "verdict": "Best for kids and intermediates doing quick laps or race training; true beginners have only the unlifted slope.",
+          "points": [
+            "Loon's race team uses it for Friday-night training under the lights, a 2025 visitor recalls."
+          ]
+        },
+        "beginners": {
+          "verdict": "Limited: first-timers can practice on the unlifted novice slope, but there are no lessons or rentals listed.",
+          "points": [
+            "The fast rope tow takes practice; bring sturdy gloves."
+          ]
+        },
+        "riders": {
+          "verdict": "Better for skiers, since the only lift is a fast rope tow.",
+          "points": [
+            "No terrain park is mentioned."
+          ]
+        },
+        "amenities": {
+          "verdict": "A small base lodge and the town's recreation facilities; nothing more on site.",
+          "points": [
+            "Owned by the Town of Lincoln and run by the Lincoln–Woodstock Recreation Department, with help from Loon over the years.",
+            "Day and season passes are sold through Lincoln–Woodstock Rec; call (603) 745-8958 for rates."
+          ]
+        }
+      },
+      "reviews": {
+        "verdict": "The few visitor comments are fond: Friday-night racing under the lights after Loon closes, a lodge with real ski culture, and decades of local history. The catches are its single slope, short hours and rates you have to call for.",
+        "liked": ["Night skiing after Loon closes", "Local race training", "Friendly lodge", "Decades of local history"],
+        "disliked": ["One slope and one rope tow", "Short hours", "Rates aren't posted online"],
+        "basis": "Visitor comments on New England Ski History (2016, 2025), its season records, and the Town of Lincoln's pages."
+      },
+      "sources": [
+        { "name": "New England Ski History", "url": "https://newenglandskihistory.com/NewHampshire/kanc.php", "note": "Stats, history, seasons, prices and visitor comments" },
+        { "name": "Town of Lincoln", "url": "https://www.lincolnnh.gov/1680/Kanc-Rec-Area-Guidelines-for-Use", "note": "Who runs it and facility rules" }
+      ],
+      "unread": "The town's 2024–25 hours and rates flyer (no longer online), a SkiTalk trip report (blocked), and Google Maps reviews."
+    },
+
+    "mt-eustis": {
+      "researched": "2026-12-22",
+      "short": true,
+      "summary": "A volunteer-run community hill in Littleton, first served by a rope tow in 1939 and revived in the mid-2010s: about 240 ft of vertical, a main run, a small terrain park and some glades. Skiing is free with a suggested donation, it opens weeknight evenings and Saturday mornings on natural snow, and there's a warming hut. A kids' ski-loaner program helps families get started.",
+      "bestFor": ["beginner"],
+      "ability": { "beginner": 2, "intermediate": 1, "advanced": 1 },
+      "lean": "skiers",
+      "stats": [
+        ["Vertical", "About 240 ft"],
+        ["Lifts", "1 rope tow"],
+        ["Terrain", "Main run, terrain park and glades"],
+        ["Hours", "Wed–Fri 5–8 PM, Sat 10–2"],
+        ["Day", "$5 suggested donation"],
+        ["Season", "$30 child, $50 adult, $100 family (suggested)"],
+        ["Recent seasons", "Late Dec or early Jan to early March"]
+      ],
+      "kit": {
+        "carpet": [false, "None"],
+        "ropeTow": [true, "One rope tow on the main slope"],
+        "surface": [false, "None"],
+        "learningArea": [null, "Not mentioned"],
+        "greenTop": [null, "Not confirmed"],
+        "lessons": [false, "None listed"],
+        "rentals": [null, "No rentals; a ski-loaner program for kids, signed up in the fall"]
+      },
+      "amenities": {
+        "lodge": [true, "Warming hut"],
+        "food": [null, "Not mentioned"],
+        "bar": [false, "None"],
+        "storage": [null, "Not mentioned"],
+        "childcare": [false, "None"],
+        "lodging": [false, "None at the hill"]
+      },
+      "sections": {
+        "trails": {
+          "verdict": "A small natural-snow hill with one main run, a terrain park and several off-piste glades.",
+          "points": [
+            "About 240 ft of vertical (New England Ski History) on town-owned land the club leases.",
+            "No snowmaking is mentioned; recent seasons ran from late December or early January to early March.",
+            "Night lights date back to 1940–41, and weeknight sessions continue today."
+          ]
+        },
+        "lifts": {
+          "verdict": "One rope tow, run by volunteers.",
+          "points": [
+            "A visitor's childhood memory recalls the tow being rough on anyone who fell; wear sturdy gloves."
+          ]
+        },
+        "ability": {
+          "verdict": "An entry point for local families and kids, with glades and a park for those who can already ride a rope tow.",
+          "points": [
+            "The hill calls itself a low- or no-cost way into snowsports."
+          ]
+        },
+        "beginners": {
+          "verdict": "Cheap and welcoming, but there are no lessons, and the only lift is a rope tow.",
+          "points": [
+            "The ski-loaner program with Littleton Parks & Rec lends kids' gear for the season for a $25 suggested donation; this winter's sign-up ran in October.",
+            "Every skier signs a waiver online before using the hill."
+          ]
+        },
+        "riders": {
+          "verdict": "Skiers and snowboarders are both welcome, and there's a terrain park, but the rope tow takes practice on a board.",
+          "points": [
+            "Uphill skinning is allowed on the far skier's right."
+          ]
+        },
+        "amenities": {
+          "verdict": "A warming hut and a portable toilet; services are limited.",
+          "points": [
+            "Run by an all-volunteer nonprofit formed in 2012; hours depend on weather and volunteers, so check the snow report or social media.",
+            "It has drawn press coverage, from NH PBS and WCVB in 2022 to the Christian Science Monitor in 2026."
+          ]
+        }
+      },
+      "reviews": {
+        "verdict": "We found no recent reviews beyond visitor memories on New England Ski History, which recall night skiing, a crowded warming hut and the hill's long local history. The draws are free, donation-based skiing and evening sessions; the limits are natural snow, basic facilities and no lessons.",
+        "liked": ["Free, donation-based skiing", "Weeknight sessions", "Glades and a terrain park", "Kids' ski-loaner program"],
+        "disliked": ["Natural snow only", "Basic facilities", "No lessons", "Rope tow only"],
+        "basis": "Mt. Eustis's own pages and visitor memories on New England Ski History (2013–2020)."
+      },
+      "sources": [
+        { "name": "Mt. Eustis: the experience", "url": "https://www.mteustis.org/experience", "note": "Terrain, hours, donations and FAQ" },
+        { "name": "Mt. Eustis ski loaner", "url": "https://www.mteustis.org/ski-loaner", "note": "Kids' gear-loan program" },
+        { "name": "New England Ski History", "url": "https://www.newenglandskihistory.com/NewHampshire/mteustis.php", "note": "Vertical, history, seasons and visitor memories" }
+      ],
+      "unread": "Google Maps and Reddit reviews, and its snow report page."
     }
   }
 }

@@ -4555,7 +4555,7 @@
         "minutes": 155,
         "miles": 93
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.lincolnnh.gov/1680/Kanc-Rec-Area-Guidelines-for-Use",
         "report": "https://www.lincolnnh.gov/1680/Kanc-Rec-Area-Guidelines-for-Use",
@@ -4571,13 +4571,13 @@
         "kind": "fixed",
         "walkUp": {
           "price": null,
-          "label": "Day and season passes are sold through Lincoln–Woodstock Rec; rates aren't posted online"
+          "label": "Rates aren't posted online; New England Ski History lists $40 a day and $200 a season for 2024–25. Passes are sold through Lincoln–Woodstock Rec"
         },
         "online": {
           "price": null,
           "label": "Passes at linwood.recdesk.com"
         },
-        "other": "Town-owned hill with a fast rope tow, snowmaking and lights on the main slope. Hours shown are from the 2024–25 flyer: Mon–Thu 3–5 PM, weekends 10–3 (the rope stops 12–12:30).",
+        "other": "Town-owned hill with a fast rope tow on a 221 ft slope, snowmaking and lights, plus an unlifted novice and sledding slope. It usually opens Dec 26. Hours shown are from the 2024–25 flyer: Mon–Thu 3–5 PM, weekends 10–3 (the rope stops 12–12:30).",
         "source": "https://www.lincolnnh.gov/1680/Kanc-Rec-Area-Guidelines-for-Use"
       },
       "schedule": [
