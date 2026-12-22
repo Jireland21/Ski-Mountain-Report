@@ -1695,7 +1695,7 @@
           "price": 87,
           "label": "Same posted rates online (buy 24 hours ahead recommended)"
         },
-        "other": "Afternoon half day from 1:30 PM in peak season (12:30 PM early/late). Twilight from 3:30 PM: $33 midweek, $38 weekends/holidays. $20 Twilight Tuesdays 3:30–8 PM from Jan 5, not on holiday weeks. Closed Christmas Day. The Black Bear lift closes at 4 PM daily.",
+        "other": "Afternoon half day from 1:30 PM in peak season (12:30 PM early/late). Twilight from 3:30 PM: $33 midweek, $38 weekends/holidays. $20 Twilight Tuesdays 3:30–8 PM from Jan 5, not on holiday weeks. Closed Christmas Day. The Black Bear lift closes at 4 PM daily. Indy Pass accepted.",
         "source": "https://www.kingpine.com/tickets-passes/ticket-rates/"
       },
       "schedule": [
@@ -2105,7 +2105,7 @@
         "minutes": 115,
         "miles": 98
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://skihermonmountain.com/",
         "report": "https://skihermonmountain.com/",
@@ -2116,7 +2116,7 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "Projected to open Dec 18, not confirmed, and ski hours aren't posted yet. The new owners say it will be open every day this season. Updates are posted on Facebook, or call (207) 848-5192"
+        "openingNote": "Projected to open Dec 26, weather permitting (not confirmed). Weekday skiing starts at 4 PM and it's closed Wednesdays. Updates are posted on Facebook, or call (207) 848-5192"
       },
       "tickets": {
         "kind": "fixed",
@@ -2128,7 +2128,7 @@
           "price": 60,
           "label": "Same prices in the online store: $60 weekends, $45 weekdays"
         },
-        "other": "Weekend half day from 1 PM $45; weekend evening from 4 PM $35. Family-owned hill 10 minutes from Bangor, with night skiing. Not in the conditions feed, so check before you go.",
+        "other": "Weekend half day from 1 PM $45; weekend evening from 4 PM $35. Adult season pass $615. Bought by two local couples in April 2026; 10–15 minutes from Bangor, with night skiing. Not in the conditions feed, so check before you go.",
         "source": "https://skihermonmountain.com/rates/"
       },
       "schedule": [
@@ -2136,19 +2136,19 @@
           "days": [
             1,
             2,
-            3,
             4,
             5
           ],
-          "label": "Weekday",
+          "label": "Weekday evenings (closed Wed)",
           "sessions": [
             {
-              "name": "Day",
-              "start": null,
+              "name": "Evening",
+              "start": "16:00",
               "end": null,
               "price": 45,
+              "night": true,
               "tentative": true,
-              "priceNote": "Valid open to close; hours not posted"
+              "priceNote": "Weekday ticket; skiing starts at 4 PM"
             }
           ]
         },
@@ -2222,13 +2222,13 @@
         "kind": "fixed",
         "walkUp": {
           "price": 20,
-          "label": "Day or night ticket: $20, the 2025–26 rate per New England Ski History (the town's page still shows $15)"
+          "label": "Day or night ticket: $20 (Ski Maine and a February 2026 visit; the town's page still shows $15)"
         },
         "online": {
           "price": null,
           "label": "No online sales"
         },
-        "other": "One T-bar and five trails, run by the non-profit Baker Mt. Ski Tow Club. Rentals $14; free lessons by appointment. Rates and hours are from the Town of Bingham's page; call 207-612-9300 to confirm.",
+        "other": "One T-bar and 5–6 trails, run by the volunteer nonprofit Baker Mt. Ski Tow Club. Rentals $14; free lessons by appointment; lodge lunches about $4.75. Check the club's Facebook page or call (207) 717-0404 before going.",
         "source": "https://binghammaine.gov/index.asp?DE=8CF4C6CB-E013-4842-B26C-3E14A2797933&SEC=6772A20F-27D3-40FE-9D91-45758083B2FE"
       },
       "schedule": [
@@ -2324,7 +2324,7 @@
           "price": 49,
           "label": "Online, priced by date (store, Dec 21): $49 most days, $69–$99 many weekends and Presidents' week, $119 Dec 26–29, Dec 31 and Jan 16. The cheapest tickets for each day sell first"
         },
-        "other": "Each skier needs a reusable RFID card ($5). Each date's price on the planner comes from Black Mountain's online store as of Dec 21.",
+        "other": "Each skier needs a reusable RFID card ($5). Each date's price on the planner comes from Black Mountain's online store as of Dec 21. Indy Pass partner. Daily ticket sales are capped, so busy weekends and holidays can sell out.",
         "source": "https://www.blackmt.com/tickets"
       },
       "schedule": [
@@ -2357,7 +2357,7 @@
           "id": "bmnh-fnl",
           "type": "info",
           "title": "Friday Night Lights",
-          "summary": "Uphill party every Friday: skin up the lit trail, champagne at the Alpine Cabin, ski down, then après in the Lostbo Pub 7–10 PM (open to all). Separate uphill ticket, priced by date.",
+          "summary": "Uphill party every Friday: skin up the lit trail (or ride the heated snowcat), champagne and fondue at the Alpine Cabin, ski down, then après in the Lostbo Pub 7–10 PM (open to all). Separate uphill ticket, priced by date.",
           "audience": "all",
           "days": [
             5
