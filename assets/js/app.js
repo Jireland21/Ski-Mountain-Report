@@ -94,6 +94,7 @@ const state = {
   reviewsMeta: null,
   level: '', // Reviews filter: '', 'beginner', 'intermediate' or 'advanced'
   guideId: null, // the review guide open now (desktop pane or phone sheet)
+  compareSort: null, // comparison table: null (nearest first) or { key: 'name', a level, 'ability' or 'overall', dir: 'asc' or 'desc' }
   folds2: { outside: false, soon: false }, // folds in the Reviews list
 };
 
@@ -923,6 +924,11 @@ const abilityWords = g => RV.LEVELS.map(l => `${RV.LEVEL_NAME[l]}: ${RV.RATING[g
 const pips = (n, cls = 'pips') => `<span class="${cls}" aria-hidden="true">${[1, 2, 3].map(k => `<span${k <= n ? ' class="on"' : ''}></span>`).join('')}</span>`;
 const bestForChips = g => g.bestFor.map(l => `<span class="lvl">${levelMark(l)}${RV.LEVEL_NAME[l]}</span>`).join('');
 
+function nearestFirst() {
+  const driveMin = r => driveOf(r)?.minutes ?? 1e9;
+  return [...state.resorts].sort((a, b) => driveMin(a) - driveMin(b) || a.name.localeCompare(b.name));
+}
+
 function renderReviews() {
   const el = $('#tab-reviews');
   if (!state.reviews) {
@@ -931,8 +937,7 @@ function renderReviews() {
     return;
   }
   const guides = state.reviews;
-  const driveMin = r => driveOf(r)?.minutes ?? 1e9;
-  const all = [...state.resorts].sort((a, b) => driveMin(a) - driveMin(b) || a.name.localeCompare(b.name));
+  const all = nearestFirst();
   const withGuide = all.filter(r => guides[r.id]);
   const shown = withGuide.filter(r => RV.matchesLevel(guides[r.id], state.level));
   const near = shown.filter(inRange);
@@ -997,19 +1002,81 @@ function soonRowHTML(r) {
   </div></li>`;
 }
 
+// The comparison table's columns, and what each sort order is called.
+const COMPARE_COLS = [['name', 'Mountain'], ...RV.LEVELS.map(l => [l, RV.LEVEL_NAME[l]])];
+const sortWords = ({ key, dir }) => (key === 'name' ? (dir === 'asc' ? 'A to Z' : 'Z to A') : (dir === 'asc' ? 'lowest first' : 'highest first'));
+
+// The Sort menu above the table. Clicking a column header sets the same sort.
+const COMPARE_SORTS = [
+  ['distance', 'Distance', null],
+  ['ability-desc', 'Ability: high to low', { key: 'ability', dir: 'desc' }],
+  ['ability-asc', 'Ability: low to high', { key: 'ability', dir: 'asc' }],
+  ['overall', 'Best overall', { key: 'overall', dir: 'desc' }],
+];
+const sortNow = () => RV.resolveSort(state.compareSort, state.level);
+const colName = key => COMPARE_COLS.find(([k]) => k === key)[1];
+
+function compareSortOptions() {
+  const s = state.compareSort;
+  const picked = COMPARE_SORTS.find(([, , o]) => o?.key === s?.key && o?.dir === s?.dir)?.[0];
+  // Sorted from a column header: name that column, though it isn't a choice in the menu.
+  const byColumn = picked ? '' : `<option value="column" selected disabled hidden>${colName(s.key)}: ${sortWords(s)}</option>`;
+  return byColumn + COMPARE_SORTS.map(([v, t]) => `<option value="${v}" ${v === picked ? 'selected' : ''}>${t}</option>`).join('');
+}
+
+// What a column's header shows now: its sort order (for the arrow and screen readers) and what a click does next.
+function compareHead(key) {
+  const s = sortNow();
+  const now = s?.key === key ? s.dir : '';
+  const next = RV.nextSort(s, key);
+  return { aria: now ? `${now}ending` : 'none', title: next ? `Sort ${sortWords(next)}` : 'Back to nearest first' };
+}
+
+function compareNote() {
+  const s = sortNow();
+  if (!s) return 'Nearest first. Click a column to sort by it.';
+  if (state.compareSort.key === 'overall') return 'Mountains that suit the most skill levels first.';
+  if (s.key === 'overall') return `Sorted by all three ability ratings together, ${sortWords(s)}. Pick a level under “Best for” to sort by just that one.`;
+  return `Sorted by ${colName(s.key).toLowerCase()}${s.key === 'name' ? '' : ' rating'}, ${sortWords(s)}.`;
+}
+
+const compareRowsHTML = shown => RV.sortMountains(shown, state.reviews, sortNow()).map(r => {
+  const g = state.reviews[r.id];
+  return `<tr>
+        <th scope="row"><button type="button" class="linkish" data-g="${esc(r.id)}">${esc(r.name)}</button></th>
+        ${RV.LEVELS.map(l => `<td><span class="sr-only">${RV.RATING[g.ability[l]]}</span>${pips(g.ability[l])}<span class="rword">${RV.RATING[g.ability[l]]}</span></td>`).join('')}
+      </tr>`;
+}).join('');
+
+// Re-sort in place, so the header or menu keeps keyboard focus and the pane keeps its scroll position.
+function sortCompare(sort) {
+  state.compareSort = sort;
+  const shown = nearestFirst().filter(r => state.reviews[r.id] && RV.matchesLevel(state.reviews[r.id], state.level));
+  $('.compare tbody').innerHTML = compareRowsHTML(shown);
+  $$('.compare [data-csort]').forEach(b => {
+    const { aria, title } = compareHead(b.dataset.csort);
+    b.closest('th').setAttribute('aria-sort', aria);
+    b.title = title;
+  });
+  $('#compare-sort').innerHTML = compareSortOptions();
+  $('#compare-note').textContent = compareNote();
+}
+
 // The desktop pane before a guide is picked: how the guides work, and a side-by-side comparison.
 function guideIntroHTML(shown) {
   return `<div class="guide-intro">
     <h2 class="serif">Pick a mountain to read its guide</h2>
     <p>Each guide breaks a mountain down by trails, lifts, skier ability, beginner options, skiers vs. snowboarders and amenities,
       then sums up what reviewers like and complain about. It's written in our own words from the sources it lists, with no star scores.</p>
-    ${shown.length ? `<h3>Quick compare</h3>
+    ${shown.length ? `<div class="compare-top"><h3>Quick compare</h3>
+      <label class="tool">${icon('sort')}<span>Sort by</span><select id="compare-sort">${compareSortOptions()}</select></label></div>
+    <p class="note compare-note" id="compare-note" aria-live="polite">${compareNote()}</p>
     <table class="compare">
-      <thead><tr><th scope="col">Mountain</th>${RV.LEVELS.map(l => `<th scope="col">${levelMark(l)}${RV.LEVEL_NAME[l]}</th>`).join('')}</tr></thead>
-      <tbody>${shown.map(r => { const g = state.reviews[r.id]; return `<tr>
-        <th scope="row"><button type="button" class="linkish" data-g="${esc(r.id)}">${esc(r.name)}</button></th>
-        ${RV.LEVELS.map(l => `<td><span class="sr-only">${RV.RATING[g.ability[l]]}</span>${pips(g.ability[l])}<span class="rword">${RV.RATING[g.ability[l]]}</span></td>`).join('')}
-      </tr>`; }).join('')}</tbody>
+      <thead><tr>${COMPARE_COLS.map(([key, label]) => {
+        const { aria, title } = compareHead(key);
+        return `<th scope="col" aria-sort="${aria}"><button type="button" class="csort" data-csort="${key}" title="${title}">${key === 'name' ? '' : levelMark(key)}${label}<span class="sort-arrows" aria-hidden="true"></span></button></th>`;
+      }).join('')}</tr></thead>
+      <tbody>${compareRowsHTML(shown)}</tbody>
     </table>` : ''}
     <p class="note">${levelMark('beginner')} Beginner &nbsp;${levelMark('intermediate')} Intermediate &nbsp;${levelMark('advanced')} Advanced, like trail signs.
       Three bars means great, two good, one limited.</p>
@@ -1410,6 +1477,8 @@ function bindControls() {
     if (e.target.closest('[data-open="options"]')) { openOptions(); return; }
     const lvl = e.target.closest('[data-level]');
     if (lvl) { state.level = lvl.dataset.level; savePrefs(); renderReviews(); return; }
+    const col = e.target.closest('[data-csort]');
+    if (col) { sortCompare(RV.nextSort(sortNow(), col.dataset.csort)); return; }
     const g = e.target.closest('[data-g]');
     if (g) { openGuide(g.dataset.g); return; }
     const jump = e.target.closest('[data-jump]');
@@ -1423,6 +1492,9 @@ function bindControls() {
   list.addEventListener('change', e => { if (e.target.id === 'sort-select') { state.sort = e.target.value; savePrefs(); renderList(); } });
   list.addEventListener('toggle', e => { const d = e.target; if (d.dataset?.fold) state.folds[d.dataset.fold] = d.open; }, true);
 
+  $('#tab-reviews').addEventListener('change', e => {
+    if (e.target.id === 'compare-sort') sortCompare(COMPARE_SORTS.find(([v]) => v === e.target.value)[2]);
+  });
   $('#tab-reviews').addEventListener('toggle', e => { const d = e.target; if (d.dataset?.fold2) state.folds2[d.dataset.fold2] = d.open; }, true);
 
   // The planner: change week or day.
