@@ -867,7 +867,7 @@
         "minutes": 138,
         "miles": 90.9
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.saddlebackmaine.com/",
         "report": "https://www.saddlebackmaine.com/mountain-report/",
@@ -877,7 +877,7 @@
       },
       "season": {
         "opening": null,
-        "openingNote": "Open for the season",
+        "openingNote": "Open for the season (opened Dec 4)",
         "closing": null
       },
       "tickets": {
@@ -890,7 +890,7 @@
           "price": 63,
           "label": "Online, priced by date (store, Dec 21): $63 most midweek days, $68–$132 weekends and holidays, $54 mid-March, $44 from Mar 29. Tickets sell in price tiers, so the cheapest go first. Always below the $140 window"
         },
-        "other": "Each date's price on the planner comes from Saddleback's online store as of Dec 21. Online tickets are always priced below the window, even on the day you ski.",
+        "other": "Each date's price on the planner comes from Saddleback's online store as of Dec 21. Online tickets are always priced below the window, even on the day you ski. Indy Pass partner with no blackouts: reserve online and sign the waiver ahead, or expect a 30–50 minute window line on busy days.",
         "source": "https://www.saddlebackmaine.com/lift-tickets/"
       },
       "schedule": [
@@ -2463,7 +2463,7 @@
         "minutes": 128,
         "miles": 86
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.sugarloaf.com/",
         "report": "https://www.sugarloaf.com/mountain-report",
@@ -2485,7 +2485,7 @@
           "price": 62,
           "label": "Online, priced by date (store, Dec 21; adult 19–64): $62 most January and February midweek days, $88–$112 weekends, $127 Christmas week, $105 Presidents' week, $57 March midweek, $44 from Apr 26"
         },
-        "other": "Half-day tickets start at noon. Multi-day packs have no blackout dates. Each date's price on the planner comes from Sugarloaf's online store as of Dec 21.",
+        "other": "Half-day tickets start at noon. Multi-day packs have no blackout dates. Each date's price on the planner comes from Sugarloaf's online store as of Dec 21. On the Ikon Pass, Mountain Collective and the New England Pass. New for 2026–27: snow tubing and a relocated beginner area at The Landing.",
         "source": "https://www.sugarloaf.com/lift-tickets"
       },
       "schedule": [
@@ -2552,7 +2552,7 @@
         "minutes": 146,
         "miles": 123
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.mcintyreskiarea.com/",
         "report": "https://www.mcintyreskiarea.com/hours-mountain-report/",
@@ -2574,7 +2574,7 @@
           "price": 48,
           "label": "Online ($5 less): $48 weekdays, $62 weekends and holidays; half day $40 / $54; night 4–9 PM $47 (Wed–Fri and weekends); One Great Rate 3:30–9 PM $75 on Saturdays, New Year's Eve and February vacation"
         },
-        "other": "One-time $5 RFID card. Seniors 65+ ski free. One Great Rate includes skiing, tubing and rentals, at the same price online and in person. Hours for every day come from McIntyre's season calendar.",
+        "other": "One-time $5 RFID card. Seniors 65+ ski free. One Great Rate includes skiing, tubing and rentals, at the same price online and in person. Hours for every day come from McIntyre's season calendar. Indy Pass (2 days) and Freedom Pass partner. Uphill skinning isn't allowed.",
         "source": "https://www.mcintyreskiarea.com/hours-mountain-report/lift-tickets/"
       },
       "schedule": [
@@ -4349,7 +4349,7 @@
         "minutes": 132,
         "miles": 83
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.wolfeboronh.us/245/Abenaki-Ski-Area",
         "report": "https://www.facebook.com/AbenakiPopWhalen",
@@ -4372,7 +4372,7 @@
           "price": null,
           "label": "Day passes are sold at the base lodge"
         },
-        "other": "Kiddie tow $5. Town-run rope-tow hill from 1936 with snowmaking, night skiing, seven trails and a terrain park; rentals this season. December and February vacation-week hours are still to be announced.",
+        "other": "Kiddie tow $5. Season passes $75–200 ($275–400 family). Town-run rope-tow hill from 1936 with snowmaking, night skiing, seven trails and a terrain park; cheap rentals and snacks this season. Bring leather gloves for the fast rope tow (the lodge sells them). December and February vacation-week hours are still to be announced.",
         "source": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes"
       },
       "schedule": [
@@ -4636,7 +4636,7 @@
         "minutes": 142,
         "miles": 87
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/",
         "report": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/",
@@ -4646,19 +4646,19 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "Members-only club: it sells no lift tickets, and the rope tow runs on natural snow when certified volunteers are there. Days are announced on Facebook"
+        "openingNote": "Members-only club: it sells no lift tickets, and the rope tow runs on natural snow when volunteers are there (recent seasons opened mid-January to early February). Days are posted on Facebook; email SkiRedHill@gmail.com"
       },
       "tickets": {
         "kind": "fixed",
         "walkUp": {
           "price": null,
-          "label": "Members only; the club doesn't sell lift tickets"
+          "label": "Members only: season membership about $25 (2024–26), sold at the lodge or by mail"
         },
         "online": {
           "price": null,
           "label": "Join the club for a season membership"
         },
-        "other": "One rope tow on Sheridan Road, run by volunteers. No lessons or rentals. Saturday hours shown are from a past Facebook post.",
+        "other": "One 686 ft rope tow on Sheridan Road, run by volunteers, on about 12 acres. No lessons or rentals, and the lodge has no running water. Saturday hours shown are from a past Facebook post.",
         "source": "https://newenglandskihistory.com/NewHampshire/redhilloutingclub.php"
       },
       "schedule": [
@@ -4697,7 +4697,7 @@
         "minutes": 144,
         "miles": 91
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://skiprospect.com/",
         "report": "https://www.facebook.com/p/Mount-Prospect-Ski-Tow-100069245925950/",
@@ -4707,7 +4707,7 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "Volunteer rope tow at Weeks State Park. It hasn't run since the 2020–21 season, and there's no word on this winter"
+        "openingNote": "Volunteer rope tow at Weeks State Park. It last ran in March 2021; Google lists it as temporarily closed, and there's no word on this winter"
       },
       "tickets": {
         "kind": "fixed",
@@ -4719,7 +4719,7 @@
           "price": null,
           "label": "No online tickets"
         },
-        "other": "Natural snow only; it ran weekend afternoons when it last operated.",
+        "other": "Natural snow only; it ran weekend afternoons when it last operated. Bring insulated leather gloves for the tow.",
         "source": "https://en.wikipedia.org/wiki/Mount_Prospect_Ski_Tow"
       },
       "schedule": [

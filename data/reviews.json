@@ -1972,7 +1972,7 @@
     "sugarloaf": {
       "researched": "2026-12-22",
       "short": false,
-      "summary": "Maine's biggest mountain: 2,820 ft of vertical, 1,360 acres and 176 trails and glades, with the East's only lift-served skiing above treeline on the Snowfields. A new West Mountain area adds gentle terrain and the Bucksaw Express. Reviewers rave about the steeps, glades and long runs, and complain about old, slow lifts, wind holds and tired lodges.",
+      "summary": "Maine's biggest mountain: 2,820 ft of vertical, 176 trails and glades, and the East's only lift-served skiing above treeline on the Snowfields. West Mountain and freshly cut glades add terrain for 2026–27. Reviewers love the scale, the steeps and glades, the long cruisers, top instructors and laid-back old New England feel. The catches: wind holds, bitter cold, old lifts and a remote location.",
       "bestFor": ["intermediate", "advanced"],
       "ability": { "beginner": 2, "intermediate": 3, "advanced": 3 },
       "lean": "both",
@@ -1980,20 +1980,20 @@
         ["Vertical", "2,820 ft"],
         ["Summit", "4,237 ft"],
         ["Trails", "176 trails and glades"],
-        ["Skiable area", "1,360 acres"],
+        ["Skiable area", "1,240–1,360 acres (sources differ)"],
         ["Lifts", "15, incl. 3 high-speed quads"],
         ["Snowmaking", "95% of groomed trails"],
         ["Snowfall", "About 200 inches a year (resort)"],
-        ["Passes", "Ikon, Mountain Collective"]
+        ["Passes", "Ikon, Mountain Collective, New England Pass"]
       ],
       "mix": { "beginner": 23, "intermediate": 31, "advanced": 46, "from": "Wikipedia (2025 count; advanced includes 21% double black)" },
       "kit": {
         "carpet": [true, "Moosecalator carpet on the Birches Slope"],
         "ropeTow": [false, "None"],
         "surface": [true, "Two T-bars, including #3, which runs when wind stops the Spillway chairs"],
-        "learningArea": [true, "Beginner lifts Sawduster, Snubber and Skidway, with a lower-mountain ticket"],
+        "learningArea": [true, "Beginner area moved to The Landing for 2026–27; lower-mountain lifts and ticket for learners"],
         "greenTop": [null, "Not confirmed; most greens are on the lower mountain and West Mountain"],
-        "lessons": [true, "Ski school praised by reviewers; January and February lessons up to 50% off"],
+        "lessons": [true, "Reviewers call the instructors outstanding; January and February lessons up to 50% off"],
         "rentals": [true, "Rental shop at the base, praised by a 2024 reviewer"]
       },
       "amenities": {
@@ -2008,20 +2008,22 @@
         "trails": {
           "verdict": "Big-mountain variety: the Snowfields above treeline, steep backside cliffs, about 30 named glades and Brackett Basin, plus long cruisers and a new beginner zone on West Mountain.",
           "points": [
-            "2,820 ft of vertical from a 4,237 ft summit, with 1,360 developed acres and 176 trails and glades by the resort's count.",
-            "The Snowfields offer the only lift-served skiing above treeline in the East.",
+            "2,820 ft of vertical from a 4,237 ft summit, with 176 trails and glades by the resort's count (1,240–1,360 acres, depending on the source).",
+            "The Snowfields offer the only lift-served skiing above treeline in the East, but reviewers say they and the Backside open only now and then.",
             "About 23% green, 31% blue, 25% black and 21% double black (Wikipedia, 2025).",
-            "Tote Road runs 3.5 miles; Brackett Basin and Burnt Mountain add big glade terrain.",
-            "West Mountain added 12 mostly green trails, including Chipper, served by the new Bucksaw Express.",
-            "Snowmaking covers 95% of the groomed trails, and the resort averages about 200 inches of snow. No night skiing."
+            "Tote Road runs 3.5 miles; Brackett Basin and Burnt Mountain add big glade terrain, and crews brushed out 171 acres of glades for 2026–27.",
+            "West Mountain's 120 acres, reached by the new Bucksaw Express, are mostly green, with a new blue named Cutter for 2026–27.",
+            "Snowmaking covers 95% of the groomed trails, and the resort averages about 200 inches of snow. No night skiing.",
+            "Reviewers note it gets less snow than northern Vermont, but the colder air keeps it in better shape for longer."
           ]
         },
         "lifts": {
-          "verdict": "A big network of 15 lifts, many of them old and slow. Reaching the summit can take three rides, and wind holds are common.",
+          "verdict": "A big network of 15 lifts, many of them old and slow. Reaching the summit can take three rides, and wind holds on the upper mountain are the most common complaint.",
           "points": [
             "Three high-speed quads, three fixed quads, a triple, five doubles, two T-bars and a carpet (Wikipedia, 2025).",
             "The new Bucksaw Express on West Mountain has wind fencing, and the resort says it means fewer wind-hold days.",
             "Reviewers call many lifts aging and slow, say it can take three lifts to reach the top, and report long lines on busier days.",
+            "Reviewers say upper-mountain wind holds are frequent, and weekend lines can build at the main lifts.",
             "Timberline reaches the summit and King Pine serves Brackett Basin; the #3 T-bar runs when wind shuts the Spillway chairs.",
             "There have been serious lift accidents in the past, on Spillway East in 2010 and King Pine in 2015 (Wikipedia)."
           ]
@@ -2030,18 +2032,20 @@
           "verdict": "Best for intermediates and experts, with huge variety; beginners have their own lifts and the new West Mountain zone.",
           "points": [
             "Beginners: the Sawduster, Snubber and Skidway lifts, Alice's Winter Land Glade under Skidway, and West Mountain's greens.",
-            "Intermediates: Hayburner, King's Landing, Candy Side, Gondi Line and Timberline, plus long cruisers like Tote Road.",
+            "Intermediates: Hayburner, King's Landing, Candy Side, Gondi Line and Timberline; reviewers love the long blues from Skyline to the base lodge.",
             "Advanced: the Snowfields, Brackett Basin glades like Cant Dog and Sweeper, and backside cliff runs such as Hell's Gate and Ball and Chain.",
-            "Reviewers keep praising the steeps and glades for experts."
+            "Reviewers keep praising the steeps and glades for experts, and the blacks that run straight down the fall line."
           ]
         },
         "beginners": {
           "verdict": "Good learning terrain, with a carpet, three beginner chairs and a cheaper lower-mountain ticket, plus the new West Mountain greens.",
           "points": [
             "The Moosecalator carpet serves the Birches Slope; Sawduster, Snubber and Skidway cover the lower mountain.",
+            "For 2026–27 the beginner area moved to The Landing.",
             "A lower-mountain beginner ticket covers those lifts; a mid-mountain ticket adds Whiffletree and Double Runner.",
             "January and February lessons are up to 50% off, and a 2024 reviewer praised the ski school and rental shop.",
-            "West Mountain's nine new greens give progressing beginners room to practice."
+            "West Mountain's nine new greens give progressing beginners room to practice.",
+            "Reviewers warn that mid-winter cold is hard on young kids and suggest waiting until February."
           ]
         },
         "riders": {
@@ -2056,33 +2060,37 @@
           "points": [
             "Bullwinkle's on the mountain, the Widowmaker lounge (live music) above the base lodge, 45 North, and Shipyard Brew Haus by Sawduster.",
             "In the village: The Bag & Kettle (since 1969), Coast Restaurant & Tavern and D'Ellies; The Rack sits at the bottom of the access road.",
-            "A Sports & Fitness Center with pools and hot tubs, the Outdoor Center for Nordic skiing, and a golf course in summer.",
-            "Reviewers call the base lodge tired and sometimes dirty, and the food just fair.",
+            "New for 2026–27: snow tubing on Birch's, plus the IGLU ice bar planned near Bullwinkle's. The Sports & Fitness Center has pools and hot tubs, and the Outdoor Center has Nordic trails.",
+            "Reviewers call parts of the base lodge and parking dated, and the food just fair; being remote, there's little nightlife off the mountain.",
             "We didn't find childcare or locker details on the pages we read."
           ]
         }
       },
       "reviews": {
-        "verdict": "Reviewers love the terrain variety, especially the steeps and glades, the Snowfields, good grooming, spring skiing and the laid-back crowd. The complaints: old, slow lifts and long lines, wind and cold, tired lodges and fair food, understaffing and no real ski town.",
-        "liked": ["Huge terrain variety", "Steeps, glades and the Snowfields", "Good grooming", "Laid-back, uncrowded vibe", "Ski school and rentals", "New West Mountain zone"],
-        "disliked": ["Old, slow lifts and long lines", "Wind holds and cold", "Tired, sometimes dirty lodges", "Fair food", "Understaffing", "No real ski town"],
-        "basis": "OnTheSnow reviews (10 read, 2020–2025), the resort's own pages and Wikipedia."
+        "verdict": "Reviewers call it the closest thing in Maine to a big Western-style mountain: huge terrain, long blues, steep glades, snow that holds up in the cold, excellent instructors and a relaxed, old New England crowd. The complaints: frequent wind holds, bitter cold, old lifts and weekend lines, the Snowfields and Backside opening rarely, dated lodges, and a long drive with little nightlife.",
+        "liked": ["Huge terrain and long runs", "Steeps, glades and the Snowfields", "Excellent instructors", "Snow holds up in the cold", "Laid-back, old New England feel", "Easy to find your way around", "New West Mountain zone"],
+        "disliked": ["Frequent wind holds", "Bitter mid-winter cold", "Old, slow lifts and weekend lines", "Snowfields and Backside rarely open", "Dated lodges and parking", "Remote, little nightlife"],
+        "basis": "Google Maps (about 170 reviews) and Reddit threads read by hand in December 2026, PeakRankings, OnTheSnow reviews (10 read, 2020–2025), the resort's own pages and Wikipedia."
       },
       "sources": [
         { "name": "Sugarloaf mountain info", "url": "https://www.sugarloaf.com/mountain-info", "note": "Stats, zones and snowmaking" },
         { "name": "West Mountain expansion", "url": "https://www.sugarloaf.com/mountain-info/west-mountain-expansion", "note": "New trails and the Bucksaw Express" },
         { "name": "Sugarloaf lift tickets", "url": "https://www.sugarloaf.com/lift-tickets", "note": "Tickets, beginner ticket and passes" },
         { "name": "Sugarloaf dining", "url": "https://www.sugarloaf.com/dining", "note": "Restaurants and bars" },
+        { "name": "Google Maps reviews", "url": "https://www.google.com/maps/search/?api=1&query=Sugarloaf+Mountain+Resort+Carrabassett+Valley+ME", "note": "About 170 reviews; read by hand, Dec 2026" },
+        { "name": "Reddit", "url": "https://www.reddit.com/r/icecoast/comments/11ka59c/i_ranked_all_10_of_the_maine_ski_areas_i_have/", "note": "r/icecoast threads; read by hand, Dec 2026" },
+        { "name": "PeakRankings", "url": "https://www.peakrankings.com/east-coast-rankings", "note": "East Coast rankings; read by hand, Dec 2026" },
         { "name": "OnTheSnow reviews", "url": "https://www.onthesnow.com/maine/sugarloaf/reviews", "note": "10 reviews read, 2020–2025" },
-        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Sugarloaf_(ski_resort)", "note": "Lifts, trail counts, parks and history" }
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Sugarloaf_(ski_resort)", "note": "Lifts, trail counts, parks and history" },
+        { "name": "Sugarloaf: what's new for 2026–27", "url": "https://www.sugarloaf.com/press-releases/new-for-2027-winter", "note": "West Mountain, glades, tubing and beginner area; read by hand, Dec 2026" }
       ],
-      "unread": "Google Maps, TripAdvisor and Reddit reviews; Sugarloaf's lessons page (blocked) and its rentals, childcare and lodging pages."
+      "unread": "TripAdvisor (blocked); Sugarloaf's lessons page (blocked) and its rentals, childcare and lodging pages."
     },
 
     "abenaki": {
       "researched": "2026-12-22",
       "short": true,
-      "summary": "Wolfeboro's community-owned hill, skied since the 1930s: 200 ft of vertical, seven trails, a fast rope tow and a kiddie tow, snowmaking, night skiing and a terrain park. Day passes are $20–30 for visitors and $10–15 for residents. It opens weekday evenings and weekends, and makes a cheap, friendly place for local families.",
+      "summary": "Wolfeboro's community-owned hill, skied since the 1930s: 200 ft of vertical, seven trails, a fast rope tow and a kiddie tow, snowmaking, night skiing and a terrain park. It's one of the cheapest lift-served hills anywhere ($20–30 for visitors). Reviewers love the patient, friendly staff, cheap rentals and snacks and zero lines; bring leather gloves for the tow.",
       "bestFor": ["beginner"],
       "ability": { "beginner": 2, "intermediate": 1, "advanced": 1 },
       "lean": "skiers",
@@ -2093,7 +2101,8 @@
         ["Snowmaking", "Yes (about half the hill, per Ski NH)"],
         ["Hours", "Wed–Fri 4–7 PM, Sat 11–7, Sun 11–6"],
         ["Day pass", "$20–30 visitors, $10–15 residents"],
-        ["Kiddie tow", "$5"]
+        ["Kiddie tow", "$5"],
+        ["Season pass", "$75–200; family $275–400"]
       ],
       "kit": {
         "carpet": [null, "None listed"],
@@ -2102,11 +2111,11 @@
         "learningArea": [true, "Novice area on the kiddie tow ($5)"],
         "greenTop": [null, "Not confirmed"],
         "lessons": [null, "No lessons listed"],
-        "rentals": [true, "Daily rentals offered this season"]
+        "rentals": [true, "Daily rentals, which reviewers call cheap"]
       },
       "amenities": {
-        "lodge": [true, "Base lodge rebuilt in 2015–16"],
-        "food": [null, "Not mentioned"],
+        "lodge": [true, "Small, cozy base lodge, rebuilt in 2015–16"],
+        "food": [true, "Concession stand with fair-priced snacks and drinks"],
         "bar": [null, "None mentioned"],
         "storage": [null, "Not mentioned"],
         "childcare": [null, "Not mentioned"],
@@ -2124,20 +2133,23 @@
           "verdict": "A fast rope tow for the main hill and a gentler kiddie tow for beginners.",
           "points": [
             "The town bills the main tow as one of the fastest rope tows on the East Coast; a 2014 visitor comparing it with Red Hill's found it harder to grip.",
+            "Reviewers call the gas-powered tow wicked fast: wear leather gloves (the lodge sells them) and expect an arm workout.",
             "The novice tow was added in 2006–07 by the volunteer Friends of Abenaki."
           ]
         },
         "ability": {
           "verdict": "Best for beginners and local families; intermediates get quick laps, and the black trails are short.",
           "points": [
-            "Seven trails rated green to black on a 200 ft hill."
+            "Seven trails rated green to black on a 200 ft hill.",
+            "Reviewers recommend it most for beginners and families, with quick, line-free laps for everyone else."
           ]
         },
         "beginners": {
-          "verdict": "A $5 kiddie tow and novice area make it a cheap place to start, with rentals this season, but no lessons are listed.",
+          "verdict": "A cheap, friendly place to start: a $5 kiddie tow, low-cost rentals and encouraging staff, but no lessons are listed and the main tow takes practice.",
           "points": [
             "Kiddie-tow day passes are $5.",
-            "The town says it offers daily rentals this season; prices weren't posted."
+            "The town offers daily rentals this season, and reviewers call the prices low.",
+            "Reviewers say the staff are patient and encouraging with new skiers."
           ]
         },
         "riders": {
@@ -2147,34 +2159,39 @@
           ]
         },
         "amenities": {
-          "verdict": "A newer base lodge, built in 2015–16, next to the town's ice arena; no food or lodging details.",
+          "verdict": "A small, cozy lodge with a cheap concession stand, next to the town's ice arena and cross-country trails.",
           "points": [
             "Run by Wolfeboro Parks & Recreation with volunteer help from the Friends of Abenaki.",
             "The base lodge has more seating and modern bathrooms than the old one.",
-            "Closed Mondays and Tuesdays; tentative opening Dec 26, 2026, with vacation-week hours to be announced."
+            "Wolfeboro's groomed cross-country network (about 30 km) and the Pop Whalen ice arena are next door.",
+            "Closed Mondays and Tuesdays; tentative opening Dec 26, 2026, with vacation-week hours to be announced.",
+            "On crowded race days, park in the lot: one reviewer who parked on the street was towed."
           ]
         }
       },
       "reviews": {
-        "verdict": "We haven't read independent reviews yet. The town's own description stresses short lines, good snow, low prices and a small-town feel; its history notes years of old equipment and lean snow before volunteers revived the hill in 2005.",
-        "liked": ["Low prices, especially for residents", "Short lines", "Evening skiing", "Small-town feel"],
-        "disliked": ["Only 200 ft of vertical", "Fast rope tow takes practice", "No lessons listed"],
-        "basis": "The town's Abenaki pages (rates, hours, history), Ski NH and New England Ski History; no independent reviews read yet."
+        "verdict": "Reviewers adore it: friendly, encouraging staff, very low prices for tickets, rentals and snacks, a cozy lodge, no lines and evening skiing. The catches are its tiny size, a fast rope tow that's tiring for beginners (bring leather gloves), short weekday hours and closed Mondays and Tuesdays.",
+        "liked": ["Very low prices", "Friendly, encouraging staff", "Cheap rentals and snacks", "No lines", "Evening skiing", "Cozy lodge"],
+        "disliked": ["Only 200 ft of vertical", "Fast rope tow is tiring for beginners", "Weekday hours only 4–7 PM", "Closed Mondays and Tuesdays", "No lessons listed"],
+        "basis": "Google Maps (about 110 reviews) and a Reddit thread read by hand in December 2026, Wanderlog, the town's pages, Ski NH and New England Ski History."
       },
       "sources": [
+        { "name": "Google Maps reviews", "url": "https://www.google.com/maps/search/?api=1&query=Abenaki+Ski+Area+Wolfeboro+NH", "note": "About 110 reviews; read by hand, Dec 2026" },
+        { "name": "Reddit", "url": "https://www.reddit.com/r/icecoast/comments/124w3lg/what_is_your_favorite_smalllocal_ski_area_on_the/", "note": "r/icecoast small-hill thread; read by hand, Dec 2026" },
         { "name": "Town of Wolfeboro", "url": "https://www.wolfeboronh.us/245/Abenaki-Ski-Area", "note": "Trails, lifts and contact" },
         { "name": "Abenaki hours and tickets", "url": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes", "note": "2026–27 rates, passes and hours" },
         { "name": "History of Abenaki", "url": "https://www.wolfeboronh.us/252/History-of-Abenaki-Ski-Area", "note": "History, novice tow and lodge" },
         { "name": "Ski NH", "url": "https://www.skinh.com/resorts/abenaki-ski-area", "note": "Stats and snowmaking" },
-        { "name": "New England Ski History", "url": "https://www.newenglandskihistory.com/NewHampshire/abenaki.php", "note": "History and season records" }
+        { "name": "New England Ski History", "url": "https://www.newenglandskihistory.com/NewHampshire/abenaki.php", "note": "History and season records" },
+        { "name": "Wanderlog", "url": "https://wanderlog.com/place/details/8712048/wolfeboro-abenaki-ski-area", "note": "Visitor reviews; read by hand, Dec 2026" }
       ],
-      "unread": "Google Maps and Reddit reviews, and the Friends of Abenaki site."
+      "unread": "The Friends of Abenaki site."
     },
 
     "saddleback": {
       "researched": "2026-12-22",
       "short": false,
-      "summary": "A big, remote mountain near Rangeley: 2,000 ft of vertical, the highest base in the Northeast by its own count, about 225 inches of snow a year and lots of steep, hand-cut glades. A high-speed quad, a beginner quad and a carpet cover the mountain, but there's no green from the summit. It's on the Indy Pass, with Rangeley Lake views from the mid-mountain Nest.",
+      "summary": "A big, remote mountain near Rangeley: 2,000 ft of vertical, about 225 inches of snow and some of the East's best-loved glades, led by Casablanca. Separate pods keep beginners on their own slopes below the lodge, though there's no green from the summit. Reviewers love the short lines, friendly locals and old-school feel; the catches are the long drive, cold and wind, and Indy Pass window lines.",
       "bestFor": ["intermediate", "advanced"],
       "ability": { "beginner": 2, "intermediate": 3, "advanced": 3 },
       "lean": "both",
@@ -2186,7 +2203,7 @@
         ["Glades", "About 88 acres (resort)"],
         ["Lifts", "4 quads, a T-bar and a carpet"],
         ["Snowfall", "About 225 inches a year"],
-        ["Passes", "Indy Pass"]
+        ["Passes", "Indy Pass (not Ikon or Epic)"]
       ],
       "mix": { "beginner": 34, "intermediate": 29, "advanced": 37, "from": "Saddleback (68 runs; advanced includes 7 double blacks)" },
       "kit": {
@@ -2204,7 +2221,7 @@
         "bar": [true, "The Pub (pizza, craft beer), The Nest and Sneaky Pete's Bar"],
         "storage": [true, "Limited cubbies on the base level; more storage on the second floor"],
         "childcare": [null, "No childcare found on the pages we read"],
-        "lodging": [null, "Not found on the pages we read; Indy Pass deals at Rangeley inns"]
+        "lodging": [true, "Slopeside condos, mostly large; smaller groups stay in Rangeley, 10–20 minutes away"]
       },
       "sections": {
         "trails": {
@@ -2213,6 +2230,7 @@
             "2,000 ft of vertical from a 4,120 ft summit; the resort says its 2,460 ft base is the highest in the Northeast (Wikipedia lists 2,120 ft).",
             "68 named runs on the stats page (74 on the trail-map page): 23 green, 20 blue, 18 black and 7 double black.",
             "About 88 acres of hand-cut glades by the resort's count, led by Casablanca, plus Woolly Bugger, Thrombosis and Nightmare.",
+            "Reviewers rank Casablanca among the best glades in Maine, comparing its snow and empty lines favorably with Sugarloaf's Brackett Basin.",
             "Two terrain parks: Freerider on Wheeler Slope with bigger jumps, and the smaller Gee Whiz for learning.",
             "About 225 inches of snow a year and $6.5 million in recent snowmaking upgrades; no night skiing."
           ]
@@ -2224,7 +2242,7 @@
             "The Kennebago quad serves the steep upper mountain; the Cupsuptic T-bar reaches The Pass and the Woolly Bugger Glades.",
             "The South Branch quad and the Molly Chunkamunk carpet serve the beginner terrain; the Sandy quad serves Wheeler Slope and the park.",
             "On wind-hold days, the Sandy can be used to reach the T-bar.",
-            "The resort says lines are short; we haven't read independent reviews yet."
+            "Reviewers agree lines are minimal, but the exposed Kennebago quad is cold and prone to wind holds."
           ]
         },
         "ability": {
@@ -2233,6 +2251,7 @@
             "Beginners: about 40 acres below the lodge, Smelt Streamer and Happy Garrison Glades, and the Gee Whiz park.",
             "Intermediates: Hudson Highway, Blue Devil (a narrow, classic New England blue), Grey Ghost, America and Tri-Color.",
             "Advanced: the Kennebago Steeps (Muleskinner, Intimidator, Governor) and the Casablanca and Nightmare glades.",
+            "Reviewers like that the three pods are naturally separate, so beginners on South Branch rarely mix with faster skiers.",
             "The resort says there are no green trails off the summit."
           ]
         },
@@ -2260,17 +2279,23 @@
             "The Nest at 3,620 ft has dining and cocktails with Rangeley Lake views; Sneaky Pete's slopeside cabin serves drinks and waffles.",
             "Limited cubbies on the base level, with most storage on the lodge's second floor.",
             "Indy Pass holders get 10–20% off at the Rangeley Inn and Morton & Furbish; the Rangeley Lakes Trails Center has Nordic and fat-bike trails.",
-            "Indy Pass holders should reserve ahead: walking up without a reservation can mean a 30-minute window line on busy days."
+            "Indy Pass holders: reserve online and sign the waiver ahead, or expect a 30–50 minute window line on busy days, reviewers warn.",
+            "It's about 2.5 hours from Portland on winter roads, cell service is patchy, and après is quiet."
           ]
         }
       },
       "reviews": {
-        "verdict": "Independent reviews are still to come; this guide is drawn from the resort's pages and Wikipedia. The resort stresses short lines, deep natural snow and big glades. We'll add what skiers say once the hand-collected reviews are in.",
-        "liked": ["Big glades and steeps (resort)", "Deep natural snow", "Short lines (resort)", "Indy Pass with no blackouts"],
-        "disliked": ["No green from the summit", "Remote location", "Walk-up Indy lines on busy days"],
-        "basis": "The resort's own pages and Wikipedia; OnTheSnow's review page was missing, and Google Maps and Reddit are still to read."
+        "verdict": "Reviewers call it beautiful, old-school New England skiing: big glades (Casablanca above all), steep upper-mountain terrain, a well-separated beginner area, minimal lines, friendly locals and good online deals. The complaints: a long, remote drive, cold and wind holds up top, quiet après, condo-heavy lodging, and long Indy Pass window lines if you don't reserve ahead.",
+        "liked": ["Casablanca and other big glades", "Steep Kennebago terrain", "Separate, safe beginner area", "Minimal lift lines", "Friendly locals, old-school feel", "Lake views from The Nest", "Indy Pass with no blackouts"],
+        "disliked": ["Long, remote drive", "Cold and wind holds up top", "Indy window lines without a reservation", "Quiet après", "Lodging mostly large condos", "No green from the summit"],
+        "basis": "Google Maps (about 530 reviews) and Reddit threads read by hand in December 2026, PeakRankings, AmericaSkiing, OnTheSnow, the resort's own pages and Wikipedia."
       },
       "sources": [
+        { "name": "Google Maps reviews", "url": "https://www.google.com/maps/search/?api=1&query=Saddleback+Mountain+Rangeley+ME", "note": "About 530 reviews; read by hand, Dec 2026" },
+        { "name": "Reddit", "url": "https://www.reddit.com/r/icecoast/comments/1i4aev7/saddleback_long_lines/", "note": "r/icecoast and r/Maine threads; read by hand, Dec 2026" },
+        { "name": "PeakRankings", "url": "https://www.peakrankings.com/content/saddleback", "note": "In-depth review; read by hand, Dec 2026" },
+        { "name": "AmericaSkiing", "url": "https://americaskiing.com/reviews/saddleback-ski-area-review/", "note": "Review; read by hand, Dec 2026" },
+        { "name": "OnTheSnow reviews", "url": "https://www.onthesnow.com/maine/saddleback-inc/reviews", "note": "Reviewer comments; read by hand, Dec 2026" },
         { "name": "Saddleback stats", "url": "https://www.saddlebackmaine.com/the-stats/", "note": "Vertical, trails, lifts and snowfall" },
         { "name": "Saddleback trail maps", "url": "https://www.saddlebackmaine.com/trail-maps/", "note": "Glades and terrain parks" },
         { "name": "Saddleback lessons", "url": "https://www.saddlebackmaine.com/lessons/", "note": "Ski school, levels and policies" },
@@ -2280,7 +2305,7 @@
         { "name": "Saddleback Indy Pass", "url": "https://www.saddlebackmaine.com/indy-pass/", "note": "Reservations and lodging deals" },
         { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Saddleback_Maine", "note": "Lifts, trails and history" }
       ],
-      "unread": "Google Maps, TripAdvisor and Reddit reviews; Saddleback's lodging, childcare and hours pages."
+      "unread": "TripAdvisor (blocked); Saddleback's lodging, childcare and hours pages."
     },
 
     "red-hill": {
@@ -2292,12 +2317,13 @@
       "ability": { "beginner": 2, "intermediate": 1, "advanced": 1 },
       "lean": "skiers",
       "stats": [
-        ["Vertical", "About 210 ft (181 ft per one visitor)"],
+        ["Vertical", "About 180–210 ft (sources differ)"],
+        ["Area", "About 12 acres"],
         ["Lifts", "1 rope tow, 686 ft"],
         ["Snowmaking", "None; natural snow only"],
-        ["Membership", "About $25 a season ($60 family in 2014)"],
+        ["Membership", "About $25 a season (2024–26)"],
         ["Running since", "1956–57"],
-        ["Recent openings", "Late Jan to early Feb (2024–26)"]
+        ["Recent openings", "Mid-January to early February"]
       ],
       "kit": {
         "carpet": [false, "None"],
@@ -2321,7 +2347,7 @@
           "verdict": "One small natural-snow slope with a few ways down, open only when there's enough snow and volunteers.",
           "points": [
             "About 210 ft of vertical (a 2014 visitor saw 181 ft listed, but said it skis bigger).",
-            "No snowmaking; recent seasons opened between late January and early February.",
+            "No snowmaking, so openings depend on the weather: recent seasons started between Jan 17 and Feb 8.",
             "Night skiing has been offered at times of peak interest."
           ]
         },
@@ -2355,7 +2381,7 @@
           "points": [
             "In 2014 the lodge had no running water, just a portable toilet.",
             "Run by the Red Hill Outing Club, which kept the hill after a long legal fight in the 1990s.",
-            "The club posts its opening days on Facebook."
+            "The club posts opening days on Facebook and answers email at SkiRedHill@gmail.com; check before driving."
           ]
         }
       },
@@ -2363,20 +2389,22 @@
         "verdict": "The few visitor comments are fond: a friendly community of local skiers, a fun rope tow and great views. The main drawbacks are the very basic lodge, natural snow only and a short, unpredictable season.",
         "liked": ["Friendly community feel", "Fun rope tow", "Lake and mountain views", "Very cheap membership"],
         "disliked": ["No running water in the lodge (2014)", "Natural snow only", "Short, unpredictable season", "Members only"],
-        "basis": "Visitor comments on New England Ski History (2014–2021) and its history and season records."
+        "basis": "Visitor comments on New England Ski History (2014–2021), its history and season records, and Google Maps (6 ratings, no written reviews), read by hand in December 2026."
       },
       "sources": [
         { "name": "New England Ski History", "url": "https://newenglandskihistory.com/NewHampshire/redhilloutingclub.php", "note": "History, season records and visitor comments" },
-        { "name": "Red Hill Ski Club on Facebook", "url": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/", "note": "Where opening days are posted; not read" }
+        { "name": "Google Maps", "url": "https://www.google.com/maps/search/?api=1&query=Red+Hill+Ski+Club+Moultonborough+NH", "note": "6 ratings, no written reviews; read by hand, Dec 2026" },
+        { "name": "Red Hill Ski Club on Facebook", "url": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/", "note": "Where opening days are posted; not read" },
+        { "name": "Moultonborough Public Library", "url": "https://moultonboroughlibrary.org/local-resources/", "note": "Local resources listing; read by hand, Dec 2026" }
       ],
-      "unread": "The club's website and Facebook page, and Google Maps reviews."
+      "unread": "The club's website and Facebook page (blocked)."
     },
 
     "mt-prospect": {
       "researched": "2026-12-22",
       "short": true,
-      "status": { "label": "Not running since 2021", "note": "The volunteer tow last ran in the 2020–21 season. It didn't open in 2022 (rope and volunteer changes) or 2023 (weather), and we found no news of it running this winter." },
-      "summary": "A volunteer-run rope tow on state land at Weeks State Park in Lancaster, powered by a 1957 Chevy engine: about 250–300 ft of vertical, three trails plus glades, natural snow only, and a warming yurt. It has been dormant since the 2020–21 season, so check its Facebook page before planning a trip.",
+      "status": { "label": "Not running since 2021", "note": "The volunteer tow last ran in March 2021. Google lists it as temporarily closed, its old website still says closed for 2023–24, and we found no plans for this winter." },
+      "summary": "A volunteer-run rope tow on state land at Weeks State Park in Lancaster, powered by a 1957 Chevy engine: about 250–300 ft of vertical on three trails, plus hike-to glades above, natural snow only, and a warming yurt. It hasn't run since March 2021, so check its Facebook page before planning a trip.",
       "bestFor": ["beginner"],
       "ability": { "beginner": 2, "intermediate": 1, "advanced": 1 },
       "lean": "skiers",
@@ -2386,7 +2414,7 @@
         ["Lifts", "1 rope tow (1957 Chevy engine)"],
         ["Snowmaking", "None"],
         ["Last season", "2020–21"],
-        ["Ticket", "$7 suggested donation (last posted)"]
+        ["Ticket", "Donation, about $5–7 when it ran"]
       ],
       "kit": {
         "carpet": [false, "None"],
@@ -2395,11 +2423,11 @@
         "learningArea": [null, "Not mentioned"],
         "greenTop": [null, "Not confirmed"],
         "lessons": [null, "None mentioned"],
-        "rentals": [null, "None mentioned; bring your own gear"]
+        "rentals": [false, "None; bring your own gear"]
       },
       "amenities": {
         "lodge": [true, "Warming yurt"],
-        "food": [null, "Not mentioned"],
+        "food": [false, "None"],
         "bar": [null, "None mentioned"],
         "storage": [null, "Not mentioned"],
         "childcare": [null, "Not mentioned"],
@@ -2410,13 +2438,15 @@
           "verdict": "A small natural-snow hill with three trails and some glades on Mount Prospect.",
           "points": [
             "About 250 ft of vertical by New England Ski History's count (Wikipedia says 300 ft), with three trails plus glades.",
+            "Hike-to glades cut with the Granite Backcountry Alliance climb about 700 ft above the base.",
             "No snowmaking; in its last seasons it opened between late December and the end of January."
           ]
         },
         "lifts": {
           "verdict": "One old-school rope tow, famously powered by a 1957 Chevrolet engine.",
           "points": [
-            "A 2014 visitor found no line at the tow."
+            "A 2014 visitor found no line at the tow.",
+            "Insulated leather gloves are a must on the tow."
           ]
         },
         "ability": {
@@ -2449,30 +2479,34 @@
         "verdict": "Visitor comments are warm: no lines, powder on the upper trails, good views and fond memories of learning there. The catch is that it hasn't run since 2021.",
         "liked": ["No lines", "Powder on the upper trails", "Good views", "Community history"],
         "disliked": ["Not running since 2021", "Natural snow only"],
-        "basis": "Visitor comments on New England Ski History (2014–2024), its season records, and Wikipedia."
+        "basis": "Visitor comments on New England Ski History (2014–2024), its season records, Wikipedia, and Google Maps (8 ratings, no written reviews) and the old website, read by hand in December 2026."
       },
       "sources": [
         { "name": "New England Ski History", "url": "https://www.newenglandskihistory.com/NewHampshire/mtprospect.php", "note": "History, seasons, prices and visitor comments" },
-        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Mount_Prospect_Ski_Tow", "note": "Status since 2021, lift and history" }
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Mount_Prospect_Ski_Tow", "note": "Status since 2021, lift and history" },
+        { "name": "Google Maps", "url": "https://www.google.com/maps/search/?api=1&query=Mount+Prospect+Ski+Tow+Lancaster+NH", "note": "Listed as temporarily closed; 8 ratings; read by hand, Dec 2026" },
+        { "name": "Old Mount Prospect website", "url": "https://www.mountprospectskitow.com/", "note": "Banner says closed for 2023–24; read by hand, Dec 2026" },
+        { "name": "New England Ski Industry", "url": "https://www.newenglandskiindustry.com/viewstory.php?storyid=1014", "note": "News on its closure; read by hand, Dec 2026" }
       ],
-      "unread": "Its official site (down when we checked) and its Facebook page."
+      "unread": "Its newer website (down when we checked) and its Facebook page."
     },
 
     "mcintyre": {
       "researched": "2026-12-22",
       "short": false,
-      "summary": "Manchester's city hill: about 200 ft of vertical, 11 short trails (7 green, 4 blue), two chairlifts and two carpets, night skiing and an 8-lane tubing hill. It's one of the region's busiest learning centers, with a big ski school and weekly programs. There's nothing for advanced skiers, but it's great for kids and first-timers in southern New Hampshire.",
+      "summary": "Manchester's city hill, just off I-93: about 160–200 ft of vertical, 11 short trails (7 green, 4 blue) with full snowmaking, two double chairs and carpets, night skiing to 9 PM and a tubing hill. Its ski school teaches about 8,000 students a year, and parents rave about the multi-week lessons. There's nothing for advanced skiers, and it gets packed after big storms.",
       "bestFor": ["beginner"],
       "ability": { "beginner": 3, "intermediate": 1, "advanced": 0 },
       "lean": "both",
       "stats": [
-        ["Vertical", "About 200 ft (Wikipedia)"],
+        ["Vertical", "About 157–200 ft (sources differ)"],
         ["Trails", "11: 7 green, 4 blue"],
         ["Lifts", "2 chairs and 2 carpets (Wikipedia)"],
         ["Night skiing", "To 9 PM on many nights"],
-        ["Tubing", "8 lanes"],
+        ["Tubing", "8–10 lanes (sources differ)"],
         ["Adult day", "$48 weekdays, $62 weekends (online)"],
-        ["Beginner area", "$25 a day (ages 4+)"]
+        ["Beginner area", "$25 a day (ages 4+)"],
+        ["Snowmaking", "All 11 trails, about 37 acres"]
       ],
       "kit": {
         "carpet": [true, "Two carpets in the Beginner Area (ages 4+)"],
@@ -2495,17 +2529,18 @@
         "trails": {
           "verdict": "A small learning hill with night skiing: 11 short trails, mostly green, with a few blues, glades and a terrain park.",
           "points": [
-            "About 200 ft of vertical (Wikipedia; the resort doesn't post a figure).",
+            "About 157–200 ft of vertical depending on the source, on about 37 acres; the resort doesn't post a figure.",
             "11 trails by the resort's count: 7 green (Little Mac, Mighty Mac, The Quarry and others) and 4 blue (Sandler's, Gilman's Race Trail, Uncle Gus', Weston).",
             "Mac Pac Terrain Park, a Grom Park for the smallest riders, and some glade skiing.",
-            "Snowmaking covers the hill (Wikipedia says all of it), and night skiing runs to 9 PM on many nights."
+            "Snowmaking covers all 11 trails, and night skiing runs to 9 PM on many nights."
           ]
         },
         "lifts": {
           "verdict": "Four lifts with space-race names (Freedom 7, Apollo 14, Mercury-Redstone and Moonwalk Magic); Wikipedia counts two double chairs and two carpets.",
           "points": [
             "The resort counts four lifts and two magic carpets, but doesn't say which are chairs.",
-            "The tubing hill has its own conveyor lift."
+            "The tubing hill has its own conveyor lift.",
+            "Reviewers say getting access cards and rentals is quick and easy."
           ]
         },
         "ability": {
@@ -2519,6 +2554,7 @@
           "verdict": "One of the best places around to learn: a separate carpet area with its own ticket, a big ski school and multi-week programs for every age.",
           "points": [
             "Beginner Area tickets (ages 4+) are $25 for the day in the rate table ($30 on one card); accompanying adults need a ticket and full gear.",
+            "The ski school teaches about 8,000 students a year, and parents on Reddit and Google praise the kids' multi-week programs.",
             "Private lessons from $125 an hour, lift ticket included; four- and five-week adult programs cost about $315, with rentals $110 extra.",
             "Kids' programs include Parent & Tot (age 3), Little Macs (4–6), Mighty Macs (6–16) and vacation camps.",
             "Rentals: $48 adult, $43 junior, $20 for kids 3 and under; learn-to-ski renters get fitted two weeks before their program."
@@ -2535,28 +2571,31 @@
           "verdict": "A busy, family-friendly base lodge with a café, bar and viewing area, plus snow tubing; seniors 65+ ski free.",
           "points": [
             "The lodge has a full café, a winter bar, a viewing area and a party room; The Hill Bar & Grille opens in spring.",
-            "Bonneville Family Thrill Hill tubing: 8 lanes, two-hour sessions, $30–45 (ages 5+ and at least 44 inches tall).",
+            "Bonneville Family Thrill Hill tubing: two-hour sessions, $30–45 (ages 5+ and at least 44 inches tall); reviewers say sessions aren't overbooked.",
             "One Great Rate evenings (Saturdays, New Year's Eve, February vacation) bundle skiing, tubing and rentals from 3:30 PM for $75.",
-            "Seniors 65+ and toddlers 2–3 ski free, and the Indy Pass gives two days.",
-            "No sleds or dogs; helmets are recommended but not required."
+            "Seniors 65+ and toddlers 2–3 ski free; it's an Indy Pass partner (two days) and a Freedom Pass partner.",
+            "It gets packed after big snowstorms and parking is tight; no uphill skinning, sleds or dogs."
           ]
         }
       },
       "reviews": {
-        "verdict": "We haven't read independent reviews yet; this guide is drawn from McIntyre's own pages and Wikipedia. It's known mainly as a busy city learning hill with a huge lesson program, night skiing and tubing.",
-        "liked": ["Huge lesson program", "Night skiing to 9 PM", "Tubing hill", "Close to Manchester", "Seniors ski free"],
-        "disliked": ["Only about 200 ft of vertical", "No advanced terrain"],
-        "basis": "McIntyre's own pages (trail map, tickets, rentals, lessons, tubing, FAQ) and Wikipedia; no independent reviews read yet."
+        "verdict": "Parents love it for kids' lessons, and reviewers praise the well-kept slopes, quick ticketing and rentals, friendly staff, reasonable prices, night skiing and a tubing hill that isn't overbooked. The catches: it's tiny, with no advanced terrain, and it gets crowded with tight parking after big storms.",
+        "liked": ["Kids' multi-week lessons", "Well-kept slopes", "Quick ticketing and rentals", "Friendly staff", "Night skiing to 9 PM", "Tubing that isn't overbooked", "Easy access off I-93", "Seniors ski free"],
+        "disliked": ["Tiny vertical", "No advanced terrain", "Crowded after big storms", "Tight parking", "No uphill skinning"],
+        "basis": "Google Maps (about 1,100 reviews) and Reddit threads read by hand in December 2026, Ski NH, McIntyre's own pages and Wikipedia."
       },
       "sources": [
+        { "name": "Google Maps reviews", "url": "https://www.google.com/maps/search/?api=1&query=McIntyre+Ski+Area+Manchester+NH", "note": "About 1,100 reviews; read by hand, Dec 2026" },
+        { "name": "Reddit", "url": "https://www.reddit.com/r/icecoast/comments/1mxa632/anyone_have_their_kids_do_lessons_at_mcintyre_ski/", "note": "r/icecoast threads on lessons and crowds; read by hand, Dec 2026" },
         { "name": "McIntyre trail map", "url": "https://www.mcintyreskiarea.com/hours-mountain-report/trail-map/", "note": "Trails, lifts, parks and lodge" },
         { "name": "McIntyre lift tickets", "url": "https://www.mcintyreskiarea.com/hours-mountain-report/lift-tickets/", "note": "Prices, Beginner Area and One Great Rate" },
         { "name": "McIntyre rentals", "url": "https://www.mcintyreskiarea.com/hours-mountain-report/rentals-seasonal-leases/", "note": "Rental prices" },
         { "name": "McIntyre adult lessons", "url": "https://www.mcintyreskiarea.com/lessons-programs/adult-lessons-programs/", "note": "Lesson programs and prices" },
         { "name": "McIntyre tubing", "url": "https://www.mcintyreskiarea.com/tubing/", "note": "Tubing hill, hours and prices" },
-        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/McIntyre_Ski_Area", "note": "Vertical, lifts and snowmaking" }
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/McIntyre_Ski_Area", "note": "Vertical, lifts and snowmaking" },
+        { "name": "Ski NH", "url": "https://www.skinh.com/resorts/mcintyre-ski-area", "note": "Stats and snowmaking; read by hand, Dec 2026" }
       ],
-      "unread": "Google Maps, TripAdvisor and Reddit reviews."
+      "unread": "TripAdvisor (blocked)."
     }
   }
 }
