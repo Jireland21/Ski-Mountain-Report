@@ -1,0 +1,641 @@
+{
+  "updated": "2026-12-22",
+  "about": "Review guides written in our own words from resort sites, review sites, trip reports and articles. Each guide lists its sources and the date it was researched.",
+  "guides": {
+    "lost-valley": {
+      "researched": "2026-12-22",
+      "short": false,
+      "summary": "Auburn's in-town learning hill and the easiest place around here to take a first lesson or get kids comfortable. Runs are short (240 ft of vertical), so stronger skiers treat it as a quick after-work or night session rather than a day trip. Reviewers like the staff, the lessons and the brewpub lodge.",
+      "bestFor": ["beginner"],
+      "ability": { "beginner": 3, "intermediate": 2, "advanced": 1 },
+      "lean": "both",
+      "stats": [
+        ["Vertical", "240 ft"],
+        ["Trails", "About 31, incl. 9 glade areas"],
+        ["Lifts", "3 double chairs + a carpet"],
+        ["Skiable area", "45 acres"],
+        ["Snowmaking", "Nearly the whole hill"],
+        ["Night skiing", "Weeknights, Jan–Mar"]
+      ],
+      "mix": { "beginner": 22, "intermediate": 38, "advanced": 40, "from": "Wikipedia and NESKIS (advanced includes 12% expert)" },
+      "kit": {
+        "carpet": [true, "Cub Carpet in the learning area"],
+        "ropeTow": [false, ""],
+        "surface": [false, "An old T-bar was removed years ago"],
+        "learningArea": [true, "Separate Cub Carpet learning area"],
+        "greenTop": [true, "Normally yes; early in the season only blue routes may be open"],
+        "lessons": [true, "Group, private, multi-week, adaptive, racing and park lessons"],
+        "rentals": [true, "Ski and snowboard packages, $59 for everything"]
+      },
+      "amenities": {
+        "lodge": [true, "Base lodge with a fireplace and slope views"],
+        "food": [true, "Brewpub menu plus a grab-and-go counter"],
+        "bar": [true, "Lost Valley Brewpub, beer brewed on site"],
+        "storage": [true, "Free cubbies and 50¢ coin lockers in the basement; seasonal lockers"],
+        "childcare": [null, "Not mentioned in any source we read"],
+        "lodging": [false, "Hotels in Auburn and Lewiston, about 10 minutes away"]
+      },
+      "sections": {
+        "trails": {
+          "verdict": "A compact hill with a lot of short trails and glades packed into 45 acres, nearly all of it covered by snowmaking.",
+          "points": [
+            "About 31 trails including 9 gladed areas, per Wikipedia and NESKIS (counts vary; one blog lists 17).",
+            "Only 240 ft of vertical, so a run takes a minute or two; the longest is about half a mile.",
+            "Terrain park features on Bear, Squirrel Run and Otterslide (The Playground), plus a small setup in the pines.",
+            "Snowmaking whalebacks along Big Buck make natural rollers and side hits.",
+            "8 km of Nordic trails and 5 km of snowshoe trails on the same property."
+          ]
+        },
+        "lifts": {
+          "verdict": "Three old-style double chairs and a carpet. Nothing fast, but rides are short and lines are usually small.",
+          "points": [
+            "Chairs 1, 2 and 3 are fixed-grip doubles, each carrying about 1,000 riders an hour (NESKIS).",
+            "The Cub Carpet serves the learning area.",
+            "No surface lifts besides the carpet, so there's nothing awkward to ride on a snowboard.",
+            "A 2024 trip report found minimal lines even on a busy closing day."
+          ]
+        },
+        "ability": {
+          "verdict": "Best for first-timers and young kids. Intermediates get variety but not length, and experts run out of challenge fast.",
+          "points": [
+            "Beginners: the learning area and Cub Carpet, then the easier chair terrain.",
+            "Intermediates: Big Buck, Deer Run and Pine Grove are the main cruisers.",
+            "Advanced: the steeper upper pitches and glades are fun with good natural snow, but they're short.",
+            "NESKIS points skiers who want more vertical to Pleasant Mountain."
+          ]
+        },
+        "beginners": {
+          "verdict": "Maine's best-known learn-to-ski hill, with a dedicated learning area and lessons that include a lift ticket.",
+          "points": [
+            "Learn to Ski or Snowboard group lesson: 2 hours, ages 7+, $120 with a day ticket (rentals extra).",
+            "Private lessons are $165 an hour with a ticket; Tiny Tracks privates for ages 3–6.",
+            "Multi-week programs for kids (Mighty Mites, Mighty Riders) and adults start in early January.",
+            "Adaptive lessons through a partner nonprofit.",
+            "Rentals: full package $59, kids 5 and under $20.",
+            "Many reviewers say this is where they or their kids learned."
+          ]
+        },
+        "riders": {
+          "verdict": "Equally good for skiers and snowboarders: every lift except the carpet is a chair, and there's park terrain.",
+          "points": [
+            "Rental fleet: Nitro and Salomon boards, Atomic and Völkl skis.",
+            "Snowboard lessons start at age 4 (Mighty Riders), and slopestyle training is offered.",
+            "Park features on three trails and the snowmaking rollers suit riders and freestyle skiers.",
+            "No review mentions flat spots or traverses that trouble snowboarders."
+          ]
+        },
+        "amenities": {
+          "verdict": "The brewpub lodge is a highlight: beer brewed on site, a full menu and a patio over the slopes.",
+          "points": [
+            "Lost Valley Brewpub: house and guest beers, pizza, burgers and salads; open until 9 PM on many nights.",
+            "Après music on many evenings, plus themed dinners and fundraiser nights.",
+            "Free storage cubbies and 50¢ coin lockers in the basement; seasonal lockers too.",
+            "Rental shop and retail shop in the main lodge.",
+            "No lodging on site; chain hotels in Auburn and Lewiston are about 10 minutes away."
+          ]
+        }
+      },
+      "reviews": {
+        "verdict": "Reviewers consistently call it a great place to learn, with friendly staff and a cozy lodge. The main knock, mostly in older reviews, is that it's small for what a ticket costs.",
+        "liked": ["Great place to learn; lessons include a lift ticket", "Friendly, helpful staff", "Cozy lodge with a fireplace and bar", "Close to town with easy parking", "Short lift lines", "Fun terrain park"],
+        "disliked": ["Small and short for the ticket price (older reviews)", "Lessons can crowd the beginner area", "An old trail map showed trails that were closed (2015)", "Little challenge for experts"],
+        "basis": "OnTheSnow reviews (4, from 2008–2015), TripAdvisor search excerpts (36 reviews listed), a 2024 trip report and a 2026 travel blog."
+      },
+      "sources": [
+        { "name": "Lost Valley", "url": "https://lostvalleyski.com/", "note": "About, lessons, rentals, brewpub and trail report pages" },
+        { "name": "OnTheSnow reviews", "url": "https://www.onthesnow.com/maine/lost-valley/reviews", "note": "4 reviews, 2008–2015" },
+        { "name": "TripAdvisor", "url": "https://www.tripadvisor.com/Attraction_Review-g29484-d274253-Reviews-Lost_Valley-Auburn_Maine.html", "note": "Seen through search excerpts only" },
+        { "name": "Maine Ski Family trip report", "url": "https://www.maineskifamily.com/2024/03/2024-maine-skiing-trip-report-lost-valley-auburn-maine.html", "note": "Closing day, March 2024" },
+        { "name": "NESKIS", "url": "https://neskis.com/resorts/lost-valley/", "note": "Lifts, terrain mix and night hours" },
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Lost_Valley_Ski_Area", "note": "Stats and facilities" },
+        { "name": "Skiresort.com", "url": "https://www.skiresort.com/en/ski-resort/lost-valley/", "note": "Slope lengths by difficulty" }
+      ],
+      "unread": "Full TripAdvisor, Google Maps and Yelp reviews (these sites block automated reading)."
+    },
+
+    "spruce-mountain": {
+      "researched": "2026-12-22",
+      "short": true,
+      "summary": "A volunteer-run community hill owned by three towns and served only by rope tows; it bills itself as the biggest rope-tow area in New England. It's cheap, friendly and uncrowded, and suits families and newer skiers who can handle a tow. Bring work gloves and some arm strength.",
+      "bestFor": ["beginner", "intermediate"],
+      "ability": { "beginner": 2, "intermediate": 2, "advanced": 1 },
+      "lean": "skiers",
+      "stats": [
+        ["Vertical", "About 300 ft"],
+        ["Trails", "About 11"],
+        ["Lifts", "3 rope tows"],
+        ["Snowmaking", "About half the trails"],
+        ["Night skiing", "Wed, Fri and Sat evenings"]
+      ],
+      "mix": { "beginner": 27, "intermediate": 46, "advanced": 27, "from": "Holidays.com, 2023 (3 easy, 5 intermediate, 3 difficult trails)" },
+      "kit": {
+        "carpet": [false, "No carpet"],
+        "ropeTow": [true, "All three lifts are rope tows"],
+        "surface": [false, "No T-bar"],
+        "learningArea": [true, "Reviewers mention bunny hills"],
+        "greenTop": [null, "Not confirmed; reaching the top takes 2–3 tow rides"],
+        "lessons": [true, "A recent reviewer praised the lessons; details aren't posted"],
+        "rentals": [null, "Not confirmed (the hill's site was down)"]
+      },
+      "amenities": {
+        "lodge": [true, "Small lodge that reviewers say looks great"],
+        "food": [true, "Snack bar with $1 grilled cheese (2024)"],
+        "bar": [null, "None mentioned"],
+        "storage": [null, "Not mentioned"],
+        "childcare": [null, "Not mentioned"],
+        "lodging": [false, "None at the hill"]
+      },
+      "sections": {
+        "trails": {
+          "verdict": "A small hill that mixes wide-open slopes with narrow, old-style New England trails.",
+          "points": [
+            "About 11 trails on roughly 300 ft of vertical (2023 count; a 2013 article said 8).",
+            "A 2024 trip report singled out the narrow trails such as Raspberry, Squirrel and Suicide.",
+            "No official glades, though the woods hold untracked snow after storms.",
+            "Snowmaking covers about half the hill, so natural snow matters."
+          ]
+        },
+        "lifts": {
+          "verdict": "Rope tows only, so expect a workout: getting to the summit takes two or three tow rides.",
+          "points": [
+            "Three rope tows, billed as the largest rope-tow setup in New England.",
+            "Wear leather or work gloves; the rope chews through ski gloves.",
+            "A 2024 visitor said the tows test your grip; a 2025 reviewer found them easy and quick.",
+            "No chairlift, T-bar or carpet."
+          ]
+        },
+        "ability": {
+          "verdict": "Best for families, kids and newer skiers who can manage a rope tow; experienced skiers enjoy the narrow trails for a few hours.",
+          "points": [
+            "Beginners: bunny hills and gentle open slopes.",
+            "Intermediates: the narrow classic trails are the fun part.",
+            "Advanced: three trails are rated difficult, but the vertical is short."
+          ]
+        },
+        "beginners": {
+          "verdict": "Gentle bunny terrain and cheap tickets make it a good place to learn, with the catch that every lift is a rope tow.",
+          "points": [
+            "Reviewers call it a great place for kids and first-timers, and say staff help people who fall.",
+            "Lessons are offered, but times and prices weren't posted anywhere we could read.",
+            "For a small child's very first day, a hill with a magic carpet is easier."
+          ]
+        },
+        "riders": {
+          "verdict": "Better for skiers: rope tows are tricky on a snowboard, and no source mentions riders or a park.",
+          "points": [
+            "No review we found talks about snowboarding here.",
+            "Riding a rope tow on a board takes practice, so brand-new riders may want to start elsewhere."
+          ]
+        },
+        "amenities": {
+          "verdict": "A basic lodge with a famously cheap snack bar.",
+          "points": [
+            "Grilled cheese for $1 and a chicken-finger basket for $5 (2024 trip report).",
+            "Wheelchair-accessible parking and restroom, per its business listing.",
+            "No bar, lockers or rental shop confirmed."
+          ]
+        }
+      },
+      "reviews": {
+        "verdict": "The few reviews online are warm: friendly volunteers, cheap tickets and food, and no crowds. The only recurring caution is the effort the rope tows take.",
+        "liked": ["Friendly volunteer staff", "Very cheap tickets and food", "Great for kids and beginners", "Uncrowded, well-groomed runs", "Small-town community feel"],
+        "disliked": ["Rope tows test your grip and arms", "Little information online"],
+        "basis": "5 readable reviews on a business listing (2024–2026), a 2024 trip report, and articles from 2008, 2023 and 2026."
+      },
+      "sources": [
+        { "name": "Maine Ski Family trip report", "url": "https://www.maineskifamily.com/2024/01/maine-skiing-trip-report-spruce-mountain.html", "note": "January 2024 visit" },
+        { "name": "LodgingLookup listing", "url": "https://lodginglookup.com/property/spruce-mountain-ski-slope-jay-me", "note": "5 of 20 reviews readable, 2024–2026" },
+        { "name": "WMTW", "url": "https://www.wmtw.com/article/ski-and-board-report-where-to-find-great-deals/69957687", "note": "News piece, January 2026" },
+        { "name": "Holidays.com", "url": "https://www.holidays.com/best-ski-resorts-maine/", "note": "Trail counts and snowmaking, 2023" },
+        { "name": "Yankee Magazine", "url": "https://newengland.com/travel/ski-maine/", "note": "2008 article and reader comments" }
+      ],
+      "unread": "Spruce Mountain's own site (down when checked), the Press Herald (blocks automated reading), and Google Maps reviews."
+    },
+
+    "mt-abram": {
+      "researched": "2026-12-22",
+      "short": false,
+      "summary": "A friendly, mid-sized family mountain with two separate bases: a gentle Westside for learning and a Mainside with blues, glades and 1,150 ft of vertical. Reviewers rave about the value, the ski school and the Loose Boots après scene, and grumble about slow old lifts.",
+      "bestFor": ["beginner", "intermediate"],
+      "ability": { "beginner": 3, "intermediate": 3, "advanced": 2 },
+      "lean": "both",
+      "stats": [
+        ["Vertical", "1,150 ft"],
+        ["Trails", "42–44"],
+        ["Lifts", "2 double chairs, a T-bar, a carpet"],
+        ["Skiable area", "450 acres (resort figure)"],
+        ["Night skiing", "None"],
+        ["Base areas", "2 (Mainside and Westside)"]
+      ],
+      "mix": { "beginner": 35, "intermediate": 42, "advanced": 23, "from": "Mt. Abram" },
+      "kit": {
+        "carpet": [true, "Sawicki Carpet at the Westside"],
+        "ropeTow": [false, ""],
+        "surface": [true, "Maine T-bar on the Mainside, weekends and holidays"],
+        "learningArea": [true, "Hawthorne Learning Area at the Westside"],
+        "greenTop": [false, "No green way down from the Mainside summit"],
+        "lessons": [true, "Learn to Ski & Ride $109 with lift and rentals"],
+        "rentals": [true, "Shops at both bases; adult day $45"]
+      },
+      "amenities": {
+        "lodge": [true, "Two: the Mainside and Westside lodges"],
+        "food": [true, "Cafeterias at both bases"],
+        "bar": [true, "Loose Boots Lounge, with live music"],
+        "storage": [null, "Not mentioned in any source we read"],
+        "childcare": [false, "None found; Tiny Tots lessons from age 3"],
+        "lodging": [false, "None on the mountain; Bethel is close"]
+      },
+      "sections": {
+        "trails": {
+          "verdict": "Two distinct areas: a gentle Westside learning hill, and a Mainside with real vertical, blues and a lot of tree skiing.",
+          "points": [
+            "1,150 ft of vertical and 42 trails by the resort's count (its own list adds up to 44).",
+            "Mainside glades include Zephyr, The Zone, Fractured Woods, Snidely's Woods and Rocky's Woods.",
+            "Boundary-to-boundary policy: you can ski the woods, but they aren't patrolled or maintained.",
+            "Snowmaking on many trails; no night skiing.",
+            "No terrain park is listed this season (the Maine Line jump line is a summer bike trail)."
+          ]
+        },
+        "lifts": {
+          "verdict": "Old, slow and few: one double chair does most of the work on the Mainside, so busy weekends can mean waits.",
+          "points": [
+            "The Way Back Machine double chair serves the whole Mainside, about an 8-minute ride.",
+            "The Skyline double chair and the Sawicki Carpet serve the Westside beginner area.",
+            "The Maine T-bar runs on weekends and holidays, about 10 AM–2 PM, and spreads out the crowd.",
+            "Reviewers' most common wish is a faster or second main lift; a crowded 2024 day saw 5–15 minute waits."
+          ]
+        },
+        "ability": {
+          "verdict": "Great for beginners and intermediates. Advanced skiers get good glades and some steep runs, but not big-mountain terrain.",
+          "points": [
+            "Beginners stay on the Westside until they're comfortable on blue runs.",
+            "Intermediates have the most choice: about half the trails are blue, with relaxed cruisers back to the lodges.",
+            "Advanced skiers head for the Mainside glades and black runs.",
+            "The resort's rule of thumb: start at the Mainside if everyone in your group skis blues."
+          ]
+        },
+        "beginners": {
+          "verdict": "One of the better learning setups nearby: a separate beginner base with its own chair, carpet, lodge and ski school.",
+          "points": [
+            "The Westside has the Skyline chair, the Sawicki Carpet and the Hawthorne Learning Area, away from faster traffic.",
+            "Learn to Ski & Ride package: 90-minute lesson, lift ticket and rentals for $109.",
+            "Group lessons $59 (ticket extra); privates from $119; Tiny Tots (ages 3–5) $89 an hour.",
+            "Indy Pass holders get a three-day Learn to Turn program.",
+            "The Westside parking lot is small and fills on busy days; a weekend shuttle runs from the Mainside.",
+            "Reviewers often single out the patient, friendly instructors."
+          ]
+        },
+        "riders": {
+          "verdict": "Good for both. The key lifts are chairs, and one reviewer recommends it to snowboarders who hate flat catwalks.",
+          "points": [
+            "The T-bar is the only surface lift, and the main chair covers the same terrain.",
+            "Snowboard lessons and rentals (boots included) at both shops.",
+            "Glades and ungroomed powder days are popular with skiers and riders alike.",
+            "No terrain park is listed for this season."
+          ]
+        },
+        "amenities": {
+          "verdict": "The Loose Boots Lounge is the social hub, with pub food, Maine beer and live music; the lodges themselves are no-frills.",
+          "points": [
+            "Loose Boots Lounge (Mainside): burgers, sandwiches and Maine beer; live music Thursday and Saturday evenings and vacation weeks; no lift ticket needed.",
+            "Cafeterias in both lodges; the Westside serves pizza and chicken fingers.",
+            "Rental shops at both bases, with tuning at the Mainside; a logo and gear shop in the Mainside lodge.",
+            "No lodging on the mountain; the resort points to the Bethel area.",
+            "Reviewers describe the lodge as old-school and sometimes crowded."
+          ]
+        }
+      },
+      "reviews": {
+        "verdict": "Reviews are mostly positive about the value, the friendly community feel, short lines on normal days and the ski school. The recurring complaints are slow, aging lifts and a basic lodge.",
+        "liked": ["Great value for the price", "Family-friendly, community feel", "Excellent ski school and patient instructors", "Usually short lines", "Good glades", "Loose Boots après and live music"],
+        "disliked": ["Slow, old chairlifts", "Only one main lift on the Mainside", "Basic, sometimes crowded lodge", "Little nightlife nearby", "Some icy or ungroomed patches"],
+        "basis": "OnTheSnow reviews (10 read, 2017–2025), TripAdvisor search excerpts, and a February 2024 trip report."
+      },
+      "sources": [
+        { "name": "Mt. Abram", "url": "https://www.mtabram.com/", "note": "Trail map, FAQ, lessons, rentals, Loose Boots and first-time guide" },
+        { "name": "OnTheSnow reviews", "url": "https://www.onthesnow.com/maine/mt-abram-ski-resort/reviews", "note": "10 reviews read, 2017–2025" },
+        { "name": "TripAdvisor", "url": "https://www.tripadvisor.com/Attraction_Review-g3675912-d104114-Reviews-Mount_Abram-Greenwood_Maine.html", "note": "Seen through search excerpts only" },
+        { "name": "Maine Ski Family trip report", "url": "https://www.maineskifamily.com/2024/02/maine-skiing-trip-report-mt-abram.html", "note": "February 2024" },
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Ski_Mount_Abram", "note": "Lift history" }
+      ],
+      "unread": "Full TripAdvisor and Google Maps reviews, and the Sun Journal (these sites block automated reading)."
+    },
+
+    "pleasant-mountain": {
+      "researched": "2026-12-22",
+      "short": false,
+      "summary": "The biggest mountain close to Portland and Auburn: about 1,300 ft of vertical, a high-speed quad since 2024 and night skiing on 20 trails. It's strongest for families and intermediates; experts find the steep terrain limited, and the lodge gets mixed reviews.",
+      "bestFor": ["beginner", "intermediate"],
+      "ability": { "beginner": 3, "intermediate": 3, "advanced": 2 },
+      "lean": "both",
+      "stats": [
+        ["Vertical", "About 1,300 ft"],
+        ["Trails", "44 trails and glades"],
+        ["Lifts", "High-speed quad, quad, 2 triples, 2 carpets"],
+        ["Skiable area", "About 240 acres"],
+        ["Snowmaking", "About 99%"],
+        ["Night skiing", "20 trails, Mon–Sat"]
+      ],
+      "mix": { "beginner": 25, "intermediate": 50, "advanced": 25, "from": "NESKIS" },
+      "kit": {
+        "carpet": [true, "Two carpets: Li'l Pine and Snow Pine"],
+        "ropeTow": [false, ""],
+        "surface": [false, "Carpets only"],
+        "learningArea": [true, "Learning center in front of the base lodge"],
+        "greenTop": [null, "Not confirmed; the trail map is an image we couldn't read"],
+        "lessons": [true, "Structured learn-to-ski programs"],
+        "rentals": [true, "Rental shop at the base"]
+      },
+      "amenities": {
+        "lodge": [true, "One main base lodge"],
+        "food": [true, "Food in the lodge and pub"],
+        "bar": [true, "Blizzards Pub, upstairs in the lodge"],
+        "storage": [null, "Not mentioned in any source we read"],
+        "childcare": [true, "Ages 6 months to 6 years (OnTheSnow)"],
+        "lodging": [true, "Some on- and near-slope rentals; inns in Bridgton"]
+      },
+      "sections": {
+        "trails": {
+          "verdict": "Mostly intermediate cruising on a classic New England mountain, with glades on the sides and views of Mt. Washington.",
+          "points": [
+            "About 1,300 ft of vertical and 44 trails and glades on roughly 240 acres.",
+            "About a quarter beginner, half intermediate and a quarter advanced (NESKIS).",
+            "Sherwood Forest is an intermediate glade; advanced glades are off the east side.",
+            "Snowmaking covers almost everything (about 99%).",
+            "Night skiing on 20 lit trails Monday to Saturday from 3:30 PM, included with a day ticket."
+          ]
+        },
+        "lifts": {
+          "verdict": "Much better since 2024, when the Summit Express high-speed quad replaced the slow ride to the top.",
+          "points": [
+            "Summit Express: a high-speed detachable quad moved from Sunday River in 2024; most terrain is reached from its top.",
+            "The Pine Quad serves the beginner area and terrain parks; the Rabbit Run and Sunnyside triples cover other areas.",
+            "Two carpets (Li'l Pine and Snow Pine) in the learning center.",
+            "Reviews mostly describe short lines, with some weekend waits; many reviews predate the new quad."
+          ]
+        },
+        "ability": {
+          "verdict": "Strong for beginners and intermediates. Advanced skiers get glades and some steeper pitches, but experts say most black terrain skis like blue.",
+          "points": [
+            "Beginners: the learning-center carpets, then the Pine Quad terrain.",
+            "Intermediates: the best fit, with long cruisers off the summit and the Sherwood Forest glade.",
+            "Advanced: east-side glades and front-face steeps; reviewers point serious experts to bigger mountains like Sunday River."
+          ]
+        },
+        "beginners": {
+          "verdict": "A well-organized learning center right outside the lodge, with two carpets and structured lessons.",
+          "points": [
+            "Two moving carpets in the learning center, kept apart from through-traffic.",
+            "OnTheSnow says the learning-center lift has been free to use without a ticket; a 2021 reviewer was charged $15 for a young child, so check the current rules.",
+            "Reviewers describe the learn-to-ski program as structured and welcoming.",
+            "Childcare for ages 6 months to 6 years.",
+            "Lesson prices weren't on any page we could read; check the resort's site."
+          ]
+        },
+        "riders": {
+          "verdict": "Good for both: every lift except the learning carpets is a chair, and the terrain parks sit off the Pine Quad.",
+          "points": [
+            "Terrain parks are served by the Pine Quad; a 2025 reviewer wanted more of them.",
+            "No reviewer mentions flat spots or traverses that trouble snowboarders.",
+            "Skiers praise the grooming and the glades."
+          ]
+        },
+        "amenities": {
+          "verdict": "One busy base lodge with Blizzards Pub upstairs. Reviewers like the après but call the lodge cramped and dated.",
+          "points": [
+            "Blizzards Pub is upstairs in the lodge; past reviewers mention live music on Saturday nights.",
+            "Reviews from 2019–2021 complain about slow food service and a cramped lodge.",
+            "Childcare for ages 6 months to 6 years.",
+            "Some on- and near-slope lodging, plus inns around Bridgton and Sebago Lake.",
+            "Lockers or ski check weren't mentioned in any source we could read."
+          ]
+        }
+      },
+      "reviews": {
+        "verdict": "Reviewers like its family feel, grooming, snowmaking, night skiing and generally short lines. Complaints center on limited expert terrain, a dated lodge with slow food service, and pricing.",
+        "liked": ["Family-friendly", "Good grooming and snowmaking", "Night skiing included with a day ticket", "Generally short lines", "Friendly staff", "Mt. Washington views"],
+        "disliked": ["Limited expert terrain", "Cramped, dated lodge", "Slow pub and food service", "Price increases", "Weekend crowds", "Few terrain parks"],
+        "basis": "OnTheSnow reviews (10 of 28 read, 2015–2025) plus Yelp and Skiresort.com summaries seen in search. Most reviews predate the 2024 high-speed quad."
+      },
+      "sources": [
+        { "name": "Pleasant Mountain", "url": "https://www.pleasantmountain.com/", "note": "Home, night skiing and FAQ pages" },
+        { "name": "OnTheSnow reviews", "url": "https://www.onthesnow.com/maine/pleasant-mountain/reviews", "note": "10 of 28 reviews read, 2015–2025" },
+        { "name": "OnTheSnow overview", "url": "https://www.onthesnow.com/maine/pleasant-mountain/ski-resort", "note": "Learning center, childcare and glades" },
+        { "name": "NESKIS", "url": "https://neskis.com/resorts/pleasant-mountain/", "note": "Lifts and terrain mix" },
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Pleasant_Mountain_Ski_Area", "note": "History and lifts" },
+        { "name": "Skiresort.com", "url": "https://www.skiresort.com/en/ski-resort/pleasant-mountain/", "note": "Slope lengths" }
+      ],
+      "unread": "Yelp (rate-limited), Snowstash, Google Maps and TripAdvisor reviews; the resort's lessons, rentals and dining pages load in a way we couldn't read."
+    },
+
+    "titcomb": {
+      "researched": "2026-12-22",
+      "short": true,
+      "summary": "Farmington's club-run family hill since 1939: 350 ft of vertical, T-bars, night skiing twice a week and cheap tickets. Reviewers call it warm, friendly and great for kids and beginners, with not much for experts.",
+      "bestFor": ["beginner", "intermediate"],
+      "ability": { "beginner": 3, "intermediate": 2, "advanced": 1 },
+      "lean": "skiers",
+      "stats": [
+        ["Vertical", "350 ft"],
+        ["Trails", "16"],
+        ["Lifts", "2 T-bars + a beginner tow"],
+        ["Skiable area", "About 45 acres"],
+        ["Snowmaking", "About 70%"],
+        ["Night skiing", "Wed and Sat"]
+      ],
+      "kit": {
+        "carpet": [false, "No carpet"],
+        "ropeTow": [false, ""],
+        "surface": [true, "Two T-bars, plus a small handle tow (the Pony) on the beginner slope"],
+        "learningArea": [true, "Gentle beginner slope with its own tow"],
+        "greenTop": [null, "Not confirmed"],
+        "lessons": [true, "1-hour lessons $60 on weekends; Saturday ski school for ages 6–17"],
+        "rentals": [true, "Northern Lights rental shop, $27 a weekend day"]
+      },
+      "amenities": {
+        "lodge": [true, "Warm, rustic lodge plus a warming tent"],
+        "food": [true, "Reasonably priced, per reviewers"],
+        "bar": [null, "None found"],
+        "storage": [true, "Cubbies in the lodge"],
+        "childcare": [null, "Not mentioned"],
+        "lodging": [false, "None at the hill"]
+      },
+      "sections": {
+        "trails": {
+          "verdict": "A small hill with a surprising number of named trails, a terrain park and a few short glades.",
+          "points": [
+            "350 ft of vertical and 16 trails (the trail list names about 20 runs, glades included).",
+            "Four beginner runs: Beagle, Upper and Lower Bunny, and Young's Way.",
+            "Intermediate runs include Upper and Lower Fox, Cougar, Bobcat and The Main.",
+            "Short expert runs and glades (Forster's Forest, Koa's Glade, Lorraine's Glade), plus Pat's Park terrain park.",
+            "Snowmaking on about 70% of trails, and 16+ km of groomed Nordic trails."
+          ]
+        },
+        "lifts": {
+          "verdict": "All surface lifts: two T-bars and a small beginner tow, with no chairlift.",
+          "points": [
+            "The hill calls them Lift 1, Lift 2 and the Pony; Wikipedia lists two T-bars and a pony lift, and the ticket page says the beginner slope has a handle tow.",
+            "A Pony-only ticket is $10, handy for first-timers.",
+            "Reviewers note a T-bar breaks down now and then but is usually fixed fast."
+          ]
+        },
+        "ability": {
+          "verdict": "Best for beginners and kids, solid for intermediates, and light on challenge for experts.",
+          "points": [
+            "Beginners: the gentle Pony slope and four green runs.",
+            "Intermediates: the Fox runs and The Main.",
+            "Advanced: several short expert runs and glades, but only 350 ft of vertical.",
+            "Reviewers say it suits beginner and intermediate skiers far more than experts."
+          ]
+        },
+        "beginners": {
+          "verdict": "A cheap, low-pressure place to learn, with a separate beginner tow, weekend lessons and a busy kids' ski school.",
+          "points": [
+            "Pony-only lift ticket: $10.",
+            "Private lessons $60 an hour on weekends, January–March, for any age.",
+            "Saturday Ski School group program for ages 6–17.",
+            "Rentals on site for about $22–27 a day.",
+            "Reviewers call the snow school excellent for first-timers."
+          ]
+        },
+        "riders": {
+          "verdict": "Better for skiers: T-bars take practice on a snowboard, though the park and lessons welcome riders.",
+          "points": [
+            "Pat's Park is open to skiers and snowboarders.",
+            "Snowboard rentals and lessons are offered.",
+            "No review we found talks about riding the T-bars on a board, which is harder than skiing them."
+          ]
+        },
+        "amenities": {
+          "verdict": "A warm, rustic lodge with inexpensive food: simple, not fancy.",
+          "points": [
+            "Reviewers describe the lodge as warm and the food as very reasonably priced.",
+            "A warming tent (the Quosnet Hut) sits next to the rental shop.",
+            "Cubbies in the lodge for bags; skis and boards go on racks.",
+            "Nordic trails, uphill access and summer mountain biking on the same property."
+          ]
+        }
+      },
+      "reviews": {
+        "verdict": "Reviews are very positive about the friendly, family atmosphere, low prices, the ski school and the lodge. A few note it's mostly kids on some days and that the facilities aren't modern.",
+        "liked": ["Friendly, true family hill", "Inexpensive tickets", "Excellent ski school", "Warm lodge and cheap food", "Good for beginners and intermediates"],
+        "disliked": ["Not much for expert skiers", "A T-bar breaks down occasionally", "Mostly kids on some days", "Older facilities"],
+        "basis": "TripAdvisor search excerpts (20 reviews listed) and a December 2024 opening-day trip report; we couldn't read the full reviews."
+      },
+      "sources": [
+        { "name": "Titcomb Mountain", "url": "https://www.titcombmountain.com/", "note": "Mountain, trail map, rentals, lessons and ticket pages" },
+        { "name": "TripAdvisor", "url": "https://www.tripadvisor.com/Attraction_Review-g40633-d274259-Reviews-Titcomb_Mountain-Farmington_Maine.html", "note": "Seen through search excerpts only" },
+        { "name": "Maine Ski Family trip report", "url": "https://www.maineskifamily.com/2024/12/2024-maine-skiing-trip-report-titcomb-farmington-maine.html", "note": "Opening day, December 2024" },
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Titcomb_Mountain", "note": "Stats and lifts" }
+      ],
+      "unread": "Full TripAdvisor, Google Maps and Yelp reviews (these sites block automated reading)."
+    },
+
+    "black-mountain": {
+      "researched": "2026-12-22",
+      "short": false,
+      "summary": "A big, uncrowded nonprofit mountain with 1,380 ft of vertical and some of New England's best volunteer-cut glades. It's great value for intermediate and advanced skiers, has a separate beginner area, and a cozy lodge with a pub. The catch: the woods can be thin without natural snow.",
+      "bestFor": ["intermediate", "advanced"],
+      "ability": { "beginner": 2, "intermediate": 3, "advanced": 3 },
+      "lean": "both",
+      "stats": [
+        ["Vertical", "1,380 ft"],
+        ["Trails", "About 40–46, many of them glades"],
+        ["Lifts", "Summit triple, a double, maybe a T-bar"],
+        ["Terrain", "600+ acres, boundary to boundary"],
+        ["Snowmaking", "Over 75% of trails"],
+        ["Night skiing", "Select Wednesdays"]
+      ],
+      "mix": { "beginner": 18, "intermediate": 31, "advanced": 51, "from": "Our count of the resort's trail report (39 runs; advanced includes 11 backcountry runs)" },
+      "kit": {
+        "carpet": [null, "None mentioned"],
+        "ropeTow": [null, "None mentioned"],
+        "surface": [null, "Wikipedia lists a T-bar; not confirmed in use"],
+        "learningArea": [true, "Separate beginner area, praised by reviewers"],
+        "greenTop": [null, "Not confirmed"],
+        "lessons": [true, "Never-Ever package $100 with lift, rentals and lesson"],
+        "rentals": [true, "Stone Wall Rentals, $45 full day"]
+      },
+      "amenities": {
+        "lodge": [true, "Cozy lodge with two big fireplaces"],
+        "food": [true, "Café and pub food"],
+        "bar": [true, "Last Run Pub, free live music on weekends"],
+        "storage": [null, "Not mentioned in any source we read"],
+        "childcare": [null, "Not mentioned"],
+        "lodging": [false, "Ski & stay deals with a Rumford hotel"]
+      },
+      "sections": {
+        "trails": {
+          "verdict": "Big, varied terrain for a community-run mountain, best known for its glades cut by a volunteer crew.",
+          "points": [
+            "1,380 ft of vertical, the 4th-tallest operating ski area in Maine by the resort's count.",
+            "Roughly 40–46 runs (sources count glades differently), about 17 of them glades per Wikipedia.",
+            "The Angry Beavers volunteer glade club has cut many of the tree runs.",
+            "Backcountry runs like Moxie and Wilson Stream are left unswept and ungroomed.",
+            "One terrain park, about 17 km of free Nordic trails, and an uphill route."
+          ]
+        },
+        "lifts": {
+          "verdict": "Two chairlifts cover the mountain, and reviewers rarely wait more than a couple of minutes.",
+          "points": [
+            "A triple chair goes to the summit (built 2005); a double chair serves lower terrain (2003).",
+            "Wikipedia also lists a T-bar; we couldn't confirm it still runs.",
+            "A 2024 trip report never waited more than a couple of minutes; a 2026 reviewer noted almost no wind holds."
+          ]
+        },
+        "ability": {
+          "verdict": "Best for intermediates and advanced skiers who like trees. Beginners are well looked after in their own area but have fewer trails.",
+          "points": [
+            "Beginners: a separate beginner area and seven green runs.",
+            "Intermediates: about a dozen blue runs, such as Upper Sunday, Kennebec and Songo.",
+            "Advanced: black runs like The Dead, Penobscot and Swift, and the glades, which shine after natural snow.",
+            "A 2014 trip report names Upper Beaver and Ally Oop among its favorite glades."
+          ]
+        },
+        "beginners": {
+          "verdict": "A dedicated beginner area and an affordable never-ever package, though no source mentions a magic carpet.",
+          "points": [
+            "Never-Ever package: lift ticket, rentals and a 1-hour group lesson for $100 (weekends and holidays at noon).",
+            "Group lessons $65 and privates $90 (ticket and rentals extra); book about a week ahead.",
+            "Indy Pass holders get the Learn to Turn program.",
+            "Reviewers call the beginner area a highlight."
+          ]
+        },
+        "riders": {
+          "verdict": "Good for both: the glades and backcountry draw skiers and riders, and snowboard lessons and rentals cost the same as ski ones.",
+          "points": [
+            "Snowboard rentals and lessons at the same prices as skis.",
+            "One terrain park.",
+            "No review mentions flat spots or traverses that trouble snowboarders.",
+            "The uphill route and backcountry terrain also appeal to ski tourers."
+          ]
+        },
+        "amenities": {
+          "verdict": "A comfy lodge with fireplaces and the Last Run Pub, which has free live music on weekends.",
+          "points": [
+            "Last Run Pub upstairs, with pub food and frequent live music.",
+            "Stone Wall Rentals is slopeside, a short walk from parking.",
+            "Free Nordic skiing, snowshoeing (L.L.Bean loaner snowshoes) and fatbiking.",
+            "Ski & stay packages with the Best Western Plus Rumford Falls.",
+            "Lockers or ski check weren't mentioned in any source we could read."
+          ]
+        }
+      },
+      "reviews": {
+        "verdict": "Reviewers love the price, the glades, the lack of crowds and the friendly lodge. The usual cautions are thin natural snow in the woods, some icy spots, and not much to do in town afterward.",
+        "liked": ["Great value", "Some of New England's best glades", "Uncrowded, with short lines", "Cozy lodge and pub", "Good beginner area", "Friendly, family feel"],
+        "disliked": ["Thin or bare patches in the glades without natural snow", "Icy spots on groomed runs", "Snow quality at a lower elevation", "Little après or nightlife nearby"],
+        "basis": "OnTheSnow reviews (2 read, 2025–2026), TripAdvisor search excerpts, and trip reports from 2014 and 2024."
+      },
+      "sources": [
+        { "name": "Black Mountain of Maine", "url": "https://www.skiblackmountain.org/", "note": "Mountain, trail report, lessons, rentals and visitor pages" },
+        { "name": "OnTheSnow reviews", "url": "https://www.onthesnow.com/maine/black-mountain-of-maine/reviews", "note": "2 reviews, 2025–2026" },
+        { "name": "TripAdvisor", "url": "https://www.tripadvisor.com/Attraction_Review-g40846-d8382235-Reviews-Black_Mountain_of_Maine-Rumford_Maine.html", "note": "Seen through search excerpts only" },
+        { "name": "Maine Ski Family trip report", "url": "https://www.maineskifamily.com/2024/02/maine-skiing-trip-reports-black-mountain.html", "note": "February 2024" },
+        { "name": "Maine Ski Family glade day", "url": "https://www.maineskifamily.com/2014/02/great-glade-day-black-mountain-maine-february-2014.html", "note": "February 2014" },
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Black_Mountain_of_Maine", "note": "Stats and lift history" }
+      ],
+      "unread": "Full TripAdvisor and Google Maps reviews, and the Tomcat's Adventures blog (down when checked)."
+    }
+  }
+}
