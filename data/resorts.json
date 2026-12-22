@@ -1266,7 +1266,7 @@
         "minutes": 95,
         "miles": 74
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.powderhousehill.com/",
         "report": "https://www.powderhousehill.com/",
@@ -1276,20 +1276,20 @@
       "season": {
         "opening": null,
         "openingTbd": true,
-        "openingNote": "Hours and opening for 2026–27 not confirmed (its website was down Dec 21). Last reported: Wed & Fri 7–9 PM, Sat & Sun noon–4 PM",
+        "openingNote": "Opens when there's natural snow. Hours from its Google Maps listing (Dec 2026): Wed & Fri 7–9 PM, Sat & Sun noon–4 PM, snow permitting",
         "closing": null
       },
       "tickets": {
         "kind": "fixed",
         "walkUp": {
           "price": 5,
-          "label": "Rope tow, $5 (long-standing price, not confirmed for this season)"
+          "label": "Rope tow, $5 all day (the 2025–26 rate, per reviewers)"
         },
         "online": {
           "price": null,
           "label": "No online sales"
         },
-        "other": "Maine's southernmost ski area: 3 trails and 175 feet of vertical on a volunteer-run rope tow.",
+        "other": "Maine's southernmost ski area: 3 short trails on one volunteer-run rope tow, with a free sledding hill next door. Its own website wasn't reachable, so check before driving.",
         "source": "https://visitmaine.com/organization/powderhouse-hill-ski-area/4607/"
       },
       "schedule": [
@@ -1298,7 +1298,7 @@
             3,
             5
           ],
-          "label": "Weeknight (last reported)",
+          "label": "Wed & Fri nights",
           "sessions": [
             {
               "name": "Night",
@@ -1315,7 +1315,7 @@
             0,
             6
           ],
-          "label": "Weekend (last reported)",
+          "label": "Weekend afternoons",
           "sessions": [
             {
               "name": "Day",
@@ -4760,45 +4760,44 @@
         "minutes": 85,
         "miles": 73
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
-        "site": "https://www.pittsfield.org/playrecreationpinnacle",
-        "report": "https://www.pittsfield.org/playrecreationpinnacle",
-        "tickets": "https://www.pittsfield.org/playrecreationpinnacle"
+        "site": "https://www.pinnacleskiclub.com/",
+        "report": "https://www.pinnacleskiclub.com/",
+        "tickets": "https://www.pinnacleskiclub.com/",
+        "hours": "https://www.pinnacleskiclub.com/"
       },
       "season": {
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "Membership club with two rope tows on natural snow; it opens when snow allows. Email pinnacleskiclub@live.com or check its Facebook page"
+        "openingNote": "Volunteer club hill with two rope tows on natural snow; it opens when snow allows. Check the club's Facebook page or email pinnacleskiclub@live.com before going"
       },
       "tickets": {
         "kind": "fixed",
         "walkUp": {
-          "price": null,
-          "label": "Membership club; day rates aren't posted"
+          "price": 20,
+          "label": "Day pass: $20 single, $50 family"
         },
         "online": {
           "price": null,
           "label": "No online tickets"
         },
-        "other": "Skiing is through club membership (family memberships available). Night skiing under lights. Hours shown are from the town's undated listing (Wed–Fri 6–8 PM, weekend afternoons).",
-        "source": "https://www.pittsfield.org/playrecreationpinnacle"
+        "other": "Season membership $40 single or $100 family, with free lessons; members are expected to give 10 volunteer hours. Night skiing under lights. Posted hours differ: the club's site says Fri 6–9 PM and weekends 10 AM–4 PM, the town's listing says Wed–Fri 6–8 PM and weekends noon–4 PM. The planner uses the club's hours.",
+        "source": "https://www.pinnacleskiclub.com/"
       },
       "schedule": [
         {
           "days": [
-            3,
-            4,
             5
           ],
-          "label": "Wed–Fri nights",
+          "label": "Friday night",
           "sessions": [
             {
               "name": "Night",
               "start": "18:00",
-              "end": "20:00",
-              "price": null,
+              "end": "21:00",
+              "price": 20,
               "night": true,
               "tentative": true
             }
@@ -4809,13 +4808,13 @@
             0,
             6
           ],
-          "label": "Weekend afternoons",
+          "label": "Weekend",
           "sessions": [
             {
-              "name": "Afternoon",
-              "start": "12:00",
+              "name": "Day",
+              "start": "10:00",
               "end": "16:00",
-              "price": null,
+              "price": 20,
               "tentative": true
             }
           ]
