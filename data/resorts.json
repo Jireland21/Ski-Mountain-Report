@@ -562,7 +562,12 @@
         "tickets": "https://www.sundayriver.com/lift-tickets",
         "hours": "https://www.sundayriver.com/hours-of-operation",
         "deals": "https://www.sundayriver.com/deals-and-packages",
-        "map": "https://www.sundayriver.com/resort-maps"
+        "map": "https://www.sundayriver.com/resort-maps",
+        "mapPdf": {
+          "url": "https://cdn.sanity.io/files/k8yfdmw9/sunday-river/78ea8affe8a94b5bcd3257e17f6f17db4adca4eb.pdf",
+          "year": "2023–24",
+          "mb": 44
+        }
       },
       "season": {
         "opening": null,
@@ -953,7 +958,12 @@
         "tickets": "https://www.saddlebackmaine.com/lift-tickets/",
         "hours": "https://www.saddlebackmaine.com/hours-of-operation/",
         "deals": "https://www.saddlebackmaine.com/lift-tickets/",
-        "map": "https://www.saddlebackmaine.com/trail-maps/"
+        "map": "https://www.saddlebackmaine.com/trail-maps/",
+        "mapPdf": {
+          "url": "https://www.saddlebackmaine.com/wp-content/uploads/2026/12/SDLBK_TrailMap_2027_v4_compressed.pdf",
+          "year": "2026–27",
+          "mb": 3.1
+        }
       },
       "season": {
         "opening": null,
@@ -1452,7 +1462,12 @@
         "report": "https://camdensnowbowl.com/current-conditions/",
         "tickets": "https://camdensnowbowl.com/lift-ticket/",
         "hours": "https://camdenmaine.gov/departments/parks___recreation/",
-        "map": "https://camdensnowbowl.com/ski-trail-map/"
+        "map": "https://camdensnowbowl.com/ski-trail-map/",
+        "mapPdf": {
+          "url": "https://camdensnowbowl.com/wp-content/uploads/2025/06/Camden-Trail-Map-8x10-2025_3.pdf",
+          "year": "2025",
+          "mb": 0.5
+        }
       },
       "season": {
         "opening": null,
@@ -2181,7 +2196,12 @@
         "site": "https://www.attitash.com/",
         "report": "https://www.attitash.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
         "tickets": "https://www.attitash.com/plan-your-trip/lift-access/tickets.aspx",
-        "map": "https://www.attitash.com/the-mountain/about-the-mountain/trail-map.aspx"
+        "map": "https://www.attitash.com/the-mountain/about-the-mountain/trail-map.aspx",
+        "mapPdf": {
+          "url": "https://www.attitash.com/-/aemasset/sitecore/attitash/maps/winter-2025-2026/20251226_AT_winter-trail_map_001.pdf",
+          "year": "2025–26",
+          "mb": 0.6
+        }
       },
       "season": {
         "opening": null,
@@ -2562,7 +2582,12 @@
         "site": "https://www.skiwildcat.com/",
         "report": "https://www.skiwildcat.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
         "tickets": "https://www.skiwildcat.com/plan-your-trip/lift-access/tickets.aspx",
-        "map": "https://www.skiwildcat.com/the-mountain/about-the-mountain/trail-map.aspx"
+        "map": "https://www.skiwildcat.com/the-mountain/about-the-mountain/trail-map.aspx",
+        "mapPdf": {
+          "url": "https://www.skiwildcat.com/-/aemasset/sitecore/wildcat/maps/winter-2025-2026/20251226_WC_winter-trail_map_001.pdf",
+          "year": "2025–26",
+          "mb": 1.9
+        }
       },
       "season": {
         "opening": null,
@@ -2651,7 +2676,12 @@
         "report": "https://www.sugarloaf.com/mountain-report",
         "tickets": "https://www.sugarloaf.com/lift-tickets",
         "store": "https://shop.sugarloaf.com/l/lift-ticket/full-mountain/c/sugarloaf-lift-ticket?1165=2876&1164=2871",
-        "map": "https://www.sugarloaf.com/mountain-info#mountainmaps"
+        "map": "https://www.sugarloaf.com/mountain-info#mountainmaps",
+        "mapPdf": {
+          "url": "https://cdn.sanity.io/files/k8yfdmw9/sugarloaf/8ad2db78d3f78824464f9a42c6afb133aba85c31.pdf",
+          "year": "2026–27",
+          "mb": 2.6
+        }
       },
       "season": {
         "opening": null,
@@ -3324,7 +3354,12 @@
         "report": "https://www.brettonwoods.com/snow-trail-report/",
         "tickets": "https://store.brettonwoods.com/s/tickets",
         "hours": "https://www.brettonwoods.com/hours/",
-        "map": "https://www.brettonwoods.com/plan-visit/maps/?map-id=2287"
+        "map": "https://www.brettonwoods.com/plan-visit/maps/?map-id=2287",
+        "mapPdf": {
+          "url": "https://www.brettonwoods.com/content/uploads/2026/11/BW_AlpineTrailMap_2026-27-JustMap.pdf",
+          "year": "2026–27",
+          "mb": 15
+        }
       },
       "season": {
         "opening": null,
@@ -3459,7 +3494,11 @@
         "report": "https://www.loonmtn.com/mountain-report",
         "tickets": "https://www.loonmtn.com/lift-tickets",
         "store": "https://shop.loonmtn.com/s/lift-ticket",
-        "map": "https://www.loonmtn.com/mountain-maps"
+        "map": "https://www.loonmtn.com/mountain-maps",
+        "mapPdf": {
+          "url": "https://cdn.sanity.io/files/k8yfdmw9/loon/f7600a6bb741283b28fcb04a7e1f065111f17fe6.pdf",
+          "mb": 8.2
+        }
       },
       "season": {
         "opening": null,
@@ -3577,7 +3616,12 @@
         "report": "https://snocountry.com/snow-report/new-hampshire/gunstock-mountain-resort/",
         "tickets": "https://www.gunstock.com/winter/tickets-passes/",
         "night": "https://www.gunstock.com/winter/night-sessions/",
-        "map": "https://www.gunstock.com/winter/trail-map/"
+        "map": "https://www.gunstock.com/winter/trail-map/",
+        "mapPdf": {
+          "url": "https://www.gunstock.com/upload/photos/page_140_trailmap_winter19.pdf",
+          "year": "2019",
+          "mb": 2.5
+        }
       },
       "season": {
         "opening": "2026-12-23",

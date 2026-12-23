@@ -21,7 +21,7 @@ Across the top are the search fields: your **starting point** (ZIP, town or addr
 
 **Budget prices**: the switch above the list (and in the Planner) flips prices between the **adult full-day** ticket and each mountain's **beginner-only** ticket, such as a carpet, rope tow or learning-area ticket. The list, map, sorting and ranking all follow it. A mountain with no beginner ticket shows its full-day price in gray and says so. Each mountain's details list the beginner ticket (what it covers, its price and source) and any first-timer package with a posted price, whichever way the switch is set.
 
-**Trail maps**: each mountain's details and review guide have a **Trail map** button. It opens the mountain's own map, or an archive copy (with its year noted) for small hills that don't post one.
+**Trail maps**: each mountain's details and review guide have a **Trail map** button. It opens the mountain's PDF map if it offers one (its year and size are shown, with a link to the regular map page), otherwise the mountain's map page, or an archive copy (with its year noted) for small hills that don't post one.
 
 **Options** holds the Maine-resident setting, the ranking weights and a share link. **Sources** says where each piece of data comes from and when it last updated.
 

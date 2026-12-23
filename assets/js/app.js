@@ -446,12 +446,15 @@ function favBtnHTML(r) {
     aria-label="${on ? 'Remove' : 'Add'} ${esc(r.name)} ${on ? 'from' : 'to'} favorites" title="${on ? 'Remove from favorites' : 'Add to favorites'}">${icon(on ? 'starFill' : 'star')}</button>`;
 }
 
-// The trail map: the mountain's own, or an archive copy whose age is noted under the buttons.
+// The trail map: the mountain's PDF if it offers one, else its map page, or an archive copy whose age is noted
+// under the buttons. A PDF's line gives its year and size (some are big for a phone) and keeps the map page handy.
 function mapButton(r) {
-  return r.links.map ? `<a class="btn" href="${esc(r.links.map)}" target="_blank" rel="noopener">${icon('map')}Trail map</a>` : '';
+  return r.links.map ? `<a class="btn" href="${esc(r.links.mapPdf?.url || r.links.map)}" target="_blank" rel="noopener">${icon('map')}Trail map</a>` : '';
 }
 
 function mapNote(r) {
+  const pdf = r.links.mapPdf;
+  if (pdf) return `<p class="note map-note">${['Trail map is a PDF', pdf.year, `${pdf.mb} MB`].filter(Boolean).map(esc).join(' · ')} · <a href="${esc(r.links.map)}" target="_blank" rel="noopener">Map page ↗</a></p>`;
   const text = r.links.map ? r.links.mapNote : 'No trail map found online';
   return text ? `<p class="note map-note">${esc(text)}</p>` : '';
 }
