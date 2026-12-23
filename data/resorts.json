@@ -54,6 +54,18 @@
           "label": "Same posted rates online"
         },
         "other": "Weeknights (3–8 PM) $49 Wed/Thu, $50 Fri (3–9 PM). Morning $55 / afternoon $59 on weekends.",
+        "beginner": {
+          "name": "Cub Carpet ticket",
+          "price": 10,
+          "covers": "the Cub Carpet learning area",
+          "note": "All ages. You can upgrade to a full ticket the same day by paying the difference",
+          "source": "https://www.lostvalleyski.com/lift_ticket_season_pass/",
+          "checked": "2026-12-22"
+        },
+        "learn": {
+          "text": "$120 for a 2-hour group lesson with a day ticket (ages 7+); rentals extra",
+          "url": "https://www.lostvalleyski.com/lessons/"
+        },
         "source": "https://www.lostvalleyski.com/lift_ticket_season_pass/"
       },
       "schedule": [
@@ -281,6 +293,17 @@
           "label": "Same price online"
         },
         "other": "One-time $4 Way Back Card (reusable RFID card) needed for every skier.",
+        "beginner": {
+          "name": "Magic carpet ticket",
+          "price": 10,
+          "covers": "the magic carpet at the Westside",
+          "source": "https://www.mtabram.com/lift-tickets/",
+          "checked": "2026-12-22"
+        },
+        "learn": {
+          "text": "$109 Learn to Ski & Ride: 90-minute lesson, lift ticket and rentals",
+          "url": "https://www.mtabram.com/"
+        },
         "source": "https://www.mtabram.com/lift-tickets/"
       },
       "schedule": [
@@ -395,6 +418,10 @@
           "label": "Same price online"
         },
         "other": "Thursday & Friday tickets $35 (sponsored by L.L.Bean). Half day from 1 PM $55.",
+        "learn": {
+          "text": "$100 Never Ever package: 1-hour group lesson, lift ticket and rentals",
+          "url": "https://skiblackmountain.org/snowsports"
+        },
         "source": "https://www.skiblackmountain.org/tickets-passes-2026"
       },
       "schedule": [
@@ -553,6 +580,15 @@
           "label": "Online, priced by date (store, Dec 21): $94–$101 most midweek days, $115–$148 weekends and holidays, $49–$77 late March, $69 in April. The price goes up closer to the day, so buy ahead"
         },
         "other": "Each date's price on the planner comes from Sunday River's online store as of Dec 21.",
+        "beginner": {
+          "name": "Beginner ticket",
+          "price": 54,
+          "covers": "the learning terrain at South Ridge",
+          "dated": true,
+          "note": "Sold online only. $54 midweek, $64 weekends and holidays",
+          "source": "https://www.sundayriver.com/lift-tickets/beginner-lift-tickets",
+          "checked": "2026-12-22"
+        },
         "source": "https://www.sundayriver.com/lift-tickets/full-day"
       },
       "schedule": [
@@ -714,6 +750,19 @@
           "label": "Online (store, Dec 21): $62 weekdays, $89 weekends and holidays. Night $37 ($42 Saturdays and holidays), Monday Night Madness $26, Sunday afternoon $40"
         },
         "other": "Night skiing is included with a day ticket. Each date's price on the planner comes from Pleasant Mountain's online store as of Dec 21.",
+        "beginner": {
+          "name": "Beginner carpet ticket",
+          "price": 15,
+          "covers": "the Lil' Pine Carpet",
+          "dated": true,
+          "note": "A $45 beginner ticket adds the Rabbit Run chair",
+          "source": "https://www.pleasantmountain.com/tickets-and-ticket-packs/beginner-lift-tickets",
+          "checked": "2026-12-22"
+        },
+        "learn": {
+          "text": "$105 midweek, $185 weekends and holidays: 2-hour adult lesson, beginner ticket and rentals",
+          "url": "https://www.pleasantmountain.com/lessons"
+        },
         "source": "https://shop.pleasantmountain.com/s/ticket-packs"
       },
       "schedule": [
@@ -922,6 +971,14 @@
           "label": "Online, priced by date (store, Dec 21): $63 most midweek days, $68–$132 weekends and holidays, $54 mid-March, $44 from Mar 29. Tickets sell in price tiers, so the cheapest go first. Always below the $140 window"
         },
         "other": "Each date's price on the planner comes from Saddleback's online store as of Dec 21. Online tickets are always priced below the window, even on the day you ski. Indy Pass partner with no blackouts: reserve online and sign the waiver ahead, or expect a 30–50 minute window line on busy days.",
+        "beginner": {
+          "name": "Lower Mountain & Wheeler Slope ticket",
+          "price": 59,
+          "covers": "the South Branch and Sandy quads and the Mollychunkamunk carpet",
+          "note": "The carpet runs on weekends and when the ski school needs it",
+          "source": "https://shop.saddlebackmaine.com/s/lift-tickets",
+          "checked": "2026-12-22"
+        },
         "source": "https://www.saddlebackmaine.com/lift-tickets/"
       },
       "schedule": [
@@ -1148,6 +1205,13 @@
           "label": "No online sales listed"
         },
         "other": "Half day $35: Sat from 2 PM, Sun from 1 PM, Tue–Thu from 3 PM, and holiday weekdays from 2 PM (not listed for Fridays). Seniors 70+ and kids 5 and under ski free. Night skiing Wednesday and Saturday.",
+        "beginner": {
+          "name": "Pony-only ticket",
+          "price": 10,
+          "covers": "the Pony handle tow on the learning slope",
+          "source": "https://www.titcombmountain.com/day-tickets",
+          "checked": "2026-12-22"
+        },
         "source": "https://www.titcombmountain.com/day-tickets"
       },
       "schedule": [
@@ -1406,6 +1470,17 @@
           "label": "10% off online: $58.50 weekends/holidays, $49.50 Wed–Fri, night $34.20"
         },
         "other": "Night 3–7 PM Wed–Fri $38 at the window (not during vacation weeks). Half day noon–4 PM $55 on weekends and holidays. One-time $5 ticket card. The resort lists Jan 19 as MLK Day; MLK Day 2027 is Monday Jan 18, which is used here.",
+        "beginner": {
+          "name": "Slipway ticket",
+          "price": 16,
+          "covers": "the Slipway carpet in the beginner area",
+          "source": "https://camdensnowbowl.com/lift-ticket/",
+          "checked": "2026-12-22"
+        },
+        "learn": {
+          "text": "$85 Beginner Special (ages 7+): 90-minute lesson, Slipway ticket and rentals",
+          "url": "https://camdensnowbowl.com/"
+        },
         "source": "https://camdensnowbowl.com/lift-ticket/"
       },
       "schedule": [
@@ -1553,6 +1628,35 @@
           "label": "Online, priced by date (store, Dec 21; adult 19–65): $79 Christmas week, $85 most midweek days, $104 weekends, $119 holiday weekends and Presidents' week, $59 on Sunday Deal Days"
         },
         "other": "Twilight 2–8 PM $79 (Wednesdays and Saturdays through Mar 13, daily in vacation periods); advance discounts don't apply to twilight. 4-hour ticket $94 midweek / $114 weekends at the window. One-time $5 card fee.",
+        "beginner": {
+          "name": "Beginner Basin ticket",
+          "price": 34,
+          "covers": "the C-More's Double and the Magic and Flying carpets",
+          "prices": [
+            {
+              "price": 54,
+              "days": [
+                0,
+                6
+              ]
+            },
+            {
+              "price": 54,
+              "dates": [
+                "2026-12-26..2027-01-02",
+                "2027-01-16..2027-01-17",
+                "2027-02-13..2027-02-20"
+              ]
+            }
+          ],
+          "note": "Sold on site, not online. $34 midweek, $54 weekends and holidays",
+          "source": "https://cranmore.com/faq",
+          "checked": "2026-12-22"
+        },
+        "learn": {
+          "text": "$169 adult first-timer package (ages 13+): 90-minute lesson, Beginner Basin ticket and rentals",
+          "url": "https://cranmore.com/lessons"
+        },
         "source": "https://cranmore.com/tickets"
       },
       "schedule": [
@@ -1735,6 +1839,13 @@
           "label": "Same posted rates online (buy 24 hours ahead recommended)"
         },
         "other": "Afternoon half day from 1:30 PM in peak season (12:30 PM early/late). Twilight from 3:30 PM: $33 midweek, $38 weekends/holidays. $20 Twilight Tuesdays 3:30–8 PM from Jan 5, not on holiday weeks. Closed Christmas Day. The Black Bear lift closes at 4 PM daily. Indy Pass accepted.",
+        "beginner": {
+          "name": "Carpet-only ticket",
+          "price": 15,
+          "covers": "the two surface carpets",
+          "source": "https://www.kingpine.com/tickets-passes/ticket-rates/",
+          "checked": "2026-12-22"
+        },
         "source": "https://www.kingpine.com/tickets-passes/ticket-rates/"
       },
       "schedule": [
@@ -2558,6 +2669,15 @@
           "label": "Online, priced by date (store, Dec 21; adult 19–64): $62 most January and February midweek days, $88–$112 weekends, $127 Christmas week, $105 Presidents' week, $57 March midweek, $44 from Apr 26"
         },
         "other": "Half-day tickets start at noon. Multi-day packs have no blackout dates. Each date's price on the planner comes from Sugarloaf's online store as of Dec 21. On the Ikon Pass, Mountain Collective and the New England Pass. New for 2026–27: snow tubing and a relocated beginner area at The Landing.",
+        "beginner": {
+          "name": "Beginner \"Amosland\" ticket",
+          "price": 45,
+          "covers": "the Snubber, Sawduster and Skidway lifts",
+          "dated": true,
+          "note": "A $70 mid-mountain ticket adds the Whiffletree and Double Runner lifts",
+          "source": "https://www.sugarloaf.com/lift-tickets/beginner",
+          "checked": "2026-12-22"
+        },
         "source": "https://www.sugarloaf.com/lift-tickets"
       },
       "schedule": [
@@ -2648,6 +2768,14 @@
           "label": "Online ($5 less): $48 weekdays, $62 weekends and holidays; half day $40 / $54; night 4–9 PM $47 (Wed–Fri and weekends); One Great Rate 3:30–9 PM $75 on Saturdays, New Year's Eve and February vacation"
         },
         "other": "One-time $5 RFID card. Seniors 65+ ski free. One Great Rate includes skiing, tubing and rentals, at the same price online and in person. Hours for every day come from McIntyre's season calendar. Indy Pass (2 days) and Freedom Pass partner. Uphill skinning isn't allowed.",
+        "beginner": {
+          "name": "Beginner Area ticket",
+          "price": 25,
+          "covers": "the two Beginner Area carpets",
+          "note": "Ages 4 and up. The one-time $5 card is extra",
+          "source": "https://www.mcintyreskiarea.com/hours-mountain-report/lift-tickets/",
+          "checked": "2026-12-22"
+        },
         "source": "https://www.mcintyreskiarea.com/hours-mountain-report/lift-tickets/"
       },
       "schedule": [
@@ -3214,6 +3342,19 @@
           "label": "Online, priced by date (store, Dec 21; adult 18–64): $129 Monday–Thursday, $169 Friday–Sunday, holidays and Presidents' week. The store sells dates through Mar 18 so far"
         },
         "other": "Each date's price on the planner comes from Bretton Woods' online store as of Dec 21. Not on Ikon or Epic; the White Mountain Superpass covers it, along with Cannon, Cranmore and Waterville Valley.",
+        "beginner": {
+          "name": "Learning Center Quad ticket",
+          "price": 45,
+          "covers": "the Learning Center Quad",
+          "dated": true,
+          "note": "Online price",
+          "source": "https://store.brettonwoods.com/s/tickets",
+          "checked": "2026-12-22"
+        },
+        "learn": {
+          "text": "$239 Adult Learn to Ski or Ride (ages 13+): 2-hour lesson, learning-area ticket and rentals",
+          "url": "https://www.brettonwoods.com/experiences/alpine-ski/lessons/"
+        },
         "source": "https://store.brettonwoods.com/s/tickets"
       },
       "schedule": [
@@ -3336,6 +3477,19 @@
           "label": "Online, priced by date (store, Dec 21; adult 19–64): $91–$121 most midweek days, $159 most weekends and holidays, $60–$99 from late March. Each date sells in price tiers, so the cheapest go first"
         },
         "other": "Afternoon tickets are sold too. Each date's price on the planner comes from Loon's online store as of Dec 21. Ikon Pass holders must reserve their dates ahead. The New England Pass works here too.",
+        "beginner": {
+          "name": "Novice ticket",
+          "price": 45,
+          "covers": "the Kissin' Cousin Double, Timbertown Quad, and the Sarsaparilla and Little Sass carpets",
+          "dated": true,
+          "note": "A limited number are sold each day. $45 early and late season, $62 midweek, $72 weekends and holidays",
+          "source": "https://www.loonmtn.com/lift-tickets/novice-ticket",
+          "checked": "2026-12-22"
+        },
+        "learn": {
+          "text": "From $115 Intro package (ages 14+): half-day lesson, novice ticket and rentals",
+          "url": "https://www.loonmtn.com/lessons"
+        },
         "source": "https://www.loonmtn.com/lift-tickets"
       },
       "schedule": [
@@ -3441,6 +3595,10 @@
           "label": "Same prices online; buy ahead, since Gunstock caps daily sales and can sell out"
         },
         "other": "All-day tickets include night skiing. Night-only tickets from 3 PM include rentals: $52 Tue–Thu, $69 Fri, Sat and holidays (Dec 18–Mar 13). Lift hours shown are from last season's listing; Gunstock hasn't posted 2026–27 hours yet. Tickets can't be refunded, and Saturday lots can fill by 9–10 AM.",
+        "learn": {
+          "text": "$165 Intro to Ski & Ride (ages 8+): 2-hour lesson, full-day lower-mountain ticket and rentals",
+          "url": "https://www.gunstock.com/winter/lessons/group-lessons/"
+        },
         "source": "https://www.gunstock.com/winter/tickets-passes/"
       },
       "schedule": [
@@ -3670,6 +3828,33 @@
           "label": "Online (store, Dec 21): $104 off-peak, $119 peak (weekends Dec 26–Mar 7, March Saturdays, holidays), $84 from Mar 29"
         },
         "other": "One-time $5 RFID card. Beginner-area (Tuckerbrook) ticket $59 off-peak / $64 peak online. Children 5 and under ski free; NH seniors free midweek. Each date's price on the planner comes from Cannon's online store as of Dec 21. The aerial tram has retired and won't run this winter. Indy Pass accepted (the 2026–27 pass is sold out).",
+        "beginner": {
+          "name": "Tuckerbrook Family Area ticket",
+          "price": 59,
+          "covers": "the three lifts and 14 easy trails at Tuckerbrook",
+          "prices": [
+            {
+              "price": 64,
+              "dates": [
+                "2026-12-26..2027-01-03",
+                "2027-01-09..2027-01-10",
+                "2027-01-16..2027-01-18",
+                "2027-01-23..2027-01-24",
+                "2027-01-30..2027-01-31",
+                "2027-02-06..2027-02-07",
+                "2027-02-13..2027-02-21",
+                "2027-02-27..2027-02-28",
+                "2027-03-06..2027-03-07",
+                "2027-03-13",
+                "2027-03-20",
+                "2027-03-27"
+              ]
+            }
+          ],
+          "note": "Online price, $10 more at the window. $59 off-peak, $64 peak",
+          "source": "https://www.cannonmt.com/tickets",
+          "checked": "2026-12-22"
+        },
         "source": "https://www.cannonmt.com/tickets"
       },
       "schedule": [
@@ -3786,6 +3971,14 @@
           "label": "Online, priced by date (store, Dec 21; adult 18–64): $92 most midweek days, $124 weekends and holidays, $131–$143 Christmas week, $67 from Mar 29"
         },
         "other": "Night skiing 4–8 PM Thursday to Saturday from Jan 21: $25, or included with a full-day Friday or Saturday ticket. Thursday college nights are $20 for ages 18–29 or with a college ID. Hours and prices for each date come from Waterville's online store as of Dec 21; it sells tickets through Apr 10. Indy Pass accepted with no blackouts; the White Mountain Superpass works here too. Rentals are $62 for ages 13 and up. The rental shop's posted hours are weekends only, so call (603) 236-8311 before a weekday trip.",
+        "beginner": {
+          "name": "Lower Mountain ticket",
+          "price": null,
+          "covers": "the lower-mountain lifts",
+          "note": "Sold only at the ticket window, and the price isn't posted",
+          "source": "https://www.waterville.com/lift-tickets",
+          "checked": "2026-12-22"
+        },
         "source": "https://www.waterville.com/lift-tickets"
       },
       "schedule": [
@@ -4077,6 +4270,18 @@
           "label": "Order online ahead to save $5"
         },
         "other": "Students (1st grade through college) $45 at the window, $40 online; kindergarten and under, and 70 and over, ski free. Beginner-area ticket $10; cat rides to the upper mountain $40 for day-ticket holders. Non-profit hill above Moosehead Lake run by Friends of the Mountain. Usually open Wed, Sat and Sun 9–4, and daily 9–4 from Dec 27 to Jan 3. Its schedule lists Dec 26 as TBD and leaves out Dec 24 and 25. Reserve cat rides up to 72 hours ahead.",
+        "beginner": {
+          "name": "Beginner lift ticket",
+          "price": 10,
+          "covers": "the beginner conveyor lift",
+          "note": "What you pay can go toward a full ticket",
+          "source": "https://skibigmoose.com/ticket-and-pricing",
+          "checked": "2026-12-22"
+        },
+        "learn": {
+          "text": "$75 first-timer group lesson with rentals and the beginner lift, weekends",
+          "url": "https://skibigmoose.com/ski-%26-snowboard-school"
+        },
         "source": "https://skibigmoose.com/ticket-and-pricing"
       },
       "schedule": [
@@ -4268,6 +4473,14 @@
           "label": "Online store: $60 day, $45 Wed–Fri afternoon and night, $45 half day"
         },
         "other": "Youth 5–17: $55 day / $40 night at the window ($50 / $36 online). Lower-mountain ticket $35 ($32 online), Magic Carpet $15. Kids 4 and under and guests 75 and over ski free. One-time $5 RFID card. Non-profit community mountain with night skiing Wednesday to Friday. Indy Pass accepted with no blackouts. Four-visit pack $200, or $160 under 18. No tubing this winter, though Google still lists it.",
+        "beginner": {
+          "name": "Magic Carpet ticket",
+          "price": 15,
+          "covers": "the carpet in the beginner area",
+          "note": "A $35 lower-mountain ticket ($32 online) adds the triple chair",
+          "source": "https://estore.bigrockmaine.com/products/lift-tickets-1",
+          "checked": "2026-12-22"
+        },
         "source": "https://estore.bigrockmaine.com/products/lift-tickets-1"
       },
       "schedule": [
@@ -4630,6 +4843,13 @@
           "label": "Day passes are sold at the base lodge"
         },
         "other": "Kiddie tow $5. Season passes $75–200 ($275–400 family). Town-run rope-tow hill from 1936 with snowmaking, night skiing, seven trails and a terrain park; cheap rentals and snacks this season. Bring leather gloves for the fast rope tow (the lodge sells them). December and February vacation-week hours are still to be announced.",
+        "beginner": {
+          "name": "Kiddie tow pass",
+          "price": 5,
+          "covers": "the kiddie rope tow",
+          "source": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes",
+          "checked": "2026-12-22"
+        },
         "source": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes"
       },
       "schedule": [

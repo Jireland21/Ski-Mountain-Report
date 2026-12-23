@@ -226,6 +226,36 @@ export function priceVaries(day) {
   return s ? { floor: s.priceFloor ?? null, cap: s.priceCap ?? null, note: s.priceNote || '' } : null;
 }
 
+/**
+ * The adult beginner-only ticket (carpet, rope tow or learning lifts) on a date, from tickets.beginner.
+ * Returns null when the mountain is closed or lists no such ticket. `price` is null when the ticket
+ * exists but its price for the date isn't posted.
+ *   beginner.prices: [{ price, days?, dates? }] change the base price; the last match wins.
+ *   beginner.dated: the price comes from the store's calendar (data/prices.json, "Beginner"). A date
+ *   missing from that calendar isn't on sale; without a calendar the lowest price shows as "from".
+ */
+export function beginnerFor(resort, date, day) {
+  const b = resort.tickets?.beginner;
+  if (!b || !day || day.status !== 'open') return null;
+  let { price } = b;
+  let from = false;
+  const calendar = b.dated ? resort.datePrices?.sessions?.Beginner : null;
+  if (calendar) price = calendar[date] ?? null;
+  else if (b.dated) from = true;
+  else for (const rule of b.prices || []) if (ruleMatches(rule, date)) price = rule.price;
+  return { price, from: from && price != null, est: false, label: b.name, note: '', kind: 'beginner' };
+}
+
+/**
+ * The price to show and rank on. In beginner mode that's the beginner-only ticket when its price is
+ * known and lower; otherwise the full-day ticket, with `why` saying what's missing.
+ */
+export function priceForMode(fullDay, beginner, mode) {
+  if (mode !== 'beginner') return { opt: fullDay, kind: 'full' };
+  if (beginner?.price != null && (!fullDay || beginner.price < fullDay.price)) return { opt: beginner, kind: 'beginner' };
+  return { opt: fullDay, kind: 'full', why: !beginner ? 'none' : beginner.price == null ? 'unposted' : 'cheaper' };
+}
+
 export function hasNight(day) {
   return !!day && day.status === 'open' && day.sessions.some(s => s.night);
 }

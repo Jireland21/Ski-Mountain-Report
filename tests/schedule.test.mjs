@@ -4,6 +4,9 @@ import { readFileSync } from 'node:fs';
 import * as S from '../assets/js/schedule.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/resorts.json', import.meta.url), 'utf8'));
+// A frozen copy of data/prices.json. The daily job rewrites the live file (prices move and past dates
+// drop off), so tests that expect a certain price must not read it: a failed test stops the site update.
+const STORE_PRICES = JSON.parse(readFileSync(new URL('fixtures/prices.json', import.meta.url), 'utf8'));
 const R = id => data.resorts.find(r => r.id === id);
 const OPEN = { status: '1', operatingStatus: '', trailsOpen: 10, trailsTotal: 40 };
 const PRESEASON = { status: '6', operatingStatus: 'Opening Soon for Snow Sports', trailsOpen: null, trailsTotal: 44 };
@@ -134,7 +137,7 @@ test('dynamic-price resorts show "varies" on weekends and holidays instead of gu
 });
 
 test('store prices by date replace the "from"/"varies" prices and keep the "from" label', () => {
-  const prices = JSON.parse(readFileSync(new URL('../data/prices.json', import.meta.url), 'utf8'));
+  const prices = structuredClone(STORE_PRICES);
   const resorts = S.attachPrices(structuredClone(data.resorts), prices);
   const day = (id, date) => S.resolveDay(resorts.find(r => r.id === id), date, OPEN, '2026-12-21');
   const sr = S.cheapestFor(day('sunday-river', '2026-12-26'), []);
@@ -148,11 +151,67 @@ test('store prices by date replace the "from"/"varies" prices and keep the "from
   const pm = S.cheapestFor(day('pleasant-mountain', '2027-01-12'), []);
   assert.equal(pm.price, 37);
   assert.equal(pm.label, 'Night');
-  // Every priced date is a real date with a positive price
-  for (const r of Object.values(prices.resorts)) for (const m of Object.values(r.sessions)) for (const [d, p] of Object.entries(m)) {
-    assert.match(d, /^\d{4}-\d{2}-\d{2}$/);
-    assert.ok(p > 0);
+});
+
+test('live price file: every priced date is a real date with a positive price', () => {
+  const live = JSON.parse(readFileSync(new URL('../data/prices.json', import.meta.url), 'utf8'));
+  for (const [id, r] of Object.entries(live.resorts)) {
+    assert.ok(R(id), `${id} is not a resort`);
+    for (const m of Object.values(r.sessions)) for (const [d, p] of Object.entries(m)) {
+      assert.match(d, /^\d{4}-\d{2}-\d{2}$/);
+      assert.ok(p > 0);
+    }
   }
+});
+
+test('beginner tickets: complete, sourced, and priced for the date', () => {
+  const withTicket = data.resorts.filter(r => r.tickets.beginner);
+  assert.equal(withTicket.length, 18);
+  for (const { id, tickets: { beginner: b } } of withTicket) {
+    for (const k of ['name', 'covers', 'source', 'checked']) assert.ok(b[k], `${id} beginner ticket needs ${k}`);
+    assert.match(b.source, /^https:\/\//);
+    assert.ok(b.price > 0 || (b.price === null && /isn't posted/.test(b.note)), `${id} beginner price`);
+  }
+  for (const r of data.resorts.filter(x => x.tickets.learn)) assert.match(r.tickets.learn.text, /\$\d/, r.id);
+
+  const resorts = S.attachPrices(structuredClone(data.resorts), STORE_PRICES);
+  const beg = (id, date) => {
+    const r = resorts.find(x => x.id === id);
+    return S.beginnerFor(r, date, S.resolveDay(r, date, OPEN, TODAY));
+  };
+  // Store calendars: midweek, weekend and holiday prices
+  assert.equal(beg('sunday-river', '2027-01-06').price, 54);
+  assert.equal(beg('sunday-river', '2027-01-09').price, 64);
+  assert.equal(beg('sunday-river', '2026-12-28').price, 64);
+  assert.equal(beg('loon', '2027-01-06').price, 62);
+  assert.equal(beg('loon', '2027-01-09').price, 72);
+  assert.equal(beg('pleasant-mountain', '2027-01-09').price, 15);
+  assert.equal(beg('sunday-river', '2027-04-10')?.price ?? null, null); // past the store's last beginner date
+  // Posted midweek/weekend and off-peak/peak prices
+  assert.equal(beg('cranmore', '2027-01-06').price, 34);
+  assert.equal(beg('cranmore', '2027-01-09').price, 54);
+  assert.equal(beg('cranmore', '2026-12-30').price, 54);
+  assert.equal(beg('cannon', '2027-01-06').price, 59);
+  assert.equal(beg('cannon', '2027-01-18').price, 64);
+  // Closed, no beginner ticket, and a ticket whose price isn't posted
+  assert.equal(beg('king-pine', '2026-12-25'), null);
+  assert.equal(beg('attitash', '2027-01-06'), null);
+  assert.equal(beg('waterville-valley', '2027-01-06').price, null);
+  // Without the store's calendar, the lowest price is only a "from" price
+  const r = R('loon');
+  const plain = S.beginnerFor({ ...r, datePrices: undefined }, '2027-01-09', S.resolveDay(r, '2027-01-09', OPEN, TODAY));
+  assert.deepEqual([plain.price, plain.from], [45, true]);
+});
+
+test('price switch: beginner ticket when it is cheaper, otherwise the full-day price and why', () => {
+  const full = { price: 45, label: 'Day' };
+  const carpet = { price: 10, label: 'Carpet' };
+  assert.equal(S.priceForMode(full, carpet, 'full').opt, full);
+  assert.deepEqual(S.priceForMode(full, carpet, 'beginner'), { opt: carpet, kind: 'beginner' });
+  assert.deepEqual(S.priceForMode(null, carpet, 'beginner'), { opt: carpet, kind: 'beginner' }); // full-day price not posted
+  assert.deepEqual(S.priceForMode(full, null, 'beginner'), { opt: full, kind: 'full', why: 'none' });
+  assert.deepEqual(S.priceForMode(full, { price: null }, 'beginner'), { opt: full, kind: 'full', why: 'unposted' });
+  assert.deepEqual(S.priceForMode(full, { price: 59 }, 'beginner'), { opt: full, kind: 'full', why: 'cheaper' });
 });
 
 test('group 1 additions: King Pine, Cranmore, Camden, Titcomb, and TBD hills', () => {
@@ -181,7 +240,7 @@ test('group 1 additions: King Pine, Cranmore, Camden, Titcomb, and TBD hills', (
 });
 
 test('group 2 additions: store prices by date, Vail closing dates, Hermon and Baker', () => {
-  const prices = JSON.parse(readFileSync(new URL('../data/prices.json', import.meta.url), 'utf8'));
+  const prices = structuredClone(STORE_PRICES);
   const resorts = S.attachPrices(structuredClone(data.resorts), prices);
   const day = (id, date, cond = OPEN) => S.resolveDay(resorts.find(r => r.id === id), date, cond, TODAY);
   const price = (id, date) => S.cheapestFor(day(id, date), [])?.price;
@@ -210,7 +269,7 @@ test('group 2 additions: store prices by date, Vail closing dates, Hermon and Ba
 });
 
 test('group 3 additions: store prices, McIntyre and Waterville calendars, Gunstock nights', () => {
-  const prices = JSON.parse(readFileSync(new URL('../data/prices.json', import.meta.url), 'utf8'));
+  const prices = structuredClone(STORE_PRICES);
   const resorts = S.attachPrices(structuredClone(data.resorts), prices);
   const day = (id, date) => S.resolveDay(resorts.find(r => r.id === id), date, OPEN, TODAY);
   const cheapest = (id, date) => S.cheapestFor(day(id, date), [])?.price;
@@ -367,7 +426,9 @@ test('daily price refresh: every store matches a resort session, and each resort
     const r = R(id);
     assert.ok(r, `${id} is not a resort`);
     const names = new Set(r.schedule.flatMap(rule => (rule.sessions || []).map(s => s.name)));
+    if (r.tickets.beginner?.dated) names.add('Beginner');
     for (const name of Object.keys(store.sessions)) assert.ok(names.has(name), `${id} has no "${name}" session`);
+    assert.equal('Beginner' in store.sessions, !!r.tickets.beginner?.dated, `${id} beginner price reader`);
   }
   const prices = { checked: '2026-12-25', resorts: { attitash: { checked: '2026-12-21', source: 'x', sessions: { Day: { '2027-01-05': 119 } } } } };
   const resorts = S.attachPrices(structuredClone(data.resorts), prices);
