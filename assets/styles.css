@@ -360,6 +360,19 @@ h1, h2, h3 { margin: 0; }
 }
 .btn .ic { width: 18px; height: 18px; color: var(--teal); }
 .btn:hover { border-color: var(--teal); }
+/* The trail map menu: right after its button for the keyboard, but drawn under the whole row of buttons. */
+.map-toggle .ic.chev { width: 14px; height: 14px; margin-right: -4px; transform: rotate(90deg); }
+.map-toggle[aria-expanded="true"] { border-color: var(--teal); background: var(--teal-soft); }
+.map-toggle[aria-expanded="true"] .ic.chev { transform: rotate(-90deg); }
+.map-menu { order: 1; flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; border-radius: 12px; background: var(--teal-soft); }
+.map-menu[hidden] { display: none; }
+.map-menu a {
+  flex: 1 1 140px; display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  border: 1px solid var(--field); border-radius: 10px; background: var(--card); color: var(--ink); font-size: 14px; text-decoration: none;
+}
+.map-menu a:hover { border-color: var(--teal); }
+.map-menu .ic { flex: none; width: 20px; height: 20px; color: var(--teal); }
+.map-menu b, .map-menu .note { display: block; overflow-wrap: anywhere; }
 .btn.primary { background: var(--teal); border-color: var(--teal); color: #fff; }
 .card { margin-top: 14px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
 .card h2 { margin-bottom: 8px; font: bold 18px Georgia, serif; letter-spacing: -0.03em; }
