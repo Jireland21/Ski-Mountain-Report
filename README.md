@@ -19,6 +19,10 @@ Across the top are the search fields: your **starting point** (ZIP, town or addr
 
 **Favorites**: tap the ☆ on a mountain's postcard (or **Add to favorites** in its details) to star it. Starred mountains are pinned in a Favorites section at the top of the list, whatever the sort, drive range or season, and a favorites bar above the list and map has one-tap links to each one's mountain report, tickets and website. Favorites are saved in the browser on each device; they aren't put in share links.
 
+**Budget prices**: the switch above the list (and in the Planner) flips prices between the **adult full-day** ticket and each mountain's **beginner-only** ticket, such as a carpet, rope tow or learning-area ticket. The list, map, sorting and ranking all follow it. A mountain with no beginner ticket shows its full-day price in gray and says so. Each mountain's details list the beginner ticket (what it covers, its price and source) and any first-timer package with a posted price, whichever way the switch is set.
+
+**Trail maps**: each mountain's details and review guide have a **Trail map** button. It opens the mountain's own map, or an archive copy (with its year noted) for small hills that don't post one.
+
 **Options** holds the Maine-resident setting, the ranking weights and a share link. **Sources** says where each piece of data comes from and when it last updated.
 
 ## How the data stays current
@@ -27,6 +31,7 @@ Across the top are the search fields: your **starting point** (ZIP, town or addr
 | --- | --- | --- |
 | Trails/lifts open, totals, report date, surface, base depth | SnoCountry snow-report feed (the resorts post to it) | Automatically, 4× a day via GitHub Actions (`scripts/update-conditions.mjs` → `data/conditions.json`) |
 | Each date's online ticket price at the 12 date-priced mountains | Each resort's online store, read by a headless browser (`scripts/update-prices.mjs` → `data/prices.json`) | Automatically, once a day (the first scheduled run, about 5:20 AM Eastern) |
+| Beginner-only tickets and first-timer packages | Researched by hand (`tickets.beginner` and `tickets.learn` in `data/resorts.json`); at Sunday River, Pleasant Mountain, Sugarloaf, Loon and Bretton Woods the price for each date comes from the store with the daily refresh | When re-checked; daily for those five |
 | Lift hours, fixed ticket prices, deals, season dates | Researched by hand from each resort's website (`data/resorts.json`, with a `lastChecked` date and source link) | When re-checked |
 | Weather | National Weather Service API (live, in the browser) | Every page load, cached 30 min |
 | Drive time and distance | OSRM routing on OpenStreetMap (live, in the browser, no live traffic) | When the starting point changes, cached 7 days |

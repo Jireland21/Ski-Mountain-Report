@@ -172,13 +172,14 @@ const cranmore = async ({ ctx }) => {
 };
 
 // resort id -> { source shown on the site, sessions: { session name -> reader } }
+// "Beginner" isn't a session: it's the date's beginner-area ticket (tickets.beginner in resorts.json).
 export const STORES = {
-  'sunday-river': { source: 'https://shop.sundayriver.com/l/tickets-and-passes/tickets-and-packs/c/lift-tickets-1?321=558&322=562', sessions: { Day: boyne('https://shop.sundayriver.com', 107, [558, 562]) } },
+  'sunday-river': { source: 'https://shop.sundayriver.com/l/tickets-and-passes/tickets-and-packs/c/lift-tickets-1?321=558&322=562', sessions: { Day: boyne('https://shop.sundayriver.com', 107, [558, 562]), Beginner: boyne('https://shop.sundayriver.com', 200, [1396]) } },
   saddleback: { source: 'https://shop.saddlebackmaine.com/s/lift-tickets', sessions: { Day: boyne('https://shop.saddlebackmaine.com', 473, [3629, 3636]) } },
-  'pleasant-mountain': { source: 'https://shop.pleasantmountain.com/s/ticket-packs', sessions: { Day: boyne('https://shop.pleasantmountain.com', 25, [71, 73]), Night: boyne('https://shop.pleasantmountain.com', 25, [90, 73]) } },
-  loon: { source: 'https://shop.loonmtn.com/s/lift-ticket', sessions: { Day: boyne('https://shop.loonmtn.com', 121, [877, 882]) } },
-  'bretton-woods': { source: 'https://store.brettonwoods.com/s/tickets', sessions: { Day: boyne('https://store.brettonwoods.com', 227, [1889, 1895]) } },
-  sugarloaf: { source: 'https://shop.sugarloaf.com/l/lift-ticket/full-mountain/c/sugarloaf-lift-ticket?1165=2876&1164=2871', sessions: { Day: boyne('https://shop.sugarloaf.com', 387, [2871, 2876]) } },
+  'pleasant-mountain': { source: 'https://shop.pleasantmountain.com/s/ticket-packs', sessions: { Day: boyne('https://shop.pleasantmountain.com', 25, [71, 73]), Night: boyne('https://shop.pleasantmountain.com', 25, [90, 73]), Beginner: boyne('https://shop.pleasantmountain.com', 68, [289, 1866]) } },
+  loon: { source: 'https://shop.loonmtn.com/s/lift-ticket', sessions: { Day: boyne('https://shop.loonmtn.com', 121, [877, 882]), Beginner: boyne('https://shop.loonmtn.com', 191, [3927]) } },
+  'bretton-woods': { source: 'https://store.brettonwoods.com/s/tickets', sessions: { Day: boyne('https://store.brettonwoods.com', 227, [1889, 1895]), Beginner: boyne('https://store.brettonwoods.com', 70, [556]) } },
+  sugarloaf: { source: 'https://shop.sugarloaf.com/l/lift-ticket/full-mountain/c/sugarloaf-lift-ticket?1165=2876&1164=2871', sessions: { Day: boyne('https://shop.sugarloaf.com', 387, [2871, 2876]), Beginner: boyne('https://shop.sugarloaf.com', 642, [5236, 5235]) } },
   attitash: { source: 'https://www.attitash.com/plan-your-trip/lift-access/tickets.aspx', sessions: { Day: vail('https://www.attitash.com') } },
   wildcat: { source: 'https://www.skiwildcat.com/plan-your-trip/lift-access/tickets.aspx', sessions: { Day: vail('https://www.skiwildcat.com') } },
   'black-mountain-nh': { source: 'https://estore.blackmt.com/products/lift-tickets', sessions: { Day: entabeni('https://blackmt-estore.entabeni.systems/graphql', 'lift-tickets', 'https://estore.blackmt.com') } },

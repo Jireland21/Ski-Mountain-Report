@@ -2858,7 +2858,7 @@
         "surface": [false, "None listed besides the carpets"],
         "learningArea": [true, "Learning slopes and a beginner complex with its own quad, added in 2009"],
         "greenTop": [null, "Not confirmed"],
-        "lessons": [true, "Group, private and kids' programs plus Burton Learn to Ride; prices not posted"],
+        "lessons": [true, "First-timer group lesson $165 with rentals and a lower-mountain ticket (ages 8+); privates and kids' programs"],
         "rentals": [true, "Package $55 adult, $48 youth and seniors; included with night tickets"]
       },
       "amenities": {
@@ -2939,6 +2939,7 @@
         { "name": "Gunstock tickets", "url": "https://www.gunstock.com/winter/tickets-passes/", "note": "2026–27 prices and sell-out policy" },
         { "name": "Gunstock rentals", "url": "https://www.gunstock.com/winter/rentals/", "note": "Rental prices" },
         { "name": "Gunstock first-timers guide", "url": "https://www.gunstock.com/winter/first-timers-guide/", "note": "Learning area and lodge" },
+        { "name": "Gunstock group lessons", "url": "https://www.gunstock.com/winter/lessons/group-lessons/", "note": "First-timer package and price" },
         { "name": "Gunstock dining", "url": "https://www.gunstock.com/winter/dining/", "note": "Lodges, pubs and food court" },
         { "name": "OnTheSnow reviews", "url": "https://www.onthesnow.com/new-hampshire/gunstock/reviews", "note": "10 reviews read, 2020–2025" },
         { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Gunstock_Mountain_Resort", "note": "Lifts, 2022 closure and 2025 lift issues" },

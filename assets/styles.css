@@ -117,6 +117,9 @@ h1, h2, h3 { margin: 0; }
 .units button { padding: 6px 9px; border: 0; border-radius: 7px; background: transparent; font-size: 13px; font-weight: bold; color: var(--muted); }
 .units button[aria-pressed="true"] { background: var(--teal); color: #fff; }
 .units .short { display: none; }
+.price-seg { display: flex; margin-top: 12px; padding: 3px; background: var(--track); border-radius: 11px; }
+.price-seg button { flex: 1; min-height: 38px; padding: 6px 10px; border: 0; border-radius: 9px; background: transparent; font-size: 14px; font-weight: bold; color: var(--muted); }
+.price-seg button[aria-pressed="true"] { background: var(--teal); color: #fff; }
 .field.address { flex: 1.6 1 260px; }
 .field.drive { flex: 1.1 1 250px; }
 .field.date { flex: .9 1 180px; }
@@ -170,8 +173,9 @@ h1, h2, h3 { margin: 0; }
 .mrow-status { margin-top: 3px; }
 .mrow-side { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
 .mrow-price { font: bold 22px Georgia, serif; letter-spacing: -0.03em; }
-.mrow-price.none { color: var(--muted); }
-.mrow-plabel { color: var(--muted); font-size: 11.5px; }
+.mrow-price.none, .mrow-price.alt { color: var(--muted); }
+.mrow-plabel, .pick-plabel { color: var(--muted); font-size: 11.5px; }
+.mrow-plabel.why, .pick-plabel.why { max-width: 84px; line-height: 1.25; text-align: right; }
 .mrow .chev { width: 18px; height: 18px; color: var(--muted); }
 .mlist.far .mrow, .mrow.far { opacity: .7; }
 
@@ -292,6 +296,7 @@ h1, h2, h3 { margin: 0; }
 .mpin.top .mpin-dot { background: var(--orange); }
 .mpin.top .mlabel { border-color: #f6b79e; }
 .mpin.top .mlabel b { color: #b6461d; }
+.mpin .mlabel b.alt { color: var(--muted); font-weight: normal; }
 .mpin.closed .mpin-dot { background: var(--gray-pin); }
 .mpin.notyet .mpin-dot { left: -11px; top: -11px; width: 22px; height: 22px; background: #fff; color: var(--gray-pin); border-color: var(--gray-pin); }
 .mpin.notyet .mpin-dot .ic { width: 12px; height: 12px; }
@@ -347,6 +352,7 @@ h1, h2, h3 { margin: 0; }
 .report a { font-weight: bold; }
 .report .stale { color: var(--warn); font-weight: bold; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.map-note { margin: 8px 0 0; }
 .btn {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 9px 14px; border: 1px solid var(--field); border-radius: 10px;

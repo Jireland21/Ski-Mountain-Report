@@ -9,6 +9,7 @@ const PREFS_KEY = 'smr:prefs:v1';
 const FAVS_KEY = 'smr:favs:v1'; // favorites stay on this device: never in share links
 const TOP_N = 3;
 const TABS = ['mountains', 'planner', 'reviews', 'deals'];
+const PRICE_MODES = ['full', 'beginner'];
 const DEFAULT_WEIGHTS = { price: 5, trails: 3, extras: 1 };
 // Mountains whose season hasn't started (or has ended) fold away at the bottom of the list.
 const NOT_IN_SEASON = new Set(['tbd', 'before-season', 'after-season']);
@@ -82,6 +83,7 @@ const state = {
   mainer: true,
   tab: 'mountains',
   sort: 'best',
+  prices: 'full', // which ticket the prices and ranking use: 'full' (adult full day) or 'beginner'
   weights: { ...DEFAULT_WEIGHTS },
   today: S.todayET(),
   date: S.todayET(), // the ski date the list, map and planner show
@@ -105,6 +107,7 @@ function loadPrefs() {
   try {
     const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
     for (const k of ['unit', 'max', 'mainer', 'sort']) if (p[k] !== undefined) state[k] = p[k];
+    if (PRICE_MODES.includes(p.prices)) state.prices = p.prices;
     if (RV.LEVELS.includes(p.level)) state.level = p.level;
     if (tabFrom(p.tab)) state.tab = tabFrom(p.tab);
     if (p.weights) state.weights = { ...state.weights, ...p.weights };
@@ -114,6 +117,7 @@ function loadPrefs() {
   if (q.get('unit') === 'miles' || q.get('unit') === 'minutes') state.unit = q.get('unit');
   if (q.has('max')) state.max = q.get('max') === 'any' ? null : Number(q.get('max')) || null;
   if (tabFrom(q.get('tab'))) state.tab = tabFrom(q.get('tab'));
+  if (PRICE_MODES.includes(q.get('prices'))) state.prices = q.get('prices');
   if (q.has('resident')) state.mainer = q.get('resident') !== '0';
   if (inWindow(q.get('date'))) state.date = q.get('date');
   if (/^[a-z0-9-]+$/.test(q.get('guide') || '')) state.guideId = q.get('guide');
@@ -121,8 +125,8 @@ function loadPrefs() {
 }
 
 function savePrefs() {
-  const { unit, max, mainer, sort, tab, weights, origin, level } = state;
-  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ unit, max, mainer, sort, tab, weights, origin, level })); } catch { /* ignore */ }
+  const { unit, max, mainer, sort, prices, tab, weights, origin, level } = state;
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ unit, max, mainer, sort, prices, tab, weights, origin, level })); } catch { /* ignore */ }
   syncURL();
 }
 
@@ -134,6 +138,7 @@ function shareURL() {
   if (state.max != null) q.set('max', String(state.max));
   if (state.tab !== 'mountains') q.set('tab', state.tab);
   if (state.date !== state.today) q.set('date', state.date);
+  if (state.prices !== 'full') q.set('prices', state.prices);
   if (!state.mainer) q.set('resident', '0');
   if (state.guideId && (state.tab === 'reviews' || $('#guide')?.open)) q.set('guide', state.guideId);
   const qs = q.toString();
@@ -158,9 +163,12 @@ function info(r, date) {
   // Packages (lodging, multi-day packs) are listed but don't count as a day's lift-ticket deal.
   const deals = allDeals.filter(d => d.type !== 'package' && S.dealEligible(d, { mainer: state.mainer }));
   const cheapest = S.cheapestFor(day, allDeals, { mainer: state.mainer });
-  // Ranking, sorting, the planner and the map use the cheapest full-day ticket; details also show cheaper partial-day tickets.
   const fullDay = S.cheapestFor(day, allDeals, { mainer: state.mainer, fullDay: true });
-  return { day, allDeals, deals, cheapest, fullDay, varies: S.priceVaries(day), night: S.hasNight(day) };
+  const beginner = S.beginnerFor(r, date, day);
+  // Ranking, sorting, the planner and the map use the full-day or the beginner ticket, whichever the toggle
+  // picks; details show both, plus cheaper partial-day tickets.
+  const shown = S.priceForMode(fullDay, beginner, state.prices);
+  return { day, allDeals, deals, cheapest, fullDay, beginner, shown, varies: S.priceVaries(day), night: S.hasNight(day) };
 }
 
 function driveOf(r) { return state.drives[r.id] || null; }
@@ -174,11 +182,11 @@ function inRange(r) {
 
 const rankCache = new Map();
 function rankFor(date) {
-  const key = `${date}|${state.mainer}|${state.max}|${state.unit}|${JSON.stringify(state.weights)}|${state.drivesLive}`;
+  const key = `${date}|${state.prices}|${state.mainer}|${state.max}|${state.unit}|${JSON.stringify(state.weights)}|${state.drivesLive}`;
   if (rankCache.has(key)) return rankCache.get(key);
   const candidates = state.resorts.filter(inRange).map(resort => {
     const i = info(resort, date);
-    return { resort, day: i.day, cheapest: i.fullDay, deals: i.deals, ratio: S.trailRatio(state.cond[resort.id]), drive: driveOf(resort) };
+    return { resort, day: i.day, cheapest: i.shown.opt, deals: i.deals, ratio: S.trailRatio(state.cond[resort.id]), drive: driveOf(resort) };
   });
   const ranked = S.rankCandidates(candidates, state.weights);
   rankCache.set(key, ranked);
@@ -221,11 +229,30 @@ function cellPrice(opt) {
   return `${opt.est ? '~' : ''}${S.fmtPrice(opt.price)}${opt.from ? '+' : ''}`;
 }
 
-// The full-day price for a row, label or day card, or a stand-in when there isn't one.
+// The price for a row, label or day card (full day or beginner, as toggled), or a stand-in when there isn't one.
 function shortPrice(i) {
   if (i.day.status !== 'open') return '';
-  if (i.fullDay) return cellPrice(i.fullDay);
+  if (i.shown.opt) return cellPrice(i.shown.opt);
   return i.varies ? 'Varies' : '';
+}
+
+// What the price covers. With beginner prices on, a full-day price says why it's there.
+const NO_BEGINNER = { none: 'no beginner ticket', unposted: 'beginner price not posted', cheaper: 'cheaper than beginner' };
+// Beginner prices are on, but this mountain can only show its full-day price (drawn in gray).
+const noBeginnerPrice = i => i.shown.why === 'none' || i.shown.why === 'unposted';
+function priceKind(i) {
+  return i.shown.kind === 'beginner' ? 'beginner' : 'full day';
+}
+function priceKindHTML(i, cls) {
+  const why = NO_BEGINNER[i.shown.why];
+  return `<span class="${cls}">${priceKind(i)}</span>${why ? `<span class="${cls} why">${why}</span>` : ''}`;
+}
+
+// The switch between adult full-day and beginner-only ticket prices (Mountains and Planner).
+function priceSegHTML() {
+  return `<div class="price-seg" role="group" aria-label="Ticket prices to show">
+    ${[['full', 'Adult full day'], ['beginner', 'Budget (beginner)']].map(([v, t]) =>
+      `<button type="button" data-prices="${v}" aria-pressed="${state.prices === v}">${t}</button>`).join('')}</div>`;
 }
 
 // A half-day, twilight or night ticket (or deal) that costs less than the full-day ticket.
@@ -253,6 +280,20 @@ function variesNote(v) {
   const parts = ['Priced by date and not published'];
   if (v.floor != null) parts.push(`lowest online price is ${S.fmtPrice(v.floor)}, usually midweek bought early`);
   return `${parts.join('; ')}. Check Tickets for this date.`;
+}
+
+// The beginner-only ticket and first-timer package lines in a mountain's details.
+function beginnerHTML(r, i) {
+  const b = r.tickets.beginner;
+  const learn = r.tickets.learn;
+  const src = url => `<a href="${esc(url)}" target="_blank" rel="noopener">Source ↗</a>`;
+  const price = i.beginner ? i.beginner : b && { price: b.price, from: !!(b.dated || b.prices), est: false };
+  const ticket = b
+    ? `${price.price != null ? `<b>${priceText(price)}</b> · ` : ''}${esc(b.name)}
+        <div class="note">Covers ${esc(b.covers)}, not the whole mountain.${b.note ? ` ${esc(b.note)}.` : ''}${b.price != null && price.price == null ? ' Not on sale online for this date.' : ''} Checked ${S.formatShort(b.checked)}. ${src(b.source)}</div>`
+    : '<span class="note">No beginner-only ticket listed</span>';
+  return `<dt>Beginner</dt><dd>${ticket}</dd>
+    ${learn ? `<dt>First-timer</dt><dd class="note">${esc(learn.text)}. ${src(learn.url)}</dd>` : ''}`;
 }
 
 function driveFull(r) {
@@ -405,6 +446,16 @@ function favBtnHTML(r) {
     aria-label="${on ? 'Remove' : 'Add'} ${esc(r.name)} ${on ? 'from' : 'to'} favorites" title="${on ? 'Remove from favorites' : 'Add to favorites'}">${icon(on ? 'starFill' : 'star')}</button>`;
 }
 
+// The trail map: the mountain's own, or an archive copy whose age is noted under the buttons.
+function mapButton(r) {
+  return r.links.map ? `<a class="btn" href="${esc(r.links.map)}" target="_blank" rel="noopener">${icon('map')}Trail map</a>` : '';
+}
+
+function mapNote(r) {
+  const text = r.links.map ? r.links.mapNote : 'No trail map found online';
+  return text ? `<p class="note map-note">${esc(text)}</p>` : '';
+}
+
 function favToggleHTML(id) {
   const on = isFav(id);
   return `<button type="button" class="fav-toggle" data-fav="${esc(id)}" aria-pressed="${on}">${icon(on ? 'starFill' : 'star')}${on ? 'Favorite' : 'Add to favorites'}</button>`;
@@ -446,7 +497,7 @@ function renderList() {
   const sorters = {
     best: (a, b) => (pos.get(a.r.id) ?? 1e6) - (pos.get(b.r.id) ?? 1e6) || driveMin(a) - driveMin(b),
     drive: (a, b) => driveMin(a) - driveMin(b),
-    price: (a, b) => (a.i.fullDay?.price ?? 1e6) - (b.i.fullDay?.price ?? 1e6) || driveMin(a) - driveMin(b),
+    price: (a, b) => (a.i.shown.opt?.price ?? 1e6) - (b.i.shown.opt?.price ?? 1e6) || driveMin(a) - driveMin(b),
     trails: (a, b) => (S.trailRatio(state.cond[b.r.id]) ?? -1) - (S.trailRatio(state.cond[a.r.id]) ?? -1),
     name: (a, b) => a.r.name.localeCompare(b.r.name),
   };
@@ -477,6 +528,7 @@ function renderList() {
         </div>
       </div>
       <p class="sub">${whereText()}${state.drivesLive ? '' : ' · estimated drives'}</p>
+      ${priceSegHTML()}
     </div>
     ${favs.length ? `<h2 class="sec-head">${icon('starFill')}Favorites</h2>${list(favs)}${main.length ? '<h2 class="sec-head">Other mountains</h2>' : ''}` : ''}
     ${main.length ? list(main) : favsCoverRange ? '' : notYet.length ? '<p class="empty">No mountain in your range has started its season yet.</p>' : emptyRange()}
@@ -484,7 +536,9 @@ function renderList() {
       <summary>${overSeason ? 'Not open this season' : 'Not open yet'} <span class="n">${notYet.length}</span></summary>${list(notYet)}</details>` : ''}
     ${outside.length ? `<details class="fold" data-fold="outside" ${state.folds.outside ? 'open' : ''}>
       <summary>Outside your drive range <span class="n">${outside.length}</span></summary>${list(outside, 'far')}</details>` : ''}
-    <p class="list-foot">Prices are full-day adult lift tickets. <b>$94+</b> is the lowest online price if you buy early; <b>Varies</b> means the resort prices that date but doesn't publish it.</p>`;
+    <p class="list-foot">${state.prices === 'beginner'
+      ? 'Budget prices are beginner-only tickets: a carpet, rope tow or learning area, not the whole mountain. A mountain without one shows its full-day price in gray.'
+      : 'Prices are full-day adult lift tickets.'} <b>$94+</b> is the lowest online price if you buy early; <b>Varies</b> means the resort prices that date but doesn't publish it.</p>`;
 }
 
 function rowHTML(r, i, date, far = false) {
@@ -498,7 +552,7 @@ function rowHTML(r, i, date, far = false) {
       ${drive ? `<span class="mrow-line">${icon('car')}${drive}</span>` : ''}
       <span class="mrow-status">${statusChip(r, i.day, date)}</span>
     </span>
-    <span class="mrow-side">${price ? `<span class="mrow-price">${price}</span><span class="mrow-plabel">full day</span>` : '<span class="mrow-price none">—</span>'}</span>
+    <span class="mrow-side">${price ? `<span class="mrow-price${noBeginnerPrice(i) ? ' alt' : ''}">${price}</span>${priceKindHTML(i, 'mrow-plabel')}` : '<span class="mrow-price none">—</span>'}</span>
     ${icon('chev', 'chev')}
   </button>${favBtnHTML(r)}</li>`;
 }
@@ -575,7 +629,7 @@ function detailHTML(r, date, kind) {
       <div class="metrics">
         <div class="metric">${icon('car')}<span class="k">Drive</span><b>${driveFull(r) || '—'}</b></div>
         <div class="metric">${icon('clock')}<span class="k">Hours</span><b>${day.status === 'open' ? esc(S.hoursText(day)) : esc(day.label || 'Closed')}</b></div>
-        <div class="metric">${icon('ticket')}<span class="k">Full-day ticket</span><b>${fullPrice}</b></div>
+        <div class="metric">${icon('ticket')}<span class="k">${i.shown.kind === 'beginner' ? 'Beginner ticket' : 'Full-day ticket'}</span><b>${i.shown.kind === 'beginner' ? priceText(i.shown.opt) : fullPrice}</b></div>
       </div>
 
       <div class="report">
@@ -587,9 +641,11 @@ function detailHTML(r, date, kind) {
       <div class="actions">
         <a class="btn" href="${esc(r.links.tickets)}" target="_blank" rel="noopener">${icon('ticket')}Tickets</a>
         <a class="btn" href="${esc(r.links.hours || r.links.site)}" target="_blank" rel="noopener">${icon('clock')}Hours</a>
+        ${mapButton(r)}
         ${state.origin ? `<a class="btn" href="${esc(directionsUrl(state.origin, r))}" target="_blank" rel="noopener">${icon('car')}Directions</a>` : ''}
         ${state.reviews?.[r.id] && state.tab !== 'reviews' && !$('#guide')?.open ? `<button type="button" class="btn" data-g="${esc(r.id)}">${icon('chat')}Review guide</button>` : ''}
       </div>
+      ${mapNote(r)}
 
       <section class="card">
         <h2>Hours &amp; tickets · ${S.formatDay(date)}</h2>
@@ -604,6 +660,7 @@ function detailHTML(r, date, kind) {
             <details class="more"><summary>Ticket details · checked ${S.formatShort(r.lastChecked)}</summary>
               <div class="note">${[t.walkUp?.label, t.online?.label, t.other].filter(Boolean).map(x => esc(x.replace(/\.$/, ''))).join('. ')}.
               <a href="${esc(t.source)}" target="_blank" rel="noopener">Source ↗</a>${r.datePrices ? ` · <a href="${esc(r.datePrices.source)}" target="_blank" rel="noopener">Prices by date ↗</a>` : ''}</div></details></dd>
+          ${beginnerHTML(r, i)}
         </dl>
         ${c?.operatingStatus && day.status !== 'open' ? `<p class="warnline">Resort says: ${esc(c.operatingStatus)}</p>` : ''}
         ${r.hoursTentative ? `<p class="warnline">${esc(r.hoursTentative)}</p>` : ''}
@@ -691,7 +748,7 @@ function loadLeaflet() {
 }
 
 function renderMap() {
-  $('#map-legend').innerHTML = `<span><span class="sw open"></span>Open<span class="long"> · full-day price</span></span><span><span class="sw top"></span>Best pick</span>
+  $('#map-legend').innerHTML = `<span><span class="sw open"></span>Open<span class="long"> · ${state.prices === 'beginner' ? 'beginner price (gray: full day)' : 'full-day price'}</span></span><span><span class="sw top"></span>Best pick</span>
     <span><span class="sw closed"></span>Closed<span class="long"> that day</span></span><span><span class="sw notyet"></span>Not open yet</span>`;
   updateSetStart();
   loadLeaflet().then(drawMap).catch(err => {
@@ -737,7 +794,7 @@ function drawMap(L) {
   const items = state.resorts.map(r => ({ r, i: info(r, date), inR: inRange(r) }));
   const kindOf = x => (x.i.day.status === 'open' ? (x.r.id === topId ? 'top' : 'open') : NOT_IN_SEASON.has(x.i.day.status) ? 'notyet' : 'closed');
   // Most important first: ranked picks in range, other open ones by price, closed, not open yet, then out of range.
-  const priority = x => (x.inR ? 0 : 5000) + (pos.has(x.r.id) ? pos.get(x.r.id) : kindOf(x) === 'open' ? 1000 + (x.i.fullDay?.price ?? 999) : kindOf(x) === 'closed' ? 3000 : 4000);
+  const priority = x => (x.inR ? 0 : 5000) + (pos.has(x.r.id) ? pos.get(x.r.id) : kindOf(x) === 'open' ? 1000 + (x.i.shown.opt?.price ?? 999) : kindOf(x) === 'closed' ? 3000 : 4000);
   items.sort((a, b) => priority(a) - priority(b) || a.r.name.localeCompare(b.r.name));
   // A strict stacking order (Leaflet otherwise stacks by latitude), so a more important pin's label is never under another dot.
   const zFor = k => (items.length - k) * 2000;
@@ -758,7 +815,7 @@ function drawMap(L) {
     const { r, i, inR } = x;
     const kind = kindOf(x);
     const price = shortPrice(i);
-    const label = `${kind === 'top' ? '★ ' : ''}${esc(shortName(r.name))}${price ? ` · <b>${price}</b>` : ''}`;
+    const label = `${kind === 'top' ? '★ ' : ''}${esc(shortName(r.name))}${price ? ` · <b${noBeginnerPrice(i) ? ' class="alt"' : ''}>${price}</b>` : ''}`;
     const m = L.marker([r.lat, r.lon], {
       icon: L.divIcon({ className: `mpin ${kind}${inR ? '' : ' far'}`, html: `<span class="mpin-dot">${icon('mountain')}</span><span class="mlabel">${label}</span>`, iconSize: [0, 0] }),
       title: r.name, riseOnHover: true, zIndexOffset: zFor(k),
@@ -821,7 +878,7 @@ function popupHTML(r, date) {
     <b class="pop-name">${esc(r.name)}</b>
     <div>${statusChip(r, i.day, date)}</div>
     <div class="pop-facts">
-      ${price ? `<span><b>${price}</b> full day</span>` : ''}
+      ${price ? `<span><b>${price}</b> ${priceKind(i)}${i.shown.why ? ` · ${NO_BEGINNER[i.shown.why]}` : ''}</span>` : ''}
       ${drive ? `<span>${drive}</span>` : ''}
     </div>
     <div class="pop-btns">
@@ -859,13 +916,14 @@ function renderPlanner() {
       <div><h1 class="serif">Planner</h1><p class="sub">Best value for the next ${PLAN_DAYS} days · ${whereText()}</p></div>
       <button type="button" class="tool" data-open="options">${icon('sliders')}Ranking</button>
     </div>
+    ${priceSegHTML()}
     <div class="week-nav">
       <button type="button" class="icon-btn" data-week="${wk - 1}" ${wk === 0 ? 'disabled' : ''} aria-label="Previous week">${icon('back')}</button>
       <span class="week-label">${S.formatShort(days[0])} – ${S.formatShort(days.at(-1))}</span>
       <button type="button" class="icon-btn" data-week="${wk + 1}" ${wk >= weeks.length - 1 ? 'disabled' : ''} aria-label="Next week">${icon('chev')}</button>
     </div>
     <div class="week-strip" role="group" aria-label="Days">${week.map(dayCardHTML).join('')}</div>
-    <p class="note strip-note">Each day shows its best pick's full-day price. A dash means nothing in your range is open.</p>
+    <p class="note strip-note">Each day shows its best pick's ${state.prices === 'beginner' ? 'beginner ticket, or its full-day price if it has none' : 'full-day price'}. A dash means nothing in your range is open.</p>
     <h2 class="serif day-title">${S.formatDay(date)}${tag ? ` · ${tag}` : ''} <span>${ranked.length} open</span></h2>
     ${!anyInRange ? emptyRange() : ranked.length
       ? `<ol class="picks">${ranked.slice(0, TOP_N).map((c, k) => pickHTML(c, k, date)).join('')}</ol>
@@ -889,7 +947,7 @@ function pickHTML(c, k, date) {
   const r = c.resort;
   const i = info(r, date);
   // A session name like "Day" says nothing; name the deal behind the price, and any other deals.
-  const what = [...new Set([i.fullDay?.kind === 'deal' ? i.fullDay.label : '', ...i.deals.map(d => d.title)].filter(Boolean))];
+  const what = [...new Set([i.shown.kind === 'beginner' ? i.beginner.label : i.fullDay?.kind === 'deal' ? i.fullDay.label : '', ...i.deals.map(d => d.title)].filter(Boolean))];
   if (i.night) what.push('night skiing');
   if (what.length) what[0] = what[0][0].toUpperCase() + what[0].slice(1);
   const facts = [`Hours ${S.hoursText(c.day)}`, driveFull(r), c.ratio != null ? `${Math.round(c.ratio * 100)}% of trails open now` : ''].filter(Boolean);
@@ -899,7 +957,7 @@ function pickHTML(c, k, date) {
       ${what.length ? `<span class="pick-line">${esc(what.join(' · '))}</span>` : ''}
       <span class="pick-line">${esc(facts.join(' · '))}</span>
     </span>
-    <span class="pick-side"><span class="pick-price">${shortPrice(i) || '—'}</span>${k === 0 ? '<span class="badge">Best pick</span>' : ''}</span>
+    <span class="pick-side"><span class="pick-price">${shortPrice(i) || '—'}</span>${state.prices === 'beginner' && shortPrice(i) ? priceKindHTML(i, 'pick-plabel') : ''}${k === 0 ? '<span class="badge">Best pick</span>' : ''}</span>
   </button></li>`;
 }
 
@@ -1129,7 +1187,9 @@ function guideHTML(r, g, kind) {
         <button type="button" class="btn to-detail" data-r="${esc(r.id)}">${icon('ticket')}Prices &amp; hours</button>
         <a class="btn" href="${esc(r.links.report)}" target="_blank" rel="noopener">${icon('report')}Mountain report</a>
         <a class="btn" href="${esc(r.links.site)}" target="_blank" rel="noopener">${icon('globe')}Website</a>
+        ${mapButton(r)}
       </div>
+      ${mapNote(r)}
 
       <section class="card">
         <h2>Who it suits</h2>
@@ -1258,7 +1318,8 @@ function openOptions() {
           <p class="note">Each open mountain in your drive range is scored on its cheapest full-day adult ticket that day (deals included${state.mainer ? ', with Maine-resident deals' : ''}),
           the share of its trails open right now, and whether it has night skiing or a deal. Ties go to the closer mountain.
           A mountain whose price that day isn't published ("Varies") gets no price points, since the site won't guess it.
-          Half-day, twilight and night tickets don't count toward price; on a night-only day, the night ticket is the full day.</p></details>
+          Half-day, twilight and night tickets don't count toward price; on a night-only day, the night ticket is the full day.
+          With <b>Budget (beginner)</b> prices on, a mountain's beginner-only ticket counts instead; one without a beginner ticket counts at its full-day price.</p></details>
         <button type="button" class="btn" id="w-reset">Reset to ${DEFAULT_WEIGHTS.price} · ${DEFAULT_WEIGHTS.trails} · ${DEFAULT_WEIGHTS.extras}</button>
       </div>
       <div>
@@ -1307,6 +1368,7 @@ function renderSources() {
     ['Trail and lift counts', count(r => state.cond[r.id]?.trailsTotal || state.cond[r.id]?.liftsTotal)],
     ['Mountain report dated today', count(r => state.cond[r.id]?.reportDate === state.today)],
     ['Ticket prices by date (from the store)', count(r => r.datePrices)],
+    ['Beginner-only tickets', count(r => r.tickets.beginner)],
     ['Weather forecast (loads when you open one)', n],
   ];
   $('#sources-body').innerHTML = `
@@ -1496,6 +1558,16 @@ function bindControls() {
     if (e.target.id === 'compare-sort') sortCompare(COMPARE_SORTS.find(([v]) => v === e.target.value)[2]);
   });
   $('#tab-reviews').addEventListener('toggle', e => { const d = e.target; if (d.dataset?.fold2) state.folds2[d.dataset.fold2] = d.open; }, true);
+
+  // Adult full-day or beginner prices, from the switch above the list or the planner.
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-prices]');
+    if (!b || b.dataset.prices === state.prices) return;
+    state.prices = b.dataset.prices;
+    savePrefs();
+    renderAll();
+    $(`[data-panel="${state.tab}"] [data-prices="${state.prices}"]`)?.focus({ preventScroll: true }); // the switch was redrawn
+  });
 
   // The planner: change week or day.
   $('#tab-planner').addEventListener('click', e => {
