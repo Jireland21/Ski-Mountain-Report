@@ -35,7 +35,8 @@
         "site": "https://www.lostvalleyski.com/",
         "report": "https://www.lostvalleyski.com/trails-conditions/",
         "tickets": "https://www.lostvalleyski.com/lift_ticket_season_pass/",
-        "hours": "https://www.lostvalleyski.com/lift_ticket_season_pass/"
+        "hours": "https://www.lostvalleyski.com/lift_ticket_season_pass/",
+        "map": "https://www.lostvalleyski.com/the-mountain/"
       },
       "season": {
         "opening": "2026-12-21",
@@ -256,16 +257,17 @@
         "minutes": 64,
         "miles": 39.1
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.mtabram.com/",
         "report": "https://www.mtabram.com/winter/mountain-report/",
         "tickets": "https://www.mtabram.com/lift-tickets/",
-        "hours": "https://www.mtabram.com/winter/hours-info/"
+        "hours": "https://www.mtabram.com/winter/hours-info/",
+        "map": "https://www.mtabram.com/winter/trail-map/"
       },
       "season": {
-        "opening": null,
-        "openingNote": "Opening day not announced yet",
+        "opening": "2026-12-26",
+        "openingNote": "Opens Dec 26 on the Westside (Skyline Chair and beginner terrain); Mainside opens as conditions allow. Open daily through Jan 3",
         "closing": null
       },
       "tickets": {
@@ -317,17 +319,16 @@
         {
           "dates": [
             "2026-12-26..2027-01-03",
-            "2027-02-13..2027-02-21"
+            "2027-02-11..2027-02-21"
           ],
-          "label": "Holiday week (extended operations)",
+          "label": "Holiday week, open daily",
           "sessions": [
             {
               "name": "Day",
               "start": "09:00",
               "end": "16:00",
               "price": 45,
-              "tentative": true,
-              "priceNote": "Mt. Abram adds days during holiday weeks; confirm on their site"
+              "priceNote": "Full day, no blackouts"
             }
           ]
         }
@@ -375,7 +376,8 @@
         "report": "https://www.skiblackmountain.org/mountain-report",
         "tickets": "https://www.skiblackmountain.org/tickets-passes-2026",
         "hours": "https://www.skiblackmountain.org/hours",
-        "deals": "https://www.skiblackmountain.org/llbean"
+        "deals": "https://www.skiblackmountain.org/llbean",
+        "map": "https://images.squarespace-cdn.com/content/v1/6239f187acd93328188c9223/f763df67-6493-4ae6-939c-17106f1bc7c9/AlpineMapNew.png"
       },
       "season": {
         "opening": "2026-12-26",
@@ -532,7 +534,8 @@
         "report": "https://www.sundayriver.com/mountain-report",
         "tickets": "https://www.sundayriver.com/lift-tickets",
         "hours": "https://www.sundayriver.com/hours-of-operation",
-        "deals": "https://www.sundayriver.com/deals-and-packages"
+        "deals": "https://www.sundayriver.com/deals-and-packages",
+        "map": "https://www.sundayriver.com/resort-maps"
       },
       "season": {
         "opening": null,
@@ -685,18 +688,19 @@
         "minutes": 67,
         "miles": 41.6
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "hoursTentative": "Pleasant Mountain hasn't posted 2026–27 hours yet. Times shown follow last season's pattern (night skiing 3:30–9 PM Mon–Sat).",
       "links": {
         "site": "https://www.pleasantmountain.com/",
         "report": "https://www.pleasantmountain.com/mountain-report",
         "tickets": "https://www.pleasantmountain.com/tickets-and-ticket-packs/daily-lift-tickets",
         "hours": "https://www.pleasantmountain.com/hours-of-operation",
-        "deals": "https://www.pleasantmountain.com/winter-activities/night-skiing"
+        "deals": "https://www.pleasantmountain.com/winter-activities/night-skiing",
+        "map": "https://www.pleasantmountain.com/trail-map"
       },
       "season": {
-        "opening": null,
-        "openingNote": "Opening day not announced yet",
+        "opening": "2026-12-26",
+        "openingNote": "Opens Dec 26 with the Summit Express, Rabbit Run triple and beginner carpet",
         "closing": null
       },
       "tickets": {
@@ -809,6 +813,32 @@
               "priceNote": "Holiday night skiing (includes holiday Sundays)"
             }
           ]
+        },
+        {
+          "dates": [
+            "2026-12-26..2026-12-27",
+            "2026-12-29"
+          ],
+          "label": "Opening week",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "08:30",
+              "end": "16:00",
+              "price": null,
+              "priceNote": "Not in the store's price list for this date. Check the ticket page",
+              "priceVaries": true,
+              "priceFloor": 62
+            },
+            {
+              "name": "Night",
+              "start": "15:30",
+              "end": "20:00",
+              "night": true,
+              "price": null,
+              "priceNote": "Holiday night skiing (includes holiday Sundays)"
+            }
+          ]
         }
       ],
       "deals": [
@@ -873,7 +903,8 @@
         "report": "https://www.saddlebackmaine.com/mountain-report/",
         "tickets": "https://www.saddlebackmaine.com/lift-tickets/",
         "hours": "https://www.saddlebackmaine.com/hours-of-operation/",
-        "deals": "https://www.saddlebackmaine.com/lift-tickets/"
+        "deals": "https://www.saddlebackmaine.com/lift-tickets/",
+        "map": "https://www.saddlebackmaine.com/trail-maps/"
       },
       "season": {
         "opening": null,
@@ -1001,7 +1032,9 @@
         "site": "https://sprucemountain.org/",
         "report": "https://sprucemountain.org/",
         "tickets": "https://sprucemountainmaine.wordpress.com/hours-and-rates/",
-        "hours": "https://sprucemountainmaine.wordpress.com/hours-and-rates/"
+        "hours": "https://sprucemountainmaine.wordpress.com/hours-and-rates/",
+        "map": "https://skimap.org/skimaps/view/36781",
+        "mapNote": "Trail map is the 2025 copy on Skimap.org"
       },
       "season": {
         "opening": null,
@@ -1096,7 +1129,8 @@
         "site": "https://www.titcombmountain.com/",
         "report": "https://www.titcombmountain.com/the-mountain",
         "tickets": "https://www.titcombmountain.com/day-tickets",
-        "hours": "https://www.titcombmountain.com/"
+        "hours": "https://www.titcombmountain.com/",
+        "map": "https://www.titcombmountain.com/the-mountain/trail-maps"
       },
       "season": {
         "opening": null,
@@ -1271,7 +1305,9 @@
         "site": "https://www.powderhousehill.com/",
         "report": "https://www.powderhousehill.com/",
         "tickets": "https://www.powderhousehill.com/",
-        "hours": "https://www.powderhousehill.com/"
+        "hours": "https://www.powderhousehill.com/",
+        "map": "https://skimap.org/skimaps/view/10211",
+        "mapNote": "Trail map is the 2015 copy on Skimap.org"
       },
       "season": {
         "opening": null,
@@ -1351,7 +1387,8 @@
         "site": "https://camdensnowbowl.com/",
         "report": "https://camdensnowbowl.com/current-conditions/",
         "tickets": "https://camdensnowbowl.com/lift-ticket/",
-        "hours": "https://camdenmaine.gov/departments/parks___recreation/"
+        "hours": "https://camdenmaine.gov/departments/parks___recreation/",
+        "map": "https://camdensnowbowl.com/ski-trail-map/"
       },
       "season": {
         "opening": null,
@@ -1497,7 +1534,8 @@
         "site": "https://cranmore.com/",
         "report": "https://cranmore.com/snow-report",
         "tickets": "https://cranmore.com/tickets",
-        "hours": "https://cranmore.com/hours"
+        "hours": "https://cranmore.com/hours",
+        "map": "https://cranmore.com/trail-map"
       },
       "season": {
         "opening": "2026-12-26",
@@ -1678,7 +1716,8 @@
         "site": "https://www.kingpine.com/",
         "report": "https://www.kingpine.com/the-mountain/snow-report/",
         "tickets": "https://www.kingpine.com/tickets-passes/ticket-rates/",
-        "hours": "https://www.kingpine.com/tickets-passes/ticket-rates/"
+        "hours": "https://www.kingpine.com/tickets-passes/ticket-rates/",
+        "map": "https://www.kingpine.com/the-mountain/trail-map/"
       },
       "season": {
         "opening": "2026-12-17",
@@ -2030,7 +2069,8 @@
       "links": {
         "site": "https://www.attitash.com/",
         "report": "https://www.attitash.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-        "tickets": "https://www.attitash.com/plan-your-trip/lift-access/tickets.aspx"
+        "tickets": "https://www.attitash.com/plan-your-trip/lift-access/tickets.aspx",
+        "map": "https://www.attitash.com/the-mountain/about-the-mountain/trail-map.aspx"
       },
       "season": {
         "opening": null,
@@ -2085,6 +2125,13 @@
               "priceNote": "Window price; online is cheaper"
             }
           ]
+        },
+        {
+          "dates": [
+            "2026-12-24..2026-12-25"
+          ],
+          "closed": true,
+          "label": "Closed Dec 24 and 25"
         }
       ],
       "deals": []
@@ -2110,7 +2157,9 @@
         "site": "https://skihermonmountain.com/",
         "report": "https://skihermonmountain.com/",
         "tickets": "https://skihermonmountain.com/rates/",
-        "store": "https://book.singenuity.com/997/catalog/activities"
+        "store": "https://book.singenuity.com/997/catalog/activities",
+        "map": "https://www.newenglandskihistory.com/maps/viewmap.php?id=15361",
+        "mapNote": "Trail map is the 2025–26 copy on New England Ski History"
       },
       "season": {
         "opening": null,
@@ -2210,7 +2259,9 @@
       "links": {
         "site": "https://www.facebook.com/p/Baker-Mt-Ski-Tow-Club-100063670898460/",
         "report": "https://snocountry.com/snow-report/maine/baker-mountain/",
-        "tickets": "https://binghammaine.gov/index.asp?DE=8CF4C6CB-E013-4842-B26C-3E14A2797933&SEC=6772A20F-27D3-40FE-9D91-45758083B2FE"
+        "tickets": "https://binghammaine.gov/index.asp?DE=8CF4C6CB-E013-4842-B26C-3E14A2797933&SEC=6772A20F-27D3-40FE-9D91-45758083B2FE",
+        "map": "https://skimap.org/skimaps/view/39615",
+        "mapNote": "Trail map is the 2026 copy on Skimap.org"
       },
       "season": {
         "opening": null,
@@ -2302,12 +2353,13 @@
         "minutes": 119,
         "miles": 72
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.blackmt.com/",
         "report": "https://www.blackmt.com/conditions",
         "tickets": "https://www.blackmt.com/tickets",
-        "store": "https://estore.blackmt.com/products/lift-tickets"
+        "store": "https://estore.blackmt.com/products/lift-tickets",
+        "map": "https://www.blackmt.com/trail-map"
       },
       "season": {
         "opening": null,
@@ -2363,6 +2415,17 @@
             5
           ],
           "url": "https://www.blackmt.com/friday-night-lights"
+        },
+        {
+          "id": "bmnh-otherpass",
+          "type": "info",
+          "title": "$25 with another ski area's season pass",
+          "summary": "Show a season pass from any other ski area and pay $25 for a lift ticket, through Christmas Day.",
+          "audience": "all",
+          "dates": [
+            "2026-12-22..2026-12-25"
+          ],
+          "url": "https://www.blackmt.com/conditions"
         }
       ]
     },
@@ -2383,11 +2446,12 @@
         "minutes": 119,
         "miles": 75
       },
-      "lastChecked": "2026-12-21",
+      "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.skiwildcat.com/",
         "report": "https://www.skiwildcat.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
-        "tickets": "https://www.skiwildcat.com/plan-your-trip/lift-access/tickets.aspx"
+        "tickets": "https://www.skiwildcat.com/plan-your-trip/lift-access/tickets.aspx",
+        "map": "https://www.skiwildcat.com/the-mountain/about-the-mountain/trail-map.aspx"
       },
       "season": {
         "opening": null,
@@ -2442,6 +2506,13 @@
               "priceNote": "Window price; online is cheaper"
             }
           ]
+        },
+        {
+          "dates": [
+            "2026-12-24..2026-12-25"
+          ],
+          "closed": true,
+          "label": "Closed Dec 24 and 25"
         }
       ],
       "deals": []
@@ -2468,7 +2539,8 @@
         "site": "https://www.sugarloaf.com/",
         "report": "https://www.sugarloaf.com/mountain-report",
         "tickets": "https://www.sugarloaf.com/lift-tickets",
-        "store": "https://shop.sugarloaf.com/l/lift-ticket/full-mountain/c/sugarloaf-lift-ticket?1165=2876&1164=2871"
+        "store": "https://shop.sugarloaf.com/l/lift-ticket/full-mountain/c/sugarloaf-lift-ticket?1165=2876&1164=2871",
+        "map": "https://www.sugarloaf.com/mountain-info#mountainmaps"
       },
       "season": {
         "opening": null,
@@ -2557,11 +2629,12 @@
         "site": "https://www.mcintyreskiarea.com/",
         "report": "https://www.mcintyreskiarea.com/hours-mountain-report/",
         "tickets": "https://www.mcintyreskiarea.com/hours-mountain-report/lift-tickets/",
-        "hours": "https://www.mcintyreskiarea.com/hours-mountain-report/"
+        "hours": "https://www.mcintyreskiarea.com/hours-mountain-report/",
+        "map": "https://www.mcintyreskiarea.com/hours-mountain-report/trail-map/"
       },
       "season": {
         "opening": "2026-12-23",
-        "openingNote": "Reopens Dec 23 (closed Dec 21–22)",
+        "openingNote": "Reopens Dec 23 at 9 AM (closed Dec 21–22)",
         "closing": "2027-03-28"
       },
       "tickets": {
@@ -3015,6 +3088,87 @@
               "tentative": true
             }
           ]
+        },
+        {
+          "dates": [
+            "2026-12-23"
+          ],
+          "label": "Special hours",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "16:00",
+              "price": 48,
+              "priceNote": "Online price; $5 more at the window. McIntyre's weekly hours say 9 AM–4 PM, but its season calendar says 10 AM–9 PM"
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-27"
+          ],
+          "label": "To be confirmed",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Online price; $5 more at the window. McIntyre's weekly hours show 9 AM–4 PM this day, so check first",
+              "tentative": true
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window. McIntyre's weekly hours show 9 AM–4 PM this day, so check first",
+              "tentative": true
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "21:00",
+              "night": true,
+              "price": 47,
+              "priceNote": "Online price; $5 more at the window. McIntyre's weekly hours show 9 AM–4 PM this day, so check first",
+              "tentative": true
+            }
+          ]
+        },
+        {
+          "dates": [
+            "2026-12-28"
+          ],
+          "label": "To be confirmed",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "09:00",
+              "end": "18:00",
+              "price": 62,
+              "priceNote": "Online price; $5 more at the window. McIntyre's weekly hours show it closed this day, but its season calendar shows it open, so check first",
+              "tentative": true
+            },
+            {
+              "name": "Half day",
+              "start": "13:00",
+              "end": "18:00",
+              "price": 54,
+              "priceNote": "Online price; $5 more at the window. McIntyre's weekly hours show it closed this day, but its season calendar shows it open, so check first",
+              "tentative": true
+            },
+            {
+              "name": "Night",
+              "start": "16:00",
+              "end": "21:00",
+              "night": true,
+              "price": 47,
+              "priceNote": "Online price; $5 more at the window. McIntyre's weekly hours show it closed this day, but its season calendar shows it open, so check first",
+              "tentative": true
+            }
+          ]
         }
       ],
       "deals": []
@@ -3041,7 +3195,8 @@
         "site": "https://www.brettonwoods.com/",
         "report": "https://www.brettonwoods.com/snow-trail-report/",
         "tickets": "https://store.brettonwoods.com/s/tickets",
-        "hours": "https://www.brettonwoods.com/hours/"
+        "hours": "https://www.brettonwoods.com/hours/",
+        "map": "https://www.brettonwoods.com/plan-visit/maps/?map-id=2287"
       },
       "season": {
         "opening": null,
@@ -3162,7 +3317,8 @@
         "site": "https://www.loonmtn.com/",
         "report": "https://www.loonmtn.com/mountain-report",
         "tickets": "https://www.loonmtn.com/lift-tickets",
-        "store": "https://shop.loonmtn.com/s/lift-ticket"
+        "store": "https://shop.loonmtn.com/s/lift-ticket",
+        "map": "https://www.loonmtn.com/mountain-maps"
       },
       "season": {
         "opening": null,
@@ -3266,11 +3422,12 @@
         "site": "https://www.gunstock.com/",
         "report": "https://snocountry.com/snow-report/new-hampshire/gunstock-mountain-resort/",
         "tickets": "https://www.gunstock.com/winter/tickets-passes/",
-        "night": "https://www.gunstock.com/winter/night-sessions/"
+        "night": "https://www.gunstock.com/winter/night-sessions/",
+        "map": "https://www.gunstock.com/winter/trail-map/"
       },
       "season": {
         "opening": "2026-12-23",
-        "openingNote": "Plans to open Dec 23",
+        "openingNote": "Opens Dec 23 for its 90th season",
         "closing": null
       },
       "tickets": {
@@ -3494,7 +3651,8 @@
         "report": "https://www.cannonmt.com/mountain-report",
         "tickets": "https://www.cannonmt.com/tickets",
         "hours": "https://www.cannonmt.com/hours",
-        "store": "https://estore.cannonmt.com/"
+        "store": "https://estore.cannonmt.com/",
+        "map": "https://www.cannonmt.com/trail-map"
       },
       "season": {
         "opening": null,
@@ -3609,7 +3767,8 @@
         "report": "https://www.waterville.com/snow-report-maps",
         "tickets": "https://www.waterville.com/lift-tickets",
         "hours": "https://www.waterville.com/hours-of-operation",
-        "store": "https://shop2.waterville.com/lifttickets"
+        "store": "https://shop2.waterville.com/lifttickets",
+        "map": "https://www.waterville.com/snow-report-maps"
       },
       "season": {
         "opening": null,
@@ -3899,7 +4058,8 @@
         "site": "https://skibigmoose.com/",
         "report": "https://snocountry.com/snow-report/maine/big-moose-mountain/",
         "tickets": "https://skibigmoose.com/ticket-and-pricing",
-        "hours": "https://skibigmoose.com/calendar"
+        "hours": "https://skibigmoose.com/calendar",
+        "map": "https://skibigmoose.com/trail-map"
       },
       "season": {
         "opening": "2026-12-19",
@@ -4004,7 +4164,9 @@
       "links": {
         "site": "https://skimtjefferson.com/",
         "report": "https://skimtjefferson.com/",
-        "tickets": "https://skimtjefferson.com/"
+        "tickets": "https://skimtjefferson.com/",
+        "map": "https://skimap.org/skimaps/view/28667",
+        "mapNote": "Trail map is the 2019 copy on Skimap.org"
       },
       "season": {
         "opening": null,
@@ -4087,7 +4249,8 @@
         "report": "https://bigrockmaine.com/mountain/trail-report/",
         "tickets": "https://bigrockmaine.com/plan-your-visit/tickets-passes/",
         "hours": "https://bigrockmaine.com/plan-your-visit/hours-operations/",
-        "store": "https://estore.bigrockmaine.com/products/lift-tickets-1"
+        "store": "https://estore.bigrockmaine.com/products/lift-tickets-1",
+        "map": "https://bigrockmaine.com/wp-content/uploads/2026/09/Big-Rock_Trail-Map_Web-scaled.jpg"
       },
       "season": {
         "opening": "2026-12-26",
@@ -4291,7 +4454,8 @@
       "links": {
         "site": "https://www.lonesomepines.org/",
         "report": "https://www.facebook.com/profile.php?id=100063452446756",
-        "tickets": "https://www.lonesomepines.org/rentals"
+        "tickets": "https://www.lonesomepines.org/rentals",
+        "map": "https://www.lonesomepines.org/lonesome-pine-trails"
       },
       "season": {
         "opening": "2026-12-12",
@@ -4446,13 +4610,14 @@
         "site": "https://www.wolfeboronh.us/245/Abenaki-Ski-Area",
         "report": "https://www.facebook.com/AbenakiPopWhalen",
         "tickets": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes",
-        "hours": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes"
+        "hours": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes",
+        "map": "https://www.wolfeboronh.us/ImageRepository/Document?documentID=1017"
       },
       "season": {
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "Tentative opening Dec 26, weather permitting. The town's page still showed it closed on Dec 21, so check Facebook or call (603) 569-5639"
+        "openingNote": "Tentative opening Dec 26, weather permitting. Its page still showed it closed on Dec 22, so check Facebook or call (603) 569-5639"
       },
       "tickets": {
         "kind": "fixed",
@@ -4651,7 +4816,9 @@
       "links": {
         "site": "https://www.lincolnnh.gov/1680/Kanc-Rec-Area-Guidelines-for-Use",
         "report": "https://www.lincolnnh.gov/1680/Kanc-Rec-Area-Guidelines-for-Use",
-        "tickets": "https://linwood.recdesk.com/"
+        "tickets": "https://linwood.recdesk.com/",
+        "map": "https://skimap.org/skimaps/view/24415",
+        "mapNote": "Trail map is the 2022 copy on Skimap.org"
       },
       "season": {
         "opening": null,
@@ -4732,7 +4899,9 @@
       "links": {
         "site": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/",
         "report": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/",
-        "tickets": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/"
+        "tickets": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/",
+        "map": "https://skimap.org/skimaps/view/7984",
+        "mapNote": "Trail map is the 2014 copy on Skimap.org"
       },
       "season": {
         "opening": null,
@@ -4857,7 +5026,9 @@
         "site": "https://www.pinnacleskiclub.com/",
         "report": "https://www.pinnacleskiclub.com/",
         "tickets": "https://www.pinnacleskiclub.com/",
-        "hours": "https://www.pinnacleskiclub.com/"
+        "hours": "https://www.pinnacleskiclub.com/",
+        "map": "https://skimap.org/skimaps/view/20926",
+        "mapNote": "Trail map is the 2021 copy on Skimap.org"
       },
       "season": {
         "opening": null,
@@ -4934,7 +5105,9 @@
       "links": {
         "site": "https://mainstreetskowhegan.org/eaton-mountain/",
         "report": "https://mainstreetskowhegan.org/eaton-mountain/",
-        "tickets": "https://mainstreetskowhegan.org/eaton-mountain/"
+        "tickets": "https://mainstreetskowhegan.org/eaton-mountain/",
+        "map": "https://skimap.org/skimaps/view/17775",
+        "mapNote": "Trail map is the 2015 copy on Skimap.org"
       },
       "season": {
         "opening": null,

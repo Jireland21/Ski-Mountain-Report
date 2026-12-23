@@ -19,6 +19,8 @@ Across the top are the search fields: your **starting point** (ZIP, town or addr
 
 **Favorites**: tap the ☆ on a mountain's postcard (or **Add to favorites** in its details) to star it. Starred mountains are pinned in a Favorites section at the top of the list, whatever the sort, drive range or season, and a favorites bar above the list and map has one-tap links to each one's mountain report, tickets and website. Favorites are saved in the browser on each device; they aren't put in share links.
 
+**Trail maps**: each mountain's details and review guide have a **Trail map** button. It opens the mountain's own map, or an archive copy (with its year noted) for small hills that don't post one.
+
 **Options** holds the Maine-resident setting, the ranking weights and a share link. **Sources** says where each piece of data comes from and when it last updated.
 
 ## How the data stays current

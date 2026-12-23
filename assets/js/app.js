@@ -405,6 +405,16 @@ function favBtnHTML(r) {
     aria-label="${on ? 'Remove' : 'Add'} ${esc(r.name)} ${on ? 'from' : 'to'} favorites" title="${on ? 'Remove from favorites' : 'Add to favorites'}">${icon(on ? 'starFill' : 'star')}</button>`;
 }
 
+// The trail map: the mountain's own, or an archive copy whose age is noted under the buttons.
+function mapButton(r) {
+  return r.links.map ? `<a class="btn" href="${esc(r.links.map)}" target="_blank" rel="noopener">${icon('map')}Trail map</a>` : '';
+}
+
+function mapNote(r) {
+  const text = r.links.map ? r.links.mapNote : 'No trail map found online';
+  return text ? `<p class="note map-note">${esc(text)}</p>` : '';
+}
+
 function favToggleHTML(id) {
   const on = isFav(id);
   return `<button type="button" class="fav-toggle" data-fav="${esc(id)}" aria-pressed="${on}">${icon(on ? 'starFill' : 'star')}${on ? 'Favorite' : 'Add to favorites'}</button>`;
@@ -587,9 +597,11 @@ function detailHTML(r, date, kind) {
       <div class="actions">
         <a class="btn" href="${esc(r.links.tickets)}" target="_blank" rel="noopener">${icon('ticket')}Tickets</a>
         <a class="btn" href="${esc(r.links.hours || r.links.site)}" target="_blank" rel="noopener">${icon('clock')}Hours</a>
+        ${mapButton(r)}
         ${state.origin ? `<a class="btn" href="${esc(directionsUrl(state.origin, r))}" target="_blank" rel="noopener">${icon('car')}Directions</a>` : ''}
         ${state.reviews?.[r.id] && state.tab !== 'reviews' && !$('#guide')?.open ? `<button type="button" class="btn" data-g="${esc(r.id)}">${icon('chat')}Review guide</button>` : ''}
       </div>
+      ${mapNote(r)}
 
       <section class="card">
         <h2>Hours &amp; tickets · ${S.formatDay(date)}</h2>
@@ -1129,7 +1141,9 @@ function guideHTML(r, g, kind) {
         <button type="button" class="btn to-detail" data-r="${esc(r.id)}">${icon('ticket')}Prices &amp; hours</button>
         <a class="btn" href="${esc(r.links.report)}" target="_blank" rel="noopener">${icon('report')}Mountain report</a>
         <a class="btn" href="${esc(r.links.site)}" target="_blank" rel="noopener">${icon('globe')}Website</a>
+        ${mapButton(r)}
       </div>
+      ${mapNote(r)}
 
       <section class="card">
         <h2>Who it suits</h2>

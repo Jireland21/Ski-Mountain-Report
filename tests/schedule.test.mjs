@@ -24,6 +24,28 @@ test('every resort has the fields the site needs', () => {
   }
 });
 
+test('trail maps: https links, and an archive copy says how old it is', () => {
+  const archive = /skimap\.org|newenglandskihistory\.com/;
+  for (const { id, links } of data.resorts) {
+    if (!links.map) { assert.ok(!links.mapNote, `${id} has a map note but no map`); continue; }
+    assert.match(links.map, /^https:\/\/\S+$/, `${id} map link`);
+    assert.equal(archive.test(links.map), /\b20\d\d/.test(links.mapNote || ''), `${id}: only archive maps need a dated note`);
+  }
+  assert.deepEqual(data.resorts.filter(r => !r.links.map).map(r => r.id).sort(), ['mt-eustis', 'mt-prospect', 'quoggy-jo']);
+});
+
+test('Christmas week 2026: opening days and closures the mountains posted', () => {
+  assert.equal(at('mt-abram', '2026-12-25', PRESEASON).day.status, 'before-season');
+  assert.equal(at('mt-abram', '2026-12-28', PRESEASON).day.status, 'open');
+  const pleasant = at('pleasant-mountain', '2026-12-26', PRESEASON).day;
+  assert.equal(pleasant.status, 'open');
+  assert.equal(pleasant.sessions.find(s => s.name === 'Night').end, '20:00');
+  assert.equal(at('pleasant-mountain', '2026-12-28', PRESEASON).day.sessions.find(s => s.name === 'Night').end, '21:00');
+  for (const id of ['attitash', 'wildcat']) {
+    assert.deepEqual(['2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26'].map(d => at(id, d).day.status), ['open', 'closed', 'closed', 'open'], id);
+  }
+});
+
 test('date helpers', () => {
   assert.equal(S.dayOfWeek('2026-12-21'), 1); // Monday
   assert.equal(S.addDays('2026-12-31', 1), '2027-01-01');
@@ -78,12 +100,15 @@ test('Black Mountain: before opening, L.L.Bean Thursdays, vacation week', () => 
   assert.equal(at('black-mountain', '2027-01-05').day.status, 'closed'); // Tuesday
 });
 
-test('Mt. Abram: opening TBD while pre-season; resident Thursday deal', () => {
-  assert.equal(at('mt-abram', '2027-01-07', PRESEASON).day.status, 'tbd');
+test('Camden: opening TBD while pre-season with no date announced', () => {
+  assert.equal(at('camden-snow-bowl', '2027-01-07', PRESEASON).day.status, 'tbd');
+});
+
+test('Mt. Abram: resident Thursday deal; open daily in the holiday week', () => {
   assert.equal(at('mt-abram', '2027-01-07').cheapest.price, 19.6);
   assert.equal(at('mt-abram', '2027-01-07', OPEN, { mainer: false }).cheapest.price, 45);
   assert.equal(at('mt-abram', '2027-01-05').day.status, 'closed'); // Tuesday
-  assert.ok(at('mt-abram', '2026-12-28').day.sessions[0].tentative); // holiday week, unconfirmed
+  assert.ok(!at('mt-abram', '2026-12-28').day.sessions[0].tentative); // Monday in the holiday week, confirmed by the mountain
 });
 
 test('Sunday River twilight only on listed dates', () => {
