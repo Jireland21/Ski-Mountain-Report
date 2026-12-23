@@ -99,7 +99,7 @@ export function resolveDay(resort, date, cond, today = todayET()) {
     return { status: 'before-season', sessions: [], label: `Opens ${formatShort(season.opening)}`, note: season.openingNote || '' };
   }
   if (!season.opening && state.known && state.preSeason) {
-    return { status: 'tbd', sessions: [], label: 'Opening TBD', note: cond.operatingStatus || season.openingNote || '' };
+    return { status: 'tbd', sessions: [], label: 'Opening TBD', note: season.openingNote || cond.operatingStatus || '' };
   }
   if (date === today && state.tempClosed) {
     return { status: 'closed', sessions: [], label: 'Closed today', note: cond.operatingStatus || '' };
@@ -152,6 +152,26 @@ function withDatePrices(resort, date, sessions) {
   });
 }
 
+/** The lowest online full-day price still on sale: from the store's prices by date when we have them. */
+export function onlineFrom(resort, today = todayET()) {
+  const byDate = Object.entries(resort.datePrices?.sessions?.Day || {}).filter(([d]) => d >= today).map(([, p]) => p);
+  return byDate.length ? Math.min(...byDate) : resort.tickets.online?.price ?? null;
+}
+
+/**
+ * Use the mountain's own trail and lift totals (resort.totals) where the snow-report feed counts
+ * differently, for example by including a tubing carpet. The open counts still come from the feed.
+ */
+export function attachTotals(conditions, resorts) {
+  for (const r of resorts) {
+    const c = conditions?.[r.id];
+    if (!c || !r.totals) continue;
+    if (r.totals.trails) c.trailsTotal = r.totals.trails;
+    if (r.totals.lifts) c.liftsTotal = r.totals.lifts;
+  }
+  return conditions;
+}
+
 /** Attach data/prices.json to the resorts it covers. */
 export function attachPrices(resorts, prices) {
   if (!prices?.resorts) return resorts;
@@ -160,6 +180,47 @@ export function attachPrices(resorts, prices) {
     if (p) r.datePrices = { checked: p.checked || prices.checked, source: p.source, sessions: p.sessions };
   }
   return resorts;
+}
+
+/** Dated warnings to show in a mountain's details (limited terrain, early closing, storm news). */
+export function noticesFor(resort, date) {
+  return (resort.notices || []).filter(n => matchesAny(date, n.dates));
+}
+
+/** True once every date a deal lists is in the past. A deal with no dates never ends. */
+export function dealEnded(deal, today = todayET()) {
+  return Array.isArray(deal.dates) && deal.dates.every(s => (s.split('..')[1] || s) < today);
+}
+
+/** An open day whose every session is unconfirmed: the mountain hasn't said it will open. */
+export function unconfirmed(day) {
+  return !!day && day.status === 'open' && day.sessions.length > 0 && day.sessions.every(s => s.tentative);
+}
+
+/**
+ * The usual week, from the schedule rules that aren't tied to dates, for mountains with no opening day yet:
+ * { text: 'Wed–Fri 4–7 PM · Sat 11 AM–7 PM', last: true when the hours are the last ones posted }.
+ * Returns null when no regular hours are known.
+ */
+export function usualHours(resort) {
+  const rules = (resort.schedule || []).filter(r => !r.dates && !r.closed && !r.add);
+  const days = [1, 2, 3, 4, 5, 6, 0].map(dow => {
+    const sessions = rules.filter(r => !r.days || r.days.includes(dow)).at(-1)?.sessions || [];
+    if (!sessions.length || sessions.some(s => !s.start)) return null;
+    const ends = sessions.map(s => s.end);
+    return { dow, last: sessions.some(s => s.tentative), span: fmtSpan(sessions.map(s => s.start).sort()[0], ends.every(Boolean) ? ends.sort().at(-1) : null) };
+  });
+  const runs = [];
+  for (const [i, d] of days.entries()) {
+    if (!d) continue;
+    const prev = runs.at(-1);
+    if (prev && prev.to === i - 1 && prev.span === d.span) prev.to = i;
+    else runs.push({ from: i, to: i, span: d.span });
+  }
+  if (!runs.length) return null;
+  const name = i => DOWS[days[i].dow];
+  const label = r => (r.from === r.to ? name(r.from) : r.to === r.from + 1 ? `${name(r.from)} & ${name(r.to)}` : `${name(r.from)}–${name(r.to)}`);
+  return { text: runs.map(r => `${label(r)} ${r.span}`).join(' · '), last: days.some(d => d?.last) };
 }
 
 /** Deals that apply on `date`. Pass the resolved day so price deals only show on operating days. */
@@ -191,6 +252,17 @@ export function fullDaySessions(day) {
   if (!day || day.status !== 'open' || !day.sessions.length) return [];
   const first = day.sessions.map(s => s.start || '').sort()[0];
   return day.sessions.filter(s => (s.start || '') === first);
+}
+
+/**
+ * When the lifts only start at 2 PM or later, the day's main ticket is an afternoon or night ticket, not a
+ * full day: { kind: 'Night' | 'Afternoon', span: '3–8 PM' }. Null on an ordinary day.
+ */
+export function lateDay(day) {
+  const main = fullDaySessions(day);
+  if (!main.length || !main[0].start || main[0].start < '14:00') return null;
+  const ends = main.map(s => s.end);
+  return { kind: main.some(s => s.night) ? 'Night' : 'Afternoon', span: fmtSpan(main[0].start, ends.every(Boolean) ? ends.sort().at(-1) : null) };
 }
 
 /**
@@ -285,6 +357,7 @@ export function trailRatio(cond) {
  * weights: { price, trails, extras } (0–5 each)
  * Price is scaled within the day's candidates (cheapest = 1). Unknown prices score 0 on price.
  * Extras = night skiing (0.5) + a deal or special that day (0.5).
+ * Days the mountain hasn't confirmed go below every confirmed one, whatever they score.
  */
 export function rankCandidates(candidates, weights = { price: 5, trails: 3, extras: 1 }) {
   const open = candidates.filter(c => c.day.status === 'open');
@@ -300,7 +373,7 @@ export function rankCandidates(candidates, weights = { price: 5, trails: 3, extr
     const score = (weights.price * priceScore + weights.trails * trailScore + weights.extras * extras) / wSum;
     return { ...c, score: Math.round(score * 100), parts: { priceScore, trailScore, extras } };
   });
-  scored.sort((a, b) => b.score - a.score || ((a.drive?.minutes ?? 1e9) - (b.drive?.minutes ?? 1e9)));
+  scored.sort((a, b) => unconfirmed(a.day) - unconfirmed(b.day) || b.score - a.score || ((a.drive?.minutes ?? 1e9) - (b.drive?.minutes ?? 1e9)));
   return scored;
 }
 

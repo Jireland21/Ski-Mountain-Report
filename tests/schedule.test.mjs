@@ -129,7 +129,7 @@ test('dynamic-price resorts show "varies" on weekends and holidays instead of gu
   assert.ok(at('sunday-river', '2027-01-07').cheapest.from);
   for (const [id, date] of [['sunday-river', '2026-12-28'], ['sunday-river', '2027-01-09'], ['saddleback', '2026-12-29'], ['saddleback', '2027-01-09'], ['pleasant-mountain', '2027-01-09']]) {
     const day = at(id, date).day;
-    assert.equal(S.cheapestFor(day, []), null, `${id} ${date} should have no guessed price`);
+    assert.equal(S.cheapestFor(day, [], { fullDay: true }), null, `${id} ${date} should have no guessed price`);
     assert.ok(S.priceVaries(day), `${id} ${date} should say the price varies`);
   }
   assert.equal(S.priceVaries(at('saddleback', '2027-01-09').day).cap, 140); // under the window price
@@ -144,7 +144,8 @@ test('store prices by date replace the "from"/"varies" prices and keep the "from
   const prices = structuredClone(STORE_PRICES);
   const resorts = S.attachPrices(structuredClone(data.resorts), prices);
   const day = (id, date) => S.resolveDay(resorts.find(r => r.id === id), date, OPEN, '2026-12-21');
-  const sr = S.cheapestFor(day('sunday-river', '2026-12-26'), []);
+  const sr = S.cheapestFor(day('sunday-river', '2026-12-26'), [], { fullDay: true });
+  assert.equal(S.cheapestFor(day('sunday-river', '2026-12-26'), []).price, 54); // the twilight-only ticket
   assert.equal(sr.price, 148);
   assert.ok(sr.from && !sr.est);
   assert.equal(S.priceVaries(day('sunday-river', '2026-12-26')), null);
@@ -292,9 +293,11 @@ test('group 3 additions: store prices, McIntyre and Waterville calendars, Gunsto
   assert.ok(day('waterville-valley', '2027-01-16').sessions.find(s => s.night).tentative);
   assert.equal(cheapest('waterville-valley', '2027-01-22'), 25);
   assert.equal(day('waterville-valley', '2027-04-11').status, 'after-season');
-  // McIntyre: reopens Dec 23, closed Christmas, One Great Rate on Saturdays, half day is cheapest midweek
-  assert.equal(day('mcintyre', '2026-12-22').status, 'before-season');
-  assert.equal(day('mcintyre', '2026-12-25').status, 'closed');
+  // McIntyre: reopens Dec 26 after the storm, One Great Rate on Saturdays, half day is cheapest midweek
+  assert.equal(day('mcintyre', '2026-12-25').status, 'before-season');
+  assert.equal(day('mcintyre', '2026-12-26').status, 'open');
+  assert.ok(S.unconfirmed(day('mcintyre', '2026-12-28')));
+  assert.equal(S.hoursText(day('mcintyre', '2027-01-04')), '10 AM–8 PM'); // Mondays run later
   assert.equal(cheapest('mcintyre', '2027-01-13'), 40);
   assert.ok(day('mcintyre', '2027-01-16').sessions.some(s => s.name === 'One Great Rate'));
   assert.ok(!S.hasNight(day('mcintyre', '2027-01-12'))); // Tuesday 10–6
@@ -324,9 +327,11 @@ test('group 4 additions: Big Moose, Mt. Jefferson, Big Rock, Quoggy Jo, Lonesome
   assert.ok(!S.hasNight(day('big-rock', '2027-02-17')));
   // Opening TBD while there's no feed and no posted date
   for (const id of ['mt-jefferson', 'quoggy-jo']) assert.equal(S.resolveDay(R(id), '2027-01-16', undefined, TODAY).status, 'tbd', id);
-  // Lonesome Pine opened Dec 12: closed Christmas, short Christmas Eve, Saturday evening ticket
-  const lpDay = date => S.resolveDay(R('lonesome-pine'), date, undefined, TODAY);
-  assert.equal(lpDay('2026-12-11').status, 'before-season');
+  // Lonesome Pine: TBD until it's confirmed open; then closed Christmas, short Christmas Eve, Saturday evening ticket
+  assert.equal(S.resolveDay(R('lonesome-pine'), '2027-01-16', undefined, TODAY).status, 'tbd');
+  const lp = structuredClone(R('lonesome-pine'));
+  delete lp.season.openingTbd;
+  const lpDay = date => S.resolveDay(lp, date, undefined, TODAY);
   assert.equal(lpDay('2026-12-23').status, 'open');
   assert.equal(lpDay('2026-12-25').status, 'closed');
   assert.equal(lpDay('2026-12-24').sessions[0].end, '14:00');
@@ -438,4 +443,65 @@ test('daily price refresh: every store matches a resort session, and each resort
   const resorts = S.attachPrices(structuredClone(data.resorts), prices);
   const day = S.resolveDay(resorts.find(r => r.id === 'attitash'), '2027-01-05', OPEN, TODAY);
   assert.match(day.sessions[0].priceNote, /as of Dec 21/);
+});
+
+test('Dec 24–26 storm: closed, shortened and unconfirmed days', () => {
+  const day = (id, date) => S.resolveDay(R(id), date, OPEN, TODAY);
+  for (const id of ['gunstock', 'waterville-valley', 'attitash', 'wildcat', 'cannon', 'saddleback', 'king-pine', 'lost-valley']) assert.equal(day(id, '2026-12-24').status, 'closed', id);
+  for (const id of ['gunstock', 'waterville-valley', 'attitash', 'wildcat', 'cannon', 'king-pine', 'lost-valley']) assert.equal(day(id, '2026-12-25').status, 'closed', id);
+  assert.equal(S.hoursText(day('bretton-woods', '2026-12-24')), '9 AM–3 PM');
+  assert.equal(S.hoursText(day('gunstock', '2026-12-26')), '9 AM–4 PM');
+  assert.ok(!S.hasNight(day('gunstock', '2026-12-23')) && !S.hasNight(day('gunstock', '2026-12-26')));
+  for (const [id, date] of [['attitash', '2026-12-26'], ['wildcat', '2026-12-26'], ['big-moose', '2026-12-26'], ['black-mountain', '2026-12-26'], ['saddleback', '2026-12-25']]) assert.ok(S.unconfirmed(day(id, date)), id);
+  assert.ok(!S.unconfirmed(day('attitash', '2026-12-27')));
+});
+
+test('unconfirmed days rank below every confirmed one', () => {
+  const c = (id, price, tentative) => ({ resort: { id }, day: { status: 'open', sessions: [{ name: 'Day', start: '09:00', end: '16:00', price, tentative }] }, cheapest: { price }, ratio: 0.5, deals: [], drive: { minutes: 30 } });
+  assert.deepEqual(S.rankCandidates([c('maybe', 10, true), c('sure', 100, false), c('other', 60, false)]).map(x => x.resort.id), ['other', 'sure', 'maybe']);
+});
+
+test('a day that starts at 2 PM or later is a night or afternoon ticket, not a full day', () => {
+  const late = (id, date) => { const r = structuredClone(R(id)); delete r.season.openingTbd; return S.lateDay(S.resolveDay(r, date, OPEN, TODAY)); };
+  assert.deepEqual(late('lost-valley', '2027-01-04'), { kind: 'Night', span: '3 PM–8 PM' });
+  assert.deepEqual(late('titcomb', '2027-01-05'), { kind: 'Afternoon', span: '3 PM–6 PM' });
+  assert.equal(late('lost-valley', '2027-01-09'), null);
+  assert.equal(late('hermon-mountain', '2027-01-09'), null); // start not posted
+  assert.equal(S.lateDay({ status: 'closed', sessions: [] }), null);
+});
+
+test('usual hours for hills with no opening day', () => {
+  assert.deepEqual(S.usualHours(R('abenaki')), { text: 'Wed–Fri 4 PM–7 PM · Sat 11 AM–7 PM · Sun 11 AM–6 PM', last: false });
+  assert.deepEqual(S.usualHours(R('spruce-mountain')), { text: 'Wed 5 PM–8 PM · Fri 5 PM–8 PM · Sat 10 AM–8 PM · Sun 11 AM–6 PM', last: true });
+  assert.equal(S.usualHours(R('baker-mountain')).text, 'Sat & Sun 11 AM–4 PM');
+  assert.equal(S.usualHours(R('mt-prospect')), null); // times never posted
+  assert.equal(S.usualHours(R('eaton-mountain')), null);
+});
+
+test('lowest online price comes from the store and drops past dates', () => {
+  const r = { tickets: { online: { price: 85 } }, datePrices: { sessions: { Day: { '2026-12-20': 20, '2026-12-26': 79, '2027-01-10': 59 } } } };
+  assert.equal(S.onlineFrom(r, '2026-12-23'), 59);
+  assert.equal(S.onlineFrom(r, '2027-02-01'), 85);
+  assert.equal(S.onlineFrom({ tickets: { online: { price: null } } }), null);
+});
+
+test('mountain totals replace the feed totals, not its open counts', () => {
+  const c = S.attachTotals({ a: { trailsOpen: 3, trailsTotal: 44, liftsOpen: 1, liftsTotal: 5 } }, [{ id: 'a', totals: { trails: 42 } }, { id: 'b', totals: { lifts: 2 } }]);
+  assert.deepEqual(c, { a: { trailsOpen: 3, trailsTotal: 42, liftsOpen: 1, liftsTotal: 5 } });
+});
+
+test('dated notices, ended offers and blackout Thursdays', () => {
+  for (const r of data.resorts) for (const n of r.notices || []) {
+    assert.ok(n.text && /^https:\/\//.test(n.url) && n.dates.length, `${r.id} notice`);
+  }
+  assert.equal(S.noticesFor(R('mt-abram'), '2026-12-26').length, 1);
+  assert.equal(S.noticesFor(R('mt-abram'), '2027-01-10').length, 0);
+  assert.ok(S.dealEnded({ dates: ['2026-12-22..2026-12-25'] }, '2026-12-26'));
+  assert.ok(!S.dealEnded({ dates: ['2026-12-22..2026-12-25'] }, '2026-12-25'));
+  assert.ok(!S.dealEnded({}, '2030-01-01'));
+  assert.ok(!at('saddleback', '2026-12-31').deals.some(d => d.id === 'sb-maine-thu'));
+  assert.ok(at('saddleback', '2027-01-07').deals.some(d => d.id === 'sb-maine-thu'));
+  // Pleasant Mountain: Jan 3 and Feb 21 are ordinary Sundays, with no night skiing
+  assert.ok(!S.hasNight(at('pleasant-mountain', '2027-01-03').day) && !S.hasNight(at('pleasant-mountain', '2027-02-21').day));
+  assert.ok(S.hasNight(at('pleasant-mountain', '2026-12-27').day));
 });

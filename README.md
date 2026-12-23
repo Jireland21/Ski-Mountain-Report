@@ -33,6 +33,8 @@ Across the top are the search fields: your **starting point** (ZIP, town or addr
 | Each date's online ticket price at the 12 date-priced mountains | Each resort's online store, read by a headless browser (`scripts/update-prices.mjs` → `data/prices.json`) | Automatically, once a day (the first scheduled run, about 5:20 AM Eastern) |
 | Beginner-only tickets and first-timer packages | Researched by hand (`tickets.beginner` and `tickets.learn` in `data/resorts.json`); at Sunday River, Pleasant Mountain, Sugarloaf, Loon and Bretton Woods the price for each date comes from the store with the daily refresh | When re-checked; daily for those five |
 | Lift hours, fixed ticket prices, deals, season dates | Researched by hand from each resort's website (`data/resorts.json`, with a `lastChecked` date and source link) | When re-checked |
+| Storm closures, limited terrain and other dated warnings | Added by hand from each mountain's own report: closed days go in `schedule`, and warnings in `notices` (text, dates and a source link), which show in a mountain's details on those dates | When re-checked |
+| Trail and lift totals the feed counts differently | `totals` in `data/resorts.json`, from the mountain's own pages; the open counts still come from the feed | When re-checked |
 | Weather | National Weather Service API (live, in the browser) | Every page load, cached 30 min |
 | Drive time and distance | From 04210: looked up on Google Maps in light traffic (Dec 22, 2026), saved as `driveFromDefault`. From anywhere else: OSRM routing on OpenStreetMap (live, in the browser), scaled to Google's pace. `winterRoad` keeps Waterville Valley's route off Tripoli Road, which closes for the winter | When the starting point changes, cached 7 days |
 | Starting point lookup | Zippopotam.us (ZIP codes) and OpenStreetMap Nominatim (towns/addresses) | On demand |
@@ -52,14 +54,14 @@ Price ranges as of the first check (the daily refresh keeps `data/prices.json` c
 | --- | --- | --- |
 | Sunday River | $94–$101 most midweek days, $115–$148 weekends and holidays, $49–$77 late March, $69 in April | none, online only |
 | Saddleback | $63 most midweek days, $68–$132 weekends and holidays, $54 mid-March, $44 from Mar 29 | $140 |
-| Pleasant Mountain | $62 weekdays, $89 weekends and holidays; night $37 ($42 Saturdays and holidays); Monday Night Madness $26; Sunday afternoon $40 | not published |
+| Pleasant Mountain | $62 weekdays, $89 weekends and holidays; night $37 ($42 Saturdays and holidays); Monday Night Madness $26; Sunday afternoon $40 | $99 |
 | Cranmore | $79 Christmas week, $85 most midweek days, $104 weekends, $119 holiday weekends and Presidents' week, $59 Sunday Deal Days | $104 midweek, $134 weekends/holidays |
-| Sugarloaf | $62 most Jan–Feb midweek days, $88–$112 weekends, $127 Christmas week, $105 Presidents' week, $57 March midweek, $44 from Apr 26 | not published |
+| Sugarloaf | $62 most Jan–Feb midweek days, $88–$112 weekends, $127 Christmas week, $105 Presidents' week, $57 March midweek, $44 from Apr 26 | $150 |
 | Attitash | $119 most days, $149 weekends, holidays and vacation weeks (store sells through Apr 4) | $132 / $165 |
 | Wildcat | $99 most days, $129 weekends, holidays and vacation weeks, $79 Jan 25–29 (store sells through Apr 11) | $110 / $143 |
 | Black Mountain (Jackson) | $49 most days, $69–$119 on busy weekends and holidays | $149 |
-| Loon | $91–$121 most midweek days, $159 most weekends and holidays, $60–$99 from late March (cheapest tier still on sale) | not published |
-| Bretton Woods | $129 Mon–Thu, $169 Fri–Sun and holidays (store sells through Mar 18 so far) | not published |
+| Loon | $91–$121 most midweek days, $159 most weekends and holidays, $60–$99 from late March (cheapest tier still on sale) | about $159 |
+| Bretton Woods | $129 Mon–Thu, $169 Fri–Sun and holidays (store sells through Mar 18 so far) | $134 / $174 the same day |
 | Cannon | $104 off-peak, $119 peak, $84 from Mar 29 | $124 / $139 |
 | Waterville Valley | $92 most midweek days, $124 weekends and holidays, $131–$143 Christmas week, $67 from Mar 29 (store sells through Apr 10) | not published |
 
@@ -71,7 +73,7 @@ Lost Valley, Sunday River, Mt. Abram, Saddleback, Pleasant Mountain and Black Mo
 - Group 4 (northern Maine, 2.5–5 hours): Big Moose, Mt. Jefferson, Big Rock, Quoggy Jo, Lonesome Pine Trails
 - Small community hills: Pinnacle Ski Club (Pittsfield, ME), Eaton Mountain (Skowhegan, ME), Abenaki (Wolfeboro, NH), Red Hill Ski Club (Moultonborough, NH), Mount Prospect Ski Tow (Lancaster, NH), Kanc Recreation Area (Lincoln, NH), Mt. Eustis (Littleton, NH)
 
-Spruce Mountain, Powderhouse Hill and Hermon Mountain aren't in the conditions feed and haven't confirmed their 2026–27 opening, so they show "Opening TBD" until that changes. Hermon posts its rates but not its ski hours, so its sessions read "open–close". Baker Mountain (natural snow only) shows "Opening TBD" until the feed says it's open. McIntyre's and Waterville's hours come day by day from their own calendars; Gunstock hasn't posted 2026–27 lift hours, so its hours are last season's.
+Spruce Mountain, Powderhouse Hill, Hermon Mountain and Lonesome Pine Trails aren't in the conditions feed and haven't confirmed their 2026–27 opening, so they show "Opening TBD", with their usual hours, until that changes. Hermon posts its rates but not its ski hours, so its sessions read "open–close". Baker Mountain (natural snow only) shows "Opening TBD" until the feed says it's open. McIntyre's and Waterville's hours come day by day from their own calendars; Gunstock posts its lift hours day by day, so its later dates use last season's.
 
 In group 4, Big Moose and Big Rock are in the conditions feed and post 2026–27 prices (Big Rock's come from its online store). Mt. Jefferson, Quoggy Jo and Lonesome Pine aren't in the feed. Mt. Jefferson and Quoggy Jo haven't confirmed an opening, so they show "Opening TBD"; Lonesome Pine's Dec 12 opening comes from New England Ski History. Mt. Jefferson is for sale and its own site blocks automated visits, so its $30 ticket is last season's and its hours come from an undated tourism listing. Lonesome Pine's $40/$30 rates are from its own rate card (New England Ski History also lists $40 for 2026–27), and its school-vacation dates are assumed.
 
