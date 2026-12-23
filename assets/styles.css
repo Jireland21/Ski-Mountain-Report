@@ -361,9 +361,9 @@ h1, h2, h3 { margin: 0; }
 .btn .ic { width: 18px; height: 18px; color: var(--teal); }
 .btn:hover { border-color: var(--teal); }
 /* The trail map menu: right after its button for the keyboard, but drawn under the whole row of buttons. */
-.map-toggle .ic.chev { width: 14px; height: 14px; margin-right: -4px; transform: rotate(90deg); }
+.map-toggle .ic.chev { width: 14px; height: 14px; margin-right: -4px; transform: rotate(-90deg); }
 .map-toggle[aria-expanded="true"] { border-color: var(--teal); background: var(--teal-soft); }
-.map-toggle[aria-expanded="true"] .ic.chev { transform: rotate(-90deg); }
+.map-toggle[aria-expanded="true"] .ic.chev { transform: rotate(90deg); }
 .map-menu { order: 1; flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; border-radius: 12px; background: var(--teal-soft); }
 .map-menu[hidden] { display: none; }
 .map-menu a {
