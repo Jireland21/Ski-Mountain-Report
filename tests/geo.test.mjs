@@ -1,6 +1,7 @@
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { haversineMiles, rangeRadiusMiles } from '../assets/js/geo.js';
+import { driveTimes, haversineMiles, rangeRadiusMiles } from '../assets/js/geo.js';
 
 const origin = { lat: 44.0911, lon: -70.2441 };
 // Points due north of the start, 10 to 100 straight-line miles away.
@@ -27,4 +28,28 @@ test('no range ring without a max, a start or any drives', () => {
   assert.equal(rangeRadiusMiles(origin, resorts, {}, 'minutes', null), null);
   assert.equal(rangeRadiusMiles(null, resorts, {}, 'minutes', 60), null);
   assert.equal(rangeRadiusMiles(origin, resorts, {}, 'minutes', 60), null);
+});
+
+test('drive times use Google\'s pace, and the winter road where the shortest one closes', async () => {
+  const { resorts } = JSON.parse(readFileSync(new URL('../data/resorts.json', import.meta.url)));
+  const two = ['waterville-valley', 'loon'].map(id => resorts.find(r => r.id === id));
+  const real = globalThis.fetch;
+  let url;
+  globalThis.fetch = async u => { url = u; return { ok: true, json: async () => ({ code: 'Ok', durations: [[0, 6000, 6000]], distances: [[0, 160934.4, 160934.4]] }) }; };
+  try {
+    const d = await driveTimes({ lat: 44, lon: -70 }, two);
+    assert.ok(url.includes('-71.637,43.86;') && !url.includes(String(two[0].lon)), 'routes to the winter road, not the pin');
+    assert.deepEqual(d.loon, { minutes: 83, miles: 100, approx: false });
+    assert.deepEqual(d['waterville-valley'], { minutes: 101, miles: 111.6, approx: false });
+  } finally { globalThis.fetch = real; }
+});
+
+test('every resort has a drive from the default starting point that fits its distance', () => {
+  const { resorts, defaultOrigin } = JSON.parse(readFileSync(new URL('../data/resorts.json', import.meta.url)));
+  for (const r of resorts) {
+    const { minutes, miles } = r.driveFromDefault;
+    const straight = haversineMiles(defaultOrigin, r);
+    assert.ok(miles > straight * 0.8 && miles < straight * 2, `${r.id}: ${miles} mi by road, ${straight.toFixed(1)} straight`);
+    assert.ok(miles / minutes * 60 > 25 && miles / minutes * 60 < 65, `${r.id}: ${miles} mi in ${minutes} min`);
+  }
 });

@@ -33,6 +33,10 @@ test('trail maps: https links, and an archive copy says how old it is', () => {
     if (!links.map) { assert.ok(!links.mapNote, `${id} has a map note but no map`); continue; }
     assert.match(links.map, /^https:\/\/\S+$/, `${id} map link`);
     assert.equal(archive.test(links.map), /\b20\d\d/.test(links.mapNote || ''), `${id}: only archive maps need a dated note`);
+    if (!links.mapPdf) continue;
+    assert.match(links.mapPdf.url, /^https:\/\/\S+\.pdf$/, `${id} PDF map link`);
+    assert.ok(links.mapPdf.mb > 0, `${id} PDF size`);
+    assert.ok(!links.mapNote, `${id}: the PDF line takes the note's place`);
   }
   assert.deepEqual(data.resorts.filter(r => !r.links.map).map(r => r.id).sort(), ['mt-eustis', 'mt-prospect', 'quoggy-jo']);
 });

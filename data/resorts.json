@@ -27,8 +27,8 @@
         "y": 79
       },
       "driveFromDefault": {
-        "minutes": 11,
-        "miles": 4.6
+        "minutes": 7,
+        "miles": 3
       },
       "lastChecked": "2026-12-21",
       "links": {
@@ -266,8 +266,8 @@
         "y": 88
       },
       "driveFromDefault": {
-        "minutes": 64,
-        "miles": 39.1
+        "minutes": 51,
+        "miles": 38
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -390,8 +390,8 @@
         "y": 98
       },
       "driveFromDefault": {
-        "minutes": 79,
-        "miles": 47.2
+        "minutes": 60,
+        "miles": 46
       },
       "lastChecked": "2026-12-21",
       "links": {
@@ -552,8 +552,8 @@
         "y": 91
       },
       "driveFromDefault": {
-        "minutes": 79,
-        "miles": 49.4
+        "minutes": 61,
+        "miles": 46
       },
       "lastChecked": "2026-12-21",
       "links": {
@@ -562,7 +562,12 @@
         "tickets": "https://www.sundayriver.com/lift-tickets",
         "hours": "https://www.sundayriver.com/hours-of-operation",
         "deals": "https://www.sundayriver.com/deals-and-packages",
-        "map": "https://www.sundayriver.com/resort-maps"
+        "map": "https://www.sundayriver.com/resort-maps",
+        "mapPdf": {
+          "url": "https://cdn.sanity.io/files/k8yfdmw9/sunday-river/78ea8affe8a94b5bcd3257e17f6f17db4adca4eb.pdf",
+          "year": "2023–24",
+          "mb": 44
+        }
       },
       "season": {
         "opening": null,
@@ -721,8 +726,8 @@
         "y": 73
       },
       "driveFromDefault": {
-        "minutes": 67,
-        "miles": 41.6
+        "minutes": 60,
+        "miles": 41
       },
       "lastChecked": "2026-12-22",
       "hoursTentative": "Pleasant Mountain hasn't posted 2026–27 hours yet. Times shown follow last season's pattern (night skiing 3:30–9 PM Mon–Sat).",
@@ -943,8 +948,8 @@
         "y": 115
       },
       "driveFromDefault": {
-        "minutes": 138,
-        "miles": 90.9
+        "minutes": 114,
+        "miles": 88
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -953,7 +958,12 @@
         "tickets": "https://www.saddlebackmaine.com/lift-tickets/",
         "hours": "https://www.saddlebackmaine.com/hours-of-operation/",
         "deals": "https://www.saddlebackmaine.com/lift-tickets/",
-        "map": "https://www.saddlebackmaine.com/trail-maps/"
+        "map": "https://www.saddlebackmaine.com/trail-maps/",
+        "mapPdf": {
+          "url": "https://www.saddlebackmaine.com/wp-content/uploads/2026/12/SDLBK_TrailMap_2027_v4_compressed.pdf",
+          "year": "2026–27",
+          "mb": 3.1
+        }
       },
       "season": {
         "opening": null,
@@ -1072,17 +1082,17 @@
       "name": "Spruce Mountain",
       "town": "Jay, ME",
       "state": "ME",
-      "lat": 44.5673,
-      "lon": -70.1984,
+      "lat": 44.4778,
+      "lon": -70.2025,
       "snocountryId": null,
       "nws": {
         "office": "GYX",
         "x": 67,
-        "y": 100
+        "y": 96
       },
       "driveFromDefault": {
-        "minutes": 55,
-        "miles": 40
+        "minutes": 38,
+        "miles": 29
       },
       "lastChecked": "2026-12-21",
       "links": {
@@ -1178,8 +1188,8 @@
         "y": 104
       },
       "driveFromDefault": {
-        "minutes": 67,
-        "miles": 47
+        "minutes": 59,
+        "miles": 44
       },
       "lastChecked": "2026-12-21",
       "links": {
@@ -1361,8 +1371,8 @@
         "y": 35
       },
       "driveFromDefault": {
-        "minutes": 95,
-        "miles": 74
+        "minutes": 79,
+        "miles": 76
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -1443,8 +1453,8 @@
         "y": 90
       },
       "driveFromDefault": {
-        "minutes": 100,
-        "miles": 66
+        "minutes": 85,
+        "miles": 67
       },
       "lastChecked": "2026-12-21",
       "links": {
@@ -1452,7 +1462,12 @@
         "report": "https://camdensnowbowl.com/current-conditions/",
         "tickets": "https://camdensnowbowl.com/lift-ticket/",
         "hours": "https://camdenmaine.gov/departments/parks___recreation/",
-        "map": "https://camdensnowbowl.com/ski-trail-map/"
+        "map": "https://camdensnowbowl.com/ski-trail-map/",
+        "mapPdf": {
+          "url": "https://camdensnowbowl.com/wp-content/uploads/2025/06/Camden-Trail-Map-8x10-2025_3.pdf",
+          "year": "2025",
+          "mb": 0.5
+        }
       },
       "season": {
         "opening": null,
@@ -1601,8 +1616,8 @@
         "y": 71
       },
       "driveFromDefault": {
-        "minutes": 105,
-        "miles": 63
+        "minutes": 90,
+        "miles": 61
       },
       "lastChecked": "2026-12-21",
       "links": {
@@ -1812,7 +1827,7 @@
         "y": 62
       },
       "driveFromDefault": {
-        "minutes": 108,
+        "minutes": 88,
         "miles": 60
       },
       "lastChecked": "2026-12-21",
@@ -2173,15 +2188,20 @@
         "y": 71
       },
       "driveFromDefault": {
-        "minutes": 115,
-        "miles": 71
+        "minutes": 99,
+        "miles": 69
       },
       "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.attitash.com/",
         "report": "https://www.attitash.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
         "tickets": "https://www.attitash.com/plan-your-trip/lift-access/tickets.aspx",
-        "map": "https://www.attitash.com/the-mountain/about-the-mountain/trail-map.aspx"
+        "map": "https://www.attitash.com/the-mountain/about-the-mountain/trail-map.aspx",
+        "mapPdf": {
+          "url": "https://www.attitash.com/-/aemasset/sitecore/attitash/maps/winter-2025-2026/20251226_AT_winter-trail_map_001.pdf",
+          "year": "2025–26",
+          "mb": 0.6
+        }
       },
       "season": {
         "opening": null,
@@ -2260,8 +2280,8 @@
         "y": 72
       },
       "driveFromDefault": {
-        "minutes": 115,
-        "miles": 98
+        "minutes": 98,
+        "miles": 102
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -2363,8 +2383,8 @@
         "y": 125
       },
       "driveFromDefault": {
-        "minutes": 117,
-        "miles": 95
+        "minutes": 109,
+        "miles": 96
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -2461,8 +2481,8 @@
         "y": 76
       },
       "driveFromDefault": {
-        "minutes": 119,
-        "miles": 72
+        "minutes": 102,
+        "miles": 70
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -2554,15 +2574,20 @@
         "y": 79
       },
       "driveFromDefault": {
-        "minutes": 119,
-        "miles": 75
+        "minutes": 92,
+        "miles": 72
       },
       "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.skiwildcat.com/",
         "report": "https://www.skiwildcat.com/the-mountain/mountain-conditions/lift-and-terrain-status.aspx",
         "tickets": "https://www.skiwildcat.com/plan-your-trip/lift-access/tickets.aspx",
-        "map": "https://www.skiwildcat.com/the-mountain/about-the-mountain/trail-map.aspx"
+        "map": "https://www.skiwildcat.com/the-mountain/about-the-mountain/trail-map.aspx",
+        "mapPdf": {
+          "url": "https://www.skiwildcat.com/-/aemasset/sitecore/wildcat/maps/winter-2025-2026/20251226_WC_winter-trail_map_001.pdf",
+          "year": "2025–26",
+          "mb": 1.9
+        }
       },
       "season": {
         "opening": null,
@@ -2642,8 +2667,8 @@
         "y": 121
       },
       "driveFromDefault": {
-        "minutes": 128,
-        "miles": 86
+        "minutes": 106,
+        "miles": 82
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -2651,7 +2676,12 @@
         "report": "https://www.sugarloaf.com/mountain-report",
         "tickets": "https://www.sugarloaf.com/lift-tickets",
         "store": "https://shop.sugarloaf.com/l/lift-ticket/full-mountain/c/sugarloaf-lift-ticket?1165=2876&1164=2871",
-        "map": "https://www.sugarloaf.com/mountain-info#mountainmaps"
+        "map": "https://www.sugarloaf.com/mountain-info#mountainmaps",
+        "mapPdf": {
+          "url": "https://cdn.sanity.io/files/k8yfdmw9/sugarloaf/8ad2db78d3f78824464f9a42c6afb133aba85c31.pdf",
+          "year": "2026–27",
+          "mb": 2.6
+        }
       },
       "season": {
         "opening": null,
@@ -2741,8 +2771,8 @@
         "y": 21
       },
       "driveFromDefault": {
-        "minutes": 146,
-        "miles": 123
+        "minutes": 119,
+        "miles": 125
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -3315,8 +3345,8 @@
         "y": 78
       },
       "driveFromDefault": {
-        "minutes": 149,
-        "miles": 92
+        "minutes": 118,
+        "miles": 93
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -3324,7 +3354,12 @@
         "report": "https://www.brettonwoods.com/snow-trail-report/",
         "tickets": "https://store.brettonwoods.com/s/tickets",
         "hours": "https://www.brettonwoods.com/hours/",
-        "map": "https://www.brettonwoods.com/plan-visit/maps/?map-id=2287"
+        "map": "https://www.brettonwoods.com/plan-visit/maps/?map-id=2287",
+        "mapPdf": {
+          "url": "https://www.brettonwoods.com/content/uploads/2026/11/BW_AlpineTrailMap_2026-27-JustMap.pdf",
+          "year": "2026–27",
+          "mb": 15
+        }
       },
       "season": {
         "opening": null,
@@ -3450,8 +3485,8 @@
         "y": 68
       },
       "driveFromDefault": {
-        "minutes": 154,
-        "miles": 92
+        "minutes": 127,
+        "miles": 91
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -3459,7 +3494,11 @@
         "report": "https://www.loonmtn.com/mountain-report",
         "tickets": "https://www.loonmtn.com/lift-tickets",
         "store": "https://shop.loonmtn.com/s/lift-ticket",
-        "map": "https://www.loonmtn.com/mountain-maps"
+        "map": "https://www.loonmtn.com/mountain-maps",
+        "mapPdf": {
+          "url": "https://cdn.sanity.io/files/k8yfdmw9/loon/f7600a6bb741283b28fcb04a7e1f065111f17fe6.pdf",
+          "mb": 8.2
+        }
       },
       "season": {
         "opening": null,
@@ -3568,8 +3607,8 @@
         "y": 46
       },
       "driveFromDefault": {
-        "minutes": 156,
-        "miles": 109
+        "minutes": 129,
+        "miles": 110
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -3577,7 +3616,12 @@
         "report": "https://snocountry.com/snow-report/new-hampshire/gunstock-mountain-resort/",
         "tickets": "https://www.gunstock.com/winter/tickets-passes/",
         "night": "https://www.gunstock.com/winter/night-sessions/",
-        "map": "https://www.gunstock.com/winter/trail-map/"
+        "map": "https://www.gunstock.com/winter/trail-map/",
+        "mapPdf": {
+          "url": "https://www.gunstock.com/upload/photos/page_140_trailmap_winter19.pdf",
+          "year": "2019",
+          "mb": 2.5
+        }
       },
       "season": {
         "opening": "2026-12-23",
@@ -3800,8 +3844,8 @@
         "y": 73
       },
       "driveFromDefault": {
-        "minutes": 163,
-        "miles": 102
+        "minutes": 129,
+        "miles": 101
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -3943,8 +3987,14 @@
         "y": 64
       },
       "driveFromDefault": {
-        "minutes": 205,
-        "miles": 110
+        "minutes": 161,
+        "miles": 120
+      },
+      "winterRoad": {
+        "lat": 43.86,
+        "lon": -71.637,
+        "minutes": 18,
+        "miles": 11.6
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -4243,8 +4293,8 @@
         "y": 101
       },
       "driveFromDefault": {
-        "minutes": 188,
-        "miles": 139
+        "minutes": 158,
+        "miles": 142
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -4362,8 +4412,8 @@
         "y": 103
       },
       "driveFromDefault": {
-        "minutes": 194,
-        "miles": 167
+        "minutes": 164,
+        "miles": 170
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -4445,8 +4495,8 @@
         "y": 160
       },
       "driveFromDefault": {
-        "minutes": 288,
-        "miles": 251
+        "minutes": 240,
+        "miles": 255
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -4565,8 +4615,8 @@
         "y": 168
       },
       "driveFromDefault": {
-        "minutes": 310,
-        "miles": 269
+        "minutes": 259,
+        "miles": 273
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -4660,8 +4710,8 @@
         "y": 188
       },
       "driveFromDefault": {
-        "minutes": 361,
-        "miles": 291
+        "minutes": 298,
+        "miles": 294
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -4815,8 +4865,8 @@
         "y": 50
       },
       "driveFromDefault": {
-        "minutes": 132,
-        "miles": 83
+        "minutes": 107,
+        "miles": 82
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -4951,8 +5001,8 @@
         "y": 78
       },
       "driveFromDefault": {
-        "minutes": 165,
-        "miles": 103
+        "minutes": 130,
+        "miles": 101
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -5029,8 +5079,8 @@
         "y": 68
       },
       "driveFromDefault": {
-        "minutes": 155,
-        "miles": 93
+        "minutes": 129,
+        "miles": 92
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -5112,7 +5162,7 @@
         "y": 55
       },
       "driveFromDefault": {
-        "minutes": 142,
+        "minutes": 111,
         "miles": 87
       },
       "lastChecked": "2026-12-22",
@@ -5175,8 +5225,8 @@
         "y": 87
       },
       "driveFromDefault": {
-        "minutes": 144,
-        "miles": 91
+        "minutes": 113,
+        "miles": 88
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -5238,8 +5288,8 @@
         "y": 115
       },
       "driveFromDefault": {
-        "minutes": 85,
-        "miles": 73
+        "minutes": 76,
+        "miles": 77
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -5318,8 +5368,8 @@
         "y": 112
       },
       "driveFromDefault": {
-        "minutes": 93,
-        "miles": 72
+        "minutes": 79,
+        "miles": 74
       },
       "lastChecked": "2026-12-21",
       "links": {

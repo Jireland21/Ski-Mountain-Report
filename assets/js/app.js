@@ -35,6 +35,7 @@ const ICONS = {
   sort: 'M7.5 4.5v15 M4 8l3.5-3.5L11 8 M16.5 19.5v-15 M13 16l3.5 3.5L20 16',
   sliders: 'M4 7.5h9 M17 7.5h3 M4 16.5h3 M11 16.5h9 M15 5.5v4 M9 14.5v4',
   info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M12 11v5.5 M12 7.8v.2',
+  file: 'M6 3.5h8l4.5 4.5v12.5H6Z M14 3.5V8h4.5 M9 12.5h6 M9 16h6',
   map: 'M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2Z M9 4.5v13 M15 6.5v13',
   tag: 'M3.5 12.3V4.5h7.8l9.2 9.2-7.8 7.8Z M8 9h.01',
   link: 'M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
@@ -98,6 +99,7 @@ const state = {
   guideId: null, // the review guide open now (desktop pane or phone sheet)
   compareSort: null, // comparison table: null (nearest first) or { key: 'name', a level, 'ability' or 'overall', dir: 'asc' or 'desc' }
   folds2: { outside: false, soon: false }, // folds in the Reviews list
+  mapOpen: '', // the mountain whose trail map menu is open
 };
 
 // ---------------------------------------------------------------- prefs & URL
@@ -446,14 +448,33 @@ function favBtnHTML(r) {
     aria-label="${on ? 'Remove' : 'Add'} ${esc(r.name)} ${on ? 'from' : 'to'} favorites" title="${on ? 'Remove from favorites' : 'Add to favorites'}">${icon(on ? 'starFill' : 'star')}</button>`;
 }
 
-// The trail map: the mountain's own, or an archive copy whose age is noted under the buttons.
+// The trail map: the mountain's own page, or an archive copy whose age is noted under the buttons. Where the mountain
+// also offers a PDF, the button opens a menu of the two. (Several resorts don't let other sites show their map inside
+// a page, so both open in a new tab.)
 function mapButton(r) {
-  return r.links.map ? `<a class="btn" href="${esc(r.links.map)}" target="_blank" rel="noopener">${icon('map')}Trail map</a>` : '';
+  const { map, mapPdf: pdf } = r.links;
+  if (!map) return '';
+  if (!pdf) return `<a class="btn" href="${esc(map)}" target="_blank" rel="noopener">${icon('map')}Trail map</a>`;
+  const open = state.mapOpen === r.id;
+  const choice = (href, ic, name, about) => `<a href="${esc(href)}" target="_blank" rel="noopener">${icon(ic)}<span><b>${name}</b><span class="note">${esc(about)}</span></span></a>`;
+  // The PDF's season, if marked, and its size, since some are big for a phone.
+  return `<button type="button" class="btn map-toggle" data-map="${esc(r.id)}" aria-expanded="${open}">${icon('map')}Trail map${icon('chev', 'chev')}</button>
+    <div class="map-menu" ${open ? '' : 'hidden'}>
+      ${choice(pdf.url, 'file', 'PDF map', [pdf.year, `${pdf.mb} MB`].filter(Boolean).join(' · '))}
+      ${choice(map, 'globe', 'Map page', new URL(map).hostname.replace(/^www\./, ''))}
+    </div>`;
 }
 
 function mapNote(r) {
   const text = r.links.map ? r.links.mapNote : 'No trail map found online';
   return text ? `<p class="note map-note">${esc(text)}</p>` : '';
+}
+
+function toggleMapMenu(btn) {
+  const open = btn.getAttribute('aria-expanded') !== 'true';
+  btn.setAttribute('aria-expanded', open);
+  btn.nextElementSibling.hidden = !open;
+  state.mapOpen = open ? btn.dataset.map : ''; // stays open if the details redraw
 }
 
 function favToggleHTML(id) {
@@ -565,6 +586,7 @@ function markSelectedRow() {
 function openDetail(id, date = state.date) {
   const r = byId(id);
   if (!r) return;
+  state.mapOpen = '';
   if (state.tab === 'mountains' && isDesktop()) {
     const wasOpen = !!state.paneId;
     state.paneId = id;
@@ -1241,6 +1263,7 @@ function openGuide(id) {
   const g = state.reviews?.[id];
   if (!r || !g) return;
   state.guideId = id;
+  state.mapOpen = '';
   if (state.tab === 'reviews' && isDesktop() && $('#guide-pane')) {
     const pane = $('#guide-pane');
     pane.innerHTML = guideHTML(r, g, 'gpane');
@@ -1383,7 +1406,8 @@ function renderSources() {
       <p><b>Ticket prices by date</b> are read once a day from each date-priced resort's online store. Other <b>prices, hours and deals</b> are checked by hand on each resort's website
         (oldest check ${checked ? S.formatShort(checked) : '—'}). Prices change, so confirm before you go.</p>
       <p><b>Weather</b>: National Weather Service forecast for each base area.
-        <b>Drive times</b>: OSRM routing on OpenStreetMap data, with no live traffic${state.drivesLive ? '' : ' (showing estimates right now)'}.
+        <b>Drive times</b>: from ${esc(state.data.defaultOrigin.query)}, checked against Google Maps on Dec 22, 2026. From anywhere else, OSRM routing on OpenStreetMap data, adjusted to match Google's pace${state.drivesLive ? '' : ' (showing estimates right now)'}.
+        Both are for light traffic and clear roads, so allow more time in snow. Some mountain roads close for the winter; the <b>Directions</b> button has the current route.
         <b>Starting point lookup</b>: Zippopotam.us and OpenStreetMap Nominatim.</p>
       <p><b>Map</b>: &copy; OpenStreetMap contributors, drawn with Leaflet.</p>
       <p><b>Review guides</b> are written by hand, in our own words, from each resort's site, review sites (OnTheSnow, TripAdvisor and others), trip reports and articles.
@@ -1443,14 +1467,16 @@ function setDate(date) {
 async function setOrigin(origin, { quiet = false } = {}) {
   state.origin = origin;
   $('#origin-status').textContent = quiet ? '' : `Using ${origin.label}. Getting drive times…`;
-  const def = state.data.defaultOrigin;
-  if (def && origin.query === def.query) {
-    state.drives = Object.fromEntries(state.resorts.filter(r => r.driveFromDefault).map(r => [r.id, { ...r.driveFromDefault, approx: false }]));
+  if (origin.query === state.data.defaultOrigin?.query) { // these drives were looked up ahead of time
+    state.drives = Object.fromEntries(state.resorts.map(r => [r.id, { ...r.driveFromDefault, approx: false }]));
     state.drivesLive = true;
-  } else {
-    state.drives = Object.fromEntries(state.resorts.map(r => [r.id, estimateDrive(origin, r)]));
-    state.drivesLive = false;
+    $('#origin-status').textContent = '';
+    savePrefs();
+    renderAll();
+    return;
   }
+  state.drives = Object.fromEntries(state.resorts.map(r => [r.id, estimateDrive(origin, r)]));
+  state.drivesLive = false;
   savePrefs();
   renderAll();
   const drives = await driveTimes(origin, state.resorts);
@@ -1541,6 +1567,8 @@ function bindControls() {
     if (lvl) { state.level = lvl.dataset.level; savePrefs(); renderReviews(); return; }
     const col = e.target.closest('[data-csort]');
     if (col) { sortCompare(RV.nextSort(sortNow(), col.dataset.csort)); return; }
+    const map = e.target.closest('.map-toggle');
+    if (map) { toggleMapMenu(map); return; }
     const g = e.target.closest('[data-g]');
     if (g) { openGuide(g.dataset.g); return; }
     const jump = e.target.closest('[data-jump]');

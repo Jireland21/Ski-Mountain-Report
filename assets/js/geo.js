@@ -92,18 +92,24 @@ export function rangeRadiusMiles(origin, resorts, drives, unit, max) {
 
 const DRIVE_CACHE_MS = 7 * 24 * 3600 * 1000;
 
+// OSRM assumes slower roads than people drive. Google Maps, in light traffic, took 0.83 of its time on average for the
+// drives from Auburn, ME to every resort (Dec 22, 2026), and the two agreed within about 4% once scaled.
+const PACE = 0.83;
+
 /**
  * Drive time and distance from `origin` to every resort in one OSRM table request.
+ * A resort whose shortest road closes for the winter has a `winterRoad`: a point every winter route passes,
+ * plus the minutes and miles from there to the base. OSRM doesn't know about winter closures.
  * Returns { [resortId]: { minutes, miles, approx } }.
  */
 export async function driveTimes(origin, resorts) {
-  const key = `drive:v1:${origin.lat.toFixed(4)},${origin.lon.toFixed(4)}:${resorts.map(r => r.id).join(',')}`;
+  const key = `drive:v2:${origin.lat.toFixed(4)},${origin.lon.toFixed(4)}:${resorts.map(r => r.id).join(',')}`;
   try {
     const cached = JSON.parse(localStorage.getItem(key) || 'null');
     if (cached && Date.now() - cached.at < DRIVE_CACHE_MS) return cached.result;
   } catch { /* ignore */ }
 
-  const coords = [`${origin.lon},${origin.lat}`, ...resorts.map(r => `${r.lon},${r.lat}`)].join(';');
+  const coords = [`${origin.lon},${origin.lat}`, ...resorts.map(r => r.winterRoad || r).map(p => `${p.lon},${p.lat}`)].join(';');
   const url = `https://router.project-osrm.org/table/v1/driving/${coords}?sources=0&annotations=duration,distance`;
   const result = {};
   try {
@@ -112,7 +118,9 @@ export async function driveTimes(origin, resorts) {
     resorts.forEach((r, i) => {
       const sec = d.durations?.[0]?.[i + 1];
       const m = d.distances?.[0]?.[i + 1];
-      result[r.id] = sec == null ? estimateDrive(origin, r) : { minutes: Math.round(sec / 60), miles: Math.round(m / METERS_PER_MILE * 10) / 10, approx: false };
+      const rest = r.winterRoad || { minutes: 0, miles: 0 };
+      result[r.id] = sec == null ? estimateDrive(origin, r)
+        : { minutes: Math.round(sec / 60 * PACE + rest.minutes), miles: Math.round((m / METERS_PER_MILE + rest.miles) * 10) / 10, approx: false };
     });
     try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), result })); } catch { /* full */ }
   } catch {

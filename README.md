@@ -21,7 +21,7 @@ Across the top are the search fields: your **starting point** (ZIP, town or addr
 
 **Budget prices**: the switch above the list (and in the Planner) flips prices between the **adult full-day** ticket and each mountain's **beginner-only** ticket, such as a carpet, rope tow or learning-area ticket. The list, map, sorting and ranking all follow it. A mountain with no beginner ticket shows its full-day price in gray and says so. Each mountain's details list the beginner ticket (what it covers, its price and source) and any first-timer package with a posted price, whichever way the switch is set.
 
-**Trail maps**: each mountain's details and review guide have a **Trail map** button. It opens the mountain's own map, or an archive copy (with its year noted) for small hills that don't post one.
+**Trail maps**: each mountain's details and review guide have a **Trail map** button. It opens the mountain's own map page, or an archive copy (with its year noted) for small hills that don't post one. Where a mountain also offers a PDF, the button opens a small menu instead: **PDF map** (with its season and size) or **Map page**.
 
 **Options** holds the Maine-resident setting, the ranking weights and a share link. **Sources** says where each piece of data comes from and when it last updated.
 
@@ -34,7 +34,7 @@ Across the top are the search fields: your **starting point** (ZIP, town or addr
 | Beginner-only tickets and first-timer packages | Researched by hand (`tickets.beginner` and `tickets.learn` in `data/resorts.json`); at Sunday River, Pleasant Mountain, Sugarloaf, Loon and Bretton Woods the price for each date comes from the store with the daily refresh | When re-checked; daily for those five |
 | Lift hours, fixed ticket prices, deals, season dates | Researched by hand from each resort's website (`data/resorts.json`, with a `lastChecked` date and source link) | When re-checked |
 | Weather | National Weather Service API (live, in the browser) | Every page load, cached 30 min |
-| Drive time and distance | OSRM routing on OpenStreetMap (live, in the browser, no live traffic) | When the starting point changes, cached 7 days |
+| Drive time and distance | From 04210: looked up on Google Maps in light traffic (Dec 22, 2026), saved as `driveFromDefault`. From anywhere else: OSRM routing on OpenStreetMap (live, in the browser), scaled to Google's pace. `winterRoad` keeps Waterville Valley's route off Tripoli Road, which closes for the winter | When the starting point changes, cached 7 days |
 | Starting point lookup | Zippopotam.us (ZIP codes) and OpenStreetMap Nominatim (towns/addresses) | On demand |
 | Review guides | Written by hand from each resort's site, review sites, trip reports and articles (`data/reviews.json`, with sources and a `researched` date per guide) | When re-researched |
 | Map | OpenStreetMap's standard tiles, drawn with [Leaflet](https://leafletjs.com) 1.9.4 (included in `assets/vendor/leaflet`, BSD-2 license) | Tiles load as you pan the map; Leaflet loads only when the Mountains view opens |
@@ -65,10 +65,10 @@ Price ranges as of the first check (the daily refresh keeps `data/prices.json` c
 
 ## Mountains included so far
 Lost Valley, Sunday River, Mt. Abram, Saddleback, Pleasant Mountain and Black Mountain of Maine, plus the additions in groups by drive time from 04210:
-- Group 1 (under 2 hours): Spruce Mountain (Jay), Titcomb Mountain, Powderhouse Hill, Camden Snow Bowl, Cranmore, King Pine
-- Group 2 (about 2 hours): Attitash, Hermon Mountain, Baker Mountain, Black Mountain (Jackson), Wildcat, Sugarloaf
-- Group 3 (2.5–3.5 hours): McIntyre, Bretton Woods, Loon, Gunstock, Cannon, Waterville Valley
-- Group 4 (northern Maine, 3–6 hours): Big Moose, Mt. Jefferson, Big Rock, Quoggy Jo, Lonesome Pine Trails
+- Group 1 (up to 1.5 hours): Spruce Mountain (Jay), Titcomb Mountain, Powderhouse Hill, Camden Snow Bowl, Cranmore, King Pine
+- Group 2 (1.5–2 hours): Attitash, Hermon Mountain, Baker Mountain, Black Mountain (Jackson), Wildcat, Sugarloaf
+- Group 3 (2–2.75 hours): McIntyre, Bretton Woods, Loon, Gunstock, Cannon, Waterville Valley
+- Group 4 (northern Maine, 2.5–5 hours): Big Moose, Mt. Jefferson, Big Rock, Quoggy Jo, Lonesome Pine Trails
 - Small community hills: Pinnacle Ski Club (Pittsfield, ME), Eaton Mountain (Skowhegan, ME), Abenaki (Wolfeboro, NH), Red Hill Ski Club (Moultonborough, NH), Mount Prospect Ski Tow (Lancaster, NH), Kanc Recreation Area (Lincoln, NH), Mt. Eustis (Littleton, NH)
 
 Spruce Mountain, Powderhouse Hill and Hermon Mountain aren't in the conditions feed and haven't confirmed their 2026–27 opening, so they show "Opening TBD" until that changes. Hermon posts its rates but not its ski hours, so its sessions read "open–close". Baker Mountain (natural snow only) shows "Opening TBD" until the feed says it's open. McIntyre's and Waterville's hours come day by day from their own calendars; Gunstock hasn't posted 2026–27 lift hours, so its hours are last season's.
