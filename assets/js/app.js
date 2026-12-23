@@ -1406,7 +1406,8 @@ function renderSources() {
       <p><b>Ticket prices by date</b> are read once a day from each date-priced resort's online store. Other <b>prices, hours and deals</b> are checked by hand on each resort's website
         (oldest check ${checked ? S.formatShort(checked) : '—'}). Prices change, so confirm before you go.</p>
       <p><b>Weather</b>: National Weather Service forecast for each base area.
-        <b>Drive times</b>: OSRM routing on OpenStreetMap data, with no live traffic${state.drivesLive ? '' : ' (showing estimates right now)'}.
+        <b>Drive times</b>: from ${esc(state.data.defaultOrigin.query)}, checked against Google Maps on Dec 22, 2026. From anywhere else, OSRM routing on OpenStreetMap data, adjusted to match Google's pace${state.drivesLive ? '' : ' (showing estimates right now)'}.
+        Both are for light traffic and clear roads, so allow more time in snow. Some mountain roads close for the winter; the <b>Directions</b> button has the current route.
         <b>Starting point lookup</b>: Zippopotam.us and OpenStreetMap Nominatim.</p>
       <p><b>Map</b>: &copy; OpenStreetMap contributors, drawn with Leaflet.</p>
       <p><b>Review guides</b> are written by hand, in our own words, from each resort's site, review sites (OnTheSnow, TripAdvisor and others), trip reports and articles.
@@ -1466,14 +1467,16 @@ function setDate(date) {
 async function setOrigin(origin, { quiet = false } = {}) {
   state.origin = origin;
   $('#origin-status').textContent = quiet ? '' : `Using ${origin.label}. Getting drive times…`;
-  const def = state.data.defaultOrigin;
-  if (def && origin.query === def.query) {
-    state.drives = Object.fromEntries(state.resorts.filter(r => r.driveFromDefault).map(r => [r.id, { ...r.driveFromDefault, approx: false }]));
+  if (origin.query === state.data.defaultOrigin?.query) { // these drives were looked up ahead of time
+    state.drives = Object.fromEntries(state.resorts.map(r => [r.id, { ...r.driveFromDefault, approx: false }]));
     state.drivesLive = true;
-  } else {
-    state.drives = Object.fromEntries(state.resorts.map(r => [r.id, estimateDrive(origin, r)]));
-    state.drivesLive = false;
+    $('#origin-status').textContent = '';
+    savePrefs();
+    renderAll();
+    return;
   }
+  state.drives = Object.fromEntries(state.resorts.map(r => [r.id, estimateDrive(origin, r)]));
+  state.drivesLive = false;
   savePrefs();
   renderAll();
   const drives = await driveTimes(origin, state.resorts);
