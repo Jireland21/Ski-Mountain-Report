@@ -234,7 +234,7 @@ function cellPrice(opt) {
 // The price for a row, label or day card (full day or beginner, as toggled), or a stand-in when there isn't one.
 function shortPrice(i) {
   if (i.day.status !== 'open') return '';
-  if (i.shown.opt) return cellPrice(i.shown.opt);
+  if (i.shown.opt) return S.unconfirmed(i.day) ? `${S.fmtPrice(i.shown.opt.price)}?` : cellPrice(i.shown.opt);
   return i.varies ? 'Varies' : '';
 }
 
@@ -243,7 +243,7 @@ const NO_BEGINNER = { none: 'no beginner ticket', unposted: 'beginner price not 
 // Beginner prices are on, but this mountain can only show its full-day price (drawn in gray).
 const noBeginnerPrice = i => i.shown.why === 'none' || i.shown.why === 'unposted';
 function priceKind(i) {
-  return i.shown.kind === 'beginner' ? 'beginner' : 'full day';
+  return i.shown.kind === 'beginner' ? 'beginner' : S.lateDay(i.day)?.span || 'full day';
 }
 function priceKindHTML(i, cls) {
   const why = NO_BEGINNER[i.shown.why];
@@ -346,12 +346,11 @@ function toMin(hhmm) { const [h, m] = hhmm.split(':').map(Number); return h * 60
 
 function statusChip(r, day, date) {
   if (day.status === 'open') {
+    if (S.unconfirmed(day)) return '<span class="chip tbd">Not confirmed</span>';
     if (date === state.today) {
       const nowM = S.minutesNowET();
       const start = day.sessions.map(s => s.start).sort()[0];
       const end = day.sessions.map(s => s.end).sort().at(-1);
-      const tentative = day.sessions.every(s => s.tentative);
-      if (tentative) return `<span class="chip tbd">Likely open</span>`;
       if (!start || !end || day.sessions.some(s => !s.start || !s.end)) return `<span class="chip open">Open today</span>`;
       if (nowM < toMin(start)) return `<span class="chip soon">Opens ${S.fmtTime(start)}</span>`;
       if (nowM >= toMin(end)) return `<span class="chip closed">Closed for today</span>`;
@@ -363,6 +362,11 @@ function statusChip(r, day, date) {
   if (day.status === 'tbd') return `<span class="chip tbd">${esc(day.label)}</span>`;
   if (day.status === 'after-season') return `<span class="chip closed">${esc(day.label)}</span>`;
   return `<span class="chip closed">${date === state.today ? 'Closed today' : esc(day.label || 'Closed')}</span>`;
+}
+
+// "$104–$134" when the price depends on the kind of day (midweek or weekend), else one price.
+function priceRange(p) {
+  return `${p.est ? '~' : ''}${p.low != null && p.low < p.price ? `${S.fmtPrice(p.low)}–${S.fmtPrice(p.price)}` : S.fmtPrice(p.price)}`;
 }
 
 function dealClass(d) {
@@ -628,8 +632,15 @@ function detailHTML(r, date, kind) {
   const t = r.tickets;
   const rw = reportWhen(c);
   const ratio = S.trailRatio(c);
-  const walk = t.walkUp?.price != null ? `Walk-up <b>${S.fmtPrice(t.walkUp.price)}</b>` : 'Walk-up <b>n/a</b>';
-  const online = t.online?.price != null ? `Online ${t.kind === 'dynamic' ? 'from ' : ''}<b>${t.online.est ? '~' : ''}${S.fmtPrice(t.online.price)}</b>` : 'Online <b>n/a</b>';
+  const walk = t.walkUp?.price != null ? `Walk-up <b>${priceRange(t.walkUp)}</b>` : 'Walk-up <b>n/a</b>';
+  const online = t.online?.price == null ? 'Online <b>n/a</b>'
+    : t.kind === 'dynamic' ? `Online from <b>${S.fmtPrice(S.onlineFrom(r, state.today))}</b>` : `Online <b>${priceRange(t.online)}</b>`;
+  // Standing offers (locals' prices, residents' days) are listed here with the day's deals.
+  // On a closed day, leave out the ones for skiing that day of the week.
+  const shownDeals = S.dealsFor(r, date, day, { includeInfo: true }).filter(d => day.status === 'open' || !d.days);
+  const notices = S.noticesFor(r, date);
+  const usual = day.status === 'tbd' ? S.usualHours(r) : null;
+  const late = S.lateDay(day);
   const base = c && (c.baseMin || c.baseMax) ? (c.baseMin && c.baseMax && c.baseMin !== c.baseMax ? `${c.baseMin}–${c.baseMax}"` : `${c.baseMax || c.baseMin}"`) : '—';
   const sessions = day.sessions.map(s => `<li><span class="t">${esc(s.name)}</span> ${S.fmtSpan(s.start, s.end)}
       ${s.price != null ? ` · <b>${s.priceFrom ? 'from ' : ''}${s.est ? '~' : ''}${S.fmtPrice(s.price)}</b>` : s.priceVaries ? ' · <b>price varies</b>' : ''}
@@ -651,12 +662,13 @@ function detailHTML(r, date, kind) {
       <div class="metrics">
         <div class="metric">${icon('car')}<span class="k">Drive</span><b>${driveFull(r) || '—'}</b></div>
         <div class="metric">${icon('clock')}<span class="k">Hours</span><b>${day.status === 'open' ? esc(S.hoursText(day)) : esc(day.label || 'Closed')}</b></div>
-        <div class="metric">${icon('ticket')}<span class="k">${i.shown.kind === 'beginner' ? 'Beginner ticket' : 'Full-day ticket'}</span><b>${i.shown.kind === 'beginner' ? priceText(i.shown.opt) : fullPrice}</b></div>
+        <div class="metric">${icon('ticket')}<span class="k">${i.shown.kind === 'beginner' ? 'Beginner' : late ? late.kind : 'Full-day'} ticket</span><b>${i.shown.kind === 'beginner' ? priceText(i.shown.opt) : fullPrice}</b></div>
       </div>
 
+      ${notices.map(n => `<p class="warnline notice">${esc(n.text)}${n.url ? ` <a href="${esc(n.url)}" target="_blank" rel="noopener">Source ↗</a>` : ''}</p>`).join('')}
       <div class="report">
         <a href="${esc(r.links.report)}" target="_blank" rel="noopener">Mountain report</a>
-        <span class="${rw?.stale ? 'stale' : ''}"> · ${rw ? `Dated ${esc(rw.text)}` : 'Date not available'}</span>
+        <span class="${rw?.stale ? 'stale' : ''}"> · ${rw ? `Conditions below dated ${esc(rw.text)}` : 'No conditions feed for this hill'}</span>
         ${c?.surface || c?.snowComments ? `<div class="note">${[c.surface, c.snowComments].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
       </div>
 
@@ -674,9 +686,10 @@ function detailHTML(r, date, kind) {
         ${day.status === 'open'
           ? `<ul class="sessions">${sessions}</ul>${day.label ? `<p class="note">${esc(day.label)}</p>` : ''}`
           : `<p>${esc(day.label || 'Closed')}${next ? ` <span class="note">· next open day ${S.formatDay(next)}</span>` : ''}</p>
-             ${day.note && !c?.operatingStatus ? `<p class="note">${esc(day.note)}</p>` : ''}`}
+             ${day.note && day.note !== c?.operatingStatus ? `<p class="note">${esc(day.note)}</p>` : ''}
+             ${usual ? `<p class="note"><b>${usual.last ? 'Last posted hours' : 'Usual hours'}:</b> ${esc(usual.text)}</p>` : ''}`}
         <dl class="facts">
-          ${showFullDay ? `<dt>Full day</dt><dd>${fullDayHTML(i)}</dd>` : ''}
+          ${showFullDay ? `<dt>${late ? late.kind : 'Full day'}</dt><dd>${fullDayHTML(i)}</dd>` : ''}
           <dt>Adult ticket</dt>
           <dd>${walk} · ${online}
             <details class="more"><summary>Ticket details · checked ${S.formatShort(r.lastChecked)}</summary>
@@ -688,9 +701,9 @@ function detailHTML(r, date, kind) {
         ${r.hoursTentative ? `<p class="warnline">${esc(r.hoursTentative)}</p>` : ''}
       </section>
 
-      ${i.allDeals.length || ups.length ? `<section class="card">
+      ${shownDeals.length || ups.length ? `<section class="card">
         <h2>Deals</h2>
-        ${i.allDeals.length ? `<ul class="deal-list">${i.allDeals.map(d => dealItem(d)).join('')}</ul>` : ''}
+        ${shownDeals.length ? `<ul class="deal-list">${shownDeals.map(d => dealItem(d)).join('')}</ul>` : ''}
         ${ups.length ? `<p class="upcoming">Coming up: ${ups.map(u => `<b>${esc(u.deal.title)}</b> ${S.formatDay(u.date)}`).join(' · ')}</p>` : ''}
       </section>` : ''}
 
@@ -704,6 +717,7 @@ function detailHTML(r, date, kind) {
           <div class="stat"><span class="k">Lifts</span><span class="v">${c?.liftsTotal ? `${c.liftsOpen ?? 0}<small> / ${c.liftsTotal}</small>` : '—'}</span></div>
           <div class="stat"><span class="k">Base</span><span class="v">${base}</span></div>
         </div>
+        ${c ? '<p class="note">From the SnoCountry feed. The mountain report above can be newer.</p>' : ''}
       </section>
 
       <section class="card">
@@ -972,7 +986,7 @@ function pickHTML(c, k, date) {
   const what = [...new Set([i.shown.kind === 'beginner' ? i.beginner.label : i.fullDay?.kind === 'deal' ? i.fullDay.label : '', ...i.deals.map(d => d.title)].filter(Boolean))];
   if (i.night) what.push('night skiing');
   if (what.length) what[0] = what[0][0].toUpperCase() + what[0].slice(1);
-  const facts = [`Hours ${S.hoursText(c.day)}`, driveFull(r), c.ratio != null ? `${Math.round(c.ratio * 100)}% of trails open now` : ''].filter(Boolean);
+  const facts = [S.unconfirmed(c.day) ? 'Opening not confirmed' : '', `Hours ${S.hoursText(c.day)}`, driveFull(r), c.ratio != null ? `${Math.round(c.ratio * 100)}% of trails open now` : ''].filter(Boolean);
   return `<li><button type="button" class="pick${k === 0 ? ' top' : ''}" data-r="${esc(r.id)}" data-d="${date}">
     <span class="pick-main">
       <span class="pick-name"><span class="pick-n">${k + 1}</span>${esc(r.name)}${icon('chev')}</span>
@@ -1299,7 +1313,7 @@ function renderDeals() {
     return { date, items, nights };
   }).filter(g => g.items.length || g.nights.length);
 
-  const tba = inR.flatMap(r => (r.deals || []).filter(d => d.tba || d.type === 'info').map(d => ({ r, d })));
+  const tba = inR.flatMap(r => (r.deals || []).filter(d => (d.tba || d.type === 'info') && !S.dealEnded(d, state.today)).map(d => ({ r, d })));
 
   el.innerHTML = `<div class="page">
     <div class="page-head"><div><h1 class="serif">Deals</h1>
@@ -1402,7 +1416,7 @@ function renderSources() {
         <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v} / ${n}</dd>`).join('')}</dl>
       </div>
       <p><b>Trails, lifts and report dates</b> update automatically several times a day from the SnoCountry snow-report feed that the resorts post to.
-        The <b>Mountain report</b> link always opens the resort's own latest report.</p>
+        The date on a mountain is that feed's. The <b>Mountain report</b> link opens the mountain's own report, which can be newer, or its home or Facebook page if it doesn't post one.</p>
       <p><b>Ticket prices by date</b> are read once a day from each date-priced resort's online store. Other <b>prices, hours and deals</b> are checked by hand on each resort's website
         (oldest check ${checked ? S.formatShort(checked) : '—'}). Prices change, so confirm before you go.</p>
       <p><b>Weather</b>: National Weather Service forecast for each base area.
@@ -1648,7 +1662,7 @@ async function init() {
     ]);
     state.data = data;
     state.resorts = S.attachPrices(data.resorts, prices);
-    state.cond = cond?.resorts || {};
+    state.cond = S.attachTotals(cond?.resorts || {}, data.resorts);
     state.condMeta = cond ? { updatedAt: cond.updatedAt, source: cond.source } : null;
   } catch (err) {
     $('#list-pane').innerHTML = `<p class="empty">Couldn't load mountain data (${esc(err.message)}).</p>`;
