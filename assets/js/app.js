@@ -636,7 +636,8 @@ function detailHTML(r, date, kind) {
   const online = t.online?.price == null ? 'Online <b>n/a</b>'
     : t.kind === 'dynamic' ? `Online from <b>${S.fmtPrice(S.onlineFrom(r, state.today))}</b>` : `Online <b>${priceRange(t.online)}</b>`;
   // Standing offers (locals' prices, residents' days) are listed here with the day's deals.
-  const shownDeals = S.dealsFor(r, date, day, { includeInfo: true });
+  // On a closed day, leave out the ones for skiing that day of the week.
+  const shownDeals = S.dealsFor(r, date, day, { includeInfo: true }).filter(d => day.status === 'open' || !d.days);
   const notices = S.noticesFor(r, date);
   const usual = day.status === 'tbd' ? S.usualHours(r) : null;
   const late = S.lateDay(day);

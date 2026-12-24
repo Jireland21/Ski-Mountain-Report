@@ -288,6 +288,7 @@ test('group 3 additions: store prices, McIntyre and Waterville calendars, Gunsto
   // Waterville: night skiing Fridays and Saturdays from mid-January, $25 night-only
   assert.ok(S.hasNight(day('waterville-valley', '2027-01-22')));
   assert.ok(!S.hasNight(day('waterville-valley', '2027-01-08')));
+  assert.equal(S.hoursText(day('waterville-valley', '2026-12-26')), '8 AM–3:30 PM'); // hours page and report; the store says 4 PM
   assert.ok(S.hasNight(day('waterville-valley', '2027-01-21'))); // Thursday college night
   assert.ok(!S.hasNight(day('waterville-valley', '2027-01-14')));
   assert.ok(day('waterville-valley', '2027-01-16').sessions.find(s => s.night).tentative);

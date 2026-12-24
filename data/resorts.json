@@ -4465,7 +4465,7 @@
             {
               "name": "Day",
               "start": "08:00",
-              "end": "16:00",
+              "end": "15:30",
               "price": null,
               "priceNote": "Not in the store's price list for this date. Check the ticket page",
               "priceVaries": true,
@@ -4485,7 +4485,7 @@
             {
               "name": "Day",
               "start": "09:00",
-              "end": "16:00",
+              "end": "15:30",
               "price": null,
               "priceNote": "Not in the store's price list for this date. Check the ticket page",
               "priceVaries": true,
@@ -4502,7 +4502,7 @@
             {
               "name": "Day",
               "start": "09:00",
-              "end": "16:00",
+              "end": "15:30",
               "price": null,
               "priceNote": "Not in the store's price list for this date. Check the ticket page",
               "priceVaries": true,
@@ -4527,7 +4527,7 @@
             {
               "name": "Day",
               "start": "08:00",
-              "end": "16:00",
+              "end": "15:30",
               "price": null,
               "priceNote": "Not in the store's price list for this date. Check the ticket page",
               "priceVaries": true,
@@ -4571,7 +4571,7 @@
             {
               "name": "Day",
               "start": "08:00",
-              "end": "16:00",
+              "end": "15:30",
               "price": null,
               "priceNote": "Not in the store's price list for this date. Check the ticket page",
               "priceVaries": true,
@@ -4597,7 +4597,7 @@
             {
               "name": "Day",
               "start": "09:00",
-              "end": "16:00",
+              "end": "15:30",
               "price": null,
               "priceNote": "Not in the store's price list for this date. Check the ticket page",
               "priceVaries": true,
@@ -4615,7 +4615,7 @@
             {
               "name": "Day",
               "start": "08:00",
-              "end": "16:00",
+              "end": "15:30",
               "price": null,
               "priceNote": "Not in the store's price list for this date. Check the ticket page",
               "priceVaries": true,
@@ -4661,7 +4661,7 @@
             {
               "name": "Day",
               "start": "08:00",
-              "end": "16:00",
+              "end": "15:30",
               "price": null,
               "priceNote": "Not in the store's price list for this date. Check the ticket page",
               "priceVaries": true,
@@ -4709,7 +4709,7 @@
         }
       ],
       "deals": [],
-      "hoursTentative": "Waterville's hours page and snow report say the lifts stop at 3:30 PM, while its ticket store says 4 PM. Plan on 3:30."
+      "hoursTentative": "Waterville's hours page and snow report say the lifts stop at 3:30 PM, so that's shown here. Its ticket store says 4 PM."
     },
     {
       "id": "big-moose",
