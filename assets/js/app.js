@@ -5,6 +5,7 @@ import { postcard } from './art.js';
 import * as RV from './reviews.js?v=each1';
 import * as PS from './passes.js?v=each1';
 import * as LP from './lift.js?v=lift1';
+import { posterRun, BAR } from './posters.js?v=run1';
 
 const PLAN_DAYS = 14;
 const PREFS_KEY = 'smr:prefs:v1';
@@ -835,7 +836,6 @@ function openDetail(id, date = state.date) {
     renderPane();
     $('#pane-detail').scrollTop = 0;
     if (!wasOpen) navOpen('pane');
-    else if (navStack.at(-1) === 'guide') navClose('guide'); // it was opened from these details, and covers them
     markSelectedRow();
     const row = $('#list-pane .mrow.selected');
     const fold = row?.closest('details');
@@ -846,7 +846,6 @@ function openDetail(id, date = state.date) {
   const sheet = onPass ? 'pass-detail' : 'detail';
   $(`#${sheet}-body`).innerHTML = detailHTML(r, date, sheet);
   loadWeather(r);
-  if ($(`#${sheet}`).open && navStack.at(-1) === 'guide') navClose('guide');
   showSheet(sheet);
   if (onPass) themeColor(PAPER);
 }
@@ -983,7 +982,7 @@ function reviewHTML(r) {
   return `<section class="card" data-review="${esc(r.id)}">
         <h2>Mountain review</h2>
         <p class="rv-sum">${esc(g.summary)}</p>
-        <button type="button" class="rv-link" data-g="${esc(r.id)}">See full mountain review${icon('chev')}</button>
+        <button type="button" class="rv-link" data-full="${esc(r.id)}">See full mountain review${icon('chev')}</button>
       </section>`;
 }
 
@@ -1635,6 +1634,57 @@ function openGuide(id) {
   }
   $('#guide-body').innerHTML = guideHTML(r, g, 'guide');
   showSheet('guide');
+}
+
+// The full review, as a run of ski posters. It opens only from a mountain's details, over them, and goes back to the same spot.
+let reviewFrom = null; // the details behind it, and how far down they were: { box, top }
+
+function openReview(id, button) {
+  const r = byId(id);
+  const g = state.reviews?.[id];
+  if (!r || !g) return;
+  const box = button.closest('dialog, #pane-detail');
+  reviewFrom = { box, top: box.scrollTop };
+  const dlg = $('#review');
+  dlg.innerHTML = posterRun(r, g);
+  dlg.showModal();
+  navOpen('review');
+  themeColor(BAR);
+  const run = $('.run-scroll', dlg);
+  let due = false;
+  run.addEventListener('scroll', () => {
+    if (due) return;
+    due = true;
+    requestAnimationFrame(() => { due = false; if (run.isConnected) markPoster(run); }); // it may have closed since
+  }, { passive: true });
+  markPoster(run);
+  $('#review-title').focus({ preventScroll: true });
+}
+
+// Names the poster on screen in the top bar, and marks its button in the row below.
+function markPoster(run) {
+  const posters = $$('.poster', run);
+  const line = run.getBoundingClientRect().top + run.clientHeight * 0.4;
+  const atEnd = run.scrollTop > 0 && run.scrollTop + run.clientHeight >= run.scrollHeight - 2;
+  const now = atEnd ? posters.at(-1) : posters.filter(p => p.getBoundingClientRect().top <= line).at(-1) || posters[0];
+  const button = $(`#review [data-go="${now.dataset.poster}"]`);
+  if (button.getAttribute('aria-current') === 'true') return;
+  $$('#review [data-go]').forEach(b => b.setAttribute('aria-current', String(b === button)));
+  $('#review .run-now').textContent = $('h2', now)?.textContent || 'Full review';
+  const row = button.parentElement;
+  row.scrollLeft = button.offsetLeft - (row.clientWidth - button.offsetWidth) / 2;
+}
+
+function goToPoster(id) {
+  const run = $('#review .run-scroll');
+  const top = $(`[data-poster="${id}"]`, run).getBoundingClientRect().top - run.getBoundingClientRect().top + run.scrollTop;
+  run.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+
+function reviewClosed() {
+  if (reviewFrom && reviewFrom.box.scrollTop !== reviewFrom.top) reviewFrom.box.scrollTop = reviewFrom.top;
+  reviewFrom = null;
+  $('#review').innerHTML = '';
 }
 
 function guideClosed() {
@@ -2293,6 +2343,10 @@ function bindControls() {
     if (map) { toggleMapMenu(map); return; }
     const g = e.target.closest('[data-g]');
     if (g) { openGuide(g.dataset.g); return; }
+    const full = e.target.closest('[data-full]');
+    if (full) { openReview(full.dataset.full, full); return; }
+    const go = e.target.closest('[data-go]');
+    if (go) { goToPoster(go.dataset.go); return; }
     const jump = e.target.closest('[data-jump]');
     if (jump) { scrollGuideTo(jump.dataset.jump); return; }
     const t = e.target.closest('.mrow[data-r], .pick[data-r], .fav-link[data-r], .to-detail[data-r]');
@@ -2331,11 +2385,12 @@ function bindControls() {
   $('#set-start').addEventListener('click', () => { state.picking = !state.picking; updateSetStart(); });
 
   // Sheets: a tap on the dimmed backdrop closes them; Escape or a close button goes through the same path.
-  $$('dialog.sheet, #trip, #map-menu, #pass').forEach(dlg => {
+  $$('dialog.sheet, #trip, #map-menu, #pass, #review').forEach(dlg => {
     if (dlg.matches('.sheet')) dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', () => {
       if (dlg.id === 'guide') guideClosed();
       if (dlg.id === 'pass' && !dlg.open) { lift?.map?.remove(); lift = null; dlg.innerHTML = ''; } // this event comes late: it may be open again
+      if (dlg.id === 'review' && !dlg.open) reviewClosed();
       themeColor(lift && !$('#pass-detail').open ? lift.scheme.bg : PAPER);
       if (dlg.dataset.quiet) { delete dlg.dataset.quiet; return; }
       if (navStack.at(-1) === dlg.id) history.back();
