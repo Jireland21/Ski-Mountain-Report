@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-24T19:55:21.167Z",
+  "updatedAt": "2026-12-25T10:59:50.890Z",
   "source": "SnoCountry snow-report feed (feeds.snocountry.net)",
   "resorts": {
     "black-mountain": {
       "name": "Black Mountain of Maine",
       "status": "5",
-      "operatingStatus": "Plan to Open 12/26",
-      "reportDate": "2026-12-23",
-      "reportTime": "06:55",
+      "operatingStatus": "Plan to Open 12/27",
+      "reportDate": "2026-12-25",
+      "reportTime": "05:55",
       "trailsOpen": null,
       "trailsTotal": 38,
       "liftsOpen": null,
@@ -25,7 +25,7 @@
       "weekdayHours": "",
       "weekendHours": "",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "lost-valley": {
       "name": "Lost Valley",
@@ -50,14 +50,14 @@
       "weekdayHours": "Mon-Wed 9a-4p",
       "weekendHours": "Sat/Sun: 9a-4p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "mt-abram": {
       "name": "Mt Abram",
       "status": "5",
       "operatingStatus": "Plan to Open 12/26",
-      "reportDate": "2026-12-23",
-      "reportTime": "06:54",
+      "reportDate": "2026-12-25",
+      "reportTime": "05:55",
       "trailsOpen": null,
       "trailsTotal": 44,
       "liftsOpen": null,
@@ -75,14 +75,14 @@
       "weekdayHours": "",
       "weekendHours": "",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "pleasant-mountain": {
       "name": "Pleasant Mountain",
       "status": "5",
       "operatingStatus": "Plan to Open 12/26",
-      "reportDate": "2026-12-23",
-      "reportTime": "06:55",
+      "reportDate": "2026-12-25",
+      "reportTime": "05:55",
       "trailsOpen": null,
       "trailsTotal": 42,
       "liftsOpen": null,
@@ -100,12 +100,12 @@
       "weekdayHours": "",
       "weekendHours": "",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "saddleback": {
       "name": "Saddleback Mountain Resort",
-      "status": "2",
-      "operatingStatus": "Reopen 12/25",
+      "status": "1",
+      "operatingStatus": "",
       "reportDate": "2026-12-23",
       "reportTime": "07:59",
       "trailsOpen": 26,
@@ -125,7 +125,7 @@
       "weekdayHours": "Mon-Fri: 9a-4p",
       "weekendHours": "Sat/Sun: 8:30a-4p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "sunday-river": {
       "name": "Sunday River",
@@ -150,14 +150,14 @@
       "weekdayHours": "Mon-Fri: 9a-4p",
       "weekendHours": "Sat/Sun: 8a-4p",
       "nightTrails": 2,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "camden-snow-bowl": {
       "name": "Camden Snow Bowl",
-      "status": "6",
-      "operatingStatus": "Opening Soon for Snow Sports",
-      "reportDate": "2026-12-23",
-      "reportTime": "06:53",
+      "status": "5",
+      "operatingStatus": "Plan to Open 01/09",
+      "reportDate": "2026-12-25",
+      "reportTime": "05:53",
       "trailsOpen": null,
       "trailsTotal": 31,
       "liftsOpen": null,
@@ -175,14 +175,14 @@
       "weekdayHours": "",
       "weekendHours": "",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "titcomb": {
       "name": "Titcomb Mountain",
       "status": "6",
       "operatingStatus": "Opening Soon for Snow Sports",
-      "reportDate": "2026-12-23",
-      "reportTime": "06:55",
+      "reportDate": "2026-12-25",
+      "reportTime": "05:54",
       "trailsOpen": null,
       "trailsTotal": 19,
       "liftsOpen": null,
@@ -200,7 +200,7 @@
       "weekdayHours": "",
       "weekendHours": "",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "cranmore": {
       "name": "Cranmore Mountain Resort",
@@ -225,14 +225,14 @@
       "weekdayHours": "",
       "weekendHours": "Sat/Sun: 9a-4p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "baker-mountain": {
       "name": "Baker Mountain",
       "status": "6",
       "operatingStatus": "Opening Soon for Snow Sports",
-      "reportDate": "2026-12-23",
-      "reportTime": "06:53",
+      "reportDate": "2026-12-25",
+      "reportTime": "05:52",
       "trailsOpen": null,
       "trailsTotal": 5,
       "liftsOpen": null,
@@ -250,7 +250,7 @@
       "weekdayHours": "",
       "weekendHours": "",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "attitash": {
       "name": "Attitash Mountain Resort",
@@ -275,7 +275,7 @@
       "weekdayHours": "Mon-Fri: 9a-3:30p",
       "weekendHours": "Sat/Sun: 8:30a-3:30p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "king-pine": {
       "name": "King Pine Ski Resort",
@@ -300,7 +300,7 @@
       "weekdayHours": "Mon-Fri: 10a-4p;",
       "weekendHours": "Sat/Sun: 9a-6p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "sugarloaf": {
       "name": "Sugarloaf",
@@ -325,32 +325,32 @@
       "weekdayHours": "Mon-Fri: 8:30a-3:50p",
       "weekendHours": "Sat/Sun: 8:30a-3:50p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "black-mountain-nh": {
       "name": "Black Mountain",
       "status": "1",
       "operatingStatus": "",
-      "reportDate": "2026-12-23",
-      "reportTime": "07:02",
+      "reportDate": "2026-12-25",
+      "reportTime": "05:42",
       "trailsOpen": 10,
       "trailsTotal": 68,
       "liftsOpen": 3,
       "liftsTotal": 5,
       "percentOpen": 15,
       "surface": "Machine Groomed",
-      "surface2": "Packed Powder",
+      "surface2": "Variable Conditions",
       "baseMin": 20,
       "baseMax": 50,
       "newSnowIn": null,
-      "snowComments": "18\" past 6 days",
+      "snowComments": "8\" past 4 days",
       "lastSnowDate": "Dec 21, 2026",
       "lastSnowIn": 1,
       "seasonTotalIn": 18,
       "weekdayHours": "Mon-Fri: 9a-4p",
       "weekendHours": "Sat/Sun: 9a-4p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "wildcat": {
       "name": "Wildcat Mountain",
@@ -375,7 +375,7 @@
       "weekdayHours": "Mon-Fri: 9a-3:30p",
       "weekendHours": "Sat/ Sun: 8:30a-3:3p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "bretton-woods": {
       "name": "Bretton Woods",
@@ -400,7 +400,7 @@
       "weekdayHours": "Mon-Fri: 9a-4p",
       "weekendHours": "Sat/Sun: 8a-4p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "loon": {
       "name": "Loon Mountain Resort",
@@ -425,7 +425,7 @@
       "weekdayHours": "Mon-Fri: 9a-4p",
       "weekendHours": "Sat/Sun: 8a-4p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "mcintyre": {
       "name": "McIntyre Ski Area",
@@ -450,19 +450,19 @@
       "weekdayHours": "Wed: 9a-4p",
       "weekendHours": "Sat: 9a-9p\nSun: 9a-6p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "cannon": {
       "name": "Cannon Mountain",
       "status": "2",
       "operatingStatus": "Reopen 12/26",
-      "reportDate": "2026-12-24",
-      "reportTime": "09:42",
-      "trailsOpen": 15,
+      "reportDate": "2026-12-25",
+      "reportTime": "03:17",
+      "trailsOpen": null,
       "trailsTotal": 98,
       "liftsOpen": 3,
       "liftsTotal": 9,
-      "percentOpen": 15,
+      "percentOpen": 14,
       "surface": "Machine Groomed",
       "surface2": "Variable Conditions",
       "baseMin": 5,
@@ -475,7 +475,7 @@
       "weekdayHours": "Mon-Fri: 9a-4p",
       "weekendHours": "Sat/Sun: 8:30a-4p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "gunstock": {
       "name": "Gunstock Mountain Resort",
@@ -500,7 +500,7 @@
       "weekdayHours": "Mon-Fri: 9a-4p",
       "weekendHours": "Sat/Sun: 9a-4p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "waterville-valley": {
       "name": "Waterville Valley Resort",
@@ -525,7 +525,7 @@
       "weekdayHours": "Mon-Fri: 9a-3:30p",
       "weekendHours": "Sat/Sun: 8a-3:30p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "big-moose": {
       "name": "Big Moose Mountain",
@@ -550,14 +550,14 @@
       "weekdayHours": "",
       "weekendHours": "Sat/Sun: 9a-4p",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     },
     "big-rock": {
       "name": "Big Rock Mountain",
       "status": "5",
       "operatingStatus": "Plan to Open 12/26",
-      "reportDate": "2026-12-23",
-      "reportTime": "06:55",
+      "reportDate": "2026-12-25",
+      "reportTime": "05:55",
       "trailsOpen": null,
       "trailsTotal": 35,
       "liftsOpen": null,
@@ -575,7 +575,7 @@
       "weekdayHours": "",
       "weekendHours": "",
       "nightTrails": null,
-      "fetchedAt": "2026-12-24T19:55:21.167Z"
+      "fetchedAt": "2026-12-25T10:59:50.890Z"
     }
   }
 }
