@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { driveTimes, haversineMiles, rangeRadiusMiles } from '../assets/js/geo.js';
+import { driveTimes, haversineMiles, rangeRadiusMiles, reverseGeocode } from '../assets/js/geo.js';
 
 const origin = { lat: 44.0911, lon: -70.2441 };
 // Points due north of the start, 10 to 100 straight-line miles away.
@@ -41,6 +41,26 @@ test('drive times use Google\'s pace, and the winter road where the shortest one
     assert.ok(url.includes('-71.637,43.86;') && !url.includes(String(two[0].lon)), 'routes to the winter road, not the pin');
     assert.deepEqual(d.loon, { minutes: 83, miles: 100, approx: false });
     assert.deepEqual(d['waterville-valley'], { minutes: 101, miles: 111.6, approx: false });
+  } finally { globalThis.fetch = real; }
+});
+
+test('a location is named by its town, state and ZIP', async () => {
+  const towns = JSON.parse(readFileSync(new URL('../data/towns.json', import.meta.url)));
+  const real = globalThis.fetch;
+  const name = (address, lat = 44.0979, lon = -70.2312) => {
+    globalThis.fetch = async () => { if (!address) throw new Error('offline'); return { ok: true, json: async () => ({ address }) }; };
+    return reverseGeocode(lat, lon, towns);
+  };
+  const maine = { state: 'Maine', 'ISO3166-2-lvl4': 'US-ME' };
+  try {
+    assert.equal(await name({ road: 'Minot Avenue', house_number: '1', city: 'Auburn', ...maine, postcode: '04210' }), 'Auburn, ME 04210'); // no street
+    assert.equal(await name({ city: 'Auburn', ...maine, postcode: '04210-1234' }), 'Auburn, ME 04210');
+    assert.equal(await name({ city: 'Auburn', ...maine }), 'Auburn, ME 04210'); // the ZIP comes from the town list
+    assert.equal(await name({ hamlet: 'Lincoln Plantation', ...maine }, 44.93, -71.05), 'Lincoln Plantation, ME'); // not listed: no guess
+    assert.equal(await name({ city: 'Orlando', state: 'Florida', 'ISO3166-2-lvl4': 'US-FL', postcode: '32801' }, 28.54, -81.38), 'Orlando, FL 32801');
+    assert.equal(await name({ city: 'Sherbrooke', state: 'Québec', 'ISO3166-2-lvl4': 'CA-QC', postcode: 'J1H 5C7' }, 45.4, -71.89), 'Sherbrooke, Québec');
+    assert.equal(await name(null), 'Near Auburn, ME 04210'); // lookup down
+    assert.equal(await name(null, 28.54, -81.38), null); // lookup down and nowhere near the town list
   } finally { globalThis.fetch = real; }
 });
 

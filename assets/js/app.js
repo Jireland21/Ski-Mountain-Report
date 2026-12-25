@@ -1,6 +1,6 @@
 import * as S from './schedule.js?v=hours1';
 import { fetchWeather, describeEvent } from './weather.js';
-import { geocode, reverseGeocode, driveTimes, directionsUrl, estimateDrive, rangeRadiusMiles } from './geo.js?v=verify1';
+import { geocode, reverseGeocode, driveTimes, directionsUrl, estimateDrive, rangeRadiusMiles } from './geo.js?v=town1';
 import { postcard } from './art.js';
 import * as RV from './reviews.js';
 import * as PS from './passes.js';
@@ -1112,8 +1112,7 @@ async function pickStart(latlng) {
   updateSetStart();
   const { lat, lng } = latlng;
   $('#origin-status').textContent = 'Looking up that spot…';
-  let label = await reverseGeocode(lat, lng);
-  if (label === 'My location') label = 'Map point';
+  const label = await reverseGeocode(lat, lng, towns) || 'Map point';
   state.borrowed = null;
   setOrigin({ lat, lon: lng, label, query: `${lat.toFixed(4)},${lng.toFixed(4)}` });
 }
@@ -1662,14 +1661,27 @@ const COORDS = /^(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)$/;
 function originText() {
   const o = state.origin;
   if (!o) return '';
-  if(/^\d{5}$/.test(o.query) && o.label)return o.label;
-  return COORDS.test(o.query || '') && o.label ? placeName(o.label) : o.query || '';
+  const found = /^\d{5}$/.test(o.query) || COORDS.test(o.query || ''); // a ZIP or a spot on the map: show its town
+  return found && o.label ? o.label : o.query || '';
 }
 
 function renderSearch() {
   const when = state.date === state.today ? 'Today' : S.formatShort(state.date);
   const range = state.max ? state.max + (state.unit === 'miles' ? ' mi' : ' min') : 'Any drive';
   $('#trip-summary').textContent = [originText(), range, when].join(' · ');
+}
+
+// A saved start that never got a town's name (the lookup was down, or it was saved before towns were shown) gets one now.
+const MY_LOCATION = 'My location';
+async function nameSavedStart() {
+  const { label, query, lat, lon } = state.origin || {};
+  if (label !== MY_LOCATION) return;
+  const town = await reverseGeocode(lat, lon, towns);
+  if (!town || state.origin.query !== query) return;
+  state.origin.label = town;
+  if ($('#origin-input').value === MY_LOCATION) $('#origin-input').value = town;
+  savePrefs();
+  renderSearch();
 }
 
 // Keep the form separate from committed results until the user applies it.
@@ -1814,10 +1826,13 @@ function openSearch(home, remembered = true) {
     const id = ++request;
     busy(true);
     status.textContent = 'Finding your location…';
-    navigator.geolocation.getCurrentPosition(pos => {
+    navigator.geolocation.getCurrentPosition(async pos => {
       if (id !== request) return;
       const {latitude:lat, longitude:lon} = pos.coords;
-      located = {lat, lon, label:'My location', query:lat.toFixed(4)+','+lon.toFixed(4)};
+      status.textContent = 'Finding your town…';
+      const label = await reverseGeocode(lat, lon, towns) || MY_LOCATION;
+      if (id !== request) return;
+      located = {lat, lon, label, query:lat.toFixed(4)+','+lon.toFixed(4)};
       input.value = located.label;
       status.textContent = '';
       busy(false);
@@ -1825,7 +1840,7 @@ function openSearch(home, remembered = true) {
       if (id !== request) return;
       status.textContent = 'Location unavailable. Enter a ZIP or town.';
       busy(false);
-    }, {timeout:12000, maximumAge:600000});
+    }, {timeout:12000, maximumAge:0});
   };
   function apply(origin, all) {
     dismiss();
@@ -2248,6 +2263,7 @@ async function init() {
     const remembered = !!state.origin;
     state.origin ||= {...state.data.defaultOrigin};
     openSearch(true, remembered);
+    nameSavedStart();
     return;
   }
   const def = state.data.defaultOrigin;
