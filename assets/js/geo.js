@@ -20,7 +20,8 @@ export async function geocode(query) {
     try {
       const d = await getJSON(`https://api.zippopotam.us/us/${q}`);
       const p = d.places?.[0];
-      if (p) return { lat: +p.latitude, lon: +p.longitude, label: `${p['place name']}, ${p['state abbreviation']} ${q}` };
+      if (p?.['place name'] && p['state abbreviation'] && d['post code'] === q &&
+          Number.isFinite(parseFloat(p.latitude)) && Number.isFinite(parseFloat(p.longitude))) return { lat: +p.latitude, lon: +p.longitude, label: `${p['place name']}, ${p['state abbreviation']} ${q}` };
     } catch { /* fall through to Nominatim */ }
   }
   const params = new URLSearchParams({ format: 'jsonv2', limit: '1', countrycodes: 'us', addressdetails: '1' });
@@ -28,6 +29,14 @@ export async function geocode(query) {
   const res = await getJSON(`https://nominatim.openstreetmap.org/search?${params}`);
   if (!res.length) throw new Error(`Couldn't find "${q}"`);
   const r = res[0];
+  const a = r.address || {};
+  const town = a.city || a.town || a.village || a.hamlet || a.municipality;
+  const house = q.match(/^(\d+[A-Za-z]?)\s+/);
+  if (!town || !a.state || (zip && a.postcode !== q) ||
+      (house && (!a.road || house[1] !== a.house_number)) ||
+      !Number.isFinite(parseFloat(r.lat)) || !Number.isFinite(parseFloat(r.lon))) {
+    throw new Error('Incomplete location match');
+  }
   return { lat: +r.lat, lon: +r.lon, label: shortLabel(r) || q };
 }
 

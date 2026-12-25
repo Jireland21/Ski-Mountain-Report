@@ -7,8 +7,8 @@
   <meta name="description" content="Lift hours, adult ticket prices, deals like L.L.Bean days, mountain reports, drive times, weather and review guides for ski areas in Maine and eastern New Hampshire, with a map and a planner for the best-value days.">
   <meta name="theme-color" content="#fcfaf4">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css">
-  <script type="module" src="assets/js/app.js"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=mapbutton2">
+  <script type="module" src="assets/js/app.js?v=firstpin1"></script>
 </head>
 <body>
   <header class="masthead">
@@ -18,48 +18,77 @@
     </a>
     <span class="region"><i data-icon="map"></i>Maine &amp; eastern NH</span>
     <nav class="tabs" role="tablist" aria-label="Views">
-      <button role="tab" id="tab-btn-mountains" data-tab="mountains" aria-controls="tab-mountains"><i data-icon="mountain"></i>Mountains</button>
-      <button role="tab" id="tab-btn-planner" data-tab="planner" aria-controls="tab-planner"><i data-icon="calendar"></i>Planner</button>
-      <button role="tab" id="tab-btn-reviews" data-tab="reviews" aria-controls="tab-reviews"><i data-icon="chat"></i>Reviews</button>
+      <button role="tab" id="tab-btn-mountains" data-tab="mountains" aria-controls="tab-mountains"><i data-icon="mountain"></i>Explore</button>
+      <button role="tab" id="tab-btn-planner" data-tab="planner" aria-controls="tab-planner"><i data-icon="calendar"></i>Trip Planner</button>
+      <button role="tab" id="tab-btn-reviews" data-tab="reviews" aria-controls="tab-reviews"><i data-icon="chat"></i>Guides</button>
       <button role="tab" id="tab-btn-deals" data-tab="deals" aria-controls="tab-deals"><i data-icon="tag"></i>Deals</button>
     </nav>
-    <button type="button" class="sources-pill" id="sources-btn"><i data-icon="info"></i>Sources</button>
+    <button class="tool saved" data-saved>☆ Saved</button>
+    <button type="button" class="sources-pill" id="sources-btn"><i data-icon="info"></i>Data &amp; Sources</button>
   </header>
 
+  <button id="edit-trip" type="button"><i data-icon="search"></i><span id="trip-summary"></span><b>Edit search</b></button>
+  <p id="origin-status" class="status" role="status"></p>
+  <dialog id="trip" aria-labelledby="trip-title">
+    <div class="trip-wrap">
+    <div class="trip-card">
+    <div class="trip-top"><img src="assets/icon.svg" alt="" width="38">Ski Mountain Report<button type="button" id="cancel-trip">Cancel</button></div>
+    <h1 id="trip-title" tabindex="-1">Find your mountain</h1>
+    <p id="coverage">Maine &amp; eastern New Hampshire</p>
   <form id="search" class="search" autocomplete="off">
     <div class="field address">
       <i data-icon="pin"></i>
       <label for="origin-input" class="flabel">Starting point</label>
-      <input id="origin-input" type="text" inputmode="search" placeholder="ZIP, town or address" enterkeyhint="search">
+      <input id="origin-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="town-list" autocomplete="off" required type="text" inputmode="search" placeholder="ZIP, town or address" enterkeyhint="done">
+      <div id="town-list" role="listbox" aria-label="Matching towns" hidden></div>
       <button type="button" id="locate-btn" class="field-btn" title="Use my location"><i data-icon="target"></i><span class="sr-only">Use my location</span></button>
     </div>
     <div class="field drive">
       <i data-icon="gauge"></i>
-      <label for="max-input" class="flabel">Max drive</label>
-      <input id="max-input" type="number" inputmode="numeric" min="5" step="5" placeholder="Any">
+      <label for="max-input" class="flabel">Max drive (optional)</label>
       <div class="units" id="unit-seg" role="group" aria-label="Measure the drive in">
         <button type="button" data-unit="miles"><span class="long">Miles</span><span class="short">mi</span></button>
-        <button type="button" data-unit="minutes"><span class="long">Min</span><span class="short">min</span></button>
+        <button type="button" data-unit="minutes"><span class="long">Minutes</span><span class="short">min</span></button>
       </div>
+      <select id="drive-options" aria-label="Max drive" ></select>
+      <input id="max-input" type="number" inputmode="numeric" min="5" step="1" placeholder="Any">
     </div>
     <div class="field date">
       <i data-icon="calendar"></i>
       <label for="date-input" class="flabel">Ski date</label>
-      <input id="date-input" type="date">
+      <input id="date-input" required type="date">
     </div>
-    <button type="submit" class="search-btn"><i data-icon="search"></i><span>Search mountains</span></button>
-    <p id="origin-status" class="status" role="status"></p>
+    <p id="trip-error" role="status"></p>
+    <button type="button" class="search-btn"><i data-icon="search"></i><span>Search mountains</span></button>
   </form>
-
+    <button type="button" id="browse">Browse all mountains <span aria-hidden="true">→</span></button>
+    </div></div>
+  </dialog>
+  <dialog class="sheet" id="extras" aria-labelledby="extra-title"></dialog>
   <main>
     <section id="tab-mountains" role="tabpanel" aria-labelledby="tab-btn-mountains" data-panel="mountains">
       <nav class="favbar" id="favbar" aria-label="Favorite mountains" hidden></nav>
+      <button type="button" id="map-toggle" aria-expanded="false" aria-controls="mountain-map"><i data-icon="map"></i><span>Show map</span></button>
+      <div id="tray" hidden><button data-compare>Compare (<span>0</span>/3)</button><button data-clearcompare>Clear</button></div>
       <div class="split">
         <section class="list-pane" id="list-pane" aria-label="Mountain list"><p class="loading">Loading mountains…</p></section>
-        <section class="map-pane" aria-label="Map">
+        <section id="mountain-map" class="map-pane" aria-label="Map">
           <div id="map" class="map"></div>
-          <button type="button" id="set-start" class="map-btn"><i data-icon="target"></i><span>Set start on map</span></button>
-          <div class="map-legend" id="map-legend"></div>
+          <div class="map-tools">
+            <button class="tool" data-area>Search this area</button>
+            <button class="tool" data-recenter title="Center on your starting point">Recenter</button>
+            <button class="tool" id="map-options" aria-haspopup="dialog">Map key &amp; tools</button>
+            <button class="tool" data-wide>Full map</button>
+          </div>
+          <div id="resize-map"></div>
+          <dialog id="map-menu" aria-labelledby="map-title">
+            <form method="dialog"><button class="tool">Close</button></form>
+            <h2 id="map-title" class="serif">Map key &amp; tools</h2>
+            <div id="map-legend"></div>
+            <div id="map-actions">
+              <button type="button" id="set-start" class="tool"><i data-icon="pin"></i><span>Set start on map</span></button>
+            </div>
+          </dialog>
           <article id="pane-detail" class="detail-pane" hidden></article>
         </section>
       </div>
