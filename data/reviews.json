@@ -1977,7 +1977,7 @@
     "sugarloaf": {
       "researched": "2026-12-23",
       "short": false,
-      "summary": "Maine's biggest mountain: 2,820 ft of vertical, 176 trails and glades, and the East's only lift-served skiing above treeline on the Snowfields. West Mountain and freshly cut glades add terrain for 2026–27. Reviewers love the scale, the steeps and glades, the long cruisers, top instructors and laid-back old New England feel. The catches: wind holds, bitter cold, old lifts and a remote location.",
+      "summary": "Maine's biggest mountain: 2,820 ft of vertical, 176 trails and glades, and the East's only lift-served skiing above treeline on the Snowfields. Reviewers love the scale, the steeps and glades, the long cruisers, top instructors and laid-back old New England feel. The catches: wind holds, bitter cold, old lifts and a remote location.",
       "bestFor": ["intermediate", "advanced"],
       "ability": { "beginner": 2, "intermediate": 3, "advanced": 3 },
       "lean": "both",
@@ -2955,7 +2955,7 @@
     "cannon": {
       "researched": "2026-12-23",
       "short": false,
-      "summary": "A state-owned, no-frills classic in Franconia Notch: about 2,180 ft of vertical from a 4,080 ft summit, with steep, demanding trails and glades. The famous tram was retired in October 2025, so chairlifts do all the work this winter. Reviewers love the challenge, views and near-absent lift lines; wind, ice and deep cold are the trade-offs. A separate Tuckerbrook area is for beginners.",
+      "summary": "A state-owned, no-frills classic in Franconia Notch: about 2,180 ft of vertical from a 4,080 ft summit, with steep, demanding trails and glades. The famous tram was retired in October 2025, so chairlifts do all the work this winter. Reviewers love the challenge, views and near-absent lift lines; wind, ice and deep cold are the trade-offs.",
       "bestFor": ["intermediate", "advanced"],
       "ability": { "beginner": 2, "intermediate": 3, "advanced": 3 },
       "lean": "skiers",
@@ -3382,7 +3382,7 @@
     "big-moose": {
       "researched": "2026-12-22",
       "short": false,
-      "summary": "A nonprofit community hill above Moosehead Lake near Greenville. A triple chair covers 660 ft of vertical on the lower mountain, with a $10 beginner lift, a green run from the top of the chair and a terrain park. Snowcat rides reach the big, lift-less upper mountain when there's enough natural snow. Reviewers rave about the lake views, friendly staff and cheap, good lodge food.",
+      "summary": "A nonprofit community hill above Moosehead Lake near Greenville, with 660 ft of vertical on a triple chair, a $10 beginner lift, a green run from the top and a terrain park. Snowcat rides reach the big, lift-less upper mountain when there's enough natural snow. Reviewers rave about the lake views, friendly staff and cheap, good lodge food.",
       "bestFor": ["beginner", "intermediate"],
       "ability": { "beginner": 3, "intermediate": 2, "advanced": 2 },
       "lean": "both",
@@ -3497,7 +3497,7 @@
       "researched": "2026-12-22",
       "short": true,
       "status": { "label": "For sale", "note": "The ski area has been on the market since August 2026. The owner has said he'll open for skiing and tubing this winter if it doesn't sell, but no opening date is posted." },
-      "summary": "A small 1960s-style hill in Lee: 432 ft of vertical, 10–12 trails, two T-bars and a tubing tow, all on natural snow. Reviewers love being treated like family, the homemade food and the tubing. Tickets were $30 last season. It's for sale, and the season often starts in late January or later, so call before you drive.",
+      "summary": "A small 1960s-style hill in Lee: 432 ft of vertical, 10–12 trails, two T-bars and a tubing tow, all on natural snow. Reviewers love being treated like family, the homemade food and the tubing. It's for sale, and the season often starts in late January or later, so call before you drive.",
       "bestFor": ["beginner", "intermediate"],
       "ability": { "beginner": 2, "intermediate": 2, "advanced": 1 },
       "lean": "skiers",
@@ -3708,7 +3708,7 @@
     "quoggy-jo": {
       "researched": "2026-12-22",
       "short": true,
-      "summary": "Presque Isle's volunteer-run hill, going since 1957–58: 215 ft of vertical, one T-bar and three wide, mild slopes plus a few narrow woods trails. It's $25 a day for all ages, with $20 rentals. Reviewers praise the grooming, low prices and kids' program. There's no snowmaking, so it often can't open until January.",
+      "summary": "Presque Isle's volunteer-run hill, going since 1957–58: 215 ft of vertical, one T-bar and three wide, mild slopes plus a few narrow woods trails. Reviewers praise the grooming, the kids' program and the low prices: $25 a day for all ages and $20 for rentals. There's no snowmaking, so it often can't open until January.",
       "bestFor": ["beginner"],
       "ability": { "beginner": 2, "intermediate": 1, "advanced": 0 },
       "lean": "skiers",
@@ -3804,7 +3804,7 @@
     "lonesome-pine": {
       "researched": "2026-12-23",
       "short": true,
-      "summary": "New England's northernmost ski area, steps from downtown Fort Kent: about 440–500 ft of vertical, 12–13 trails, a T-bar, snowmaking and three lit trails. It's steeper than its size suggests, with few true beginner runs. Reviewers love the community feel and quiet powder days. The nonprofit that runs it is raising money to replace the aging T-bar.",
+      "summary": "New England's northernmost ski area, steps from downtown Fort Kent: about 440–500 ft of vertical, 12–13 trails, a T-bar, snowmaking and three lit trails. It's steeper than its size suggests, with few true beginner runs. Reviewers love the community feel and quiet powder days, and the nonprofit that runs it is raising money to replace the aging T-bar.",
       "bestFor": ["intermediate"],
       "ability": { "beginner": 1, "intermediate": 3, "advanced": 2 },
       "lean": "skiers",
