@@ -172,16 +172,15 @@ h1, h2, h3 { margin: 0; }
 .mrow-town { color: var(--muted); font-size: 13.5px; }
 .mrow-line { display: flex; align-items: center; gap: 6px; font-size: 13.5px; }
 .mrow-line .ic { width: 17px; height: 17px; color: var(--teal); }
-.mrow-status { margin-top: 3px; }
+.mrow-status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 3px; }
 .mrow-side { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
 .mrow-price { font: bold 22px Georgia, serif; letter-spacing: -0.03em; }
 .mrow-price.none, .mrow-price.alt { color: var(--muted); }
 .mrow-plabel, .pick-plabel { color: var(--muted); font-size: 11.5px; }
 .mrow-plabel.why, .pick-plabel.why { max-width: 84px; line-height: 1.25; text-align: right; }
 .mrow .chev { width: 18px; height: 18px; color: var(--muted); }
-.mlist.far .mrow, .mrow.far { opacity: .7; }
 
-/* favorites: a star on each postcard, a pinned section and the shortcut bar */
+/* favorites: a star on each postcard and the shortcut bar */
 .mlist li { position: relative; }
 .fav-btn {
   position: absolute; left: 24px; top: calc(50% - 38px); z-index: 1;
@@ -192,29 +191,27 @@ h1, h2, h3 { margin: 0; }
 .fav-btn .ic { width: 17px; height: 17px; }
 .fav-btn[aria-pressed="true"] { color: var(--orange); }
 .fav-btn:hover { background: #fff; }
-.sec-head {
-  display: flex; align-items: center; gap: 6px;
-  padding: 12px 20px 6px; border-bottom: 1px solid var(--line);
-  font: bold 12.5px Arial, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
-}
-.sec-head .ic { width: 16px; height: 16px; color: var(--orange); }
-.favbar {
-  display: flex; align-items: center; gap: 8px;
-  padding: 9px 24px; overflow-x: auto; scrollbar-width: thin;
-  background: var(--paper); border-bottom: 1px solid var(--line);
-}
+.favbar { background: var(--paper); border-bottom: 1px solid var(--line); }
+.fav-names { display: flex; align-items: center; gap: 8px; padding: 9px 24px; overflow-x: auto; scrollbar-width: thin; }
 .favbar-label { display: flex; align-items: center; gap: 5px; flex: none; margin-right: 2px; color: var(--muted); font-size: 13.5px; font-weight: bold; }
 .favbar-label .ic { width: 17px; height: 17px; color: var(--orange); }
-.fav-card { display: flex; align-items: center; gap: 4px; flex: none; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
-.fav-name { padding: 5px 8px; border: 0; border-radius: 8px; background: transparent; font-size: 14px; font-weight: bold; color: var(--ink); white-space: nowrap; }
-.fav-name:hover { background: var(--track); }
-.fav-link {
-  display: inline-flex; align-items: center; gap: 4px;
-  padding: 5px 8px; border-radius: 8px; background: var(--teal-soft); color: var(--teal);
-  font-size: 12.5px; font-weight: bold; text-decoration: none; white-space: nowrap;
+.fav-name {
+  display: flex; align-items: center; gap: 5px; flex: none; min-height: 40px; padding: 0 9px 0 12px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+  color: var(--ink); font-size: 14px; font-weight: bold; white-space: nowrap;
 }
-.fav-link .ic { width: 14px; height: 14px; }
-.fav-link:hover { background: #d3e7e3; }
+.fav-name .ic { width: 15px; height: 15px; color: var(--teal); transform: rotate(90deg); }
+.fav-name:hover { border-color: var(--teal); }
+.fav-name[aria-expanded="true"] { border-color: var(--teal); background: var(--teal-soft); }
+.fav-name[aria-expanded="true"] .ic { transform: rotate(-90deg); }
+.fav-links { display: flex; gap: 8px; padding: 1px 24px 10px; }
+.fav-link {
+  display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 14px;
+  border: 1px solid var(--teal); border-radius: 10px; background: var(--card); color: var(--teal);
+  font-size: 13.5px; font-weight: bold; text-decoration: none; white-space: nowrap;
+}
+.fav-link .ic { width: 17px; height: 17px; }
+.fav-link:hover { background: var(--teal-soft); }
 .fav-toggle {
   position: absolute; top: 14px; right: 14px;
   display: flex; align-items: center; gap: 5px;
@@ -263,6 +260,7 @@ h1, h2, h3 { margin: 0; }
 .chip-when { display: inline-block; white-space: nowrap; font-size: 13px; color: var(--muted); }
 .chip.tbd, .chip.est { background: var(--warn-soft); color: var(--warn); }
 .chip.closed { background: #eceeee; color: var(--muted); }
+.chip.far { border: 1px solid #b9c6c8; background: var(--card); color: var(--ink); }
 
 /* ---------------------------------------------------------------- Mountains: map */
 .map-pane { position: relative; }
@@ -706,7 +704,11 @@ dialog.sheet::backdrop { background: rgba(16, 47, 64, .45); }
   .mrow { grid-template-columns: 88px minmax(0, 1fr) auto 14px; gap: 11px; padding: 11px 10px 11px 8px; }
   .thumb { width: 88px; height: 74px; border-radius: 10px; }
   .fav-btn { left: 16px; top: calc(50% - 33px); width: 28px; height: 28px; }
-  .favbar { padding: 8px 12px; }
+  .fav-names { padding: 8px 12px; }
+  .fav-name { min-height: 44px; }
+  .fav-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; padding: 0 12px 10px; }
+  .fav-link { flex-direction: column; gap: 3px; min-height: 56px; padding: 0 4px; font-size: 13px; }
+  .fav-link .ic { width: 19px; height: 19px; }
   .favbar-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .mrow-name { font-size: 15.5px; }
   .mrow-price { font-size: 20px; }

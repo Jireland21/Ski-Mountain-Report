@@ -503,6 +503,21 @@ test('ranking puts cheaper first when everything else is equal, and respects wei
   assert.deepEqual(ranked.map(c => c.resort.id), ['a', 'b']);
 });
 
+test('a favorite past the drive limit is ranked without moving the others', () => {
+  const mk = (id, price, ratio, far = false) => ({
+    resort: { id }, ratio, far, deals: [], drive: { minutes: 30 }, cheapest: { price },
+    day: { status: 'open', sessions: [{ name: 'Day', start: '09:00', end: '16:00' }] },
+  });
+  const near = [mk('a', 100, 0.9), mk('b', 80, 0.5), mk('c', 60, 0.1)];
+  const order = xs => S.rankCandidates(xs).map(c => c.resort.id);
+  const scores = xs => Object.fromEntries(S.rankCandidates(xs).filter(c => !c.far).map(c => [c.resort.id, c.score]));
+  assert.deepEqual(order([...near, mk('cheap', 20, 0.5, true)])[0], 'cheap');
+  assert.deepEqual(order([...near, mk('dear', 200, 0.5, true)]).at(-1), 'dear');
+  for (const price of [20, 70, 200]) assert.deepEqual(scores([...near, mk('far', price, 0.5, true)]), scores(near));
+  assert.deepEqual(order([mk('x', 90, 0.5, true), mk('y', 50, 0.5, true)]), ['y', 'x']); // none in range
+  assert.deepEqual(order([mk('x', 90, 0.5, true), mk('only', 50, 0.5)]), ['only', 'x']);
+});
+
 test('season state from conditions', () => {
   assert.equal(S.seasonState({ status: '5', operatingStatus: 'Plan to Open 12/26' }).preSeason, true);
   assert.equal(S.seasonState({ status: '1', trailsOpen: 3 }).open, true);

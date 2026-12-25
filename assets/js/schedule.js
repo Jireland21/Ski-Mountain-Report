@@ -422,17 +422,19 @@ export function trailRatio(cond) {
  * weights: { price, trails, extras } (0–5 each)
  * Price is scaled within the day's candidates (cheapest = 1). Unknown prices score 0 on price.
  * Extras = night skiing (0.5) + a deal or special that day (0.5).
+ * A candidate marked far (a favorite past the drive limit) is scored on the others' price scale, so it never moves them.
  * Days the mountain hasn't confirmed go below every confirmed one, whatever they score.
  */
 export function rankCandidates(candidates, weights = { price: 5, trails: 3, extras: 1 }) {
   const open = candidates.filter(c => c.day.status === 'open');
-  const prices = open.map(c => c.cheapest?.price).filter(p => p != null);
+  const priced = open.filter(c => c.cheapest?.price != null);
+  const prices = (priced.some(c => !c.far) ? priced.filter(c => !c.far) : priced).map(c => c.cheapest.price);
   const min = Math.min(...prices);
   const max = Math.max(...prices);
   const wSum = (weights.price + weights.trails + weights.extras) || 1;
   const scored = open.map(c => {
     const p = c.cheapest?.price;
-    const priceScore = p == null ? 0 : (max === min ? 1 : (max - p) / (max - min));
+    const priceScore = p == null ? 0 : (max === min ? +(p <= min) : (max - p) / (max - min));
     const trailScore = c.ratio ?? 0;
     const extras = (hasNight(c.day) ? 0.5 : 0) + (c.deals.length ? 0.5 : 0);
     const score = (weights.price * priceScore + weights.trails * trailScore + weights.extras * extras) / wSum;

@@ -1,4 +1,4 @@
-import * as S from './schedule.js?v=hours1';
+import * as S from './schedule.js?v=fav1';
 import { fetchWeather, describeEvent } from './weather.js';
 import { geocode, reverseGeocode, driveTimes, directionsUrl, estimateDrive, rangeRadiusMiles } from './geo.js?v=ring1';
 import { postcard } from './art.js';
@@ -208,12 +208,12 @@ function inRange(r) {
 }
 
 const rankCache = new Map();
-function rankFor(date) {
-  const key = `${date}|${state.prices}|${state.mainer}|${state.max}|${state.unit}|${JSON.stringify(state.weights)}|${state.drivesLive}`;
+function rankFor(date, withFavs = false) { // withFavs: also place the favorites past the drive limit
+  const key = `${date}|${state.prices}|${state.mainer}|${state.max}|${state.unit}|${JSON.stringify(state.weights)}|${state.drivesLive}|${withFavs ? state.favs : ''}`;
   if (rankCache.has(key)) return rankCache.get(key);
-  const candidates = state.resorts.filter(inRange).map(resort => {
+  const candidates = state.resorts.filter(r => inRange(r) || (withFavs && isFav(r.id))).map(resort => {
     const i = info(resort, date);
-    return { resort, day: i.day, cheapest: i.shown.opt, deals: i.deals, ratio: S.trailRatio(state.cond[resort.id]), drive: driveOf(resort) };
+    return { resort, day: i.day, cheapest: i.shown.opt, deals: i.deals, ratio: S.trailRatio(state.cond[resort.id]), drive: driveOf(resort), far: !inRange(resort) };
   });
   const ranked = S.rankCandidates(candidates, state.weights);
   rankCache.set(key, ranked);
@@ -667,21 +667,36 @@ function favToggleHTML(id) {
   return `<button type="button" class="fav-toggle" data-fav="${esc(id)}" aria-pressed="${on}">${icon(on ? 'starFill' : 'star')}${on ? 'Favorite' : 'Add to favorites'}</button>`;
 }
 
-// The bar of shortcuts at the top of the Mountains view: each favorite's name (opens its details)
-// and links straight to its mountain report, tickets and website.
+// The bar of favorites at the top of the Mountains view. Tapping a name shows that mountain's links
+// in a row below the names, and tapping it again hides them. One mountain's links show at a time.
+let openFav = null;
+
 function renderFavBar() {
   const el = $('#favbar');
   const favs = state.favs.map(byId).filter(Boolean);
-  const wasHidden = el.hidden;
+  const chosen = favs.find(r => r.id === openFav);
+  if (!chosen) openFav = null; // it was just unstarred
+  const height = el.offsetHeight;
+  const scrolled = $('.fav-names')?.scrollLeft ?? 0;
+  const link = (href, ic, text) => `<a class="fav-link" href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(chosen.name)} ${text.toLowerCase()} (opens the resort's site)">${icon(ic)}${text}</a>`;
   el.hidden = !favs.length;
-  const link = (href, ic, text, r) => `<a class="fav-link" href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(r.name)} ${text.toLowerCase()} (opens the resort's site)">${icon(ic)}${text}</a>`;
-  el.innerHTML = favs.length ? `<span class="favbar-label">${icon('starFill')}<span class="favbar-text">Favorites</span></span>
-    ${favs.map(r => `<div class="fav-card">
-      <button type="button" class="fav-name" data-r="${esc(r.id)}" data-d="${state.date}">${esc(shortName(r.name))}</button>
-      ${link(r.links.report, 'report', 'Report', r)}${link(r.links.tickets, 'ticket', 'Tickets', r)}${link(r.links.site, 'globe', 'Website', r)}
-    </div>`).join('')}` : '';
+  el.innerHTML = favs.length ? `<div class="fav-names"><span class="favbar-label">${icon('starFill')}<span class="favbar-text">Favorites</span></span>
+    ${favs.map(r => `<button type="button" class="fav-name" data-favlinks="${esc(r.id)}" aria-expanded="${r === chosen}"${r === chosen ? ' aria-controls="fav-links"' : ''}>${esc(shortName(r.name))}${icon('chev')}</button>`).join('')}</div>
+    ${chosen ? `<div class="fav-links" id="fav-links" role="group" aria-label="${esc(chosen.name)}">
+      <button type="button" class="fav-link" data-r="${esc(chosen.id)}" data-d="${state.date}" aria-label="${esc(chosen.name)} details">${icon('info')}Details</button>
+      ${link(chosen.links.report, 'report', 'Report')}${link(chosen.links.tickets, 'ticket', 'Tickets')}${link(chosen.links.site, 'globe', 'Website')}
+    </div>` : ''}` : '';
+  if (favs.length) $('.fav-names').scrollLeft = scrolled;
   // On a computer the bar takes room from the map, so let the map re-measure itself.
-  if (wasHidden !== el.hidden && mapUI.map) setTimeout(() => mapUI.map.invalidateSize(), 0);
+  if (el.offsetHeight !== height && mapUI.map) setTimeout(() => mapUI.map.invalidateSize(), 0);
+}
+
+function toggleFavLinks(id) {
+  openFav = openFav === id ? null : id;
+  renderFavBar();
+  const name = $(`.fav-name[data-favlinks="${CSS.escape(id)}"]`); // the bar was redrawn
+  name.focus({ preventScroll: true });
+  name.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
 // ---------------------------------------------------------------- Mountains: list
@@ -695,8 +710,7 @@ function renderMountains() {
 function renderList() {
   const el = $('#list-pane');
   const date = state.date;
-  const ranked = rankFor(date);
-  const pos = new Map(ranked.map((c, idx) => [c.resort.id, idx]));
+  const pos = new Map(rankFor(date, true).map((c, idx) => [c.resort.id, idx]));
   const rows = state.resorts.map(r => ({ r, i: info(r, date), inR: inRange(r) })).filter(matches);
 
   const driveMin = x => driveOf(x.r)?.minutes ?? 1e9;
@@ -709,16 +723,13 @@ function renderList() {
   };
   rows.sort(sorters[state.sort] || sorters.best);
   const openCount = rows.filter(x => x.inR && x.i.day.status === 'open').length;
-  // Favorites are pinned in their own section, whatever their range or season, and left out of the rest.
-  const favs = rows.filter(x => isFav(x.r.id));
-  const rest = rows.filter(x => !favs.includes(x));
-  const main = rest.filter(x => x.inR && !NOT_IN_SEASON.has(x.i.day.status));
-  const idle = rest.filter(x => x.inR && NOT_IN_SEASON.has(x.i.day.status));
+  // Mountains that aren't in season go in groups below the rest. Saved keeps every starred one in a single list.
+  const idle = filters.saved ? [] : rows.filter(x => NOT_IN_SEASON.has(x.i.day.status));
+  const main = rows.filter(x => !idle.includes(x));
   const over = idle.filter(x => x.i.day.status === 'after-season');
   const byOpening = (a, b) => (a.i.day.opening || '9').localeCompare(b.i.day.opening || '9'); // keeps the chosen sort within a day
   const soon = idle.filter(x => x.i.day.soon).sort(byOpening);
   const notYet = idle.filter(x => !x.i.day.soon && x.i.day.status !== 'after-season').sort(byOpening);
-  const favsCoverRange = favs.some(x => x.inR && !NOT_IN_SEASON.has(x.i.day.status));
   const list = xs => `<ul class="mlist">${xs.map(x => rowHTML(x.r, x.i, date, !x.inR)).join('')}</ul>`;
   const fold = (key, title, xs, note = '') => (xs.length ? `<details class="fold" data-fold="${key}" ${state.folds[key] ? 'open' : ''}>
       <summary>${title} <span class="n">${xs.length}</span></summary>${note ? `<p class="fold-note">${note}</p>` : ''}${list(xs)}</details>` : '');
@@ -744,8 +755,8 @@ function renderList() {
 
   el.innerHTML = `${head}
     ${!rows.length && filters.saved?'<p class="empty">No saved mountains match. Clear filters and tap the star on any mountain to save it on this device.</p>':!rows.length?noneInRange:''}
-    ${favs.length ? `<h2 class="sec-head">${icon('starFill')}Favorites</h2>${list(favs)}${main.length ? '<h2 class="sec-head">Other mountains</h2>' : ''}` : ''}
-    ${main.length ? list(main) : !rows.length || favsCoverRange || filters.saved ? '' : idle.length ? '<p class="empty">No mountain in your range has started its season yet.</p>' : noneInRange}
+    ${!rows.length || filters.saved || main.some(x => x.inR) ? '' : idle.some(x => x.inR) ? '<p class="empty">No mountain in your range has started its season yet.</p>' : noneInRange}
+    ${main.length ? list(main) : ''}
     ${fold('soon', 'Opening soon', soon, `Planned to open by ${S.formatShort(S.addDays(state.pulled, S.SOON_DAYS))}, within ${S.SOON_DAYS} days of our last update (${S.formatShort(state.pulled)})`)}
     ${fold('notYet', 'Not open yet', notYet)}
     ${fold('over', 'Closed for the season', over)}
@@ -762,13 +773,13 @@ function conditionLine(r){
 function rowHTML(r, i, date, far = false) {
   const price = shortPrice(i);
   const drive = driveFull(r);
-  return `<li><button type="button" class="mrow${state.paneId === r.id ? ' selected' : ''}${far ? ' far' : ''}" data-r="${esc(r.id)}" data-d="${date}">
+  return `<li><button type="button" class="mrow${state.paneId === r.id ? ' selected' : ''}" data-r="${esc(r.id)}" data-d="${date}">
     <span class="thumb">${postcard(r.id)}</span>
     <span class="mrow-main">
       <span class="mrow-name">${esc(r.name)}</span>
       <span class="mrow-town">${esc(r.town)}</span>
       ${drive ? `<span class="mrow-line">${icon('car')}${drive}</span>` : ''}
-      <span class="mrow-status">${statusChip(r, i.day, date)}</span>
+      <span class="mrow-status">${statusChip(r, i.day, date)}${far ? '<span class="chip far">Past max drive</span>' : ''}</span>
     </span>
     <span class="mrow-side">${price ? `<span class="mrow-price${noBeginnerPrice(i) ? ' alt' : ''}">${price}</span>${priceKindHTML(i, 'mrow-plabel')}` : '<span class="mrow-price none">—</span>'}</span>
     ${icon('chev', 'chev')}
@@ -2221,6 +2232,8 @@ function bindControls() {
     if (closer) { navClose(closer.dataset.close); return; }
     const fav = e.target.closest('[data-fav]');
     if (fav) { toggleFav(fav.dataset.fav); return; }
+    const favName = e.target.closest('[data-favlinks]');
+    if (favName) { toggleFavLinks(favName.dataset.favlinks); return; }
     const link = e.target.closest('[data-link]');
     if (link) { openPass(link.dataset.link, link.dataset.pass, link.dataset.d); return; }
     const stub = e.target.closest('[data-stub]');
@@ -2236,7 +2249,7 @@ function bindControls() {
     if (g) { openGuide(g.dataset.g); return; }
     const jump = e.target.closest('[data-jump]');
     if (jump) { scrollGuideTo(jump.dataset.jump); return; }
-    const t = e.target.closest('.mrow[data-r], .pick[data-r], .fav-name[data-r], .to-detail[data-r]');
+    const t = e.target.closest('.mrow[data-r], .pick[data-r], .fav-link[data-r], .to-detail[data-r]');
     if (t) openDetail(t.dataset.r, t.dataset.d);
   });
 
