@@ -2502,7 +2502,7 @@
           "label": "Same prices in the online store: $60 weekends, $45 weekdays",
           "low": 45
         },
-        "other": "Weekend half day from 1 PM $45; weekend evening from 4 PM $35. Juniors pay $40 weekdays; on weekends $55, $40 for a half day or $35 for the evening. Adult season pass $615. Bought by two local couples in April 2026; 10–15 minutes from Bangor, with night skiing. Not in the conditions feed, so check before you go.",
+        "other": "Weekend half day from 1 PM $45; weekend evening from 4 PM $35. Juniors pay $40 weekdays; on weekends $55, $40 for a half day or $35 for the evening. Bought by two local couples in April 2026; 10–15 minutes from Bangor, with night skiing. Not in the conditions feed, so check before you go.",
         "source": "https://skihermonmountain.com/rates/"
       },
       "schedule": [
@@ -5226,7 +5226,7 @@
           "price": null,
           "label": "No online lift tickets"
         },
-        "other": "Students $30 full day / $20 half day; pre-K and under free. New England Ski History also lists $40 for this season, and a $299 season pass. New England's northernmost ski area, with a T-bar and three lit trails for night skiing. Full ski rental set $33 adult or $26 child, helmet $5 (from a 2023 price sheet).",
+        "other": "Students $30 full day / $20 half day; pre-K and under free. New England Ski History also lists $40 for this season. New England's northernmost ski area, with a T-bar and three lit trails for night skiing. Full ski rental set $33 adult or $26 child, helmet $5 (from a 2023 price sheet).",
         "source": "https://www.lonesomepines.org/rentals"
       },
       "schedule": [
@@ -5385,7 +5385,7 @@
           "price": null,
           "label": "Day passes are sold at the base lodge"
         },
-        "other": "Kiddie tow $5. Season passes $75–200 ($275–400 family). Town-run rope-tow hill from 1936 with snowmaking, night skiing, seven trails and a terrain park; cheap rentals and snacks this season. Bring leather gloves for the fast rope tow (the lodge sells them). December and February vacation-week hours are still to be announced.",
+        "other": "Kiddie tow $5. Town-run rope-tow hill from 1936 with snowmaking, night skiing, seven trails and a terrain park; cheap rentals and snacks this season. Bring leather gloves for the fast rope tow (the lodge sells them). December and February vacation-week hours are still to be announced.",
         "beginner": {
           "name": "Kiddie tow pass",
           "price": 5,
@@ -5520,7 +5520,7 @@
           "price": null,
           "label": "No tickets; everyone signs a waiver online first"
         },
-        "other": "Suggested season donations: $50 adult, $100 family. One rope tow and a warming hut. Hours vary with weather and volunteers. No snowmaking, so the season can be short: Jan 7 to Mar 4 last winter.",
+        "other": "One rope tow and a warming hut. Hours vary with weather and volunteers. No snowmaking, so the season can be short: Jan 7 to Mar 4 last winter.",
         "source": "https://www.mteustis.org/experience"
       },
       "schedule": [
@@ -5602,7 +5602,7 @@
           "price": 39,
           "label": "Online this season, non-residents: $39 a day, $29 after school or in the evening, five visits $195 (Lincoln and Woodstock residents $4, $2 and $23)"
         },
-        "other": "Season pass pre-sale through Jan 1: $100, or $250 for a family (residents $30 / $75). Town-owned hill with a fast rope tow on a 221 ft slope, snowmaking and lights, plus an unlifted novice slope and a sledding hill. Hours are from the 2025–26 flyer, which also lists 10 AM–4 PM in vacation weeks; it stays closed below 10°F or in heavy rain. Weekend hot dog lunches 12–12:30.",
+        "other": "Town-owned hill with a fast rope tow on a 221 ft slope, snowmaking and lights, plus an unlifted novice slope and a sledding hill. Hours are from the 2025–26 flyer, which also lists 10 AM–4 PM in vacation weeks; it stays closed below 10°F or in heavy rain. Weekend hot dog lunches 12–12:30.",
         "source": "https://linwood.recdesk.com/Community/Membership/Detail?membershipId=469"
       },
       "schedule": [
@@ -5897,7 +5897,7 @@
           "price": null,
           "label": "No online tickets"
         },
-        "other": "Season membership $40 single or $100 family, with free lessons; members are expected to give 10 volunteer hours. Night skiing under lights. Posted hours differ: the club's site says Fri 6–9 PM and weekends 10 AM–4 PM, the town's listing says Wed–Fri 6–8 PM and weekends noon–4 PM. The planner uses the club's hours.",
+        "other": "Night skiing under lights. Posted hours differ: the club's site says Fri 6–9 PM and weekends 10 AM–4 PM, the town's listing says Wed–Fri 6–8 PM and weekends noon–4 PM. The planner uses the club's hours.",
         "source": "https://www.pinnacleskiclub.com/"
       },
       "schedule": [
