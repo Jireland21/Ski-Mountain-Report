@@ -1,4 +1,4 @@
-import * as S from './schedule.js';
+import * as S from './schedule.js?v=hours1';
 import { fetchWeather, describeEvent } from './weather.js';
 import { geocode, reverseGeocode, driveTimes, directionsUrl, estimateDrive, rangeRadiusMiles } from './geo.js?v=verify1';
 import { postcard } from './art.js';
@@ -85,6 +85,7 @@ const state = {
   drivesLive: false,
   unit: 'minutes',
   max: null,
+  savedMax: null, // the visitor's saved drive limit, set aside while they browse every mountain
   mainer: true,
   tab: 'mountains',
   sort: 'best',
@@ -123,18 +124,17 @@ function loadPrefs() {
   } catch { /* ignore */ }
   const q = new URLSearchParams(location.search);
   if (q.get('unit') === 'miles' || q.get('unit') === 'minutes') state.unit = q.get('unit');
-  if (q.has('max')) state.max = q.get('max') === 'any' ? null : Number(q.get('max')) || null;
+  if (q.get('max') === 'any') { state.savedMax = state.max; state.max = null; } else if (q.has('max')) state.max = Number(q.get('max')) || null;
   if (tabFrom(q.get('tab'))) state.tab = tabFrom(q.get('tab'));
   if (PRICE_MODES.includes(q.get('prices'))) state.prices = q.get('prices');
   if (q.has('resident')) state.mainer = q.get('resident') !== '0';
-
   if (/^[a-z0-9-]+$/.test(q.get('guide') || '')) state.guideId = q.get('guide');
   return q.get('from');
 }
 
 function savePrefs() {
-  const { unit, max, mainer, sort, prices, tab, weights, origin, level } = state;
-  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ unit, max, mainer, sort, prices, tab, weights, origin, level })); } catch { /* ignore */ }
+  const { unit, mainer, sort, prices, tab, weights, origin, level } = state;
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ unit, max: state.max ?? state.savedMax, mainer, sort, prices, tab, weights, origin, level })); } catch { /* ignore */ }
   syncURL();
 }
 
@@ -144,6 +144,7 @@ function shareURL(includeOrigin = false) {
   if (includeOrigin && state.origin && (!def || state.origin.query !== def.query)) q.set('from', state.origin.query || `${state.origin.lat.toFixed(4)},${state.origin.lon.toFixed(4)}`);
   if (state.unit !== 'minutes') q.set('unit', state.unit);
   if (state.max != null) q.set('max', String(state.max));
+  else if (state.savedMax != null) q.set('max', 'any');
   q.set('tab', state.tab);
   if (state.date !== state.today) q.set('date', state.date);
   if (state.prices !== 'full') q.set('prices', state.prices);
@@ -369,10 +370,10 @@ function statusChip(r, day, date) {
       if (!start || !end || day.sessions.some(s => !s.start || !s.end)) return `<span class="chip open">Open today</span>`;
       if (nowM < toMin(start)) return `<span class="chip soon">Opens ${S.fmtTime(start)}</span>`;
       if (nowM >= toMin(end)) return `<span class="chip closed">Closed for today</span>`;
-      const session=activeSession(day);
-      if(!session)return '<span class="chip soon">Between sessions</span>';
-      if(toMin(session.end)-nowM<=45)return `<span class="chip soon">Closing soon · ${S.fmtTime(session.end)}</span>`;
-      return `<span class="chip open">Open until ${S.fmtTime(session.end)}</span>`;
+      const hours = S.runningHours(day, nowM);
+      if (!hours) return '<span class="chip soon">Between sessions</span>';
+      if (toMin(hours.end) - nowM <= 45) return `<span class="chip soon">Closing soon · ${S.fmtTime(hours.end)}</span>`;
+      return `<span class="chip open">Open until ${S.fmtTime(hours.end)}</span>`;
     }
     return `<span class="chip open">Open</span>`;
   }
@@ -531,7 +532,7 @@ function linkPanelHTML(r, links) {
   return `<div class="link-head"><h1 class="serif" id="link-title" tabindex="-1">${icon('chain')}<span>Passes at ${esc(shortName(r.name))}</span></h1>
       <button type="button" class="icon-btn" data-close="link" aria-label="Stop showing linked mountains">${icon('close')}</button></div>
     <div class="link-info">
-      <p class="sub">${n} other mountain${n === 1 ? ' shares' : 's share'} at least one pass. Check each pass for restrictions.</p></p>
+      <p class="sub">${n} other mountain${n === 1 ? ' shares' : 's share'} at least one pass. Check each pass for restrictions.</p>
       <ul>${PS.passesFor(state.passes, r.id).map(p => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)} ↗</a> ${esc(p.about)}</li>`).join('')}</ul>
     </div>`;
 }
@@ -948,7 +949,7 @@ function drawMap(L) {
   const topId = ranked[0]?.resort.id;
   const pos = new Map(ranked.map((c, idx) => [c.resort.id, idx]));
   const items = state.resorts.map(r => ({ r, i: info(r, date), inR: inRange(r) })).filter(matches);
-  const openOnly = !state.link && !showAllPins && items.some(x=>x.inR && x.i.day.status==='open');
+  const openOnly = !state.link && !showAllPins && !filters.saved && items.some(x=>x.inR && x.i.day.status==='open');
 
   const kindOf = x => (x.i.day.status === 'open' ? (x.r.id === topId ? 'top' : 'open') : x.i.day.soon ? 'soon' : NOT_OPEN_YET.has(x.i.day.status) ? 'notyet' : 'closed');
   // Most important first: ranked picks in range, other open ones by price, opening soon, closed, not open yet, then out of range.
@@ -1672,7 +1673,7 @@ fetch('data/towns.json').then(r => r.json()).then(rows => {
   towns = rows;
   if (document.activeElement === $('#origin-input')) refreshTowns?.();
 }).catch(() => {}); // Manual search stays available.
-function openSearch(home) {
+function openSearch(home, remembered = true) {
   const dialog = $('#trip');
   const form = $('#search');
   const input = $('#origin-input');
@@ -1720,7 +1721,7 @@ function openSearch(home) {
   $('#cancel-trip').hidden = home;
   $('#trip-title').textContent = home ? 'Find your mountain' : 'Edit your search';
   $('.search-btn span').textContent = home ? 'Search mountains' : 'Apply changes';
-  input.value = home && state.origin?.query === def.query ? '' : originText();
+  input.value = remembered ? originText() : ''; // a first-time visitor starts with an empty box
   $('#max-input').value = state.max ?? '';
   const date = $('#date-input');
   date.min = state.today;
@@ -1733,6 +1734,7 @@ function openSearch(home) {
     request++;
     dialog.close();
   }
+  dialog.onclose = () => { request++; }; // the back button closes it too: drop any lookup still running
   dialog.oncancel = e => { e.preventDefault(); if (!home) dismiss(); };
   $('#cancel-trip').onclick = dismiss;
   $$('#unit-seg button').forEach(b => b.onclick = () => chooseUnit(b.dataset.unit));
@@ -1822,8 +1824,14 @@ function openSearch(home) {
   };
   function apply(origin, all) {
     dismiss();
-    state.unit = unit;
-    state.max = all ? null : Number($('#max-input').value) || null;
+    if (all) { // every mountain, for now: the saved limit is kept for next time
+      state.savedMax = state.max ?? state.savedMax;
+      state.max = null;
+    } else {
+      state.unit = unit;
+      state.savedMax = null;
+      state.max = Number($('#max-input').value) || null;
+    }
     state.date = inWindow(date.value) ? date.value : state.today;
     if (state.date !== state.today) delete filters.now;
     delete filters.area;
@@ -1839,11 +1847,10 @@ function openSearch(home) {
     if (home || all) state.tab = 'mountains';
     setOrigin({...origin});
     showTab(state.tab);
-    $('#list-pane').scrollTop = 0;
-    window.scrollTo(0,0);
+    toTop();
     $('#edit-trip').focus({preventScroll:true});
   }
-  $('#browse').onclick = () => apply(def, true);
+  $('#browse').onclick = () => apply(located || state.origin || def, true);
   async function validateTrip(search) {
     hideTowns();
     status.textContent = '';
@@ -1893,6 +1900,7 @@ function openSearch(home) {
   form.onsubmit = e => { e.preventDefault(); validateTrip(false); };
   $('.search-btn').onclick = () => validateTrip(true);
   dialog.showModal();
+  if (!home) navOpen('trip');
   $('#trip-title').focus({preventScroll:true});
   dialog.scrollTop = 0;
 }
@@ -1956,18 +1964,14 @@ const flags = {open:'Open on ski date', now:'Open now', night:'Night skiing', de
   food:'Food', childcare:'Childcare', lodging:'Lodging', area:'Map area'};
 const limits = {price:'Max ticket $', trails:'Min open trails', lifts:'Min open lifts'};
 const priorities = {value:'Best value',price:'Lowest price',drive:'Shortest drive',terrain:'Most open trails',beginner:'Beginner friendly',night:'Night skiing'};
-function activeSession(day) {
-  const now = S.minutesNowET();
-  return day.sessions.find(s => s.start && s.end && toMin(s.start)<=now && now<toMin(s.end));
-}
 function matches({r,i,inR}) {
   if(state.link) return true;
   const g=state.reviews?.[r.id], c=state.cond[r.id];
-  if(Object.keys(filters).length && !inR) return false;
+  if(Object.keys(filters).length && !inR && !filters.saved) return false; // saved mountains show whatever the drive range
   return Object.entries(filters).every(([key,v])=>{
     switch(key){
       case 'open': return i.day.status==='open' && !S.unconfirmed(i.day);
-      case 'now': return state.date===state.today && i.day.status==='open' && !S.unconfirmed(i.day) && activeSession(i.day);
+      case 'now': return state.date===state.today && i.day.status==='open' && !S.unconfirmed(i.day) && S.runningHours(i.day, S.minutesNowET());
       case 'night': return i.night;
       case 'deals': return i.deals.length;
       case 'saved': return isFav(r.id);
@@ -1982,7 +1986,9 @@ function matches({r,i,inR}) {
 function panel(title,html) {
   const d=$('#extras');
   d.innerHTML='<form method="dialog"><button class="icon-btn dismiss" aria-label="Close">×</button></form><h2 id="extra-title" class="serif">'+title+'</h2>'+html;
-  d.showModal();
+  if (!d.open) d.showModal();
+  d.scrollTop = 0;
+  navOpen('extras');
 }
 function filterPanel(){
   panel('Filter mountains',`<form id="refine">
@@ -2017,12 +2023,16 @@ function planned(date){
     beginner:state.reviews?.[c.resort.id]?.bestFor.includes('beginner')?0:1,night:S.hasNight(c.day)?0:1})[priority]??Infinity;
   return [...list].sort((a,b)=>score(a)-score(b));
 }
+function toTop() {
+  $('#list-pane').scrollTop = 0;
+  window.scrollTo(0, 0);
+}
 function bindExplore(){
   document.addEventListener('click',e=>{
     const b=e.target.closest('button'); if(!b)return;
     const d=b.dataset;
     if('filter' in d)filterPanel();
-    if('saved' in d){$('.split').classList.remove('wide'); $('[data-wide]').textContent='Full map'; filters={saved:true}; if(state.link)navClose('link'); showTab('mountains');}
+    if('saved' in d){$('.split').classList.remove('wide'); $('[data-wide]').textContent='Full map'; filters={saved:true}; if(state.link)navClose('link'); showTab('mountains'); toTop();}
     if('reset' in d||'remove' in d){
       if('reset' in d)filters={};else delete filters[d.remove];
       $('#extras').close();renderMountains();
@@ -2036,7 +2046,7 @@ function bindExplore(){
       $('#tray').hidden=!selected.size;
       $('#tray span').textContent=selected.size;
     }
-    if('compare' in d){$('#extras').close();compareTrips();}
+    if('compare' in d)compareTrips();
     if('clearcompare' in d){selected.clear();$('#extras').close();$('#tray').hidden=true;renderList();}
     if('agenda' in d){agenda=!agenda;renderPlanner();}
     if ('recenter' in d && mapUI.map && state.origin) {
@@ -2059,7 +2069,7 @@ function bindExplore(){
   allPins.onclick=()=>{showAllPins=!showAllPins;allPins.textContent=showAllPins?'Open only':'All pins';renderMap();};
   const menu = $('#map-menu');
   $('#map-options').onclick = () => {
-    if (!state.picking) return menu.showModal();
+    if (!state.picking) { menu.showModal(); navOpen('map-menu'); return; }
     state.picking = false;
     updateSetStart();
   };
@@ -2108,7 +2118,7 @@ function bindControls() {
     if (inp.type === 'date') try { inp.showPicker(); } catch { /* not supported */ }
   }));
 
-  $$('.tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+  $$('.tabs button').forEach(b => b.addEventListener('click', () => { showTab(b.dataset.tab); window.scrollTo(0, 0); }));
   $('#sources-btn').addEventListener('click', () => { renderSources(); showSheet('sources'); });
 
   // Clicks anywhere: open a mountain, open or close a sheet.
@@ -2166,8 +2176,8 @@ function bindControls() {
   $('#set-start').addEventListener('click', () => { state.picking = !state.picking; updateSetStart(); });
 
   // Sheets: a tap on the dimmed backdrop closes them; Escape or a close button goes through the same path.
-  $$('dialog.sheet').forEach(dlg => {
-    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  $$('dialog.sheet, #trip, #map-menu').forEach(dlg => {
+    if (dlg.matches('.sheet')) dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', () => {
       if (dlg.id === 'guide') guideClosed();
       if (dlg.dataset.quiet) { delete dlg.dataset.quiet; return; }
@@ -2175,7 +2185,11 @@ function bindControls() {
       else { const k = navStack.indexOf(dlg.id); if (k >= 0) navStack.splice(k, 1); }
     });
   });
-  window.addEventListener('popstate', () => { const kind = navStack.pop(); if (kind) hideOverlay(kind); });
+  window.addEventListener('popstate', () => {
+    const kind = navStack.pop();
+    if (kind) hideOverlay(kind);
+    syncURL(); // the entry we went back to still has the address from before the window opened
+  });
 
   // Refresh "today" when the date rolls over or the tab comes back into view.
   function refreshDay() {
@@ -2227,8 +2241,9 @@ async function init() {
   $$('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== state.tab; });
 
   if (home) {
+    const remembered = !!state.origin;
     state.origin ||= {...state.data.defaultOrigin};
-    openSearch(true);
+    openSearch(true, remembered);
     return;
   }
   const def = state.data.defaultOrigin;
