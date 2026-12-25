@@ -3,7 +3,7 @@ import { fetchWeather, describeEvent } from './weather.js';
 import { geocode, reverseGeocode, driveTimes, directionsUrl, estimateDrive, rangeRadiusMiles } from './geo.js?v=ring1';
 import { postcard } from './art.js';
 import * as RV from './reviews.js';
-import * as PS from './passes.js';
+import * as PS from './passes.js?v=section1';
 
 const PLAN_DAYS = 14;
 const PREFS_KEY = 'smr:prefs:v1';
@@ -106,7 +106,7 @@ const state = {
   compareSort: null, // comparison table: null (nearest first) or { key: 'name', a level, 'ability' or 'overall', dir: 'asc' or 'desc' }
   folds2: { soon: false }, // folds in the Reviews list
   mapOpen: '', // the mountain whose trail map menu is open
-  passes: null, // data/passes.json: which mountains share a season pass
+  passes: null, // data/passes.json: each mountain's own season pass, and the ones good at several
   link: '', // the mountain whose linked mountains are highlighted
 };
 
@@ -481,29 +481,46 @@ function favBtnHTML(r) {
     aria-label="${on ? 'Remove' : 'Add'} ${esc(r.name)} ${on ? 'from' : 'to'} favorites" title="${on ? 'Remove from favorites' : 'Add to favorites'}">${icon(on ? 'starFill' : 'star')}</button>`;
 }
 
-// ---------------------------------------------------------------- linked mountains: the ones sharing a season pass
-// The chain button, for mountains that share a pass with another one here.
-function linkBtnHTML(r, cls = 'link-btn') {
-  const n = PS.linkedTo(state.passes, r.id).size;
-  if (!n) return '';
-  const on = state.link === r.id;
-  // In the list it switches the links on and off. In a mountain's details it always opens them in the list.
-  const label = on && cls === 'link-btn' ? 'Close shared passes' : 'Show mountains sharing a season pass';
-  const pressed = cls === 'link-btn' ? ` aria-pressed="${on}"` : '';
-  return `<button type="button" class="${cls}" data-link="${esc(r.id)}"${pressed} title="${label} · ${n} other mountain${n === 1 ? '' : 's'}"
-    aria-label="${label} · ${esc(r.name)}">${icon('chain')}${cls === 'link-btn' ? (on ? 'Close' : 'Passes') : ''}</button>`;
+// ---------------------------------------------------------------- season passes
+// In a mountain's details: its own pass, then the passes good at other mountains too, each with a button that shows them.
+function passItemHTML(p, r, date) {
+  const n = p.members ? PS.othersOn(state.passes, p.id, r.id).size : 0;
+  const here = p.members?.[r.id];
+  return `<li class="pass">
+      <div class="pass-top"><a href="${esc(p.url)}" target="_blank" rel="noopener">${p.kind === 'student' ? 'Students: ' : ''}${esc(p.name)} ↗</a>${p.cost ? `<b>${esc(p.cost)}</b>` : ''}</div>
+      <p>${esc(p.about)}${here ? ` <span class="here">Here: ${esc(here[0].toLowerCase() + here.slice(1))}.</span>` : ''}</p>
+      ${n ? `<button type="button" class="pass-link" data-link="${esc(r.id)}" data-pass="${esc(p.id)}" data-d="${date}">${icon('chain')}Show ${n} other mountain${n === 1 ? '' : 's'}</button>` : ''}</li>`;
 }
 
-let beforeLinks = null; // where the page and the map were, to go back to afterwards
-const listScroller = () => (isDesktop() ? $('#list-pane') : document.scrollingElement);
+function passesHTML(r, date) {
+  const own = state.passes?.own?.[r.id];
+  const all = PS.passesFor(state.passes, r.id);
+  const shared = all.filter(p => !PS.isExtra(p));
+  const extras = all.filter(PS.isExtra);
+  if (!own && !all.length) return '';
+  const list = ps => `<ul class="passes">${ps.map(p => passItemHTML(p, r, date)).join('')}</ul>`;
+  return `<section class="card" data-passes>
+        <h2>Season passes</h2>
+        ${own ? list([own]) : ''}
+        ${shared.length ? `${own ? '<h3>Good at other mountains too</h3>' : ''}${list(shared)}` : ''}
+        ${extras.length ? `<details class="more"><summary>Vouchers, discounts &amp; uphill · ${extras.length}</summary>${list(extras)}</details>` : ''}
+        <p class="note">Checked ${S.formatShort(state.passes.checked)}. Prices and terms can change, so confirm before you buy.</p>
+      </section>`;
+}
 
-function pressLink(id, inList) {
-  if (inList && state.link === id) { navClose('link'); return; }
+// ---------------------------------------------------------------- linked mountains: the others on one pass
+const linkedOthers = () => PS.othersOn(state.passes, state.linkPass, state.link);
+
+let beforeLinks = null; // the details the pass was opened from, and where the map was, to go back to afterwards
+
+function pressLink(id, pass, date) {
   if (!state.link) {
     const map = mapUI.map;
-    beforeLinks = { top: inList ? listScroller().scrollTop : 0, view: map && { center: map.getCenter(), zoom: map.getZoom(), key: mapUI.fittedFor } };
+    beforeLinks = { tab: state.tab, view: map && { center: map.getCenter(), zoom: map.getZoom(), key: mapUI.fittedFor } };
   }
+  beforeLinks.detail = { id, pass, date };
   state.link = id;
+  state.linkPass = pass;
   // Open details or guides would cover the list and map. Close them and let the links take over their history entry.
   const depth = navStack.length;
   const overlays = navStack.filter(k => k !== 'link');
@@ -520,35 +537,45 @@ function pressLink(id, inList) {
 }
 
 function hideLinks() {
-  const id = state.link;
   const back = beforeLinks;
-  state.link = '';
+  state.link = state.linkPass = '';
   beforeLinks = null;
   if (mapUI.map && back?.view) {
     mapUI.map.setView(back.view.center, back.view.zoom, { animate: false });
     mapUI.fittedFor = back.view.key;
   }
   if (state.tab !== 'mountains') return;
-  renderMountains();
-  if (back) listScroller().scrollTop = back.top;
-  $(`#list-pane .link-btn[data-link="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
+  if (!back?.detail) { renderMountains(); return; }
+  if (back.tab !== state.tab) showTab(back.tab); else renderMountains();
+  // Back to the details the pass was opened from, at that pass.
+  const { id, pass, date } = back.detail;
+  openDetail(id, date);
+  const btn = $$(`[data-link="${CSS.escape(id)}"][data-pass="${CSS.escape(pass)}"]`).find(b => b.closest('dialog')?.open || b.closest('#pane-detail'));
+  const more = btn?.closest('details');
+  if (more) more.open = true;
+  btn?.scrollIntoView({ block: 'center' });
+  btn?.focus({ preventScroll: true });
+}
+
+// Close the links without going back to the details, when the list is about to show something else.
+function dropLinks() {
+  if (!state.link) return;
+  beforeLinks.detail = null;
+  navClose('link');
 }
 
 function linkPanelHTML(r, links) {
+  const p = PS.passesFor(state.passes, r.id).find(x => x.id === state.linkPass);
   const n = links.size;
-  return `<div class="link-head"><h1 class="serif" id="link-title" tabindex="-1">${icon('chain')}<span>Passes at ${esc(shortName(r.name))}</span></h1>
-      <button type="button" class="icon-btn" data-close="link" aria-label="Stop showing linked mountains">${icon('close')}</button></div>
+  return `<div class="link-head"><h1 class="serif" id="link-title" tabindex="-1">${icon('chain')}<span>${esc(p.name)}</span></h1>
+      <button type="button" class="icon-btn" data-close="link" aria-label="Back to ${esc(r.name)}">${icon('close')}</button></div>
     <div class="link-info">
-      <p class="sub">${n} other mountain${n === 1 ? ' shares' : 's share'} at least one pass. Check each pass for restrictions.</p>
-      <ul>${PS.passesFor(state.passes, r.id).map(p => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)} ↗</a> ${esc(p.about)}</li>`).join('')}</ul>
+      <p><b>${esc(shortName(r.name))} and ${n} other mountain${n === 1 ? '' : 's'}</b>${p.cost ? ` · ${esc(p.cost)}` : ''}</p>
+      <p>${esc(p.about)} <a href="${esc(p.url)}" target="_blank" rel="noopener">Details ↗</a></p>
     </div>`;
 }
 
-// The passes a linked mountain shares with the chosen one, and what differs there.
-function linkTagsHTML(passes, id) {
-  return `<span class="link-tags">${passes.map(p => `<span class="link-tag">${esc(p.short)}</span>`).join('')}</span>${
-    PS.passNotes(passes, id).map(n => `<span class="link-note">${esc(n)}</span>`).join('')}`;
-}
+const linkNoteHTML = note => (note ? `<span class="link-note">${esc(note)}</span>` : '');
 
 // The trail map: the mountain's own page, or an archive copy whose age is noted under the buttons. Where the mountain
 // also offers a PDF, the button opens a menu of the two. (Several resorts don't let other sites show their map inside
@@ -628,7 +655,7 @@ function renderList() {
   const openCount = rows.filter(x => x.inR && x.i.day.status === 'open').length;
   // With a mountain's links showing, it and its linked mountains go first, whatever their range or season.
   const chosen = state.link && byId(state.link);
-  const links = chosen ? PS.linkedTo(state.passes, chosen.id) : new Map();
+  const links = chosen ? linkedOthers() : new Map();
   const linked = [...rows.filter(x => x.r === chosen), ...rows.filter(x => links.has(x.r.id))];
   // Favorites are pinned in their own section, whatever their range or season, and left out of the rest.
   const favs = chosen ? [] : rows.filter(x => isFav(x.r.id));
@@ -662,8 +689,8 @@ function renderList() {
       ${priceSegHTML()}
     </div>`;
   const linkedList = () => `${linkPanelHTML(chosen, links)}
-    <ul class="mlist linked">${linked.map(x => rowHTML(x.r, x.i, date, false, linkTagsHTML(links.get(x.r.id) || PS.passesFor(state.passes, x.r.id), x.r.id))).join('')}</ul>
-    ${rest.length ? '<h2 class="sec-head">Not linked</h2>' : ''}`;
+    <ul class="mlist linked">${linked.map(x => rowHTML(x.r, x.i, date, false, linkNoteHTML(links.get(x.r.id) ?? PS.passesFor(state.passes, x.r.id).find(p => p.id === state.linkPass)?.members[x.r.id]))).join('')}</ul>
+    ${rest.length ? '<h2 class="sec-head">Not included</h2>' : ''}`;
   const noneInRange = Object.keys(filters).length ? '<p class="empty">No matches. Try a longer max drive or clear filters.</p>' : emptyRange();
 
   el.innerHTML = `${chosen ? linkedList() : head()}<div class="${chosen ? 'unlinked' : ''}">
@@ -697,7 +724,7 @@ function rowHTML(r, i, date, far = false, extra = '') {
     </span>
     <span class="mrow-side">${price ? `<span class="mrow-price${noBeginnerPrice(i) ? ' alt' : ''}">${price}</span>${priceKindHTML(i, 'mrow-plabel')}` : '<span class="mrow-price none">—</span>'}</span>
     ${icon('chev', 'chev')}
-  </button>${favBtnHTML(r)}${linkBtnHTML(r)}
+  </button>${favBtnHTML(r)}
     <div class="row-tools"><span>${conditionLine(r)}</span><button data-pick="${esc(r.id)}" aria-pressed="${selected.has(r.id)}">${selected.has(r.id)?'✓ Selected':'＋ Compare'}</button></div></li>`;
 }
 
@@ -776,7 +803,7 @@ function detailHTML(r, date, kind) {
 
   return `
     <div class="banner">${postcard(r.id, { wide: true })}
-      <button type="button" class="back-btn" data-close="${kind}">${icon('back')}${back}</button>${linkBtnHTML(r, 'link-open')}${favToggleHTML(r.id)}</div>
+      <button type="button" class="back-btn" data-close="${kind}">${icon('back')}${back}</button>${favToggleHTML(r.id)}</div>
     <div class="article">
       <h1 class="serif" id="${kind}-title">${esc(r.name)}</h1>
       <p class="sub">${whenTag ? `${whenTag}, ` : ''}${S.formatDay(date)} · ${esc(r.town)}</p>
@@ -823,6 +850,8 @@ function detailHTML(r, date, kind) {
         ${c?.operatingStatus && day.status !== 'open' ? `<p class="warnline">Snow report feed says: ${esc(c.operatingStatus)}</p>` : ''}
         ${r.hoursTentative ? `<p class="warnline">${esc(r.hoursTentative)}</p>` : ''}
       </section>
+
+      ${passesHTML(r, date)}
 
       ${shownDeals.length || ups.length ? `<section class="card">
         <h2>Deals</h2>
@@ -908,7 +937,7 @@ function loadLeaflet() {
 
 function renderMap() {
   $('#map-legend').innerHTML = `<span><span class="sw open"></span>Open<span class="long"> · ${state.prices === 'beginner' ? 'beginner price (gray: full day)' : 'full-day price'}</span></span><span><span class="sw top"></span>Best pick</span>
-    <span><span class="sw closed"></span>Closed<span class="long"> that day</span></span><span><span class="sw soon"></span>Opening soon</span><span><span class="sw notyet"></span>Not open yet</span>${state.link ? '<span><span class="sw linked"></span>Linked</span>' : ''}`;
+    <span><span class="sw closed"></span>Closed<span class="long"> that day</span></span><span><span class="sw soon"></span>Opening soon</span><span><span class="sw notyet"></span>Not open yet</span>${state.link ? '<span><span class="sw linked"></span>On the pass</span>' : ''}`;
   updateSetStart();
   loadLeaflet().then(drawMap).catch(err => {
     if (!mapUI.map) $('#map').innerHTML = `<p class="empty">The map couldn't load (${esc(err.message)}). Check your connection and reload.</p>`;
@@ -954,11 +983,11 @@ function drawMap(L) {
   const topId = ranked[0]?.resort.id;
   const pos = new Map(ranked.map((c, idx) => [c.resort.id, idx]));
   const items = state.resorts.map(r => ({ r, i: info(r, date), inR: inRange(r) })).filter(matches);
-  const openOnly = !state.link && !showAllPins && !filters.saved && items.some(x=>x.inR && x.i.day.status==='open');
+  const links = state.link ? linkedOthers() : null;
+  const openOnly = !links && !showAllPins && !filters.saved && items.some(x=>x.inR && x.i.day.status==='open');
 
   const kindOf = x => (x.i.day.status === 'open' ? (x.r.id === topId ? 'top' : 'open') : x.i.day.soon ? 'soon' : NOT_OPEN_YET.has(x.i.day.status) ? 'notyet' : 'closed');
   // Most important first: ranked picks in range, other open ones by price, opening soon, closed, not open yet, then favorites past the drive limit.
-  const links = state.link ? PS.linkedTo(state.passes, state.link) : null;
   const linkRank = x => (x.r.id === state.link ? -20000 : links?.has(x.r.id) ? -10000 : 0); // the chosen mountain and its linked ones first
   const priority = x => linkRank(x) + (x.inR ? 0 : 5000) + (pos.has(x.r.id) ? pos.get(x.r.id) : kindOf(x) === 'open' ? 1000 + (x.i.shown.opt?.price ?? 999) : { soon: 2000, closed: 3000 }[kindOf(x)] ?? 4000);
   items.sort((a, b) => priority(a) - priority(b) || a.r.name.localeCompare(b.r.name));
@@ -996,7 +1025,7 @@ function drawMap(L) {
   });
   mapUI.labeled = labeled.sort((a, b) => a.p - b.p);
 
-  const fitKey = links ? `linked to ${state.link}` : `${o?.lat},${o?.lon}|${state.max}|${state.unit}|${date}|${showAllPins}|${JSON.stringify(filters)}`;
+  const fitKey = links ? `${state.linkPass} from ${state.link}` : `${o?.lat},${o?.lon}|${state.max}|${state.unit}|${date}|${showAllPins}|${JSON.stringify(filters)}`;
   const originKey = o && [o.lat, o.lon].join(',');
   const firstOpen = o && !isDesktop() && $('#map-toggle').getAttribute('aria-expanded') === 'true'
     && mapUI.openedAt !== originKey;
@@ -1637,8 +1666,8 @@ function renderSources() {
       <p><b>Ticket prices by date</b> are read once a day from each date-priced resort's online store. Other <b>prices, hours and deals</b> are checked by hand on each resort's website
         (oldest check ${checked ? S.formatShort(checked) : '—'}). Prices change, so confirm before you go.</p>
       <p><b>Town suggestions</b> use approximate ZIP centers for New England and New York from <a href="https://www.npmjs.com/package/zipcodes">zipcodes 8.0.0</a>, extracted December 25, 2026. Postal names may differ from municipal names. <a href="data/zipcodes-license.txt">License</a></p>
-      <p><b>Season pass links</b> (the chain button) show mountains that share a season pass, or whose season passes include free days at each other.
-        They're checked by hand against the passes' and mountains' own sites${state.passes?.checked ? ` (last ${S.formatShort(state.passes.checked)})` : ''}. Day-ticket packs, discounts between mountains and student passes aren't counted.</p>
+      <p><b>Season passes</b> are checked by hand against the passes' and mountains' own sites${state.passes?.checked ? ` (last ${S.formatShort(state.passes.checked)})` : ''}.
+        Prices are for adults who don't live in town. A discount for another mountain's passholders may only run one way. Resorts' multi-day ticket packs are left out.</p>
       <p><b>Weather</b>: National Weather Service forecast for each base area.
         <b>Drive times</b>: from ${esc(state.data.defaultOrigin.query)}, checked against Google Maps on Dec 22, 2026. From anywhere else, OSRM routing on OpenStreetMap data, adjusted to match Google's pace${state.drivesLive ? '' : ' (showing estimates right now)'}.
         Both are for light traffic and clear roads, so allow more time in snow. Some mountain roads close for the winter; the <b>Directions</b> button has the current route.
@@ -1858,7 +1887,7 @@ function openSearch(home, remembered = true) {
       $('.all-pins').textContent = 'Open only';
       $('.split').classList.remove('wide');
       $('[data-wide]').textContent = 'Full map';
-      if (state.link) navClose('link');
+      dropLinks();
     }
     if (home || all) state.tab = 'mountains';
     setOrigin({...origin});
@@ -1981,8 +2010,8 @@ const flags = {open:'Open on ski date', now:'Open now', night:'Night skiing', de
 const limits = {price:'Max ticket $', trails:'Min open trails', lifts:'Min open lifts'};
 const priorities = {value:'Best value',price:'Lowest price',drive:'Shortest drive',terrain:'Most open trails',beginner:'Beginner friendly',night:'Night skiing'};
 function matches({r,i,inR}) {
-  // Past the drive limit only favorites show, plus the linked mountains while one's passes are open.
-  if (state.link) return inR || r.id === state.link || PS.linkedTo(state.passes, state.link).has(r.id);
+  // Past the drive limit only favorites show, plus the mountains on a pass while it's open.
+  if (state.link) return inR || r.id === state.link || linkedOthers().has(r.id);
   if (!inR && !isFav(r.id)) return false;
   const g=state.reviews?.[r.id], c=state.cond[r.id];
   return Object.entries(filters).every(([key,v])=>{
@@ -2022,13 +2051,19 @@ function filterPanel(){
   };
 }
 function compareTrips(){
-  const rows=[...selected].map(byId).map(r=>{
+  const cap = t => t && t[0].toUpperCase() + t.slice(1);
+  const cell = v => esc(String(v ?? '')).replace(/(\d) (AM|PM|min|mi|hr)\b/g, '$1&nbsp;$2') || '—'; // so "9 PM" never splits
+  const picks = [...selected].map(byId);
+  const rows = picks.map(r=>{
     const i=info(r,state.date), c=state.cond[r.id], g=state.reviews?.[r.id];
-    return [r.name,driveFull(r),shortPrice(i),S.hoursText(i.day),c?.trailsOpen,c?.liftsOpen,i.night?'Yes':'None listed',
-      g?.bestFor.join(', '),i.deals.map(d=>d.title).join(', '),reportWhen(c)?.text,r.lastChecked];
+    return [driveFull(r),shortPrice(i),S.hoursText(i.day).replaceAll(' · ','\n'),c?.trailsOpen,c?.liftsOpen,i.night?'Yes':'None listed',
+      cap(g?.bestFor.join(', ')),i.deals.map(d=>d.title).join(', '),cap(reportWhen(c)?.text),S.formatShort(r.lastChecked)];
   });
-  panel('Compare · '+S.formatShort(state.date),`<div class="scroll-table"><table><tbody>${['Mountain','Drive','Ticket','Ski hours','Trails open','Lifts open','Night','Best for','Deals','Report','Ticket check'].map((name,n)=>
-    `<tr><th>${name}</th>${rows.map(row=>`<td>${esc(String(row[n]??'')||'—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  // On a phone each label sits above its row, so the mountains get the full width. The roles keep it a table for screen readers.
+  panel('Compare · '+S.formatShort(state.date),`<table class="cmp" role="table" style="--n:${picks.length}">
+    <thead role="rowgroup"><tr role="row"><td role="cell"></td>${picks.map(r=>`<th scope="col" role="columnheader">${esc(r.name)}</th>`).join('')}</tr></thead>
+    <tbody role="rowgroup">${['Drive','Ticket','Ski hours','Trails open','Lifts open','Night','Best for','Deals','Report','Ticket check'].map((name,n)=>
+    `<tr role="row"><th scope="row" role="rowheader">${name}</th>${rows.map(row=>`<td role="cell">${cell(row[n])}</td>`).join('')}</tr>`).join('')}</tbody></table>
     <p class="note">— Unavailable. Terrain reflects the latest report, even for future dates. + indicates a starting price.</p>
     <button class="tool" data-clearcompare>Clear selection</button>`);
 }
@@ -2049,7 +2084,7 @@ function bindExplore(){
     const b=e.target.closest('button'); if(!b)return;
     const d=b.dataset;
     if('filter' in d)filterPanel();
-    if('saved' in d){$('.split').classList.remove('wide'); $('[data-wide]').textContent='Full map'; filters={saved:true}; if(state.link)navClose('link'); showTab('mountains'); toTop();}
+    if('saved' in d){$('.split').classList.remove('wide'); $('[data-wide]').textContent='Full map'; filters={saved:true}; dropLinks(); showTab('mountains'); toTop();}
     if('reset' in d||'remove' in d){
       if('reset' in d)filters={};else delete filters[d.remove];
       $('#extras').close();renderMountains();
@@ -2145,7 +2180,7 @@ function bindControls() {
     const fav = e.target.closest('[data-fav]');
     if (fav) { toggleFav(fav.dataset.fav); return; }
     const link = e.target.closest('[data-link]');
-    if (link) { pressLink(link.dataset.link, link.classList.contains('link-btn')); return; }
+    if (link) { pressLink(link.dataset.link, link.dataset.pass, link.dataset.d); return; }
     if (e.target.closest('[data-open="options"]')) { openOptions(); return; }
     const lvl = e.target.closest('[data-level]');
     if (lvl) { state.level = lvl.dataset.level; savePrefs(); renderReviews(); return; }
