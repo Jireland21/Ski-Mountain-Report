@@ -100,12 +100,11 @@ const terrain = mix => (mix ? `<div class="peak-mix" aria-hidden="true">${LEVELS
       <p class="peak-key">${LEVELS.map(l => `<span>${sign(l)}${mix[l]}% ${LEVEL_NAME[l].toLowerCase()}</span>`).join('')}</p>
       ${small(`Terrain mix from ${mix.from}`)}` : '');
 
-/** Everything in a mountain's guide past its summary and ratings, on the Guides page itself. It stays open from peak to peak. */
-export function fullReview(g, { open = false, arrow = '' } = {}) {
+/** Everything in a mountain's guide past its summary and ratings, to scroll through on the Guides page itself. */
+export function fullReview(g) {
   const part = (title, body) => `<section><h3>${title}</h3><div>${body}</div></section>`;
   const about = (id, extra = '') => `<p class="peak-verdict">${esc(g.sections[id].verdict)}</p>${extra}${list(g.sections[id].points)}`;
-  return `<details class="peak-full"${open ? ' open' : ''}>
-      <summary><span class="shut">See full mountain review</span><span class="opened">Hide full mountain review</span>${arrow}</summary>
+  return `<div class="peak-full">
       ${part('The facts', `<dl class="peak-facts">${g.stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${terrain(g.mix)}`)}
       ${part('What skiers say', `<p class="peak-verdict">${esc(g.reviews.verdict)}</p>
         <div class="peak-two"><div><h4>They liked</h4>${list(g.reviews.liked)}</div><div><h4>They didn't</h4>${list(g.reviews.disliked)}</div></div>
@@ -120,5 +119,5 @@ export function fullReview(g, { open = false, arrow = '' } = {}) {
         <ul class="peak-sources">${g.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>${s.note ? `<span>${esc(s.note)}</span>` : ''}</li>`).join('')}</ul>
         ${g.unread ? small(`Couldn't read: ${g.unread}`) : ''}`)}
       <button type="button" class="btn" data-peaktop>Back to the peaks</button>
-    </details>`;
+    </div>`;
 }

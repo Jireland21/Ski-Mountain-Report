@@ -90,6 +90,4 @@ test('the full review on the page leaves nothing out, for every mountain', () =>
     ];
     for (const w of words) assert.ok(html.includes(safe(w)), `${r.id} leaves out: ${w}`);
   }
-  assert.doesNotMatch(fullReview(guides.sugarloaf), /<details[^>]* open/);
-  assert.match(fullReview(guides.sugarloaf, { open: true }), /<details[^>]* open/);
 });

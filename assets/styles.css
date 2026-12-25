@@ -1240,7 +1240,7 @@ dialog.run[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; 
 
 /* ---------------------------------------------------------------- Guides: every mountain in one range, drawn to scale by its vertical drop */
 .peaks {
-  --zoom: .8; --side: max(16px, 50cqw - 600px);
+  --zoom: .8; --side: max(16px, 50cqw - 600px); --tabs: 0px;
   container-type: inline-size; min-height: 100vh; background: #fff; color: #102f40; font: 500 17px/1.5 Barlow, Arial, sans-serif;
 }
 .peaks :where(h1, h2, p, ul) { margin: 0; padding: 0; list-style: none; }
@@ -1290,7 +1290,7 @@ dialog.run[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; 
 .peaks-lines span { position: absolute; left: 0; right: 0; bottom: calc(var(--h) * var(--zoom) + 90px); border-bottom: 2px dashed #2d6a90; }
 .peaks-scale b { position: absolute; left: 0; bottom: calc(var(--h) * var(--zoom) + 90px); padding: 1px 7px 1px 8px; border-radius: 0 5px 5px 0; background: #86caed; font: 700 14.5px/1.3 "Barlow Condensed", "Arial Narrow", sans-serif; pointer-events: none; }
 
-.peak-guide { display: grid; gap: 18px; padding: 16px var(--side) 40px; }
+.peak-body { display: grid; gap: 18px; padding: 16px var(--side) 26px; }
 .peak-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .peak-guide h2 { font: 700 38px/1 "Barlow Condensed", "Arial Narrow", sans-serif; }
 .peaks .fav-toggle { position: static; flex: none; min-height: 44px; border: 2px solid #102f40; border-radius: 10px; background: #fff; box-shadow: none; font-size: 15px; }
@@ -1304,6 +1304,8 @@ dialog.run[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; 
 .peak-suits li { display: grid; justify-items: center; gap: 1px; padding: 9px 2px 8px; font-size: 15.5px; line-height: 1.25; }
 .peak-suits li + li { border-left: 2px solid; }
 .peak-suits .sign svg { width: 17px; height: 17px; }
+/* The two buttons stay at the bottom of the screen while the review scrolls by, above the tabs on a phone, and come to rest under it. */
+.peak-links { position: sticky; bottom: var(--tabs); z-index: 1; padding: 10px var(--side); border-top: 2px solid; background: #fff; }
 .peak-links .actions { gap: 10px; }
 .peak-links .btn { flex: 1 1 auto; justify-content: center; min-height: 50px; padding: 8px 16px; border: 2px solid #102f40; font-size: 16.5px; }
 .peak-links .btn .ic { color: inherit; }
@@ -1311,16 +1313,11 @@ dialog.run[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; 
 .peak-links .map-menu { background: #86caed; }
 .peak-links .map-menu a { border: 2px solid #102f40; font-size: 16px; }
 .peak-links :is(.map-menu .ic, .note) { color: #102f40; }
-.peak-links .note { font-size: 15px; }
-.peak-full summary {
-  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 8px 16px;
-  border: 2px solid; border-radius: 10px; font-size: 16.5px; font-weight: 700; list-style: none; cursor: pointer;
-}
-.peak-full summary::-webkit-details-marker { display: none; }
-.peak-full summary .ic { width: 16px; height: 16px; transform: rotate(90deg); }
-.peak-full[open] summary .ic { transform: rotate(-90deg); }
-.peak-full[open] .shut, .peak-full:not([open]) .opened { display: none; }
-.peak-full section { margin-top: 24px; padding-top: 16px; border-top: 2px solid; }
+.peak-links .map-note { font-size: 15px; }
+.peak-side .linkish { display: none; min-height: 44px; color: inherit; text-decoration: underline; }
+@media (max-height: 430px) { .peak-links { position: static; } }
+.peak-full section:not(:first-child) { margin-top: 24px; }
+.peak-full section { padding-top: 16px; border-top: 2px solid; }
 .peak-full :where(h3, h4, dl, dt, dd) { margin: 0; }
 .peak-full h3 { margin-bottom: 8px; font: 700 31px/1.05 "Barlow Condensed", "Arial Narrow", sans-serif; }
 .peak-full h4 { font-size: 18px; }
@@ -1349,13 +1346,14 @@ dialog.run[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; 
 .peak-sources a { display: inline-flex; align-items: flex-end; min-height: 44px; color: inherit; font-weight: 700; overflow-wrap: anywhere; }
 .peak-sources span { display: block; max-width: 70ch; font-size: 15.5px; line-height: 1.4; }
 .peak-full > .btn { justify-content: center; width: 100%; min-height: 50px; margin-top: 26px; border: 2px solid #102f40; font-size: 16.5px; }
-.peaks-compare { display: none; padding: 4px var(--side) 60px; }
+.peaks-compare { display: none; padding: 34px var(--side) 60px; border-top: 2px solid; }
 .peaks-compare h2 { font: 700 32px/1 "Barlow Condensed", "Arial Narrow", sans-serif; }
 .peaks-compare .compare { font-size: 16px; }
 .peaks-compare .note { font-size: 15.5px; color: inherit; }
 .peaks-compare .csort { font-size: 15.5px; }
 .peaks-compare .rword { font-size: 15.5px; color: inherit; }
-@media (min-width: 900px) { .peaks { --zoom: 1; } .peaks-compare { display: block; } }
+@media (max-width: 899px) { .peaks { --tabs: var(--tab-bar, calc(65px + env(safe-area-inset-bottom))); } }
+@media (min-width: 900px) { .peaks { --zoom: 1; } .peaks-compare, .peak-side .linkish { display: block; } }
 @container (max-width: 379px) {
   .peaks-levels { gap: 3px; }
   .peaks-levels .sign { width: 17px; }
@@ -1378,21 +1376,23 @@ dialog.run[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; 
   .peaks-levels button { flex: none; gap: 4px; padding: 0 13px 0 8px; font-size: 16px; }
   .peaks-levels button:first-child { padding: 0 14px; }
   .peak-links .btn { flex: none; }
-  .peak-full summary, .peak-full > .btn { width: fit-content; }
+  .peak-full > .btn { width: fit-content; }
 }
+@container (max-width: 799px) { .peak-full section:first-child { padding-top: 6px; border-top: 0; } } /* the ratings end with a line of their own */
 @container (min-width: 800px) {
   .peaks h1 { margin-right: 14px; }
   .peaks-levels { flex: 1; }
   .peaks-slides { display: flex; order: 1; }
   .peaks-order { order: 1; }
   .peaks-note { order: 1; }
-  .peak-guide { grid-template: "about suits" auto "links suits" 1fr "full full" auto / minmax(0, 1fr) 300px; gap: 18px 56px; padding-top: 22px; }
+  .peak-body { grid-template: "about side" auto "full full" auto / minmax(0, 1fr) 300px; gap: 18px 56px; padding-top: 22px; }
   .peak-about { grid-area: about; }
-  .peak-suits { grid-area: suits; grid-template-columns: 1fr; align-self: start; margin-top: 6px; }
+  .peak-side { grid-area: side; margin-top: 6px; }
+  .peak-suits { grid-template-columns: 1fr; }
   .peak-suits li { grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; padding: 11px 4px; font-size: 17px; text-align: left; }
   .peak-suits li > span { justify-self: start; }
   .peak-suits li + li { border-left: 0; border-top: 1px solid #a9b6bc; }
-  .peak-links { grid-area: links; }
+  .peak-links .map-menu { flex-basis: 560px; margin-right: calc(100% - 560px); } /* the margin keeps it on a row of its own */
   .peak-full { grid-area: full; }
   .peak-full section { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0 36px; padding-top: 20px; }
   .peak-head { justify-content: flex-start; gap: 20px; }

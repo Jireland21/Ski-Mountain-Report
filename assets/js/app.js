@@ -7,7 +7,7 @@ import * as PS from './passes.js?v=each1';
 import * as LP from './lift.js?v=lift1';
 import { posterRun, BAR } from './posters.js?v=run1';
 import * as PL from './planner.js?v=cal1';
-import * as PK from './peaks.js?v=peaks2';
+import * as PK from './peaks.js?v=peaks3';
 
 const PLAN_DAYS = 14;
 const PREFS_KEY = 'smr:prefs:v1';
@@ -102,7 +102,6 @@ const state = {
   level: '', // Guides filter: '', 'beginner', 'intermediate' or 'advanced'
   peakOrder: 'near', // how the Guides line the mountains up (PK.ORDERS)
   guideId: null, // the mountain picked in the Guides; until one is, the first in the range shows
-  guideFull: false, // whether the Guides show each mountain's full review, for this visit
   compareSort: null, // comparison table: null (nearest first) or { key: 'name', a level, 'ability' or 'overall', dir: 'asc' or 'desc' }
   mapOpen: '', // the mountain whose trail map menu is open
   passes: null, // data/passes.json: every season pass, with the mountains it works at
@@ -1449,6 +1448,7 @@ function nearestFirst() {
 // The Guides tab: a range of peaks to slide along, with the picked mountain's guide right below it.
 const guideList = () => nearestFirst().filter(r => state.reviews[r.id] && inRange(r) && RV.matchesLevel(state.reviews[r.id], state.level));
 const driveWords = (d, unit = state.unit) => (d ? `${d.approx ? '~' : ''}${unit === 'miles' ? `${Math.round(d.miles)} miles` : PL.span(d.minutes)}` : '');
+const glide = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
 let peaksShown = ''; // the mountains in the range and their order, to tell a redraw from a new range
 
 function renderReviews() {
@@ -1489,6 +1489,9 @@ function renderReviews() {
 // Taps, typing and arrow keys in the Guides tab. The buttons that lead to details and trail maps work site-wide.
 function bindPeaks() {
   const el = $('#tab-reviews');
+  // On a phone the tabs sit at the bottom of the screen: tell the styles how tall they are, so the guide's buttons rest on them.
+  const tabs = $('.tabs');
+  new ResizeObserver(() => document.documentElement.style.setProperty('--tab-bar', `${tabs.offsetHeight - 1}px`)).observe(tabs);
   const again = (set, key) => { set(); savePrefs(); renderReviews(); $(key, el).focus({ preventScroll: true }); };
   el.addEventListener('click', e => {
     const b = e.target.closest('button');
@@ -1497,18 +1500,18 @@ function bindPeaks() {
     if (d.peak) pickPeak(d.peak);
     else if (d.level != null) again(() => { state.level = d.level; }, `[data-level="${d.level}"]`);
     else if (d.peakorder) again(() => { state.peakOrder = d.peakorder; }, `[data-peakorder="${d.peakorder}"]`);
-    else if (d.slide) { const row = $('.peaks-row', el); row.scrollBy({ left: d.slide * row.clientWidth * .75, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); }
+    else if (d.slide) { const row = $('.peaks-row', el); row.scrollBy({ left: d.slide * row.clientWidth * .75, behavior: glide() }); }
     else if (d.csort) sortCompare(RV.nextSort(sortNow(), d.csort));
+    else if (d.tocompare != null) { $('.peaks-compare', el).scrollIntoView({ behavior: glide() }); $('#compare-sort').focus({ preventScroll: true }); }
     else if (d.guide || d.peaktop != null) { // from the table or the end of a review: back up to the range
       if (d.guide) pickPeak(d.guide);
-      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      window.scrollTo({ top: 0, behavior: glide() });
       $('.peak[aria-pressed="true"]', el).focus({ preventScroll: true });
     }
   });
   el.addEventListener('change', e => {
     if (e.target.id === 'compare-sort') sortCompare(COMPARE_SORTS.find(([v]) => v === e.target.value)[2]);
   });
-  el.addEventListener('toggle', e => { if (e.target.matches('.peak-full')) state.guideFull = e.target.open; }, true);
   el.addEventListener('keydown', e => {
     const b = e.target.closest('.peak');
     if (!b || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -1522,10 +1525,10 @@ function bindPeaks() {
   });
 }
 
-function centerPeak(glide = true) {
+function centerPeak(slide = true) {
   const b = $('.peak[aria-pressed="true"]');
   const row = b?.parentElement;
-  row?.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: glide && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' });
+  row?.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: slide ? glide() : 'instant' });
 }
 
 function pickPeak(id) {
@@ -1536,24 +1539,26 @@ function pickPeak(id) {
   centerPeak();
 }
 
-// Below the range: a short guide and two ways on, then the full review, which opens in place.
-// The same review as ski posters opens only from the mountain's details.
+// Below the range: a summary, then the whole review to scroll through, with two buttons that stay at the bottom of the
+// screen all the way down. The same review as ski posters opens only from the mountain's details.
 function peakGuideHTML(r) {
   const g = state.reviews[r.id];
   const d = driveOf(r);
-  return `<div class="peak-about">
+  return `<div class="peak-body"><div class="peak-about">
       <div class="peak-head"><h2 id="peak-title">${esc(r.name)}</h2>${favToggleHTML(r.id)}</div>
       <p class="peak-where">${esc(r.town)}.${d ? ` <span>${driveWords(d, 'minutes')} away,</span> <span>${driveWords(d, 'miles')}.</span>` : ''}</p>
       ${g.status ? `<p class="peak-status"><b>${esc(g.status.label)}.</b> ${esc(g.status.note)}</p>` : ''}
       <p class="peak-sum">${esc(g.summary)}</p>
       ${g.short ? '<p class="peak-short">Few reviews of this hill exist online, so its guide is short.</p>' : ''}
     </div>
-    <ul class="peak-suits" aria-label="Who it suits">${RV.LEVELS.map(l => `<li>${PK.sign(l)}<span>${RV.LEVEL_NAME[l]}</span><b>${RV.RATING[g.ability[l]]}</b></li>`).join('')}</ul>
+    <div class="peak-side"><ul class="peak-suits" aria-label="Who it suits">${RV.LEVELS.map(l => `<li>${PK.sign(l)}<span>${RV.LEVEL_NAME[l]}</span><b>${RV.RATING[g.ability[l]]}</b></li>`).join('')}</ul>
+      <button type="button" class="linkish" data-tocompare>Compare with other mountains</button></div>
+    ${PK.fullReview(g)}
+    </div>
     <div class="peak-links">
       <div class="actions"><button type="button" class="btn primary to-detail" data-r="${esc(r.id)}">Mountain details</button>${mapButton(r)}</div>
       ${mapNote(r)}
-    </div>
-    ${PK.fullReview(g, { open: state.guideFull, arrow: icon('chev') })}`;
+    </div>`;
 }
 
 // The comparison table's columns, and what each sort order is called.
