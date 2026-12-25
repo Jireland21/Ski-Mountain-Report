@@ -19,6 +19,8 @@ Across the top are the search fields: your **starting point** (ZIP, town or addr
 
 **Favorites**: tap the ☆ on a mountain's postcard (or **Add to favorites** in its details) to star it. Starred mountains are pinned in a Favorites section at the top of the list, whatever the sort, drive range or season, and a favorites bar above the list and map has one-tap links to each one's mountain report, tickets and website. Favorites are saved in the browser on each device; they aren't put in share links.
 
+**Linked mountains**: tap the chain on a mountain's postcard (or at the top of its details) to see the mountains that share a season pass with it. They move to the top of the list, tagged with the pass, and are ringed on the map while everything else fades. The ✕ or the back button returns to where you were. A mountain with no shared pass has no chain. The passes are in `data/passes.json`: Epic, Ikon, New England Pass, White Mountain Super Pass, Sun N' Snow, Indy, and the free days that Lost Valley and McIntyre season passes give each other (Freedom Pass). Day-ticket packs, discounts between mountains, and uphill-only and student passes are left out.
+
 **Budget prices**: the switch above the list (and in the Planner) flips prices between the **adult full-day** ticket and each mountain's **beginner-only** ticket, such as a carpet, rope tow or learning-area ticket. The list, map, sorting and ranking all follow it. A mountain with no beginner ticket shows its full-day price in gray and says so. Each mountain's details list the beginner ticket (what it covers, its price and source) and any first-timer package with a posted price, whichever way the switch is set.
 
 **Opening labels**: a mountain that isn't open yet shows one of three labels.
@@ -96,6 +98,8 @@ Edit `data/resorts.json`. Each resort has:
 - `snocountryId` for automatic conditions, and `nws` grid coordinates for weather (looked up automatically if missing).
 
 Review guides live in `data/reviews.json`, keyed by the same resort id. Each has a `summary`, an optional `status` (`label` and `note`, for a mountain that isn't running), `bestFor` levels and a 0–3 `ability` rating per level, quick `stats`, an optional terrain `mix`, the `kit` (beginner) and `amenities` checklists (`[true | false | null, "detail"]`, where `null` means no source says), the six `sections` (a short `verdict` plus `points`), `reviews` (`verdict`, `liked`, `disliked`, `basis`), and `sources`. Write them in your own words; `tests/reviews.test.mjs` checks every field and flags long quoted passages.
+
+Season passes change every year. Update `data/passes.json` when next season's go on sale: the members, any note on how a pass works at one mountain, the source pages, `season` and `checked`. The tests check that every member is a mountain in `data/resorts.json`.
 
 Run the checks with:
 

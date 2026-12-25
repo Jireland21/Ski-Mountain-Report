@@ -1,0 +1,129 @@
+{
+  "season": "2026-27",
+  "checked": "2026-12-25",
+  "notes": "Season passes that cover more than one of the mountains here. Each member is a mountain id with a note, left empty when the pass works there the same way as at the others. Day-ticket packs, half-price deals between mountains, uphill-only and student passes are left out.",
+  "passes": [
+    {
+      "id": "epic",
+      "name": "Epic Pass",
+      "short": "Epic",
+      "about": "Season-long skiing at both. The cheaper Epic passes have blackout dates or are weekdays only.",
+      "url": "https://www.attitash.com/plan-your-trip/lift-access/passes.aspx",
+      "members": {
+        "attitash": "",
+        "wildcat": ""
+      },
+      "sources": [
+        "https://www.attitash.com/plan-your-trip/lift-access/passes.aspx"
+      ]
+    },
+    {
+      "id": "ikon",
+      "name": "Ikon Pass",
+      "short": "Ikon",
+      "about": "A set number of days at each. How many depends on which Ikon pass you buy.",
+      "url": "https://www.ikonpass.com/en/destinations",
+      "members": {
+        "sunday-river": "",
+        "sugarloaf": "",
+        "loon": "",
+        "cranmore": "Full Ikon Pass only: 2 days, with holiday blackout dates"
+      },
+      "sources": [
+        "https://www.ikonpass.com/en/destinations",
+        "https://cranmore.com/ikon"
+      ]
+    },
+    {
+      "id": "new-england",
+      "name": "New England Pass",
+      "short": "New England",
+      "about": "One season pass for Boyne's mountains. The cheaper ones have blackout dates or cover fewer days.",
+      "url": "https://www.sundayriver.com/season-passes",
+      "members": {
+        "sunday-river": "",
+        "sugarloaf": "",
+        "loon": "",
+        "pleasant-mountain": "On the Gold, Nitro Unlimited, College Unlimited and Afternoon passes, but not Silver or Bronze"
+      },
+      "sources": [
+        "https://www.sundayriver.com/season-passes",
+        "https://www.pleasantmountain.com/season-passes/new-england-pass"
+      ]
+    },
+    {
+      "id": "white-mountain",
+      "name": "White Mountain Super Pass",
+      "short": "White Mountain",
+      "about": "Unlimited skiing at all four, with no blackout dates.",
+      "url": "https://www.waterville.com/wmsp-perks",
+      "members": {
+        "bretton-woods": "",
+        "cannon": "",
+        "cranmore": "",
+        "waterville-valley": ""
+      },
+      "sources": [
+        "https://www.waterville.com/wmsp-perks",
+        "https://www.brettonwoods.com/experiences/alpine-ski/pass-benefits/",
+        "https://cranmore.com/season-passes"
+      ]
+    },
+    {
+      "id": "sun-n-snow",
+      "name": "Sun N' Snow Pass",
+      "short": "Sun N' Snow",
+      "about": "Skiing at both, Sunday to Friday, with holiday blackout dates.",
+      "url": "https://cranmore.com/season-passes",
+      "members": {
+        "bretton-woods": "",
+        "cranmore": ""
+      },
+      "sources": [
+        "https://cranmore.com/season-passes"
+      ]
+    },
+    {
+      "id": "indy",
+      "name": "Indy Pass",
+      "short": "Indy",
+      "about": "2 days at each mountain and 25% off a third. The base pass has blackout dates.",
+      "url": "https://www.indyskipass.com/our-resorts/east",
+      "members": {
+        "lost-valley": "",
+        "mt-abram": "",
+        "black-mountain": "",
+        "saddleback": "",
+        "camden-snow-bowl": "",
+        "big-moose": "",
+        "big-rock": "",
+        "black-mountain-nh": "",
+        "cannon": "",
+        "mcintyre": "",
+        "waterville-valley": "",
+        "king-pine": "Indy Allied mountain: discounted tickets instead of the 2 days"
+      },
+      "sources": [
+        "https://www.indyskipass.com/our-resorts/east",
+        "https://www.onthesnow.com/news/indy-pass-buyers-guide/"
+      ]
+    },
+    {
+      "id": "freedom",
+      "name": "Freedom Pass",
+      "short": "Freedom",
+      "freeDays": true,
+      "about": "Not sold on its own: a full season pass at one includes 3 free days at the other, with no blackout dates.",
+      "url": "https://skifreedompass.com/",
+      "members": {
+        "lost-valley": "",
+        "mcintyre": ""
+      },
+      "sources": [
+        "https://skifreedompass.com/",
+        "https://www.lostvalleyski.com/lift_ticket_season_pass/",
+        "https://www.mcintyreskiarea.com/hours-mountain-report/season-passes/"
+      ]
+    }
+  ]
+}
