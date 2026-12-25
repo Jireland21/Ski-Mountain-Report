@@ -86,6 +86,7 @@ const state = {
   unit: 'minutes',
   max: null,
   savedMax: null, // the visitor's saved drive limit, set aside while they browse every mountain
+  borrowed: null, // the visitor's own start, limit and date, kept safe while they look at a shared link
   mainer: true,
   tab: 'mountains',
   sort: 'best',
@@ -112,50 +113,56 @@ const state = {
 // ---------------------------------------------------------------- prefs & URL
 const tabFrom = t => (t === 'today' || t === 'map' ? 'mountains' : TABS.includes(t) ? t : null);
 
+/**
+ * Every load of the page starts at the opening page, filled in with what this visitor last entered.
+ * The exception is a link made with the share button (shared=1), which goes straight to its view.
+ * Its start, drive limit and date are only borrowed, so they don't replace the visitor's own.
+ * Returns { shared, from }.
+ */
 function loadPrefs() {
+  let p = {};
   try {
-    const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+    p = JSON.parse(localStorage.getItem(PREFS_KEY)) || {};
     for (const k of ['unit', 'max', 'mainer', 'sort']) if (p[k] !== undefined) state[k] = p[k];
     if (PRICE_MODES.includes(p.prices)) state.prices = p.prices;
     if (RV.LEVELS.includes(p.level)) state.level = p.level;
     if (tabFrom(p.tab)) state.tab = tabFrom(p.tab);
     if (p.weights) state.weights = { ...state.weights, ...p.weights };
     if (p.origin?.lat) state.origin = p.origin;
+    if (inWindow(p.date)) state.date = p.date; // a day that has passed starts over at today
   } catch { /* ignore */ }
   const q = new URLSearchParams(location.search);
-  if (q.get('unit') === 'miles' || q.get('unit') === 'minutes') state.unit = q.get('unit');
-  if (q.get('max') === 'any') { state.savedMax = state.max; state.max = null; } else if (q.has('max')) state.max = Number(q.get('max')) || null;
-  if (tabFrom(q.get('tab'))) state.tab = tabFrom(q.get('tab'));
+  if (!q.has('shared')) return { shared: false };
+
+  if (state.origin) state.borrowed = { unit: state.unit, max: state.max, origin: state.origin, date: state.date };
+  state.unit = q.get('unit') === 'miles' ? 'miles' : 'minutes';
+  state.max = Number(q.get('max')) || null;
+  state.date = inWindow(q.get('date')) ? q.get('date') : state.today;
+  state.tab = tabFrom(q.get('tab')) || 'mountains';
   if (PRICE_MODES.includes(q.get('prices'))) state.prices = q.get('prices');
   if (q.has('resident')) state.mainer = q.get('resident') !== '0';
   if (/^[a-z0-9-]+$/.test(q.get('guide') || '')) state.guideId = q.get('guide');
-  return q.get('from');
+  return { shared: true, from: q.get('from') };
 }
 
 function savePrefs() {
-  const { unit, mainer, sort, prices, tab, weights, origin, level } = state;
-  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ unit, max: state.max ?? state.savedMax, mainer, sort, prices, tab, weights, origin, level })); } catch { /* ignore */ }
-  syncURL();
+  const { unit, origin, date, mainer, sort, prices, tab, weights, level } = state;
+  const trip = state.borrowed || { unit, max: state.max ?? state.savedMax, origin, date };
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ ...trip, mainer, sort, prices, tab, weights, level })); } catch { /* ignore */ }
 }
 
 function shareURL(includeOrigin = false) {
-  const q = new URLSearchParams();
+  const q = new URLSearchParams({ shared: '1' });
   const def = state.data?.defaultOrigin;
   if (includeOrigin && state.origin && (!def || state.origin.query !== def.query)) q.set('from', state.origin.query || `${state.origin.lat.toFixed(4)},${state.origin.lon.toFixed(4)}`);
   if (state.unit !== 'minutes') q.set('unit', state.unit);
   if (state.max != null) q.set('max', String(state.max));
-  else if (state.savedMax != null) q.set('max', 'any');
   q.set('tab', state.tab);
   if (state.date !== state.today) q.set('date', state.date);
   if (state.prices !== 'full') q.set('prices', state.prices);
   if (!state.mainer) q.set('resident', '0');
   if (state.guideId && (state.tab === 'reviews' || $('#guide')?.open)) q.set('guide', state.guideId);
-  const qs = q.toString();
-  return `${location.origin}${location.pathname}${qs ? '?' + qs : ''}`;
-}
-
-function syncURL() {
-  try { history.replaceState(history.state, '', shareURL()); } catch { /* file:// etc. */ }
+  return `${location.origin}${location.pathname}?${q}`;
 }
 
 function planningEnd() {
@@ -1107,6 +1114,7 @@ async function pickStart(latlng) {
   $('#origin-status').textContent = 'Looking up that spot…';
   let label = await reverseGeocode(lat, lng);
   if (label === 'My location') label = 'Map point';
+  state.borrowed = null;
   setOrigin({ lat, lon: lng, label, query: `${lat.toFixed(4)},${lng.toFixed(4)}` });
 }
 
@@ -1500,18 +1508,15 @@ function openGuide(id) {
     pane.innerHTML = guideHTML(r, g, 'gpane');
     pane.scrollTop = 0;
     $$('#review-list .rrow').forEach(b => b.classList.toggle('selected', b.dataset.g === id));
-    syncURL();
     return;
   }
   $('#guide-body').innerHTML = guideHTML(r, g, 'guide');
-  showSheet('guide'); // adds a history entry first, so Back returns to the URL without the guide
-  syncURL();
+  showSheet('guide');
 }
 
 function guideClosed() {
   if (state.tab === 'reviews' && isDesktop()) return; // the pane keeps showing its guide
   state.guideId = null;
-  syncURL();
 }
 
 // ---------------------------------------------------------------- Deals
@@ -1828,6 +1833,7 @@ function openSearch(home, remembered = true) {
       state.savedMax = state.max ?? state.savedMax;
       state.max = null;
     } else {
+      state.borrowed = null; // a search of their own replaces what a shared link brought
       state.unit = unit;
       state.savedMax = null;
       state.max = Number($('#max-input').value) || null;
@@ -1927,7 +1933,7 @@ function showTab(tab) {
 function setDate(date) {
   if(date!==state.today)delete filters.now;
   state.date = inWindow(date) ? date : state.today;
-  syncURL();
+  savePrefs();
   renderAll();
 }
 
@@ -2188,7 +2194,6 @@ function bindControls() {
   window.addEventListener('popstate', () => {
     const kind = navStack.pop();
     if (kind) hideOverlay(kind);
-    syncURL(); // the entry we went back to still has the address from before the window opened
   });
 
   // Refresh "today" when the date rolls over or the tab comes back into view.
@@ -2205,8 +2210,9 @@ function bindControls() {
 
 // ---------------------------------------------------------------- boot
 async function init() {
-  const home = ![...new URLSearchParams(location.search).keys()].some(k => ['tab','date','max','unit','guide','from','prices','resident'].includes(k));
-  const fromParam = loadPrefs();
+  const { shared, from: fromParam } = loadPrefs();
+  // Keep the address plain, so a refresh, bookmark or home screen icon starts at the opening page.
+  try { history.replaceState(history.state, '', location.pathname); } catch { /* file:// etc. */ }
   loadFavs();
   try {
     const [data, cond, prices, passes] = await Promise.all([
@@ -2216,8 +2222,6 @@ async function init() {
       fetch('data/passes.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
     ]);
     state.data = data;
-    const requested = new URLSearchParams(location.search).get('date');
-    if (inWindow(requested)) state.date = requested;
     state.passes = passes;
     state.resorts = S.attachPrices(data.resorts, prices);
     state.cond = S.attachTotals(cond?.resorts || {}, data.resorts);
@@ -2240,7 +2244,7 @@ async function init() {
   $$('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
   $$('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== state.tab; });
 
-  if (home) {
+  if (!shared) {
     const remembered = !!state.origin;
     state.origin ||= {...state.data.defaultOrigin};
     openSearch(true, remembered);
