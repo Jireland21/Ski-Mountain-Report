@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { passesFor, linkedTo, passNotes } from '../assets/js/passes.js';
+import { passesFor, linkingPasses, linkedTo, passNotes } from '../assets/js/passes.js';
 
 const read = f => JSON.parse(readFileSync(new URL(`../data/${f}.json`, import.meta.url)));
 const data = read('passes');
@@ -39,8 +39,18 @@ test('mountains are linked by the passes they share', () => {
   assert.equal(linkedTo(data, 'lost-valley').size, 11);
 });
 
-test('a mountain with no shared pass has no links', () => {
+test('a student pass is listed at its mountains but links none of them', () => {
+  assert.deepEqual(passesFor(data, 'gunstock').map(p => p.id), ['nh-college']);
+  assert.deepEqual(linkingPasses(data, 'gunstock'), []);
   assert.equal(linkedTo(data, 'gunstock').size, 0);
+  for (const id of ['cannon', 'cranmore', 'waterville-valley']) {
+    assert.ok(passesFor(data, id).some(p => p.id === 'nh-college'));
+    assert.ok(!linkedTo(data, id).has('gunstock'));
+  }
+});
+
+test('a mountain with no shared pass has no links', () => {
+  assert.equal(passesFor(data, 'titcomb').length, 0);
   assert.equal(linkedTo(data, 'titcomb').size, 0);
   assert.equal(linkedTo(null, 'cannon').size, 0); // the file didn't load
 });

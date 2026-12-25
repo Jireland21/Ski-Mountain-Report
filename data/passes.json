@@ -1,7 +1,7 @@
 {
   "season": "2026-27",
   "checked": "2026-12-25",
-  "notes": "Season passes that cover more than one of the mountains here. Each member is a mountain id with a note, left empty when the pass works there the same way as at the others. Day-ticket packs, half-price deals between mountains, uphill-only and student passes are left out.",
+  "notes": "Season passes that cover more than one of the mountains here. Each member is a mountain id with a note, left empty when the pass works there the same way as at the others. A pass marked \"students\" is listed at its mountains but doesn't link them. Day-ticket packs, voucher books, discounts between mountains and uphill-only passes are left out.",
   "passes": [
     {
       "id": "epic",
@@ -27,7 +27,7 @@
         "sunday-river": "",
         "sugarloaf": "",
         "loon": "",
-        "cranmore": "Full Ikon Pass only: 2 days, with holiday blackout dates"
+        "cranmore": "Full Ikon Pass only: 2 days, but not Dec 26–30, Jan 16–17 or Feb 13–14"
       },
       "sources": [
         "https://www.ikonpass.com/en/destinations",
@@ -52,10 +52,24 @@
       ]
     },
     {
+      "id": "mountain-collective",
+      "name": "Mountain Collective",
+      "short": "Mountain Collective",
+      "about": "2 days each at Sugarloaf and Sunday River. No longer on sale for 2026–27.",
+      "url": "https://mountaincollective.com/",
+      "members": {
+        "sunday-river": "",
+        "sugarloaf": ""
+      },
+      "sources": [
+        "https://mountaincollective.com/"
+      ]
+    },
+    {
       "id": "white-mountain",
       "name": "White Mountain Super Pass",
       "short": "White Mountain",
-      "about": "Unlimited skiing at all four, with no blackout dates.",
+      "about": "Unlimited skiing at Bretton Woods, Cannon, Cranmore and Waterville Valley, with no blackout dates.",
       "url": "https://www.waterville.com/wmsp-perks",
       "members": {
         "bretton-woods": "",
@@ -73,7 +87,7 @@
       "id": "sun-n-snow",
       "name": "Sun N' Snow Pass",
       "short": "Sun N' Snow",
-      "about": "Skiing at both, Sunday to Friday, with holiday blackout dates.",
+      "about": "Skiing at Bretton Woods and Cranmore, Sunday to Friday, with holiday blackout dates.",
       "url": "https://cranmore.com/season-passes",
       "members": {
         "bretton-woods": "",
@@ -84,10 +98,25 @@
       ]
     },
     {
+      "id": "bold-beautiful",
+      "name": "Bold & Beautiful Pass",
+      "short": "Bold & Beautiful",
+      "about": "Skiing at Bretton Woods and Cannon, Monday to Friday, with holiday blackout dates.",
+      "url": "https://estore.cannonmt.com/products/20262027-multimountain-season-passes",
+      "members": {
+        "bretton-woods": "",
+        "cannon": ""
+      },
+      "sources": [
+        "https://estore.cannonmt.com/products/20262027-multimountain-season-passes",
+        "https://www.brettonwoods.com/experiences/alpine-ski/season-pass/"
+      ]
+    },
+    {
       "id": "indy",
       "name": "Indy Pass",
       "short": "Indy",
-      "about": "2 days at each mountain and 25% off a third. The base pass has blackout dates.",
+      "about": "2 days at each mountain and a discounted third. On sale only to its waitlist. The base pass has blackout dates at Cannon, King Pine and McIntyre.",
       "url": "https://www.indyskipass.com/our-resorts/east",
       "members": {
         "lost-valley": "",
@@ -101,11 +130,13 @@
         "cannon": "",
         "mcintyre": "",
         "waterville-valley": "",
-        "king-pine": "Indy Allied mountain: discounted tickets instead of the 2 days"
+        "king-pine": ""
       },
       "sources": [
         "https://www.indyskipass.com/our-resorts/east",
-        "https://www.onthesnow.com/news/indy-pass-buyers-guide/"
+        "https://www.indyskipass.com/our-resorts/king-pine",
+        "https://www.kingpine.com/tickets-passes/season-passes/",
+        "https://www.indyskipass.com/how-it-works"
       ]
     },
     {
@@ -123,6 +154,25 @@
         "https://skifreedompass.com/",
         "https://www.lostvalleyski.com/lift_ticket_season_pass/",
         "https://www.mcintyreskiarea.com/hours-mountain-report/season-passes/"
+      ]
+    },
+    {
+      "id": "nh-college",
+      "name": "NH College Pass",
+      "short": "NH College",
+      "students": true,
+      "about": "Every day at Cannon, Cranmore, Gunstock and Waterville Valley, for full-time college students from any state.",
+      "url": "https://www.gunstock.com/winter/season-pass/nh-college-pass/",
+      "members": {
+        "cannon": "",
+        "cranmore": "",
+        "gunstock": "",
+        "waterville-valley": ""
+      },
+      "sources": [
+        "https://www.gunstock.com/winter/season-pass/nh-college-pass/",
+        "https://estore.cannonmt.com/products/20262027-multimountain-season-passes",
+        "https://cranmore.com/season-passes"
       ]
     }
   ]

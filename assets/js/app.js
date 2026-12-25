@@ -3,7 +3,7 @@ import { fetchWeather, describeEvent } from './weather.js';
 import { geocode, reverseGeocode, driveTimes, directionsUrl, estimateDrive, rangeRadiusMiles } from './geo.js?v=ring1';
 import { postcard } from './art.js';
 import * as RV from './reviews.js';
-import * as PS from './passes.js';
+import * as PS from './passes.js?v=college1';
 
 const PLAN_DAYS = 14;
 const PREFS_KEY = 'smr:prefs:v1';
@@ -482,15 +482,15 @@ function favBtnHTML(r) {
 }
 
 // ---------------------------------------------------------------- linked mountains: the ones sharing a season pass
-// The chain button, for mountains that share a pass with another one here.
+// The chain button, for mountains on a pass that also works at another one here.
 function linkBtnHTML(r, cls = 'link-btn') {
+  if (!PS.passesFor(state.passes, r.id).length) return '';
   const n = PS.linkedTo(state.passes, r.id).size;
-  if (!n) return '';
   const on = state.link === r.id;
   // In the list it switches the links on and off. In a mountain's details it always opens them in the list.
-  const label = on && cls === 'link-btn' ? 'Close shared passes' : 'Show mountains sharing a season pass';
+  const label = on && cls === 'link-btn' ? 'Close shared passes' : n ? 'Show mountains sharing a season pass' : 'Show season passes';
   const pressed = cls === 'link-btn' ? ` aria-pressed="${on}"` : '';
-  return `<button type="button" class="${cls}" data-link="${esc(r.id)}"${pressed} title="${label} · ${n} other mountain${n === 1 ? '' : 's'}"
+  return `<button type="button" class="${cls}" data-link="${esc(r.id)}"${pressed} title="${label}${n ? ` · ${n} other mountain${n === 1 ? '' : 's'}` : ''}"
     aria-label="${label} · ${esc(r.name)}">${icon('chain')}${cls === 'link-btn' ? (on ? 'Close' : 'Passes') : ''}</button>`;
 }
 
@@ -539,8 +539,8 @@ function linkPanelHTML(r, links) {
   return `<div class="link-head"><h1 class="serif" id="link-title" tabindex="-1">${icon('chain')}<span>Passes at ${esc(shortName(r.name))}</span></h1>
       <button type="button" class="icon-btn" data-close="link" aria-label="Stop showing linked mountains">${icon('close')}</button></div>
     <div class="link-info">
-      <p class="sub">${n} other mountain${n === 1 ? ' shares' : 's share'} at least one pass. Check each pass for restrictions.</p>
-      <ul>${PS.passesFor(state.passes, r.id).map(p => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)} ↗</a> ${esc(p.about)}</li>`).join('')}</ul>
+      <p class="sub">${n ? `${n} other mountain${n === 1 ? ' shares' : 's share'} at least one pass. Check each pass for restrictions.` : 'The only pass it shares with other mountains here is for students.'}</p>
+      <ul>${PS.passesFor(state.passes, r.id).map(p => `<li>${p.students ? 'Students: ' : ''}<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)} ↗</a> ${esc(p.about)}</li>`).join('')}</ul>
     </div>`;
 }
 
@@ -662,11 +662,11 @@ function renderList() {
       ${priceSegHTML()}
     </div>`;
   const linkedList = () => `${linkPanelHTML(chosen, links)}
-    <ul class="mlist linked">${linked.map(x => rowHTML(x.r, x.i, date, false, linkTagsHTML(links.get(x.r.id) || PS.passesFor(state.passes, x.r.id), x.r.id))).join('')}</ul>
-    ${rest.length ? '<h2 class="sec-head">Not linked</h2>' : ''}`;
+    <ul class="mlist linked">${linked.map(x => rowHTML(x.r, x.i, date, false, linkTagsHTML(links.get(x.r.id) || PS.linkingPasses(state.passes, x.r.id), x.r.id))).join('')}</ul>
+    ${rest.length ? `<h2 class="sec-head">${links.size ? 'Not linked' : 'Other mountains'}</h2>` : ''}`;
   const noneInRange = Object.keys(filters).length ? '<p class="empty">No matches. Try a longer max drive or clear filters.</p>' : emptyRange();
 
-  el.innerHTML = `${chosen ? linkedList() : head()}<div class="${chosen ? 'unlinked' : ''}">
+  el.innerHTML = `${chosen ? linkedList() : head()}<div class="${links.size ? 'unlinked' : ''}">
     ${!rows.length && filters.saved?'<p class="empty">No saved mountains match. Clear filters and tap the star on any mountain to save it on this device.</p>':!rows.length?noneInRange:''}
     ${favs.length ? `<h2 class="sec-head">${icon('starFill')}Favorites</h2>${list(favs)}${main.length ? '<h2 class="sec-head">Other mountains</h2>' : ''}` : ''}
     ${main.length ? list(main) : !rows.length || favsCoverRange || filters.saved || chosen ? '' : idle.length ? '<p class="empty">No mountain in your range has started its season yet.</p>' : noneInRange}
@@ -954,11 +954,12 @@ function drawMap(L) {
   const topId = ranked[0]?.resort.id;
   const pos = new Map(ranked.map((c, idx) => [c.resort.id, idx]));
   const items = state.resorts.map(r => ({ r, i: info(r, date), inR: inRange(r) })).filter(matches);
-  const openOnly = !state.link && !showAllPins && !filters.saved && items.some(x=>x.inR && x.i.day.status==='open');
+  const linked = state.link ? PS.linkedTo(state.passes, state.link) : null;
+  const links = linked?.size ? linked : null; // none when the chosen mountain has only a student pass
+  const openOnly = !links && !showAllPins && !filters.saved && items.some(x=>x.inR && x.i.day.status==='open');
 
   const kindOf = x => (x.i.day.status === 'open' ? (x.r.id === topId ? 'top' : 'open') : x.i.day.soon ? 'soon' : NOT_OPEN_YET.has(x.i.day.status) ? 'notyet' : 'closed');
   // Most important first: ranked picks in range, other open ones by price, opening soon, closed, not open yet, then favorites past the drive limit.
-  const links = state.link ? PS.linkedTo(state.passes, state.link) : null;
   const linkRank = x => (x.r.id === state.link ? -20000 : links?.has(x.r.id) ? -10000 : 0); // the chosen mountain and its linked ones first
   const priority = x => linkRank(x) + (x.inR ? 0 : 5000) + (pos.has(x.r.id) ? pos.get(x.r.id) : kindOf(x) === 'open' ? 1000 + (x.i.shown.opt?.price ?? 999) : { soon: 2000, closed: 3000 }[kindOf(x)] ?? 4000);
   items.sort((a, b) => priority(a) - priority(b) || a.r.name.localeCompare(b.r.name));
@@ -979,10 +980,10 @@ function drawMap(L) {
 
   items.forEach((x, k) => {
     const { r, i, inR } = x;
-    if (openOnly && i.day.status !== 'open' && !isFav(r.id)) return;
+    if (openOnly && i.day.status !== 'open' && !isFav(r.id) && r.id !== state.link) return;
     const kind = kindOf(x);
     const price = shortPrice(i);
-    const linkClass = !links ? '' : linkRank(x) ? ` linked${r.id === state.link ? ' chosen' : ''}` : ' unlinked';
+    const linkClass = linkRank(x) ? ` linked${r.id === state.link ? ' chosen' : ''}` : links ? ' unlinked' : '';
     const label = `${kind === 'top' ? '★ ' : ''}${esc(shortName(r.name))}${price ? ` · <b${noBeginnerPrice(i) ? ' class="alt"' : ''}>${price}</b>` : ''}`;
     const m = L.marker([r.lat, r.lon], {
       icon: L.divIcon({ className: `mpin ${kind}${inR ? '' : ' far'}${linkClass}`, html: `<span class="mpin-dot">${icon('mountain')}</span><span class="mlabel">${label}</span>`, iconSize: [0, 0] }),
@@ -1638,7 +1639,7 @@ function renderSources() {
         (oldest check ${checked ? S.formatShort(checked) : '—'}). Prices change, so confirm before you go.</p>
       <p><b>Town suggestions</b> use approximate ZIP centers for New England and New York from <a href="https://www.npmjs.com/package/zipcodes">zipcodes 8.0.0</a>, extracted December 25, 2026. Postal names may differ from municipal names. <a href="data/zipcodes-license.txt">License</a></p>
       <p><b>Season pass links</b> (the chain button) show mountains that share a season pass, or whose season passes include free days at each other.
-        They're checked by hand against the passes' and mountains' own sites${state.passes?.checked ? ` (last ${S.formatShort(state.passes.checked)})` : ''}. Day-ticket packs, discounts between mountains and student passes aren't counted.</p>
+        They're checked by hand against the passes' and mountains' own sites${state.passes?.checked ? ` (last ${S.formatShort(state.passes.checked)})` : ''}. The NH College Pass is listed at its mountains but doesn't link them. Day-ticket packs, voucher books, discounts between mountains and uphill-only passes are left out.</p>
       <p><b>Weather</b>: National Weather Service forecast for each base area.
         <b>Drive times</b>: from ${esc(state.data.defaultOrigin.query)}, checked against Google Maps on Dec 22, 2026. From anywhere else, OSRM routing on OpenStreetMap data, adjusted to match Google's pace${state.drivesLive ? '' : ' (showing estimates right now)'}.
         Both are for light traffic and clear roads, so allow more time in snow. Some mountain roads close for the winter; the <b>Directions</b> button has the current route.
