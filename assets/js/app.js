@@ -1,9 +1,9 @@
-import * as S from './schedule.js?v=fav1';
+import * as S from './schedule.js?v=each1';
 import { fetchWeather, describeEvent } from './weather.js';
 import { geocode, reverseGeocode, driveTimes, directionsUrl, estimateDrive, rangeRadiusMiles } from './geo.js?v=ring1';
 import { postcard } from './art.js';
-import * as RV from './reviews.js';
-import * as PS from './passes.js?v=section1';
+import * as RV from './reviews.js?v=each1';
+import * as PS from './passes.js?v=each1';
 import * as LP from './lift.js?v=lift1';
 
 const PLAN_DAYS = 14;
@@ -109,7 +109,8 @@ const state = {
   compareSort: null, // comparison table: null (nearest first) or { key: 'name', a level, 'ability' or 'overall', dir: 'asc' or 'desc' }
   folds2: { soon: false }, // folds in the Reviews list
   mapOpen: '', // the mountain whose trail map menu is open
-  passes: null, // data/passes.json: each mountain's own season pass, and the ones good at several
+  passes: null, // data/passes.json: every season pass, with the mountains it works at
+  passAge: 'all', // whose prices the Season passes section shows (PS.AGE_GROUPS)
 };
 
 // ---------------------------------------------------------------- prefs & URL
@@ -128,6 +129,7 @@ function loadPrefs() {
     for (const k of ['unit', 'max', 'mainer', 'sort']) if (p[k] !== undefined) state[k] = p[k];
     if (PRICE_MODES.includes(p.prices)) state.prices = p.prices;
     if (RV.LEVELS.includes(p.level)) state.level = p.level;
+    if (PS.AGE_GROUPS.some(([key]) => key === p.passAge)) state.passAge = p.passAge;
     if (tabFrom(p.tab)) state.tab = tabFrom(p.tab);
     if (p.weights) state.weights = { ...state.weights, ...p.weights };
     if (p.origin?.lat) state.origin = p.origin;
@@ -148,9 +150,9 @@ function loadPrefs() {
 }
 
 function savePrefs() {
-  const { unit, origin, date, mainer, sort, prices, tab, weights, level } = state;
+  const { unit, origin, date, mainer, sort, prices, tab, weights, level, passAge } = state;
   const trip = state.borrowed || { unit, max: state.max ?? state.savedMax, origin, date };
-  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ ...trip, mainer, sort, prices, tab, weights, level })); } catch { /* ignore */ }
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ ...trip, mainer, sort, prices, tab, weights, level, passAge })); } catch { /* ignore */ }
 }
 
 function shareURL(includeOrigin = false) {
@@ -483,30 +485,56 @@ function favBtnHTML(r) {
 }
 
 // ---------------------------------------------------------------- season passes
-// In a mountain's details: its own pass, then the passes good at other mountains too, each with a button that opens its own screen.
-function passItemHTML(p, r, date) {
-  const n = p.members ? PS.othersOn(state.passes, p.id, r.id).size : 0;
-  const here = p.members?.[r.id];
+// In a mountain's details: every pass that works there, each on its own with each of its prices, under headings.
+// A pass good at other mountains too has a button that opens it on a screen of its own.
+const pricesHTML = lines => (lines.length ? `<ul class="pass-prices">${lines.map(l => `<li><span>${esc(PS.whoPays(l))}</span><b>${esc(l.cost)}</b></li>`).join('')}</ul>` : '');
+
+function saleChip(p) {
+  const sale = PS.saleOf(p, state.today);
+  return sale === 'off' ? '<span class="chip closed">Off sale</span>' : sale ? `<span class="chip est">On sale through ${S.formatShort(sale)}</span>` : '';
+}
+
+function passItemHTML(p, r, date, group) {
+  const n = PS.othersOn(state.passes, p.id, r.id).size;
+  const here = p.members[r.id];
   return `<li class="pass">
-      <div class="pass-top"><a href="${esc(p.url)}" target="_blank" rel="noopener">${p.kind === 'student' ? 'Students: ' : ''}${esc(p.name)} ↗</a>${p.cost ? `<b>${esc(p.cost)}</b>` : ''}</div>
+      <div class="pass-top"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)} ↗</a>${saleChip(p)}</div>
       <p>${esc(p.about)}${here ? ` <span class="here">Here: ${esc(here[0].toLowerCase() + here.slice(1))}.</span>` : ''}</p>
+      ${pricesHTML(PS.pricesFor(p, group))}
       ${n ? `<button type="button" class="pass-link" data-link="${esc(r.id)}" data-pass="${esc(p.id)}" data-d="${date}">${icon('chain')}Show ${n} other mountain${n === 1 ? '' : 's'}</button>` : ''}</li>`;
 }
 
 function passesHTML(r, date) {
-  const own = state.passes?.own?.[r.id];
-  const all = PS.passesFor(state.passes, r.id);
-  const shared = all.filter(p => !PS.isExtra(p));
-  const extras = all.filter(PS.isExtra);
-  if (!own && !all.length) return '';
-  const list = ps => `<ul class="passes">${ps.map(p => passItemHTML(p, r, date)).join('')}</ul>`;
-  return `<section class="card" data-passes>
+  const age = state.passAge;
+  const { groups, extras, hidden } = PS.groupPasses(state.passes, r, age);
+  if (!groups.length && !extras.length && !hidden) return '';
+  const list = (ps, group) => `<ul class="passes">${ps.map(p => passItemHTML(p, r, date, group)).join('')}</ul>`;
+  const name = PS.AGE_GROUPS.find(([key]) => key === age)[1].toLowerCase();
+  return `<section class="card" data-passes="${esc(r.id)}" data-d="${date}">
         <h2>Season passes</h2>
-        ${own ? list([own]) : ''}
-        ${shared.length ? `${own ? '<h3>Good at other mountains too</h3>' : ''}${list(shared)}` : ''}
-        ${extras.length ? `<details class="more"><summary>Vouchers, discounts &amp; uphill · ${extras.length}</summary>${list(extras)}</details>` : ''}
+        ${groups.length || hidden ? `<div class="ages" role="group" aria-label="Show pass prices for">${PS.AGE_GROUPS.map(([key, label, ages]) => `<button type="button" data-age="${key}" aria-pressed="${key === age}"><b>${label}</b><span>${ages}</span></button>`).join('')}</div>` : ''}
+        ${groups.map(g => `<h3>${esc(g.title)}</h3>${list(g.passes, age)}`).join('')}
+        ${hidden ? `<p class="note">${hidden === 1 ? '1 pass has' : `${hidden} passes have`} no ${name === 'children' ? "children's" : name} price, so ${hidden === 1 ? "it isn't" : "they aren't"} shown.</p>` : ''}
+        ${extras.length ? `<details class="more"><summary>Vouchers, discounts &amp; uphill · ${extras.length}</summary>${list(extras, 'all')}</details>` : ''}
         <p class="note">Checked ${S.formatShort(state.passes.checked)}. Prices and terms can change, so confirm before you buy.</p>
       </section>`;
+}
+
+// Redraw every open Season passes section in place, so nothing else on the page moves.
+function pickAge(age, button) {
+  if (!PS.AGE_GROUPS.some(([key]) => key === age)) return;
+  state.passAge = age;
+  savePrefs();
+  const box = button.closest('[data-passes]');
+  $$('[data-passes]').forEach(el => {
+    const wasOpen = $('details.more', el)?.open;
+    const tpl = document.createElement('template');
+    tpl.innerHTML = passesHTML(byId(el.dataset.passes), el.dataset.d).trim();
+    const fresh = tpl.content.firstChild;
+    if (wasOpen && $('details.more', fresh)) $('details.more', fresh).open = true;
+    el.replaceWith(fresh);
+    if (el === box) $(`[data-age="${age}"]`, fresh).focus({ preventScroll: true });
+  });
 }
 
 // ---------------------------------------------------------------- the season pass screen
@@ -561,6 +589,9 @@ function openPass(id, passId, date) {
 function passHTML(p, all, date) {
   const [kind, heading] = PASS_KIND[p.kind] || ['Season pass', 'Where this pass works'];
   const count = `${all.length} mountains`;
+  const prices = PS.pricesFor(p);
+  const sale = PS.saleOf(p, state.today);
+  const headline = sale === 'off' ? 'Off sale' : sale ? `On sale through ${S.formatShort(sale)}` : '';
   const span = k => Math.max(...all.map(r => r[k])) - Math.min(...all.map(r => r[k]));
   const tall = all.length > 8 || span('lat') * 1.35 > span('lon'); // a map that runs north to south
   return `<div class="lift-bar"><span>${icon('chain')}${kind}</span>
@@ -569,8 +600,9 @@ function passHTML(p, all, date) {
       <div class="lift-top">
         <section class="lift-card">
           <h1 id="pass-title" class="${p.name.length > 30 ? 'long' : ''}" tabindex="-1">${esc(p.name)}</h1>
-          <p class="lift-cost">${p.cost ? `<b>${esc(p.cost)}</b>` : ''}<b>${count}</b></p>
+          <p class="lift-cost">${headline ? `<b>${headline}</b>` : ''}<b>${count}</b></p>
           <p>${esc(p.about)}</p>
+          ${pricesHTML(prices)}
           <div class="lift-foot"><a href="${esc(p.url)}" target="_blank" rel="noopener">Pass details ↗</a><span class="bars" aria-hidden="true"></span></div>
         </section>
         <div class="lift-map${tall ? ' tall' : ''}"><div id="pass-map" role="group" aria-label="Map of the ${count}"></div></div>
@@ -891,7 +923,6 @@ function detailHTML(r, date, kind) {
         <a class="btn" href="${esc(r.links.hours || r.links.site)}" target="_blank" rel="noopener">${icon('clock')}Hours</a>
         ${mapButton(r)}
         ${state.origin ? `<a class="btn" href="${esc(directionsUrl(state.origin, r))}" target="_blank" rel="noopener">${icon('car')}Directions</a>` : ''}
-        ${state.reviews?.[r.id] && state.tab !== 'reviews' && !$('#guide')?.open ? `<button type="button" class="btn" data-g="${esc(r.id)}">${icon('chat')}Review guide</button>` : ''}
       </div>
       ${mapNote(r)}
 
@@ -914,6 +945,8 @@ function detailHTML(r, date, kind) {
         ${c?.operatingStatus && day.status !== 'open' ? `<p class="warnline">Snow report feed says: ${esc(c.operatingStatus)}</p>` : ''}
         ${r.hoursTentative ? `<p class="warnline">${esc(r.hoursTentative)}</p>` : ''}
       </section>
+
+      ${reviewHTML(r)}
 
       ${passesHTML(r, date)}
 
@@ -941,6 +974,17 @@ function detailHTML(r, date, kind) {
         <div class="wx" data-wx="${esc(r.id)}">${weatherHTML(r)}</div>
       </section>
     </div>`;
+}
+
+// The review in a mountain's details: its summary, and a way into the whole thing. Empty until the reviews have loaded.
+function reviewHTML(r) {
+  const g = state.reviews?.[r.id];
+  if (!g) return state.reviews ? '' : `<div data-review="${esc(r.id)}" hidden></div>`;
+  return `<section class="card" data-review="${esc(r.id)}">
+        <h2>Mountain review</h2>
+        <p class="rv-sum">${esc(g.summary)}</p>
+        <button type="button" class="rv-link" data-g="${esc(r.id)}">See full mountain review${icon('chev')}</button>
+      </section>`;
 }
 
 // ---------------------------------------------------------------- weather
@@ -1723,7 +1767,7 @@ function renderSources() {
         (oldest check ${checked ? S.formatShort(checked) : '—'}). Prices change, so confirm before you go.</p>
       <p><b>Town suggestions</b> use approximate ZIP centers for New England and New York from <a href="https://www.npmjs.com/package/zipcodes">zipcodes 8.0.0</a>, extracted December 25, 2026. Postal names may differ from municipal names. <a href="data/zipcodes-license.txt">License</a></p>
       <p><b>Season passes</b> are checked by hand against the passes' and mountains' own sites${state.passes?.checked ? ` (last ${S.formatShort(state.passes.checked)})` : ''}.
-        Prices are for adults who don't live in town. A discount for another mountain's passholders may only run one way. Resorts' multi-day ticket packs are left out.</p>
+        Each price says who pays it. A discount for another mountain's passholders may only run one way. Multi-day ticket packs, cross-country-only passes and summer passes are left out.</p>
       <p><b>Weather</b>: National Weather Service forecast for each base area.
         <b>Drive times</b>: from ${esc(state.data.defaultOrigin.query)}, checked against Google Maps on Dec 22, 2026. From anywhere else, OSRM routing on OpenStreetMap data, adjusted to match Google's pace${state.drivesLive ? '' : ' (showing estimates right now)'}.
         Both are for light traffic and clear roads, so allow more time in snow. Some mountain roads close for the winter; the <b>Directions</b> button has the current route.
@@ -2236,6 +2280,8 @@ function bindControls() {
     if (favName) { toggleFavLinks(favName.dataset.favlinks); return; }
     const link = e.target.closest('[data-link]');
     if (link) { openPass(link.dataset.link, link.dataset.pass, link.dataset.d); return; }
+    const age = e.target.closest('[data-age]');
+    if (age) { pickAge(age.dataset.age, age); return; }
     const stub = e.target.closest('[data-stub]');
     if (stub) { openDetail(stub.dataset.stub, lift.date); return; }
     if (e.target.closest('[data-open="options"]')) { openOptions(); return; }
@@ -2339,6 +2385,7 @@ async function init() {
 
   bindControls();
   loadReviews().then(() => {
+    $$('[data-review]').forEach(el => { el.outerHTML = reviewHTML(byId(el.dataset.review)); });
     if (state.guideId && !state.reviews[state.guideId]) state.guideId = null;
     if (state.tab === 'reviews') renderReviews();
     if (state.tab === 'planner') renderPlanner();

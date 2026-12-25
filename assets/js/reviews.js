@@ -74,6 +74,8 @@ export function guideProblems(id, g, resortIds = null) {
   check(/^\d{4}-\d{2}-\d{2}$/.test(g.researched || ''), 'researched must be YYYY-MM-DD');
   check(typeof g.short === 'boolean', 'short must be true or false');
   check(isStr(g.summary, 40, 480), 'summary must be 40–480 characters');
+  // It's also the review in a mountain's details, so it stays short.
+  check([2, 3].includes((g.summary?.match(/[.!?](?=\s+[A-Z]|$)/g) || []).length), 'summary must be 2 or 3 sentences');
   // Optional: a short tag for the list and a sentence for the guide, e.g. a hill that isn't running this winter.
   if (g.status != null) check(isStr(g.status?.label, 3, 28) && isStr(g.status?.note, 20, 240), 'status needs a label (3–28 characters) and a note (20–240)');
   check(g.ability && LEVELS.every(l => Number.isInteger(g.ability[l]) && g.ability[l] >= 0 && g.ability[l] <= 3), 'ability needs a 0–3 rating for each level');

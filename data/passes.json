@@ -1,244 +1,1569 @@
 {
   "season": "2026-27",
   "checked": "2026-12-25",
-  "notes": "Season passes, for the Season passes section in each mountain's details. \"passes\" are good at more than one of the mountains here, and each gets its own link button. Each member is a mountain id with a note, left empty when the pass works there the same way as at the others. \"kind\" is student, voucher, discount (one mountain's season pass gets cheaper tickets at another) or uphill (no lifts); the last three sit in their own group. \"own\" is each mountain's own season pass, with the adult price for people who don't live in town. Resorts' multi-day ticket packs are left out.",
-  "own": {
-    "lost-valley": {
-      "name": "Lost Valley season pass",
-      "cost": "$795",
-      "about": "Ages 13 and up, with no blackout dates.",
-      "url": "https://www.lostvalleyski.com/lift_ticket_season_pass/"
-    },
-    "mt-abram": {
-      "name": "Mt. Abram season pass",
-      "cost": "$649 adult",
-      "about": "Ages 19–64, with no blackout dates. Oxford County residents pay $549.",
-      "url": "https://www.mtabram.com/season-passes/"
-    },
-    "black-mountain": {
-      "name": "Black Mountain season pass",
-      "cost": "$675 adult",
-      "about": "No blackout dates. Rumford residents pay $575.",
-      "url": "https://skiblackmountain.org/tickets-passes-2026"
-    },
-    "pleasant-mountain": {
-      "name": "Pleasant Mountain Unlimited Pass",
-      "cost": "$1,029 adult",
-      "about": "Ages 19–64, with no blackout dates. It includes 3 free days at Sunday River, Sugarloaf or Loon.",
-      "url": "https://www.pleasantmountain.com/season-passes/pleasant-mountain-passes"
-    },
-    "saddleback": {
-      "name": "Saddleback Unlimited Pass",
-      "cost": "$1,350 adult",
-      "about": "Ages 30–64, with no blackout dates; ages 19–29 pay $800. The Flex Pass ($935) leaves out nine busy dates.",
-      "url": "https://www.saddlebackmaine.com/season-passes/"
-    },
-    "titcomb": {
-      "name": "Titcomb membership",
-      "cost": "$305 adult",
-      "about": "Downhill, ages 19–69, or $355 with cross-country. Members are asked for 8 volunteer hours.",
-      "url": "https://www.titcombmountain.com/passes"
-    },
-    "camden-snow-bowl": {
-      "name": "Camden Snow Bowl season pass",
-      "cost": "$625 adult",
-      "about": "Ages 19–69. Camden residents pay $500.",
-      "url": "https://camdensnowbowl.com/season-passes/"
-    },
-    "cranmore": {
-      "name": "Happy Trails Black Diamond Pass",
-      "cost": "$1,279 adult",
-      "about": "Ages 30–64, with no blackout dates; ages 13–29 pay $899. The cheaper Blue Square Pass has holiday blackout dates.",
-      "url": "https://cranmore.com/season-passes"
-    },
-    "king-pine": {
-      "name": "Anytime Adventure Pass",
-      "cost": "$710 adult",
-      "about": "Ages 19–64, any day of the season. The Midweek Pass is $340.",
-      "url": "https://www.kingpine.com/tickets-passes/season-passes/"
-    },
-    "hermon-mountain": {
-      "name": "Hermon Mountain season pass",
-      "cost": "$615 adult",
-      "about": "Ages 19 and up.",
-      "url": "https://book.singenuity.com/997/catalog/memberships"
-    },
-    "baker-mountain": {
-      "name": "Baker Mountain season pass",
-      "about": "On sale from the ski club. No price found online.",
-      "url": "https://www.facebook.com/p/Baker-Mt-Ski-Tow-Club-100063670898460/"
-    },
-    "black-mountain-nh": {
-      "name": "Black Pass",
-      "cost": "$899 adult",
-      "about": "No blackout dates, uphill access included. The Gold Pass ($699) has holiday blackout dates, and the Silver Pass ($399) is midweek.",
-      "url": "https://www.blackmt.com/season-passes"
-    },
-    "sugarloaf": {
-      "name": "Loaf Pass",
-      "cost": "$899 all ages",
-      "about": "Sunday to Friday at Sugarloaf only, with holiday blackout dates.",
-      "url": "https://www.sugarloaf.com/season-passes/loaf-pass"
-    },
-    "mcintyre": {
-      "name": "McIntyre season pass",
-      "cost": "$519 adult",
-      "about": "Ages 26–64; ages 18–25 pay $349.",
-      "url": "https://www.mcintyreskiarea.com/hours-mountain-report/season-passes/"
-    },
-    "bretton-woods": {
-      "name": "Winter Mountain Pass",
-      "cost": "$1,555 adult",
-      "about": "Ages 30–64, with no blackout dates.",
-      "url": "https://store.brettonwoods.com/l/passes/p/winter-mountain-pass"
-    },
-    "loon": {
-      "name": "LTD Pass",
-      "cost": "$929 adult",
-      "about": "Ages 19–64, Sunday to Friday at Loon only, with holiday blackout dates.",
-      "url": "https://www.loonmtn.com/season-passes/ltd-pass"
-    },
-    "gunstock": {
-      "name": "Winter Prime Pass",
-      "cost": "$1,079 adult",
-      "about": "Ages 30–59; ages 18–29 pay $799. The Midweek Pass is $629.",
-      "url": "https://www.gunstock.com/winter/season-pass/"
-    },
-    "cannon": {
-      "name": "Cannon-only season pass",
-      "cost": "$999 adult",
-      "about": "Ages 30–64, with no blackout dates; ages 18–29 pay $739.",
-      "url": "https://estore.cannonmt.com/products/20262027-cannon-only-season-passes"
-    },
-    "waterville-valley": {
-      "name": "Plus Pass",
-      "cost": "$1,499 adult",
-      "about": "No blackout dates; ages 18–29 pay $943. The Value Pass ($986) is Sunday to Friday.",
-      "url": "https://www.waterville.com/top-season-passes"
-    },
-    "big-moose": {
-      "name": "Big Moose season pass",
-      "about": "Sold from its ticket page, which doesn't show the price.",
-      "url": "https://skibigmoose.com/ticket-and-pricing"
-    },
-    "big-rock": {
-      "name": "Big Rock season pass",
-      "cost": "$625 adult",
-      "about": "Ages 18–64, day and night, with no blackout dates.",
-      "url": "https://estore.bigrockmaine.com/products/season-passes"
-    },
-    "quoggy-jo": {
-      "name": "Quoggy Jo season pass",
-      "cost": "$193.20",
-      "about": "Or $345 with rentals. This price was posted as a special through Dec 15, so it may have gone up.",
-      "url": "https://www.skiquoggyjo.org/season-passes"
-    },
-    "lonesome-pine": {
-      "name": "Lonesome Pine season pass",
-      "cost": "$299",
-      "about": "As listed by New England Ski History. The mountain's own site shows no price.",
-      "url": "https://www.lonesomepines.org/membership"
-    },
-    "abenaki": {
-      "name": "Abenaki season pass",
-      "cost": "$200 adult",
-      "about": "Or $400 for a family. Wolfeboro residents pay $100, or $275 for a family.",
-      "url": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes"
-    },
-    "kanc": {
-      "name": "Kanc season pass",
-      "cost": "$100",
-      "about": "Pre-sale price through Jan 1, or $250 for a family. Lincoln and Woodstock residents pay $30, or $75 for a family.",
-      "url": "https://linwood.recdesk.com/Community/Membership/Detail?membershipId=467"
-    },
-    "red-hill": {
-      "name": "Red Hill Ski Club membership",
-      "cost": "About $25",
-      "about": "Red Hill is members only, so you need this to ski. The price is from 2024–26; it's sold at the lodge or by mail.",
-      "url": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/"
-    },
-    "pinnacle": {
-      "name": "Pinnacle Ski Club membership",
-      "cost": "$40",
-      "about": "Or $100 for a family. Free lessons included; members are expected to give 10 volunteer hours.",
-      "url": "https://www.pinnacleskiclub.com/"
-    },
-    "mt-eustis": {
-      "name": "Season donation",
-      "cost": "$50 suggested",
-      "about": "Or $100 for a family. Skiing here is free.",
-      "url": "https://www.mteustis.org/"
-    }
-  },
+  "notes": "Season passes, for the Season passes section in each mountain's details. Each entry is one pass you can buy, never several under one name. \"members\" are the mountains it works at, with a note where it works differently there; a pass good at two or more gets a link button. \"family\" is the heading it sits under (a mountain's own passes sit under the mountain's name, and \"home\" says whose pass it is when it also gives days elsewhere). \"prices\" has a line per price: \"ages\" (shown), or \"who\" with \"fits\" (the ages it can suit, for the age filter); a line with neither is for a household. \"off\" means it's no longer sold, and \"ends\" is its last day on sale. \"kind\" is voucher, discount (one mountain's season pass gets cheaper tickets at another) or uphill (no lifts); these sit in their own group. Multi-day ticket packs, cross-country-only and summer passes are left out.",
   "passes": [
     {
-      "id": "epic",
-      "name": "Epic Pass",
-      "cost": "Off sale",
-      "about": "Season-long skiing at Attitash and Wildcat. The cheaper Epic passes have blackout dates or are weekdays only. Sales have ended for 2026–27.",
-      "url": "https://www.attitash.com/plan-your-trip/lift-access/passes.aspx",
+      "id": "lv",
+      "name": "Season Pass",
+      "prices": [
+        { "ages": "0-5", "cost": "$90" },
+        { "ages": "6-12", "cost": "$695" },
+        { "ages": "13-64", "cost": "$795" },
+        { "ages": "65+", "cost": "$595" },
+        { "who": "Family of up to 4", "cost": "$1,795" },
+        { "who": "Each extra family member", "cost": "$165" }
+      ],
+      "about": "No blackout dates. It comes with the Freedom Pass, listed below.",
+      "url": "https://www.lostvalleyski.com/lift_ticket_season_pass/",
       "members": {
-        "attitash": "",
-        "wildcat": ""
+        "lost-valley": ""
       },
       "sources": [
-        "https://www.attitash.com/plan-your-trip/lift-access/passes.aspx",
-        "https://www.epicpass.com/passes/epic-pass.aspx"
+        "https://www.lostvalleyski.com/lift_ticket_season_pass/"
+      ]
+    },
+    {
+      "id": "lv-military-college",
+      "name": "Military & College Pass",
+      "prices": [
+        { "who": "College student", "fits": "17-64", "cost": "$595" },
+        { "who": "Military or dependent", "fits": "0+", "cost": "$595" },
+        { "who": "Military family of 4", "cost": "$1,595" }
+      ],
+      "about": "No blackout dates. Bring proof of college enrollment or military service.",
+      "url": "https://www.lostvalleyski.com/lift_ticket_season_pass/",
+      "members": {
+        "lost-valley": ""
+      },
+      "sources": [
+        "https://www.lostvalleyski.com/lift_ticket_season_pass/"
+      ]
+    },
+    {
+      "id": "abram",
+      "name": "Season Pass",
+      "prices": [
+        { "ages": "0-5", "cost": "$20" },
+        { "ages": "6-18", "cost": "$549" },
+        { "ages": "19-64", "cost": "$649" },
+        { "ages": "65-79", "cost": "$549" },
+        { "ages": "80+", "cost": "$20" },
+        { "ages": "6-18", "who": "Oxford County", "cost": "$349" },
+        { "ages": "19-64", "who": "Oxford County", "cost": "$549" },
+        { "ages": "65-79", "who": "Oxford County", "cost": "$349" }
+      ],
+      "about": "No blackout dates. Oxford County rates are for permanent residents.",
+      "url": "https://www.mtabram.com/season-passes/",
+      "members": {
+        "mt-abram": ""
+      },
+      "sources": [
+        "https://www.mtabram.com/season-passes/"
+      ]
+    },
+    {
+      "id": "abram-military-college",
+      "name": "Military & College Pass",
+      "prices": [
+        { "who": "Student or military", "fits": "17-64", "cost": "$549" },
+        { "who": "Student or military living in Oxford County", "fits": "17-64", "cost": "$349" }
+      ],
+      "about": "No blackout dates.",
+      "url": "https://www.mtabram.com/season-passes/",
+      "members": {
+        "mt-abram": ""
+      },
+      "sources": [
+        "https://www.mtabram.com/season-passes/"
+      ]
+    },
+    {
+      "id": "abram-uphill",
+      "name": "Uphill Pass",
+      "kind": "uphill",
+      "prices": [
+        { "ages": "0+", "cost": "$169" }
+      ],
+      "about": "For climbing up under your own power. It doesn't include the lifts.",
+      "url": "https://www.mtabram.com/season-passes/",
+      "members": {
+        "mt-abram": ""
+      },
+      "sources": [
+        "https://www.mtabram.com/season-passes/"
+      ]
+    },
+    {
+      "id": "bmm",
+      "name": "Season Pass",
+      "prices": [
+        { "who": "2nd grade and younger", "fits": "0-7", "cost": "Free" },
+        { "who": "3rd grade to age 12", "fits": "8-12", "cost": "$470" },
+        { "ages": "13-74", "cost": "$675" },
+        { "ages": "75+", "cost": "Free" },
+        { "who": "Rumford resident, 3rd grade to age 12", "fits": "8-12", "cost": "$440" },
+        { "ages": "13-74", "who": "Rumford resident", "cost": "$575" },
+        { "who": "Military", "fits": "18+", "cost": "$575" }
+      ],
+      "about": "No blackout dates.",
+      "url": "https://skiblackmountain.org/tickets-passes-2026",
+      "members": {
+        "black-mountain": ""
+      },
+      "sources": [
+        "https://skiblackmountain.org/tickets-passes-2026"
+      ]
+    },
+    {
+      "id": "bmm-uphill",
+      "name": "Uphill Pass",
+      "kind": "uphill",
+      "prices": [
+        { "who": "Per person", "fits": "0+", "cost": "$125" }
+      ],
+      "about": "For climbing the marked uphill trail. It doesn't include the lifts. Free for 2nd grade and younger, and ages 75 and up.",
+      "url": "https://skiblackmountain.org/tickets-passes-2026",
+      "members": {
+        "black-mountain": ""
+      },
+      "sources": [
+        "https://skiblackmountain.org/tickets-passes-2026"
+      ]
+    },
+    {
+      "id": "pm-unlimited",
+      "name": "Pleasant Mountain Unlimited Pass",
+      "home": "pleasant-mountain",
+      "prices": [
+        { "ages": "6-12", "cost": "$569" },
+        { "ages": "13-18", "cost": "$649" },
+        { "ages": "19-64", "cost": "$1,029" },
+        { "ages": "65-79", "cost": "$729" }
+      ],
+      "about": "Every day and night at Pleasant Mountain, with no blackout dates, plus 3 free days at Sunday River, Sugarloaf or Loon.",
+      "url": "https://www.pleasantmountain.com/season-passes/pleasant-mountain-passes",
+      "members": {
+        "pleasant-mountain": "",
+        "sunday-river": "Up to 3 free days, counted across Sunday River, Sugarloaf and Loon",
+        "sugarloaf": "Up to 3 free days, counted across Sunday River, Sugarloaf and Loon",
+        "loon": "Up to 3 free days, counted across Sunday River, Sugarloaf and Loon"
+      },
+      "sources": [
+        "https://www.pleasantmountain.com/season-passes/pleasant-mountain-passes"
+      ]
+    },
+    {
+      "id": "pm-sunday-friday",
+      "name": "Sunday–Friday Pass",
+      "prices": [
+        { "ages": "13-79", "cost": "$599" }
+      ],
+      "about": "Day and night, six days a week. Not valid Dec 28–Jan 1, Jan 18 or Feb 15–19.",
+      "url": "https://www.pleasantmountain.com/season-passes/pleasant-mountain-passes",
+      "members": {
+        "pleasant-mountain": ""
+      },
+      "sources": [
+        "https://www.pleasantmountain.com/season-passes/pleasant-mountain-passes"
+      ]
+    },
+    {
+      "id": "pm-night",
+      "name": "Night Pass",
+      "prices": [
+        { "ages": "6-79", "cost": "$299" }
+      ],
+      "about": "From 3:30 pm to close, Monday to Saturday and holiday Sundays.",
+      "url": "https://www.pleasantmountain.com/season-passes/pleasant-mountain-passes",
+      "members": {
+        "pleasant-mountain": ""
+      },
+      "sources": [
+        "https://www.pleasantmountain.com/season-passes/pleasant-mountain-passes"
+      ]
+    },
+    {
+      "id": "pm-beginner",
+      "name": "Beginner's Season Pass",
+      "prices": [
+        { "ages": "6-79", "cost": "$179" }
+      ],
+      "about": "Only the beginner area: the Lil' Pine carpet and Rabbit Run chair, day and night, with no blackout dates.",
+      "url": "https://www.pleasantmountain.com/season-passes/pleasant-mountain-passes",
+      "members": {
+        "pleasant-mountain": ""
+      },
+      "sources": [
+        "https://www.pleasantmountain.com/season-passes/pleasant-mountain-passes"
+      ]
+    },
+    {
+      "id": "pm-local-student",
+      "name": "Local Student Pass",
+      "prices": [
+        { "ages": "6-18", "cost": "$429" }
+      ],
+      "about": "For students in MSAD 72, 61 and 17, with no blackout dates.",
+      "url": "https://www.pleasantmountain.com/season-passes/locals-pass",
+      "members": {
+        "pleasant-mountain": ""
+      },
+      "sources": [
+        "https://www.pleasantmountain.com/season-passes/locals-pass"
+      ]
+    },
+    {
+      "id": "pm-local-midweek",
+      "name": "Local Midweek Pass",
+      "prices": [
+        { "ages": "19-79", "cost": "$459" }
+      ],
+      "about": "Weekdays, for adults living in MSAD 72, 61 or 17. Not valid Dec 28–Jan 1, Jan 18 or Feb 15–19.",
+      "url": "https://www.pleasantmountain.com/season-passes/locals-pass",
+      "members": {
+        "pleasant-mountain": ""
+      },
+      "sources": [
+        "https://www.pleasantmountain.com/season-passes/locals-pass"
+      ]
+    },
+    {
+      "id": "sr-community",
+      "name": "Sunday River Community Pass",
+      "prices": [
+        { "ages": "6-18", "who": "Student", "cost": "$429" },
+        { "ages": "19-79", "who": "Teacher", "cost": "$879" }
+      ],
+      "about": "For students and teachers in MSAD 44, MSAD 17, RSU 10 and Region 9, with no blackout dates.",
+      "url": "https://www.sundayriver.com/season-passes/community-pass",
+      "members": {
+        "sunday-river": ""
+      },
+      "sources": [
+        "https://www.sundayriver.com/season-passes/community-pass"
+      ]
+    },
+    {
+      "id": "loaf",
+      "name": "Loaf Pass",
+      "prices": [
+        { "ages": "6-79", "cost": "$899" }
+      ],
+      "about": "Sunday to Friday. Not valid Dec 27–31, Jan 17 or Feb 14–19. Every day from Mar 15.",
+      "url": "https://www.sugarloaf.com/season-passes/loaf-pass",
+      "members": {
+        "sugarloaf": ""
+      },
+      "sources": [
+        "https://www.sugarloaf.com/season-passes/loaf-pass"
+      ]
+    },
+    {
+      "id": "loaf-community",
+      "name": "Sugarloaf Community Pass",
+      "prices": [
+        { "who": "Student", "fits": "5-18", "cost": "$429" }
+      ],
+      "about": "For students and teachers in MSAD 58 and RSU 78. The teacher price isn't listed on the passes page.",
+      "url": "https://www.sugarloaf.com/season-passes",
+      "members": {
+        "sugarloaf": ""
+      },
+      "sources": [
+        "https://www.sugarloaf.com/season-passes"
+      ]
+    },
+    {
+      "id": "sb-unlimited",
+      "name": "Unlimited Pass",
+      "prices": [
+        { "ages": "0-5", "cost": "$50" },
+        { "ages": "6-18", "cost": "$699" },
+        { "ages": "30-64", "cost": "$1,350" },
+        { "ages": "65-79", "cost": "$970" },
+        { "ages": "80+", "cost": "$50" },
+        { "ages": "6-18", "who": "Franklin County", "cost": "$594" },
+        { "ages": "30-64", "who": "Franklin County", "cost": "$1,148" },
+        { "ages": "65-79", "who": "Franklin County", "cost": "$825" }
+      ],
+      "about": "Every day, with no blackout dates, plus summer lift rides and the bike park. Franklin County residents get 15% off.",
+      "url": "https://www.saddlebackmaine.com/season-passes/",
+      "members": {
+        "saddleback": ""
+      },
+      "sources": [
+        "https://www.saddlebackmaine.com/season-passes/"
+      ]
+    },
+    {
+      "id": "sb-flex",
+      "name": "Flex Pass",
+      "prices": [
+        { "ages": "6-18", "cost": "$499" },
+        { "ages": "30-64", "cost": "$935" },
+        { "ages": "65-79", "cost": "$805" }
+      ],
+      "about": "Every day except Dec 28–31, Jan 16–17, Feb 13–14 and Feb 20. Those days can be added for $65 each.",
+      "url": "https://www.saddlebackmaine.com/season-passes/",
+      "members": {
+        "saddleback": ""
+      },
+      "sources": [
+        "https://www.saddlebackmaine.com/season-passes/"
+      ]
+    },
+    {
+      "id": "sb-casa",
+      "name": "Casablanca Unlimited Pass",
+      "prices": [
+        { "ages": "19-29", "cost": "$800" },
+        { "ages": "19-29", "who": "Franklin County", "cost": "$680" }
+      ],
+      "about": "The Unlimited Pass at a lower price for young adults.",
+      "url": "https://www.saddlebackmaine.com/season-passes/",
+      "members": {
+        "saddleback": ""
+      },
+      "sources": [
+        "https://www.saddlebackmaine.com/season-passes/"
+      ]
+    },
+    {
+      "id": "sb-casa-flex",
+      "name": "Casablanca Flex Pass",
+      "prices": [
+        { "ages": "19-29", "cost": "$629" }
+      ],
+      "about": "The Flex Pass at a lower price for young adults, with the same dates left out.",
+      "url": "https://www.saddlebackmaine.com/season-passes/",
+      "members": {
+        "saddleback": ""
+      },
+      "sources": [
+        "https://www.saddlebackmaine.com/season-passes/"
+      ]
+    },
+    {
+      "id": "sb-college",
+      "name": "College Pass",
+      "prices": [
+        { "who": "Full-time college student", "fits": "17-64", "cost": "$450" }
+      ],
+      "about": "Every day all winter, for full-time college students.",
+      "url": "https://www.saddlebackmaine.com/season-passes/",
+      "members": {
+        "saddleback": ""
+      },
+      "sources": [
+        "https://www.saddlebackmaine.com/season-passes/"
+      ]
+    },
+    {
+      "id": "sb-midweek",
+      "name": "Midweek Pass",
+      "prices": [
+        { "ages": "30-64", "cost": "$830" },
+        { "ages": "65-79", "cost": "$729" }
+      ],
+      "about": "Monday to Friday. Not valid Dec 28–31 or Feb 15–19.",
+      "url": "https://www.saddlebackmaine.com/season-passes/",
+      "members": {
+        "saddleback": ""
+      },
+      "sources": [
+        "https://www.saddlebackmaine.com/season-passes/"
+      ]
+    },
+    {
+      "id": "titcomb",
+      "name": "Alpine Membership",
+      "prices": [
+        { "ages": "6-12", "cost": "$200" },
+        { "ages": "13-18", "cost": "$225" },
+        { "ages": "19-69", "cost": "$305" }
+      ],
+      "about": "Downhill skiing. Members ages 11 to 70 are asked for 8 volunteer hours. No price is posted for ages 5 and under or 70 and up.",
+      "url": "https://www.titcombmountain.com/passes",
+      "members": {
+        "titcomb": ""
+      },
+      "sources": [
+        "https://www.titcombmountain.com/passes"
+      ]
+    },
+    {
+      "id": "titcomb-combo",
+      "name": "Combination Membership",
+      "prices": [
+        { "ages": "6-12", "cost": "$250" },
+        { "ages": "13-18", "cost": "$275" },
+        { "ages": "19-69", "cost": "$355" }
+      ],
+      "about": "Downhill and cross-country skiing.",
+      "url": "https://www.titcombmountain.com/passes",
+      "members": {
+        "titcomb": ""
+      },
+      "sources": [
+        "https://www.titcombmountain.com/passes"
+      ]
+    },
+    {
+      "id": "camden",
+      "name": "Season Pass",
+      "prices": [
+        { "ages": "0-5", "cost": "Free" },
+        { "ages": "6-18", "cost": "$465" },
+        { "ages": "19-69", "cost": "$625" },
+        { "ages": "70+", "cost": "$175" },
+        { "who": "Family: 1–2 adults and children 23 or younger", "cost": "$1,750" },
+        { "ages": "6-18", "who": "Camden", "cost": "$372" },
+        { "ages": "19-69", "who": "Camden", "cost": "$500" },
+        { "ages": "70+", "who": "Camden", "cost": "$140" },
+        { "who": "Camden family", "cost": "$1,400" }
+      ],
+      "about": "Camden rates are for residents and property taxpayers. Its passholder discounts elsewhere are listed below.",
+      "url": "https://camdensnowbowl.com/season-passes/",
+      "members": {
+        "camden-snow-bowl": ""
+      },
+      "sources": [
+        "https://camdensnowbowl.com/season-passes/"
+      ]
+    },
+    {
+      "id": "camden-uphill",
+      "name": "Uphill Pass",
+      "kind": "uphill",
+      "prices": [
+        { "who": "Per person", "fits": "0+", "cost": "$75" }
+      ],
+      "about": "For climbing up under your own power. It doesn't include the lifts.",
+      "url": "https://camdensnowbowl.com/season-passes/",
+      "members": {
+        "camden-snow-bowl": ""
+      },
+      "sources": [
+        "https://camdensnowbowl.com/season-passes/"
+      ]
+    },
+    {
+      "id": "cr-black",
+      "name": "Happy Trails Black Diamond Pass",
+      "prices": [
+        { "ages": "0-5", "cost": "$59" },
+        { "ages": "6-12", "cost": "$665" },
+        { "ages": "13-29", "cost": "$899" },
+        { "ages": "30-64", "cost": "$1,279" },
+        { "ages": "65-79", "cost": "$899" },
+        { "ages": "80+", "cost": "$59" }
+      ],
+      "about": "Every day, with night skiing and no blackout dates.",
+      "url": "https://cranmore.com/season-passes",
+      "members": {
+        "cranmore": ""
+      },
+      "sources": [
+        "https://cranmore.com/season-passes",
+        "https://cranmoremtn.store.cranmore.com/packageList/keyword/seasonpasses"
+      ]
+    },
+    {
+      "id": "cr-blue",
+      "name": "Happy Trails Blue Square Pass",
+      "prices": [
+        { "ages": "6-12", "cost": "$545" },
+        { "ages": "13-29", "cost": "$719" },
+        { "ages": "30-64", "cost": "$899" },
+        { "ages": "65-79", "cost": "$719" }
+      ],
+      "about": "Every day, with night skiing, except Christmas week, Martin Luther King weekend and Presidents' week.",
+      "url": "https://cranmore.com/season-passes",
+      "members": {
+        "cranmore": ""
+      },
+      "sources": [
+        "https://cranmore.com/season-passes",
+        "https://cranmoremtn.store.cranmore.com/packageList/keyword/seasonpasses"
+      ]
+    },
+    {
+      "id": "cr-local",
+      "name": "Midweek Locals Pass",
+      "prices": [
+        { "who": "Local resident", "fits": "0+", "cost": "$389" }
+      ],
+      "about": "Monday to Friday, plus 2–8 pm on non-holiday Saturdays, for residents of Carroll, Coös and Oxford counties. Not valid in holiday periods.",
+      "url": "https://cranmore.com/season-passes",
+      "members": {
+        "cranmore": ""
+      },
+      "sources": [
+        "https://cranmore.com/season-passes",
+        "https://cranmoremtn.store.cranmore.com/packageList/keyword/seasonpasses"
+      ]
+    },
+    {
+      "id": "cr-student",
+      "name": "Student Pass",
+      "prices": [
+        { "who": "Local student, grades K–12", "fits": "5-18", "cost": "$215" }
+      ],
+      "about": "For K–12 students in Carroll, Coös and Oxford counties: non-holiday Sundays, plus 2–8 pm on Saturdays and Wednesdays.",
+      "url": "https://cranmore.com/season-passes",
+      "members": {
+        "cranmore": ""
+      },
+      "sources": [
+        "https://cranmore.com/season-passes",
+        "https://cranmoremtn.store.cranmore.com/packageList/keyword/seasonpasses"
+      ]
+    },
+    {
+      "id": "kp-anytime",
+      "name": "Anytime Adventure Pass",
+      "prices": [
+        { "ages": "0-5", "cost": "$50" },
+        { "ages": "6-12", "cost": "$485" },
+        { "ages": "13-18", "cost": "$595" },
+        { "ages": "19-64", "cost": "$710" },
+        { "ages": "65-69", "cost": "$485" },
+        { "ages": "70-79", "cost": "$145" },
+        { "ages": "80+", "cost": "$50" }
+      ],
+      "about": "Any day of the season, with cross-country skiing, skating and snowshoeing.",
+      "url": "https://www.kingpine.com/tickets-passes/season-passes/",
+      "members": {
+        "king-pine": ""
+      },
+      "sources": [
+        "https://www.kingpine.com/tickets-passes/season-passes/"
+      ]
+    },
+    {
+      "id": "kp-midweek",
+      "name": "Midweek Pass",
+      "prices": [
+        { "ages": "6-12", "cost": "$215" },
+        { "ages": "13-18", "cost": "$235" },
+        { "ages": "19-64", "cost": "$340" },
+        { "ages": "65-69", "cost": "$215" }
+      ],
+      "about": "Monday to Friday, except holiday periods.",
+      "url": "https://www.kingpine.com/tickets-passes/season-passes/",
+      "members": {
+        "king-pine": ""
+      },
+      "sources": [
+        "https://www.kingpine.com/tickets-passes/season-passes/"
+      ]
+    },
+    {
+      "id": "kp-local",
+      "name": "Local Student Pass",
+      "prices": [
+        { "ages": "6-12", "cost": "$365" },
+        { "ages": "13-18", "cost": "$425" },
+        { "who": "Parent or guardian", "fits": "19-64", "cost": "$485" }
+      ],
+      "about": "For full-time students in Carroll, Grafton, Belknap, Strafford, York and Oxford counties. A parent can add their own.",
+      "url": "https://www.kingpine.com/tickets-passes/season-passes/",
+      "members": {
+        "king-pine": ""
+      },
+      "sources": [
+        "https://www.kingpine.com/tickets-passes/season-passes/"
+      ]
+    },
+    {
+      "id": "kp-human",
+      "name": "Human Power Pass",
+      "kind": "uphill",
+      "prices": [
+        { "ages": "0+", "cost": "$79" }
+      ],
+      "about": "Uphill travel, cross-country skiing, snowshoeing and skating. It doesn't include the lifts.",
+      "url": "https://www.kingpine.com/tickets-passes/season-passes/",
+      "members": {
+        "king-pine": ""
+      },
+      "sources": [
+        "https://www.kingpine.com/tickets-passes/season-passes/"
+      ]
+    },
+    {
+      "id": "hermon",
+      "name": "Season Pass",
+      "prices": [
+        { "ages": "0-4", "cost": "Free" },
+        { "ages": "5-12", "cost": "$530" },
+        { "ages": "13-18", "cost": "$580" },
+        { "ages": "19-69", "cost": "$615" },
+        { "ages": "70+", "cost": "Free" },
+        { "who": "Family of 2", "cost": "$1,055" },
+        { "who": "Family of 3", "cost": "$1,495" },
+        { "who": "Family of 4", "cost": "$1,935" },
+        { "who": "Family of 5", "cost": "$2,375" },
+        { "who": "Family of 6", "cost": "$2,815" }
+      ],
+      "about": "Every day, with no blackout dates listed. Families must live in the same household.",
+      "url": "https://book.singenuity.com/997/catalog/memberships",
+      "members": {
+        "hermon-mountain": ""
+      },
+      "sources": [
+        "https://book.singenuity.com/997/catalog/memberships"
+      ]
+    },
+    {
+      "id": "hermon-college",
+      "name": "College Season Pass",
+      "prices": [
+        { "who": "College student", "fits": "17-64", "cost": "$340" }
+      ],
+      "about": "Every day, for college students with proof of enrollment.",
+      "url": "https://book.singenuity.com/997/catalog/memberships",
+      "members": {
+        "hermon-mountain": ""
+      },
+      "sources": [
+        "https://book.singenuity.com/997/catalog/memberships"
+      ]
+    },
+    {
+      "id": "hermon-weekday",
+      "name": "Weekday Only Season Pass",
+      "prices": [
+        { "who": "Per person", "fits": "0+", "cost": "$390" }
+      ],
+      "about": "Monday to Friday. Not valid Dec 23–25, Dec 30–Jan 1 or Feb 15–19.",
+      "url": "https://book.singenuity.com/997/catalog/memberships",
+      "members": {
+        "hermon-mountain": ""
+      },
+      "sources": [
+        "https://book.singenuity.com/997/catalog/memberships"
+      ]
+    },
+    {
+      "id": "baker",
+      "name": "Season Pass",
+      "about": "On sale from the ski club. No price found online.",
+      "url": "https://www.facebook.com/p/Baker-Mt-Ski-Tow-Club-100063670898460/",
+      "members": {
+        "baker-mountain": ""
+      },
+      "sources": [
+        "https://www.facebook.com/p/Baker-Mt-Ski-Tow-Club-100063670898460/"
+      ]
+    },
+    {
+      "id": "bmnh-black",
+      "name": "Black Pass",
+      "prices": [
+        { "ages": "0-17", "cost": "$699" },
+        { "ages": "18+", "cost": "$899" }
+      ],
+      "about": "Every day, with no blackout dates and uphill access included.",
+      "url": "https://www.blackmt.com/season-passes",
+      "members": {
+        "black-mountain-nh": ""
+      },
+      "sources": [
+        "https://www.blackmt.com/season-passes"
+      ]
+    },
+    {
+      "id": "bmnh-gold",
+      "name": "Gold Pass",
+      "prices": [
+        { "ages": "0-17", "cost": "$499" },
+        { "ages": "18+", "cost": "$699" }
+      ],
+      "about": "Every day except Dec 26–Jan 2, Jan 16–17 and Feb 13–20.",
+      "url": "https://www.blackmt.com/season-passes",
+      "members": {
+        "black-mountain-nh": ""
+      },
+      "sources": [
+        "https://www.blackmt.com/season-passes"
+      ]
+    },
+    {
+      "id": "bmnh-silver",
+      "name": "Silver Pass",
+      "prices": [
+        { "ages": "0-17", "cost": "$299" },
+        { "ages": "18+", "cost": "$399" }
+      ],
+      "about": "Monday to Friday. Not valid Dec 24–25, Dec 28–Jan 1 or Feb 15–19.",
+      "url": "https://www.blackmt.com/season-passes",
+      "members": {
+        "black-mountain-nh": ""
+      },
+      "sources": [
+        "https://www.blackmt.com/season-passes"
+      ]
+    },
+    {
+      "id": "bmnh-spring",
+      "name": "Spring Pass",
+      "prices": [
+        { "ages": "0-17", "cost": "$119" },
+        { "ages": "18+", "cost": "$199" }
+      ],
+      "about": "April 1 through closing day.",
+      "url": "https://www.blackmt.com/season-passes",
+      "members": {
+        "black-mountain-nh": ""
+      },
+      "sources": [
+        "https://www.blackmt.com/season-passes"
+      ]
+    },
+    {
+      "id": "bmnh-uphill",
+      "name": "Uphill Pass",
+      "kind": "uphill",
+      "prices": [
+        { "ages": "0-17", "cost": "$99" },
+        { "ages": "18+", "cost": "$199" }
+      ],
+      "about": "For climbing up any time it's open. It doesn't include the lifts.",
+      "url": "https://www.blackmt.com/season-passes",
+      "members": {
+        "black-mountain-nh": ""
+      },
+      "sources": [
+        "https://www.blackmt.com/season-passes"
+      ]
+    },
+    {
+      "id": "mcintyre",
+      "name": "Season Pass",
+      "prices": [
+        { "ages": "0-3", "cost": "Free" },
+        { "ages": "4-17", "cost": "$489" },
+        { "ages": "18-25", "cost": "$349" },
+        { "ages": "26-64", "cost": "$519" },
+        { "ages": "65+", "cost": "$50" }
+      ],
+      "about": "Buy two junior passes and up to two adult passes drop to $249 each.",
+      "url": "https://www.mcintyreskiarea.com/hours-mountain-report/season-passes/",
+      "members": {
+        "mcintyre": ""
+      },
+      "sources": [
+        "https://www.mcintyreskiarea.com/hours-mountain-report/season-passes/"
+      ]
+    },
+    {
+      "id": "bw-winter",
+      "name": "Winter Mountain Pass",
+      "prices": [
+        { "ages": "0-4", "cost": "$50" },
+        { "ages": "5-12", "cost": "$465" },
+        { "ages": "13-17", "cost": "$545" },
+        { "ages": "18-29", "cost": "$755" },
+        { "ages": "30-64", "cost": "$1,555" },
+        { "ages": "65-79", "cost": "$1,145" },
+        { "ages": "80+", "cost": "$50" },
+        { "who": "Military", "fits": "18+", "cost": "$1,145" }
+      ],
+      "about": "Every day, with no blackout dates.",
+      "url": "https://store.brettonwoods.com/l/passes/p/winter-mountain-pass",
+      "members": {
+        "bretton-woods": ""
+      },
+      "sources": [
+        "https://store.brettonwoods.com/l/passes/p/winter-mountain-pass",
+        "https://www.brettonwoods.com/experiences/alpine-ski/season-pass/"
+      ]
+    },
+    {
+      "id": "bw-midweek",
+      "name": "Midweek Expedition Pass",
+      "prices": [
+        { "ages": "5-79", "cost": "$619" }
+      ],
+      "about": "Monday to Friday. Not valid Dec 25–Jan 1, Jan 18 or Feb 15–19. Every day from Mar 15.",
+      "url": "https://store.brettonwoods.com/l/passes/p/midweek-expedition-pass",
+      "members": {
+        "bretton-woods": ""
+      },
+      "sources": [
+        "https://store.brettonwoods.com/l/passes/p/midweek-expedition-pass",
+        "https://www.brettonwoods.com/experiences/alpine-ski/season-pass/"
+      ]
+    },
+    {
+      "id": "bw-afternoon",
+      "name": "Afternoon Pass",
+      "prices": [
+        { "ages": "5+", "cost": "$549" }
+      ],
+      "about": "From noon, Sunday to Friday. Not valid Dec 25–Jan 1, Jan 17–18 or Feb 14–19.",
+      "url": "https://store.brettonwoods.com/l/passes/p/afternoon-ski-pass",
+      "members": {
+        "bretton-woods": ""
+      },
+      "sources": [
+        "https://store.brettonwoods.com/l/passes/p/afternoon-ski-pass",
+        "https://www.brettonwoods.com/experiences/alpine-ski/season-pass/"
+      ]
+    },
+    {
+      "id": "bw-uphill",
+      "name": "Uphill Skinning Pass",
+      "kind": "uphill",
+      "prices": [
+        { "ages": "5+", "cost": "$229" }
+      ],
+      "about": "For climbing the marked uphill trails during operating hours. It doesn't include the lifts.",
+      "url": "https://store.brettonwoods.com/l/passes/p/pass-uphill-skinning",
+      "members": {
+        "bretton-woods": ""
+      },
+      "sources": [
+        "https://store.brettonwoods.com/l/passes/p/pass-uphill-skinning",
+        "https://www.brettonwoods.com/experiences/alpine-ski/season-pass/"
+      ]
+    },
+    {
+      "id": "ltd",
+      "name": "LTD Pass",
+      "prices": [
+        { "ages": "19-64", "cost": "$929" },
+        { "ages": "65-79", "cost": "$899" }
+      ],
+      "about": "Sunday to Friday. Not valid Dec 27–31, Jan 17 or Feb 14–19.",
+      "url": "https://www.loonmtn.com/season-passes/ltd-pass",
+      "members": {
+        "loon": ""
+      },
+      "sources": [
+        "https://www.loonmtn.com/season-passes/ltd-pass"
+      ]
+    },
+    {
+      "id": "gun-prime",
+      "name": "Winter Prime Pass",
+      "prices": [
+        { "ages": "0-5", "cost": "$59" },
+        { "ages": "6-17", "cost": "$719" },
+        { "ages": "18-29", "cost": "$799" },
+        { "ages": "30-59", "cost": "$1,079" },
+        { "ages": "60-69", "cost": "$739" },
+        { "ages": "70+", "cost": "$79" }
+      ],
+      "about": "The full season pass.",
+      "url": "https://www.gunstock.com/winter/season-pass/",
+      "members": {
+        "gunstock": ""
+      },
+      "sources": [
+        "https://www.gunstock.com/winter/season-pass/"
+      ]
+    },
+    {
+      "id": "gun-midweek",
+      "name": "Winter Midweek Pass",
+      "prices": [
+        { "ages": "6-17", "cost": "$419" },
+        { "ages": "18-29", "cost": "$459" },
+        { "ages": "30-59", "cost": "$629" },
+        { "ages": "60-69", "cost": "$439" }
+      ],
+      "about": "The weekday version.",
+      "url": "https://www.gunstock.com/winter/season-pass/",
+      "members": {
+        "gunstock": ""
+      },
+      "sources": [
+        "https://www.gunstock.com/winter/season-pass/"
+      ]
+    },
+    {
+      "id": "cannon-only",
+      "name": "Cannon Only Pass",
+      "prices": [
+        { "ages": "0-5", "cost": "$44" },
+        { "ages": "6-12", "cost": "$599" },
+        { "ages": "13-17", "cost": "$679" },
+        { "ages": "18-29", "cost": "$739" },
+        { "ages": "30-64", "cost": "$999" },
+        { "ages": "65+", "cost": "$679" }
+      ],
+      "about": "Every day, with no blackout dates.",
+      "url": "https://estore.cannonmt.com/products/20262027-cannon-only-season-passes",
+      "members": {
+        "cannon": ""
+      },
+      "sources": [
+        "https://estore.cannonmt.com/products/20262027-cannon-only-season-passes"
+      ]
+    },
+    {
+      "id": "cannon-military",
+      "name": "Cannon Military Pass",
+      "prices": [
+        { "ages": "18-64", "cost": "$399" },
+        { "ages": "65+", "cost": "$235" }
+      ],
+      "about": "Every day. For active, retired, reserve and veteran service members, not their families.",
+      "url": "https://estore.cannonmt.com/products/20262027-cannon-only-season-passes",
+      "members": {
+        "cannon": ""
+      },
+      "sources": [
+        "https://estore.cannonmt.com/products/20262027-cannon-only-season-passes"
+      ]
+    },
+    {
+      "id": "cannon-state",
+      "name": "Cannon State Employee Pass",
+      "prices": [
+        { "ages": "18-64", "cost": "$499.50" }
+      ],
+      "about": "Every day, for current New Hampshire state employees covered by the union contract.",
+      "url": "https://estore.cannonmt.com/products/20262027-cannon-only-season-passes",
+      "members": {
+        "cannon": ""
+      },
+      "sources": [
+        "https://estore.cannonmt.com/products/20262027-cannon-only-season-passes"
+      ]
+    },
+    {
+      "id": "cannon-nh-senior",
+      "name": "NH Senior Midweek Pass",
+      "prices": [
+        { "ages": "65+", "cost": "$44" }
+      ],
+      "about": "Midweek, for New Hampshire seniors.",
+      "url": "https://estore.cannonmt.com/products/20262027-cannon-only-season-passes",
+      "members": {
+        "cannon": ""
+      },
+      "sources": [
+        "https://estore.cannonmt.com/products/20262027-cannon-only-season-passes"
+      ]
+    },
+    {
+      "id": "wv-plus",
+      "name": "Plus Pass",
+      "prices": [
+        { "who": "Adult", "fits": "30+", "cost": "$1,499" },
+        { "ages": "6-12", "who": "With an adult Plus Pass", "cost": "Free" }
+      ],
+      "about": "Every day, with no blackout dates. One child's pass is free with each adult Plus Pass.",
+      "url": "https://www.waterville.com/top-season-passes",
+      "members": {
+        "waterville-valley": ""
+      },
+      "sources": [
+        "https://www.waterville.com/top-season-passes"
+      ]
+    },
+    {
+      "id": "wv-young",
+      "name": "Young Adult Pass",
+      "prices": [
+        { "ages": "18-29", "cost": "$943" }
+      ],
+      "about": "Every day, with no blackout dates.",
+      "url": "https://www.waterville.com/top-season-passes",
+      "members": {
+        "waterville-valley": ""
+      },
+      "sources": [
+        "https://www.waterville.com/top-season-passes"
+      ]
+    },
+    {
+      "id": "wv-value",
+      "name": "Value Pass",
+      "prices": [
+        { "who": "Per person", "fits": "0+", "cost": "$986" }
+      ],
+      "about": "Sunday to Friday, except holiday blackout dates.",
+      "url": "https://www.waterville.com/top-season-passes",
+      "members": {
+        "waterville-valley": ""
+      },
+      "sources": [
+        "https://www.waterville.com/top-season-passes"
+      ]
+    },
+    {
+      "id": "wv-military",
+      "name": "Military Pass",
+      "prices": [
+        { "who": "Military or dependent", "fits": "0+", "cost": "$638" }
+      ],
+      "about": "Every day, for active-duty military and their dependents.",
+      "url": "https://www.waterville.com/top-season-passes",
+      "members": {
+        "waterville-valley": ""
+      },
+      "sources": [
+        "https://www.waterville.com/top-season-passes"
+      ]
+    },
+    {
+      "id": "moose",
+      "name": "Season Pass",
+      "about": "Sold from its ticket page, which doesn't show the price.",
+      "url": "https://skibigmoose.com/ticket-and-pricing",
+      "members": {
+        "big-moose": ""
+      },
+      "sources": [
+        "https://skibigmoose.com/ticket-and-pricing"
+      ]
+    },
+    {
+      "id": "br",
+      "name": "Season Pass",
+      "prices": [
+        { "ages": "0-4", "cost": "Free" },
+        { "ages": "5-9", "cost": "$450" },
+        { "ages": "10-17", "cost": "$525" },
+        { "ages": "18-64", "cost": "$625" },
+        { "ages": "65-74", "cost": "$525" },
+        { "ages": "75+", "cost": "Free" },
+        { "who": "Family of up to 4", "cost": "$1,695" }
+      ],
+      "about": "Day and night, with no blackout dates.",
+      "url": "https://estore.bigrockmaine.com/products/season-passes",
+      "members": {
+        "big-rock": ""
+      },
+      "sources": [
+        "https://estore.bigrockmaine.com/products/season-passes"
+      ]
+    },
+    {
+      "id": "br-first",
+      "name": "First Timer Pass",
+      "prices": [
+        { "who": "First-time passholder", "fits": "0+", "cost": "$475" }
+      ],
+      "about": "No blackout dates. For people who haven't had a season pass in the last 5 years.",
+      "url": "https://estore.bigrockmaine.com/products/season-passes",
+      "members": {
+        "big-rock": ""
+      },
+      "sources": [
+        "https://estore.bigrockmaine.com/products/season-passes"
+      ]
+    },
+    {
+      "id": "br-lower",
+      "name": "Lower Mountain Pass",
+      "prices": [
+        { "who": "Per person", "fits": "0+", "cost": "$325" }
+      ],
+      "about": "Only the beginner triple chair and the carpet lift.",
+      "url": "https://estore.bigrockmaine.com/products/season-passes",
+      "members": {
+        "big-rock": ""
+      },
+      "sources": [
+        "https://estore.bigrockmaine.com/products/season-passes"
+      ]
+    },
+    {
+      "id": "qj",
+      "name": "Season Pass",
+      "prices": [
+        { "who": "Per person", "fits": "0+", "cost": "$193.20" },
+        { "who": "Family of 4", "cost": "$775" },
+        { "who": "Family of 5", "cost": "$925" }
+      ],
+      "about": "All season on the hill. Posted as a special through Dec 15, so the price may have gone up.",
+      "url": "https://www.skiquoggyjo.org/season-passes",
+      "members": {
+        "quoggy-jo": ""
+      },
+      "sources": [
+        "https://www.skiquoggyjo.org/season-passes"
+      ]
+    },
+    {
+      "id": "qj-rentals",
+      "name": "Season Pass with Rentals",
+      "prices": [
+        { "who": "Per person", "fits": "0+", "cost": "$345" }
+      ],
+      "about": "All season, with rental gear included. Posted as a special through Dec 15, so the price may have gone up.",
+      "url": "https://www.skiquoggyjo.org/season-passes",
+      "members": {
+        "quoggy-jo": ""
+      },
+      "sources": [
+        "https://www.skiquoggyjo.org/season-passes"
+      ]
+    },
+    {
+      "id": "lpt",
+      "name": "Season Pass",
+      "prices": [
+        { "who": "Per person", "fits": "0+", "cost": "$299" }
+      ],
+      "about": "As listed by New England Ski History. The mountain's own site shows no price.",
+      "url": "https://www.lonesomepines.org/membership",
+      "members": {
+        "lonesome-pine": ""
+      },
+      "sources": [
+        "https://www.lonesomepines.org/membership"
+      ]
+    },
+    {
+      "id": "abenaki",
+      "name": "Season Pass",
+      "prices": [
+        { "who": "Youth", "fits": "0-17", "cost": "$150" },
+        { "who": "Adult", "fits": "18-54", "cost": "$200" },
+        { "ages": "55+", "cost": "$150" },
+        { "who": "Family", "cost": "$400" },
+        { "who": "Wolfeboro youth", "fits": "0-17", "cost": "$75" },
+        { "who": "Wolfeboro adult", "fits": "18-54", "cost": "$100" },
+        { "ages": "55+", "who": "Wolfeboro", "cost": "$75" },
+        { "who": "Wolfeboro family", "cost": "$275" }
+      ],
+      "about": "For the 2026–27 season.",
+      "url": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes",
+      "members": {
+        "abenaki": ""
+      },
+      "sources": [
+        "https://www.wolfeboronh.us/251/Hours-Tickets-Passes"
+      ]
+    },
+    {
+      "id": "kanc",
+      "name": "Season Pass",
+      "prices": [
+        { "who": "Per person", "fits": "0+", "cost": "$100" },
+        { "who": "Family of up to 6", "cost": "$250" },
+        { "who": "Lincoln or Woodstock resident", "fits": "0+", "cost": "$30" },
+        { "who": "Lincoln or Woodstock family", "cost": "$75" }
+      ],
+      "about": "Pre-sale prices through Jan 1.",
+      "url": "https://linwood.recdesk.com/Community/Membership/Detail?membershipId=467",
+      "members": {
+        "kanc": ""
+      },
+      "sources": [
+        "https://linwood.recdesk.com/Community/Membership/Detail?membershipId=467"
+      ]
+    },
+    {
+      "id": "redhill",
+      "name": "Club Membership",
+      "prices": [
+        { "who": "Per person", "fits": "0+", "cost": "About $25" }
+      ],
+      "about": "Red Hill is members only, so you need this to ski. The price is from 2024–26; it's sold at the lodge or by mail.",
+      "url": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/",
+      "members": {
+        "red-hill": ""
+      },
+      "sources": [
+        "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/"
+      ]
+    },
+    {
+      "id": "pinnacle",
+      "name": "Club Membership",
+      "prices": [
+        { "who": "Per person", "fits": "0+", "cost": "$40" },
+        { "who": "Family", "cost": "$100" }
+      ],
+      "about": "Free lessons included. Members are expected to give 10 volunteer hours.",
+      "url": "https://www.pinnacleskiclub.com/",
+      "members": {
+        "pinnacle": ""
+      },
+      "sources": [
+        "https://www.pinnacleskiclub.com/"
+      ]
+    },
+    {
+      "id": "eustis",
+      "name": "Season Donation",
+      "prices": [
+        { "who": "Per person", "fits": "0+", "cost": "$50" },
+        { "who": "Family", "cost": "$100" }
+      ],
+      "about": "Skiing here is free. These are the suggested amounts.",
+      "url": "https://www.mteustis.org/",
+      "members": {
+        "mt-eustis": ""
+      },
+      "sources": [
+        "https://www.mteustis.org/"
+      ]
+    },
+    {
+      "id": "ne-gold",
+      "name": "New England Gold Pass",
+      "family": "New England Pass",
+      "prices": [
+        { "ages": "6-18", "cost": "$799" },
+        { "ages": "19-64", "cost": "$1,689" },
+        { "ages": "65-79", "cost": "$1,279" }
+      ],
+      "about": "Every day, with no blackout dates.",
+      "url": "https://www.sundayriver.com/season-passes/new-england-pass",
+      "members": {
+        "sunday-river": "",
+        "sugarloaf": "",
+        "loon": "",
+        "pleasant-mountain": ""
+      },
+      "sources": [
+        "https://www.sundayriver.com/season-passes/new-england-pass",
+        "https://www.sundayriver.com/season-passes",
+        "https://www.pleasantmountain.com/season-passes/new-england-pass"
+      ]
+    },
+    {
+      "id": "ne-silver",
+      "name": "New England Silver Pass",
+      "family": "New England Pass",
+      "prices": [
+        { "ages": "6-18", "cost": "$569" },
+        { "ages": "30-64", "cost": "$1,149" },
+        { "ages": "65-79", "cost": "$1,049" }
+      ],
+      "about": "Every day except Dec 27–31, Jan 16–17 and Feb 13–14.",
+      "url": "https://www.sundayriver.com/season-passes/new-england-pass",
+      "members": {
+        "sunday-river": "",
+        "sugarloaf": "",
+        "loon": "Also closed to this pass Feb 15 and 20"
+      },
+      "sources": [
+        "https://www.sundayriver.com/season-passes/new-england-pass",
+        "https://www.sundayriver.com/season-passes",
+        "https://www.pleasantmountain.com/season-passes/new-england-pass"
+      ]
+    },
+    {
+      "id": "ne-bronze",
+      "name": "New England Bronze Pass",
+      "family": "New England Pass",
+      "prices": [
+        { "ages": "30-79", "cost": "$799" }
+      ],
+      "about": "Monday to Friday except Dec 28–31 and Feb 15–19. Every day from Mar 15.",
+      "url": "https://www.sundayriver.com/season-passes/new-england-pass",
+      "members": {
+        "sunday-river": "",
+        "sugarloaf": "",
+        "loon": "Also closed to this pass Jan 18"
+      },
+      "sources": [
+        "https://www.sundayriver.com/season-passes/new-england-pass",
+        "https://www.sundayriver.com/season-passes",
+        "https://www.pleasantmountain.com/season-passes/new-england-pass"
+      ]
+    },
+    {
+      "id": "ne-afternoon",
+      "name": "New England Afternoon Pass",
+      "family": "New England Pass",
+      "prices": [
+        { "ages": "6-18", "cost": "$459" },
+        { "ages": "19-64", "cost": "$699" },
+        { "ages": "65-79", "cost": "$599" }
+      ],
+      "about": "From noon every day, with no blackout dates.",
+      "url": "https://www.sundayriver.com/season-passes/new-england-pass",
+      "members": {
+        "sunday-river": "",
+        "sugarloaf": "",
+        "loon": "",
+        "pleasant-mountain": ""
+      },
+      "sources": [
+        "https://www.sundayriver.com/season-passes/new-england-pass",
+        "https://www.sundayriver.com/season-passes",
+        "https://www.pleasantmountain.com/season-passes/new-england-pass"
+      ]
+    },
+    {
+      "id": "ne-nitro",
+      "name": "New England Nitro Unlimited Pass",
+      "family": "New England Pass",
+      "prices": [
+        { "ages": "19-29", "cost": "$899" }
+      ],
+      "about": "Every day, with no blackout dates. For young adults.",
+      "url": "https://www.sundayriver.com/season-passes/new-england-pass",
+      "members": {
+        "sunday-river": "",
+        "sugarloaf": "",
+        "loon": "",
+        "pleasant-mountain": ""
+      },
+      "sources": [
+        "https://www.sundayriver.com/season-passes/new-england-pass",
+        "https://www.sundayriver.com/season-passes",
+        "https://www.pleasantmountain.com/season-passes/new-england-pass"
+      ]
+    },
+    {
+      "id": "ne-nitro-limited",
+      "name": "New England Nitro Limited Pass",
+      "family": "New England Pass",
+      "prices": [
+        { "ages": "19-29", "cost": "$649" }
+      ],
+      "about": "Every day except Dec 27–31, Jan 16–17 and Feb 13–14. For young adults.",
+      "url": "https://www.sundayriver.com/season-passes/new-england-pass",
+      "members": {
+        "sunday-river": "",
+        "sugarloaf": "",
+        "loon": "Also closed to this pass Feb 15 and 20"
+      },
+      "sources": [
+        "https://www.sundayriver.com/season-passes/new-england-pass",
+        "https://www.sundayriver.com/season-passes",
+        "https://www.pleasantmountain.com/season-passes/new-england-pass"
+      ]
+    },
+    {
+      "id": "ne-college",
+      "name": "College Unlimited New England Pass",
+      "family": "New England Pass",
+      "ends": "2027-01-04",
+      "prices": [
+        { "who": "Full-time college student", "fits": "17-64", "cost": "$519" }
+      ],
+      "about": "Every day, with no blackout dates, for full-time college students.",
+      "url": "https://www.sundayriver.com/season-passes/college-new-england-pass",
+      "members": {
+        "sunday-river": "",
+        "sugarloaf": "",
+        "loon": "",
+        "pleasant-mountain": ""
+      },
+      "sources": [
+        "https://www.sundayriver.com/season-passes/college-new-england-pass",
+        "https://www.sundayriver.com/season-passes"
+      ]
+    },
+    {
+      "id": "ne-college-limited",
+      "name": "College Limited New England Pass",
+      "family": "New England Pass",
+      "ends": "2027-01-04",
+      "prices": [
+        { "who": "Full-time college student", "fits": "17-64", "cost": "$399" }
+      ],
+      "about": "Every day except Dec 27–31, Jan 16–17 and Feb 13–14, for full-time college students.",
+      "url": "https://www.sundayriver.com/season-passes/college-new-england-pass",
+      "members": {
+        "sunday-river": "",
+        "sugarloaf": "",
+        "loon": "Also closed to this pass Feb 15 and 20"
+      },
+      "sources": [
+        "https://www.sundayriver.com/season-passes/college-new-england-pass",
+        "https://www.sundayriver.com/season-passes"
+      ]
+    },
+    {
+      "id": "ne-child",
+      "name": "New England Child Pass",
+      "family": "New England Pass",
+      "prices": [
+        { "ages": "0-5", "cost": "$30" }
+      ],
+      "about": "Every day, with no blackout dates.",
+      "url": "https://www.sundayriver.com/season-passes/new-england-pass",
+      "members": {
+        "sunday-river": "",
+        "sugarloaf": "",
+        "loon": "",
+        "pleasant-mountain": ""
+      },
+      "sources": [
+        "https://www.sundayriver.com/season-passes/new-england-pass",
+        "https://www.sundayriver.com/season-passes",
+        "https://www.pleasantmountain.com/season-passes/new-england-pass"
+      ]
+    },
+    {
+      "id": "ne-senior",
+      "name": "New England Super Senior Pass",
+      "family": "New England Pass",
+      "prices": [
+        { "ages": "80+", "cost": "$30" }
+      ],
+      "about": "Every day, with no blackout dates.",
+      "url": "https://www.sundayriver.com/season-passes/new-england-pass",
+      "members": {
+        "sunday-river": "",
+        "sugarloaf": "",
+        "loon": "",
+        "pleasant-mountain": ""
+      },
+      "sources": [
+        "https://www.sundayriver.com/season-passes/new-england-pass",
+        "https://www.sundayriver.com/season-passes",
+        "https://www.pleasantmountain.com/season-passes/new-england-pass"
       ]
     },
     {
       "id": "ikon",
       "name": "Ikon Pass",
-      "about": "A set number of days at each. How many depends on which Ikon pass you buy.",
-      "url": "https://www.ikonpass.com/en/destinations",
+      "family": "Ikon Pass",
+      "off": true,
+      "about": "7 days at each mountain, with no blackout dates.",
+      "url": "https://www.ikonpass.com/en/shop-passes/ikon-pass",
       "members": {
         "sunday-river": "",
         "sugarloaf": "",
         "loon": "",
-        "cranmore": "2 days, on the full Ikon Pass only, but not Dec 26–30, Jan 16–17 or Feb 13–14"
+        "cranmore": "2 days, but not Dec 26–30, Jan 16–17 or Feb 13–14"
       },
       "sources": [
+        "https://www.ikonpass.com/en/shop-passes/ikon-pass",
         "https://www.ikonpass.com/en/destinations",
         "https://cranmore.com/ikon"
       ]
     },
     {
-      "id": "new-england",
-      "name": "New England Pass",
-      "cost": "$1,689 Gold",
-      "about": "Skiing at Boyne's mountains. The Gold pass has no blackout dates; the cheaper ones do, or cover fewer days.",
-      "url": "https://www.sundayriver.com/season-passes",
+      "id": "ikon-base",
+      "name": "Ikon Base Pass",
+      "family": "Ikon Pass",
+      "off": true,
+      "about": "5 days at each mountain, with blackout dates.",
+      "url": "https://www.ikonpass.com/en/shop-passes/ikon-base-pass",
       "members": {
         "sunday-river": "",
         "sugarloaf": "",
-        "loon": "",
-        "pleasant-mountain": "On the Gold, Nitro Unlimited, College Unlimited and Afternoon passes, but not Silver or Bronze"
+        "loon": ""
       },
       "sources": [
-        "https://www.sundayriver.com/season-passes",
-        "https://www.pleasantmountain.com/season-passes/new-england-pass",
-        "https://www.pleasantmountain.com/season-passes"
+        "https://www.ikonpass.com/en/shop-passes/ikon-base-pass",
+        "https://www.ikonpass.com/en/destinations"
       ]
     },
     {
-      "id": "mountain-collective",
-      "name": "Mountain Collective",
-      "cost": "Off sale",
-      "about": "2 days each at Sugarloaf and Sunday River. Sales have ended for 2026–27.",
-      "url": "https://mountaincollective.com/",
+      "id": "ikon-session",
+      "name": "Ikon Session Pass",
+      "family": "Ikon Pass",
+      "off": true,
+      "about": "2, 3 or 4 days in all, to use at any of its mountains.",
+      "url": "https://www.ikonpass.com/en/shop-passes/ikon-session-pass",
       "members": {
         "sunday-river": "",
-        "sugarloaf": ""
+        "sugarloaf": "",
+        "loon": ""
       },
       "sources": [
-        "https://mountaincollective.com/"
+        "https://www.ikonpass.com/en/shop-passes/ikon-session-pass",
+        "https://www.ikonpass.com/en/destinations"
+      ]
+    },
+    {
+      "id": "epic",
+      "name": "Epic Pass",
+      "family": "Epic Pass",
+      "off": true,
+      "about": "Every day, with no blackout dates.",
+      "url": "https://www.epicpass.com/passes/epic-pass.aspx",
+      "members": {
+        "attitash": "",
+        "wildcat": ""
+      },
+      "sources": [
+        "https://www.epicpass.com/passes/epic-pass.aspx",
+        "https://www.attitash.com/plan-your-trip/lift-access/passes.aspx"
+      ]
+    },
+    {
+      "id": "epic-local",
+      "name": "Epic Local Pass",
+      "family": "Epic Pass",
+      "off": true,
+      "about": "Every day at Attitash and Wildcat, busy dates included.",
+      "url": "https://www.epicpass.com/passes/epic-local-pass.aspx",
+      "members": {
+        "attitash": "",
+        "wildcat": ""
+      },
+      "sources": [
+        "https://www.epicpass.com/passes/epic-local-pass.aspx",
+        "https://www.attitash.com/plan-your-trip/lift-access/passes.aspx"
+      ]
+    },
+    {
+      "id": "epic-value",
+      "name": "Epic Northeast Value Pass",
+      "family": "Epic Pass",
+      "off": true,
+      "about": "Every day at Attitash and Wildcat, busy dates included.",
+      "url": "https://www.epicpass.com/passes/northeast-value-pass.aspx",
+      "members": {
+        "attitash": "",
+        "wildcat": ""
+      },
+      "sources": [
+        "https://www.epicpass.com/passes/northeast-value-pass.aspx",
+        "https://www.attitash.com/plan-your-trip/lift-access/passes.aspx"
+      ]
+    },
+    {
+      "id": "epic-college",
+      "name": "Epic Northeast Value College Pass",
+      "family": "Epic Pass",
+      "off": true,
+      "about": "The Northeast Value Pass for college students.",
+      "url": "https://www.epicpass.com/passes/northeast-value-pass.aspx",
+      "members": {
+        "attitash": "",
+        "wildcat": ""
+      },
+      "sources": [
+        "https://www.epicpass.com/passes/northeast-value-pass.aspx",
+        "https://www.attitash.com/plan-your-trip/lift-access/passes.aspx"
+      ]
+    },
+    {
+      "id": "epic-midweek",
+      "name": "Epic Northeast Midweek Pass",
+      "family": "Epic Pass",
+      "off": true,
+      "about": "Monday to Friday at Attitash and Wildcat, busy dates included.",
+      "url": "https://www.epicpass.com/passes/northeast-midweek-pass.aspx",
+      "members": {
+        "attitash": "",
+        "wildcat": ""
+      },
+      "sources": [
+        "https://www.epicpass.com/passes/northeast-midweek-pass.aspx",
+        "https://www.attitash.com/plan-your-trip/lift-access/passes.aspx"
       ]
     },
     {
       "id": "white-mountain",
       "name": "White Mountain Super Pass",
-      "cost": "$1,709 adult",
-      "about": "Unlimited skiing at Bretton Woods, Cannon, Cranmore and Waterville Valley, with no blackout dates.",
+      "family": "White Mountains passes",
+      "prices": [
+        { "ages": "0-5", "cost": "$60" },
+        { "ages": "6-12", "cost": "$959" },
+        { "ages": "13-17", "cost": "$1,095" },
+        { "ages": "18+", "cost": "$1,709" }
+      ],
+      "about": "Every day at all four mountains, with no blackout dates.",
       "url": "https://www.waterville.com/wmsp-perks",
       "members": {
         "bretton-woods": "",
@@ -250,28 +1575,36 @@
         "https://www.waterville.com/wmsp-perks",
         "https://www.brettonwoods.com/experiences/alpine-ski/pass-benefits/",
         "https://cranmore.com/season-passes",
-        "https://estore.cannonmt.com/products/20262027-multimountain-season-passes"
+        "https://estore.cannonmt.com/products/20262027-multimountain-season-passes",
+        "https://store.brettonwoods.com/l/passes/p/white-mountain-super-pass"
       ]
     },
     {
       "id": "sun-n-snow",
       "name": "Sun N' Snow Pass",
-      "cost": "$859",
-      "about": "Skiing at Bretton Woods and Cranmore, Sunday to Friday, with holiday blackout dates.",
+      "family": "White Mountains passes",
+      "prices": [
+        { "ages": "5+", "cost": "$859" }
+      ],
+      "about": "Sunday to Friday, except holiday blackout dates.",
       "url": "https://cranmore.com/season-passes",
       "members": {
         "bretton-woods": "",
         "cranmore": ""
       },
       "sources": [
-        "https://cranmore.com/season-passes"
+        "https://cranmore.com/season-passes",
+        "https://store.brettonwoods.com/l/passes/p/sun-n-snow"
       ]
     },
     {
       "id": "bold-beautiful",
       "name": "Bold & Beautiful Pass",
-      "cost": "$629",
-      "about": "Skiing at Bretton Woods and Cannon, Monday to Friday, with holiday blackout dates.",
+      "family": "White Mountains passes",
+      "prices": [
+        { "ages": "5+", "cost": "$629" }
+      ],
+      "about": "Monday to Friday. Not valid Dec 25–Jan 1, Jan 18 or Feb 15–19. Every day from Mar 15.",
       "url": "https://estore.cannonmt.com/products/20262027-multimountain-season-passes",
       "members": {
         "bretton-woods": "",
@@ -279,15 +1612,73 @@
       },
       "sources": [
         "https://estore.cannonmt.com/products/20262027-multimountain-season-passes",
-        "https://www.brettonwoods.com/experiences/alpine-ski/season-pass/"
+        "https://www.brettonwoods.com/experiences/alpine-ski/season-pass/",
+        "https://store.brettonwoods.com/l/passes/p/bold-and-beautiful"
+      ]
+    },
+    {
+      "id": "nh-college",
+      "name": "NH College Pass",
+      "family": "White Mountains passes",
+      "prices": [
+        { "who": "Full-time college student", "fits": "17-64", "cost": "$499" }
+      ],
+      "about": "Every day, with no blackout dates, for full-time college students from any state.",
+      "url": "https://www.gunstock.com/winter/season-pass/nh-college-pass/",
+      "members": {
+        "cannon": "",
+        "cranmore": "",
+        "gunstock": "",
+        "waterville-valley": ""
+      },
+      "sources": [
+        "https://www.gunstock.com/winter/season-pass/nh-college-pass/",
+        "https://estore.cannonmt.com/products/20262027-multimountain-season-passes",
+        "https://cranmore.com/season-passes"
       ]
     },
     {
       "id": "indy",
-      "name": "Indy Pass",
-      "cost": "$419 adult",
-      "about": "2 days at each mountain and a discounted third. On sale only to its waitlist. The base pass has blackout dates at Cannon, King Pine and McIntyre; Indy+ ($469) has none.",
-      "url": "https://www.indyskipass.com/our-resorts/east",
+      "name": "Indy Base Pass",
+      "family": "Indy Pass",
+      "prices": [
+        { "ages": "3-12", "cost": "$269" },
+        { "ages": "13+", "cost": "$419" }
+      ],
+      "about": "2 days at each mountain and 25% off a third. On sale only to its waitlist.",
+      "url": "https://www.indyskipass.com/shop",
+      "members": {
+        "lost-valley": "",
+        "mt-abram": "",
+        "black-mountain": "",
+        "saddleback": "",
+        "camden-snow-bowl": "",
+        "big-moose": "",
+        "big-rock": "",
+        "black-mountain-nh": "",
+        "cannon": "Has blackout dates on this pass",
+        "mcintyre": "Has blackout dates on this pass",
+        "waterville-valley": "",
+        "king-pine": "Has blackout dates on this pass"
+      },
+      "sources": [
+        "https://www.indyskipass.com/shop",
+        "https://www.indyskipass.com/our-resorts/east",
+        "https://www.indyskipass.com/our-resorts/king-pine",
+        "https://www.kingpine.com/tickets-passes/season-passes/",
+        "https://www.indyskipass.com/how-it-works"
+      ]
+    },
+    {
+      "id": "indy-plus",
+      "name": "Indy+ Pass",
+      "family": "Indy Pass",
+      "prices": [
+        { "ages": "3-12", "cost": "$299" },
+        { "ages": "13+", "cost": "$469" }
+      ],
+      "about": "2 days at each mountain and 25% off a third, with no blackout dates. On sale only to its waitlist.",
+      "url": "https://www.indyskipass.com/shop",
       "members": {
         "lost-valley": "",
         "mt-abram": "",
@@ -303,17 +1694,140 @@
         "king-pine": ""
       },
       "sources": [
+        "https://www.indyskipass.com/shop",
         "https://www.indyskipass.com/our-resorts/east",
         "https://www.indyskipass.com/our-resorts/king-pine",
         "https://www.kingpine.com/tickets-passes/season-passes/",
-        "https://www.indyskipass.com/how-it-works",
-        "https://www.indyskipass.com/shop"
+        "https://www.indyskipass.com/how-it-works"
+      ]
+    },
+    {
+      "id": "indy-addon",
+      "name": "Indy Base Add-On Pass",
+      "family": "Indy Pass",
+      "prices": [
+        { "ages": "3-12", "cost": "$219" },
+        { "ages": "13+", "cost": "$339" }
+      ],
+      "about": "The Indy Base Pass at a lower price if you have a full season pass at an Indy mountain. On sale only to its waitlist.",
+      "url": "https://www.indyskipass.com/shop",
+      "members": {
+        "lost-valley": "",
+        "mt-abram": "",
+        "black-mountain": "",
+        "saddleback": "",
+        "camden-snow-bowl": "",
+        "big-moose": "",
+        "big-rock": "",
+        "black-mountain-nh": "",
+        "cannon": "Has blackout dates on this pass",
+        "mcintyre": "Has blackout dates on this pass",
+        "waterville-valley": "",
+        "king-pine": "Has blackout dates on this pass"
+      },
+      "sources": [
+        "https://www.indyskipass.com/shop",
+        "https://www.indyskipass.com/our-resorts/east",
+        "https://www.indyskipass.com/our-resorts/king-pine",
+        "https://www.kingpine.com/tickets-passes/season-passes/",
+        "https://www.indyskipass.com/how-it-works"
+      ]
+    },
+    {
+      "id": "indy-plus-addon",
+      "name": "Indy+ Add-On Pass",
+      "family": "Indy Pass",
+      "prices": [
+        { "ages": "3-12", "cost": "$289" },
+        { "ages": "13+", "cost": "$429" }
+      ],
+      "about": "The Indy+ Pass at a lower price if you have a full season pass at an Indy mountain. On sale only to its waitlist.",
+      "url": "https://www.indyskipass.com/shop",
+      "members": {
+        "lost-valley": "",
+        "mt-abram": "",
+        "black-mountain": "",
+        "saddleback": "",
+        "camden-snow-bowl": "",
+        "big-moose": "",
+        "big-rock": "",
+        "black-mountain-nh": "",
+        "cannon": "",
+        "mcintyre": "",
+        "waterville-valley": "",
+        "king-pine": ""
+      },
+      "sources": [
+        "https://www.indyskipass.com/shop",
+        "https://www.indyskipass.com/our-resorts/east",
+        "https://www.indyskipass.com/our-resorts/king-pine",
+        "https://www.kingpine.com/tickets-passes/season-passes/",
+        "https://www.indyskipass.com/how-it-works"
+      ]
+    },
+    {
+      "id": "boyne-passport",
+      "name": "Boyne Passport",
+      "prices": [
+        { "ages": "7-12", "cost": "$2,050" },
+        { "ages": "13-17", "cost": "$2,230" },
+        { "ages": "18-25", "cost": "$3,050" },
+        { "ages": "26-64", "cost": "$3,700" },
+        { "ages": "65-79", "cost": "$3,600" },
+        { "ages": "80+", "cost": "$2,050" }
+      ],
+      "about": "Every day at all 10 Boyne resorts, with no blackout dates.",
+      "url": "https://www.sundayriver.com/season-passes/boyne-passport",
+      "members": {
+        "sunday-river": "",
+        "sugarloaf": "",
+        "loon": "Loon's own site isn't selling it right now, but it works here",
+        "pleasant-mountain": ""
+      },
+      "sources": [
+        "https://www.sundayriver.com/season-passes/boyne-passport",
+        "https://www.sugarloaf.com/season-passes",
+        "https://www.loonmtn.com/season-passes"
+      ]
+    },
+    {
+      "id": "canadian-passport",
+      "name": "Canadian Passport",
+      "prices": [
+        { "ages": "6-18", "cost": "$229" },
+        { "ages": "19-79", "cost": "$279" }
+      ],
+      "about": "Every day from Mar 1 to the end of the season, for people with a Canadian address.",
+      "url": "https://www.sugarloaf.com/season-passes/canadian-passport",
+      "members": {
+        "sugarloaf": "",
+        "sunday-river": ""
+      },
+      "sources": [
+        "https://www.sugarloaf.com/season-passes/canadian-passport"
+      ]
+    },
+    {
+      "id": "mountain-collective",
+      "name": "Mountain Collective",
+      "off": true,
+      "about": "2 days at each mountain.",
+      "url": "https://mountaincollective.com/",
+      "members": {
+        "sunday-river": "",
+        "sugarloaf": ""
+      },
+      "sources": [
+        "https://mountaincollective.com/"
       ]
     },
     {
       "id": "freedom",
       "name": "Freedom Pass",
-      "about": "Not sold on its own: a full season pass at one includes 3 free days at the other, with no blackout dates.",
+      "prices": [
+        { "who": "With a full season pass", "fits": "0+", "cost": "Included" }
+      ],
+      "about": "Not sold on its own. A full season pass at Lost Valley or McIntyre comes with it: 3 free days at the other, with no blackout dates.",
       "url": "https://skifreedompass.com/",
       "members": {
         "lost-valley": "",
@@ -326,29 +1840,12 @@
       ]
     },
     {
-      "id": "nh-college",
-      "name": "NH College Pass",
-      "kind": "student",
-      "cost": "$499",
-      "about": "Every day at Cannon, Cranmore, Gunstock and Waterville Valley, for full-time college students from any state.",
-      "url": "https://www.gunstock.com/winter/season-pass/nh-college-pass/",
-      "members": {
-        "cannon": "",
-        "cranmore": "",
-        "gunstock": "",
-        "waterville-valley": ""
-      },
-      "sources": [
-        "https://www.gunstock.com/winter/season-pass/nh-college-pass/",
-        "https://estore.cannonmt.com/products/20262027-multimountain-season-passes",
-        "https://cranmore.com/season-passes"
-      ]
-    },
-    {
       "id": "ski-maine",
       "name": "Ski Maine Mountain Pass",
       "kind": "voucher",
-      "cost": "$659 + $10 shipping",
+      "prices": [
+        { "who": "Book of 28 vouchers, plus $10 shipping", "fits": "0+", "cost": "$659" }
+      ],
       "about": "A book of 28 lift ticket vouchers for 17 Maine mountains, with no blackout dates. Anyone can use the vouchers, but they can't be resold.",
       "url": "https://skimaine.com/ski-maine-mountain-pass/",
       "members": {
@@ -444,7 +1941,9 @@
       "id": "uphill-new-england",
       "name": "Uphill New England",
       "kind": "uphill",
-      "cost": "$135",
+      "prices": [
+        { "ages": "0+", "cost": "$135" }
+      ],
       "about": "For climbing up under your own power. It doesn't include the lifts.",
       "url": "https://www.uphillnewengland.org/",
       "members": {
