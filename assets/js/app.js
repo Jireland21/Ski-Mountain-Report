@@ -1,6 +1,6 @@
 import * as S from './schedule.js';
 import { fetchWeather, describeEvent } from './weather.js';
-import { geocode, reverseGeocode, driveTimes, directionsUrl, estimateDrive, rangeRadiusMiles } from './geo.js';
+import { geocode, reverseGeocode, driveTimes, directionsUrl, estimateDrive, rangeRadiusMiles } from './geo.js?v=verify1';
 import { postcard } from './art.js';
 import * as RV from './reviews.js';
 import * as PS from './passes.js';
@@ -127,7 +127,7 @@ function loadPrefs() {
   if (tabFrom(q.get('tab'))) state.tab = tabFrom(q.get('tab'));
   if (PRICE_MODES.includes(q.get('prices'))) state.prices = q.get('prices');
   if (q.has('resident')) state.mainer = q.get('resident') !== '0';
-  if (inWindow(q.get('date'))) state.date = q.get('date');
+
   if (/^[a-z0-9-]+$/.test(q.get('guide') || '')) state.guideId = q.get('guide');
   return q.get('from');
 }
@@ -138,13 +138,13 @@ function savePrefs() {
   syncURL();
 }
 
-function shareURL() {
+function shareURL(includeOrigin = false) {
   const q = new URLSearchParams();
   const def = state.data?.defaultOrigin;
-  if (state.origin && (!def || state.origin.query !== def.query)) q.set('from', state.origin.query || `${state.origin.lat.toFixed(4)},${state.origin.lon.toFixed(4)}`);
+  if (includeOrigin && state.origin && (!def || state.origin.query !== def.query)) q.set('from', state.origin.query || `${state.origin.lat.toFixed(4)},${state.origin.lon.toFixed(4)}`);
   if (state.unit !== 'minutes') q.set('unit', state.unit);
   if (state.max != null) q.set('max', String(state.max));
-  if (state.tab !== 'mountains') q.set('tab', state.tab);
+  q.set('tab', state.tab);
   if (state.date !== state.today) q.set('date', state.date);
   if (state.prices !== 'full') q.set('prices', state.prices);
   if (!state.mainer) q.set('resident', '0');
@@ -157,8 +157,17 @@ function syncURL() {
   try { history.replaceState(history.state, '', shareURL()); } catch { /* file:// etc. */ }
 }
 
+function planningEnd() {
+  const year = Number(state.today.slice(0, 4));
+  return (year + (state.today.slice(5, 7) >= '11' ? 1 : 0)) + '-04-30';
+}
+
+function hasPlannerData(date) {
+  return state.resorts.some(r => r.season?.closing >= date);
+}
+
 function inWindow(date) {
-  return /^\d{4}-\d{2}-\d{2}$/.test(date || '') && date >= state.today && date <= S.addDays(state.today, PLAN_DAYS - 1);
+  return /^\d{4}-\d{2}-\d{2}$/.test(date || '') && date >= state.today && date <= planningEnd();
 }
 
 // ---------------------------------------------------------------- derived data
@@ -360,7 +369,10 @@ function statusChip(r, day, date) {
       if (!start || !end || day.sessions.some(s => !s.start || !s.end)) return `<span class="chip open">Open today</span>`;
       if (nowM < toMin(start)) return `<span class="chip soon">Opens ${S.fmtTime(start)}</span>`;
       if (nowM >= toMin(end)) return `<span class="chip closed">Closed for today</span>`;
-      return `<span class="chip open">Open until ${S.fmtTime(end)}</span>`;
+      const session=activeSession(day);
+      if(!session)return '<span class="chip soon">Between sessions</span>';
+      if(toMin(session.end)-nowM<=45)return `<span class="chip soon">Closing soon · ${S.fmtTime(session.end)}</span>`;
+      return `<span class="chip open">Open until ${S.fmtTime(session.end)}</span>`;
     }
     return `<span class="chip open">Open</span>`;
   }
@@ -446,7 +458,7 @@ function toggleFav(id) {
   const focused = document.activeElement?.closest?.('[data-fav]');
   state.favs = isFav(id) ? state.favs.filter(f => f !== id) : [...state.favs, id];
   try { localStorage.setItem(FAVS_KEY, JSON.stringify(state.favs)); } catch { /* ignore */ }
-  if (state.tab === 'mountains') { renderFavBar(); renderList(); }
+  if (state.tab === 'mountains') { renderFavBar(); renderList(); renderMap(); }
   $$(`.fav-toggle[data-fav="${CSS.escape(id)}"]`).forEach(b => { b.outerHTML = favToggleHTML(id); });
   // Re-rendering replaced the button that was pressed; keep keyboard focus on its replacement.
   if (focused) {
@@ -468,9 +480,10 @@ function linkBtnHTML(r, cls = 'link-btn') {
   if (!n) return '';
   const on = state.link === r.id;
   // In the list it switches the links on and off. In a mountain's details it always opens them in the list.
+  const label = on && cls === 'link-btn' ? 'Close shared passes' : 'Show mountains sharing a season pass';
   const pressed = cls === 'link-btn' ? ` aria-pressed="${on}"` : '';
-  return `<button type="button" class="${cls}" data-link="${esc(r.id)}"${pressed} title="Show mountains that share a season pass"
-    aria-label="Show the ${n} mountain${n === 1 ? '' : 's'} sharing a season pass with ${esc(r.name)}">${icon('chain')}</button>`;
+  return `<button type="button" class="${cls}" data-link="${esc(r.id)}"${pressed} title="${label} · ${n} other mountain${n === 1 ? '' : 's'}"
+    aria-label="${label} · ${esc(r.name)}">${icon('chain')}${cls === 'link-btn' ? (on ? 'Close' : 'Passes') : ''}</button>`;
 }
 
 let beforeLinks = null; // where the page and the map were, to go back to afterwards
@@ -494,7 +507,7 @@ function pressLink(id, inList) {
   overlays.forEach(hideOverlay);
   if (state.tab === 'mountains') renderMountains(); else showTab('mountains');
   $('#list-pane').scrollTop = 0;
-  if (!isDesktop()) $('#map').scrollIntoView();
+  if (!isDesktop()) $('#map-toggle').scrollIntoView();
   $('#link-title')?.focus({ preventScroll: true });
 }
 
@@ -515,10 +528,10 @@ function hideLinks() {
 
 function linkPanelHTML(r, links) {
   const n = links.size;
-  return `<div class="link-head"><h1 class="serif" id="link-title" tabindex="-1">${icon('chain')}<span>Linked to ${esc(shortName(r.name))}</span></h1>
+  return `<div class="link-head"><h1 class="serif" id="link-title" tabindex="-1">${icon('chain')}<span>Passes at ${esc(shortName(r.name))}</span></h1>
       <button type="button" class="icon-btn" data-close="link" aria-label="Stop showing linked mountains">${icon('close')}</button></div>
     <div class="link-info">
-      <p class="sub">${n} mountain${n === 1 ? '' : 's'} on the same season pass${PS.passesFor(state.passes, r.id).length > 1 ? 'es' : ''}</p>
+      <p class="sub">${n} other mountain${n === 1 ? ' shares' : 's share'} at least one pass. Check each pass for restrictions.</p></p>
       <ul>${PS.passesFor(state.passes, r.id).map(p => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)} ↗</a> ${esc(p.about)}</li>`).join('')}</ul>
     </div>`;
 }
@@ -593,7 +606,7 @@ function renderList() {
   const date = state.date;
   const ranked = rankFor(date);
   const pos = new Map(ranked.map((c, idx) => [c.resort.id, idx]));
-  const rows = state.resorts.map(r => ({ r, i: info(r, date), inR: inRange(r) }));
+  const rows = state.resorts.map(r => ({ r, i: info(r, date), inR: inRange(r) })).filter(matches);
 
   const driveMin = x => driveOf(x.r)?.minutes ?? 1e9;
   const sorters = {
@@ -634,10 +647,11 @@ function renderList() {
                 .map(([v, t]) => `<option value="${v}" ${state.sort === v ? 'selected' : ''}>${t}</option>`).join('')}
             </select>
           </label>
-          <button type="button" class="tool" data-open="options">${icon('sliders')}Options</button>
+          <button type="button" class="tool" data-filter>${icon('sliders')}Filters${Object.keys(filters).length?` (${Object.keys(filters).length})`:''}</button>
         </div>
       </div>
-      <p class="sub">${whereText()}${state.drivesLive ? '' : ' · estimated drives'}</p>
+      <div class="uxbar">${Object.entries(filters).map(([k,v])=>`<button data-remove="${k}">${flags[k]||limits[k]+' '+v} ×</button>`).join('')}${Object.keys(filters).length?'<button data-reset>Clear filters</button>':''}</div>
+      <p class="sub"><button class="settings-link" data-open="options">Settings</button> ${whereText()}${state.drivesLive ? '' : ' · estimated drives'}</p>
       ${priceSegHTML()}
     </div>`;
   const linkedList = () => `${linkPanelHTML(chosen, links)}
@@ -645,8 +659,9 @@ function renderList() {
     <h2 class="sec-head">Not linked</h2>`;
 
   el.innerHTML = `${chosen ? linkedList() : head()}<div class="${chosen ? 'unlinked' : ''}">
+    ${!rows.length && filters.saved?'<p class="empty">No saved mountains match. Clear filters and tap the star on any mountain to save it on this device.</p>':!rows.length?'<p class="empty">No matches. Try a wider drive range or clear filters.</p>':''}
     ${favs.length ? `<h2 class="sec-head">${icon('starFill')}Favorites</h2>${list(favs)}${main.length ? '<h2 class="sec-head">Other mountains</h2>' : ''}` : ''}
-    ${main.length ? list(main) : favsCoverRange || chosen ? '' : idle.length ? '<p class="empty">No mountain in your range has started its season yet.</p>' : emptyRange()}
+    ${main.length ? list(main) : !rows.length || favsCoverRange || chosen ? '' : idle.length ? '<p class="empty">No mountain in your range has started its season yet.</p>' : emptyRange()}
     ${fold('soon', 'Opening soon', soon, `Planned to open by ${S.formatShort(S.addDays(state.pulled, S.SOON_DAYS))}, within ${S.SOON_DAYS} days of our last update (${S.formatShort(state.pulled)})`)}
     ${fold('notYet', 'Not open yet', notYet)}
     ${fold('over', 'Closed for the season', over)}
@@ -658,6 +673,11 @@ function renderList() {
       : 'Prices are full-day adult lift tickets.'} <b>$94+</b> is the lowest online price if you buy early; <b>Varies</b> means the resort prices that date but doesn't publish it.</p>`;
 }
 
+function conditionLine(r){
+  const c=state.cond[r.id], when=reportWhen(c);
+  if(!when)return 'Report unavailable';
+  return esc([c.trailsOpen!=null?c.trailsOpen+' trails':'',c.liftsOpen!=null?c.liftsOpen+' lifts':'',(when.stale?'Older · ':'')+when.text].filter(Boolean).join(' · '));
+}
 function rowHTML(r, i, date, far = false, extra = '') {
   const price = shortPrice(i);
   const drive = driveFull(r);
@@ -671,7 +691,8 @@ function rowHTML(r, i, date, far = false, extra = '') {
     </span>
     <span class="mrow-side">${price ? `<span class="mrow-price${noBeginnerPrice(i) ? ' alt' : ''}">${price}</span>${priceKindHTML(i, 'mrow-plabel')}` : '<span class="mrow-price none">—</span>'}</span>
     ${icon('chev', 'chev')}
-  </button>${favBtnHTML(r)}${linkBtnHTML(r)}</li>`;
+  </button>${favBtnHTML(r)}${linkBtnHTML(r)}
+    <div class="row-tools"><span>${conditionLine(r)}</span><button data-pick="${esc(r.id)}" aria-pressed="${selected.has(r.id)}">${selected.has(r.id)?'✓ Selected':'＋ Compare'}</button></div></li>`;
 }
 
 function markSelectedRow() {
@@ -690,6 +711,10 @@ function openDetail(id, date = state.date) {
     $('#pane-detail').scrollTop = 0;
     if (!wasOpen) navOpen('pane');
     markSelectedRow();
+    const row = $('#list-pane .mrow.selected');
+    const fold = row?.closest('details');
+    if (fold) fold.open = true;
+    row?.scrollIntoView({block:'center'});
     return;
   }
   $('#detail-body').innerHTML = detailHTML(r, date, 'detail');
@@ -803,10 +828,10 @@ function detailHTML(r, date, kind) {
         <h2>Conditions now</h2>
         <div class="stats">
           <div class="stat"><span class="k">Trails open</span>
-            <span class="v">${c?.trailsTotal ? `${c.trailsOpen ?? 0}<small> / ${c.trailsTotal}</small>` : '—'}</span>
+            <span class="v">${c?.trailsTotal && c.trailsOpen!=null ? `${c.trailsOpen ?? 0}<small> / ${c.trailsTotal}</small>` : '—'}</span>
             ${ratio != null ? `<div class="bar" title="${Math.round(ratio * 100)}% of trails open"><span style="width:${Math.round(ratio * 100)}%"></span></div>` : ''}
           </div>
-          <div class="stat"><span class="k">Lifts</span><span class="v">${c?.liftsTotal ? `${c.liftsOpen ?? 0}<small> / ${c.liftsTotal}</small>` : '—'}</span></div>
+          <div class="stat"><span class="k">Lifts</span><span class="v">${c?.liftsTotal && c.liftsOpen!=null ? `${c.liftsOpen ?? 0}<small> / ${c.liftsTotal}</small>` : '—'}</span></div>
           <div class="stat"><span class="k">Base</span><span class="v">${base}</span></div>
         </div>
         ${c ? '<p class="note">From the SnoCountry feed. The mountain report above can be newer.</p>' : ''}
@@ -854,7 +879,7 @@ function weatherHTML(r) {
 }
 
 // ---------------------------------------------------------------- Mountains: map
-const mapUI = { map: null, layer: null, fittedFor: '', labeled: [] };
+const mapUI = { map: null, layer: null, fittedFor: '', openedAt: '', labeled: [] };
 let leafletLoading = null;
 
 function loadLeaflet() {
@@ -886,6 +911,8 @@ function renderMap() {
 
 function updateSetStart() {
   const b = $('#set-start');
+  $('#map-options').textContent = state.picking ? 'Cancel' : 'Map key & tools';
+  $('.map-tools').classList.toggle('placing', state.picking);
   b.classList.toggle('active', state.picking);
   $('span', b).textContent = state.picking ? 'Tap the map to set your start' : 'Set start on map';
   $('#map').classList.toggle('picking', state.picking);
@@ -905,8 +932,9 @@ function drawMap(L) {
     mapUI.layer = L.layerGroup().addTo(map);
     // Popups stop clicks from reaching the page, so wire their buttons when each one opens.
     map.on('popupopen', e => {
-      const btn = e.popup.getElement()?.querySelector('[data-detail]');
-      if (btn) btn.addEventListener('click', () => { map.closePopup(); openDetail(btn.dataset.detail, state.date); });
+      for (const btn of e.popup.getElement().querySelectorAll('[data-detail]')) {
+        btn.onclick = () => { map.closePopup(); openDetail(btn.dataset.detail, state.date); };
+      }
     });
     map.on('click', e => { if (state.picking) pickStart(e.latlng); });
     map.on('zoomend resize', declutterLabels);
@@ -919,7 +947,9 @@ function drawMap(L) {
   const ranked = rankFor(date);
   const topId = ranked[0]?.resort.id;
   const pos = new Map(ranked.map((c, idx) => [c.resort.id, idx]));
-  const items = state.resorts.map(r => ({ r, i: info(r, date), inR: inRange(r) }));
+  const items = state.resorts.map(r => ({ r, i: info(r, date), inR: inRange(r) })).filter(matches);
+  const openOnly = !state.link && !showAllPins && items.some(x=>x.inR && x.i.day.status==='open');
+
   const kindOf = x => (x.i.day.status === 'open' ? (x.r.id === topId ? 'top' : 'open') : x.i.day.soon ? 'soon' : NOT_OPEN_YET.has(x.i.day.status) ? 'notyet' : 'closed');
   // Most important first: ranked picks in range, other open ones by price, opening soon, closed, not open yet, then out of range.
   const links = state.link ? PS.linkedTo(state.passes, state.link) : null;
@@ -943,6 +973,7 @@ function drawMap(L) {
 
   items.forEach((x, k) => {
     const { r, i, inR } = x;
+    if(openOnly && (!inR || i.day.status!=='open'))return;
     const kind = kindOf(x);
     const price = shortPrice(i);
     const linkClass = !links ? '' : linkRank(x) ? ` linked${r.id === state.link ? ' chosen' : ''}` : ' unlinked';
@@ -950,25 +981,45 @@ function drawMap(L) {
     const m = L.marker([r.lat, r.lon], {
       icon: L.divIcon({ className: `mpin ${kind}${inR ? '' : ' far'}${linkClass}`, html: `<span class="mpin-dot">${icon('mountain')}</span><span class="mlabel">${label}</span>`, iconSize: [0, 0] }),
       title: r.name, riseOnHover: true, zIndexOffset: zFor(k),
-    }).addTo(mapUI.layer).bindPopup(() => popupHTML(r, date), { maxWidth: 260, autoPanPadding: [24, 24], offset: [0, -10] });
+    }).addTo(mapUI.layer).bindPopup(() => m.group?.length > 1
+      ? '<strong>Nearby mountains</strong>' + m.group.map(id =>
+        `<button class="nearby" data-detail="${esc(id)}">${esc(byId(id).name)} ›</button>`).join('')
+      : popupHTML(r, date), { maxHeight: 210, maxWidth: 260, autoPanPadding: [24, 24], offset: [0, -10] });
+    m.areaId=r.id;
     labeled.push({ m, sel: '.mlabel', p: k, sides: ['', 'left'] });
   });
   mapUI.labeled = labeled.sort((a, b) => a.p - b.p);
 
-  const fitKey = links ? `linked to ${state.link}` : `${o?.lat},${o?.lon}|${state.max}|${state.unit}`;
-  if (mapUI.fittedFor !== fitKey) {
+  const fitKey = links ? `linked to ${state.link}` : `${o?.lat},${o?.lon}|${state.max}|${state.unit}|${date}|${showAllPins}|${JSON.stringify(filters)}`;
+  const originKey = o && [o.lat, o.lon].join(',');
+  const firstOpen = o && !isDesktop() && $('#map-toggle').getAttribute('aria-expanded') === 'true'
+    && mapUI.openedAt !== originKey;
+  if (firstOpen || mapUI.fittedFor !== fitKey) {
     // Frame the open mountains in range and the start; fall back to everything in range, then everything.
     const ll = xs => xs.map(x => [x.r.lat, x.r.lon]);
     let pts = ll(items.filter(x => x.inR && x.i.day.status === 'open'));
     if (pts.length < 2) pts = ll(items.filter(x => x.inR));
     if (pts.length < 2) pts = ll(items);
+    if (showAllPins) pts = ll(items);
     if (o) pts.push([o.lat, o.lon]);
     if (links) pts = ll(items.filter(linkRank)); // just the linked mountains
     // Extra room on the right for the name labels, which sit to the right of each pin, and at the bottom for the legend.
     const narrow = map.getSize().x < 600;
     // Linked mountains also stay clear of the legend. That move isn't animated: Leaflet ignores a new view while one is still zooming.
-    const pad = links ? { paddingBottomRight: [110, $('#map-legend').offsetHeight + 44], animate: false } : { paddingBottomRight: narrow ? [56, 40] : [110, 40] };
-    map.fitBounds(pts, { paddingTopLeft: [24, 56], maxZoom: 10, ...pad });
+    const pad = links ? { paddingBottomRight: [110, $('#map-legend').offsetHeight + 44], animate: false } : { paddingBottomRight: narrow ? [32, 36] : [110, 40] };
+    if (firstOpen) {
+      // Mirror the targets in projected pixels to fit them around the starting pin.
+      const center = L.latLng(o.lat, o.lon);
+      const pivot = map.project(center, 10);
+      const bounds = L.latLngBounds([center]);
+      for (const point of pts) {
+        bounds.extend(point);
+        bounds.extend(map.unproject(pivot.multiplyBy(2).subtract(map.project(point, 10)), 10));
+      }
+      map.stop();
+      map.setView(center, Math.min(10, map.getBoundsZoom(bounds, false, L.point(56, 64))), {animate:false});
+      mapUI.openedAt = originKey;
+    } else if(pts.length && !filters.area) map.fitBounds(pts, { paddingTopLeft: [24, 30], maxZoom: 10, ...pad });
     mapUI.fittedFor = fitKey;
   }
   declutterLabels();
@@ -977,10 +1028,34 @@ function drawMap(L) {
 // Labels go on in priority order: the best pick, the start, then the other picks. Each one tries its usual side
 // of the pin, then the other side; it must fit inside the map and clear the labels already placed and the dots
 // of more important mountains, or it is hidden. (The start dot is drawn above everything.)
+// Group overlapping pins at the current zoom, keeping each resort accessible in the popup.
+function groupPins() {
+  const groups = [];
+  for (const {m} of mapUI.labeled) {
+    if (!m.areaId || !m.getElement()) continue;
+    const point = mapUI.map.latLngToLayerPoint(m.getLatLng());
+    const parent = !state.link && groups.find(g => g.point.distanceTo(point) < 31);
+    m.group = [m.areaId];
+    m.getElement().style.display = parent ? 'none' : '';
+    if (parent) parent.m.group.push(m.areaId);
+    else groups.push({m, point});
+  }
+  for (const {m} of groups) {
+    const root = m.getElement();
+    const count = m.group.length;
+    root.classList.toggle('grouped', count > 1);
+    root.querySelector('.mpin-dot').innerHTML = count > 1 ? count : icon('mountain');
+    root.title = count > 1 ? count + ' nearby mountains' : byId(m.areaId).name;
+    root.setAttribute('aria-label', root.title);
+  }
+}
+
 function declutterLabels() {
+  groupPins();
   const frame = $('#map').getBoundingClientRect();
   const items = mapUI.labeled.map(x => {
     const root = x.m.getElement();
+    if (root?.style.display === 'none' || root?.classList.contains('grouped')) return {};
     return { el: root?.querySelector(x.sel), dot: root?.querySelector('.mpin-dot'), p: x.p, sides: x.sides };
   }).filter(x => x.el);
   items.forEach(x => x.el.classList.remove('hide', 'left', 'right'));
@@ -989,7 +1064,7 @@ function declutterLabels() {
   if (start) dots.push({ r: start.getBoundingClientRect(), p: -1 });
   const overlap = (a, b) => a.left < b.right + 2 && a.right > b.left - 2 && a.top < b.bottom + 2 && a.bottom > b.top - 2;
   const inside = b => b.left >= frame.left + 2 && b.right <= frame.right - 2 && b.top >= frame.top + 2 && b.bottom <= frame.bottom - 2;
-  const placed = [];
+  const placed = [...document.querySelectorAll('.map-btn, .leaflet-control-zoom, .grouped .mpin-dot')].map(el => el.getBoundingClientRect());
   for (const x of items) {
     let ok = false;
     for (const side of x.sides) {
@@ -1037,46 +1112,87 @@ async function pickStart(latlng) {
 // ---------------------------------------------------------------- Planner
 function renderPlanner() {
   const el = $('#tab-planner');
-  const weeks = S.calendarWeeks(state.today, PLAN_DAYS);
-  let wk = weeks.findIndex(w => w.includes(state.date));
-  if (wk < 0) wk = 0;
-  const week = weeks[wk];
-  const days = week.filter(Boolean);
+  if (state.today > planningEnd()) {
+    el.innerHTML = '<div class="page"><h1 class="serif">Trip Planner</h1><p>The ski season planner reopens November 1. You can still browse mountains and guides.</p></div>';
+    return;
+  }
   const date = state.date;
-  const ranked = rankFor(date);
+  const ranked = planned(date);
+  const available = hasPlannerData(date);
   const tag = dayTag(date);
   const anyInRange = state.resorts.some(inRange);
 
   el.innerHTML = `<div class="page">
     <div class="page-head">
-      <div><h1 class="serif">Planner</h1><p class="sub">Best value for the next ${PLAN_DAYS} days · ${whereText()}</p></div>
+      <div><h1 class="serif">Trip Planner</h1><p class="sub">${priorities[priority]} · ${whereText()}</p></div>
       <button type="button" class="tool" data-open="options">${icon('sliders')}Ranking</button>
     </div>
     ${priceSegHTML()}
-    <div class="week-nav">
-      <button type="button" class="icon-btn" data-week="${wk - 1}" ${wk === 0 ? 'disabled' : ''} aria-label="Previous week">${icon('back')}</button>
-      <span class="week-label">${S.formatShort(days[0])} – ${S.formatShort(days.at(-1))}</span>
-      <button type="button" class="icon-btn" data-week="${wk + 1}" ${wk >= weeks.length - 1 ? 'disabled' : ''} aria-label="Next week">${icon('chev')}</button>
+    <div class="uxbar plan-options"><label>Prioritize <select id="priority">${Object.entries(priorities).map(([k,t])=>`<option value="${k}" ${priority===k?'selected':''}>${t}</option>`).join('')}</select></label>
+    <button data-agenda>${agenda?'Date strip':'14-day list'}</button></div>
+    ${agenda?`<div class="agenda">${Array.from({length:PLAN_DAYS},(_,j)=>S.addDays(date > S.addDays(state.today, PLAN_DAYS - 1) ? date : state.today,j)).filter(inWindow).map(d=>`<button data-day="${d}" aria-pressed="${d===date}">${S.formatShort(d)} · ${esc(planned(d)[0]?.resort.name||(hasPlannerData(d)?'None scheduled':'Unavailable'))}</button>`).join('')}</div>`:''}
+    <div class="date-nav" ${agenda?'hidden':''}>
+      <button class="tool" data-day="${state.today}">Today</button>
+      <strong id="rail-month"></strong>
+      <button class="icon-btn" data-shift="-1" aria-label="Earlier dates">${icon('back')}</button>
+      <button class="icon-btn" data-shift="1" aria-label="Later dates">${icon('chev')}</button>
     </div>
-    <div class="week-strip" role="group" aria-label="Days">${week.map(dayCardHTML).join('')}</div>
-    <p class="note strip-note">Each day shows its best pick's ${state.prices === 'beginner' ? 'beginner ticket, or its full-day price if it has none' : 'full-day price'}. A dash means nothing in your range is open.</p>
-    <h2 class="serif day-title">${S.formatDay(date)}${tag ? ` · ${tag}` : ''} <span>${ranked.length} open</span></h2>
-    ${!anyInRange ? emptyRange() : ranked.length
+    <div ${agenda?'hidden':''} class="date-rail" role="group" aria-label="Ski dates"></div>
+    <p ${agenda?'hidden':''} class="note strip-note">Each day shows its best pick's ${state.prices === 'beginner' ? 'beginner ticket, or its full-day price if it has none' : 'full-day price'}. A dash means no scheduled pick. Dates beyond the available season are marked N/A.</p>
+    <h2 class="serif day-title">${S.formatDay(date)}${tag ? ` · ${tag}` : ''} <span>${available ? ranked.length + ' open' : ''}</span></h2>
+    ${!available ? '<p class="empty">Ski schedules are unavailable for this date.</p>' : !anyInRange ? emptyRange() : ranked.length
       ? `<ol class="picks">${ranked.slice(0, TOP_N).map((c, k) => pickHTML(c, k, date)).join('')}</ol>
          ${ranked.length > TOP_N ? `<details class="more-btn"><summary>Show ${ranked.length - TOP_N} more</summary>
            <ol class="picks" start="${TOP_N + 1}">${ranked.slice(TOP_N).map((c, k) => pickHTML(c, k + TOP_N, date)).join('')}</ol></details>` : ''}`
       : '<p class="empty">Nothing in your range is scheduled to be open that day.</p>'}
   </div>`;
+  if (!agenda) setupDateRail(date);
+}
+
+function setupDateRail(date) {
+  const rail = $('.date-rail');
+  let next = state.today;
+  const end = planningEnd();
+  function appendDays(count) {
+    count = Math.min(count, 1 + (Date.parse(end) - Date.parse(next)) / 86400000);
+    if (count <= 0) return;
+    rail.insertAdjacentHTML('beforeend', S.dateRange(next,count).map(dayCardHTML).join(''));
+    next = S.addDays(next,count);
+  }
+  const offset = Math.round((Date.parse(date)-Date.parse(state.today))/86400000);
+  appendDays(Math.max(28, offset + 18));
+  const selected = rail.querySelector('[aria-pressed=true]');
+  rail.scrollLeft = selected.offsetLeft - (rail.clientWidth - selected.offsetWidth)/2;
+  const back = $('[data-shift="-1"]');
+  function update() {
+    if (rail.scrollWidth - rail.scrollLeft - rail.clientWidth < 400) appendDays(21);
+    $('[data-shift="1"]').disabled = next > end && rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
+    const stride = rail.children.length > 1 ? rail.children[1].offsetLeft - rail.children[0].offsetLeft : 1;
+    const first = rail.children[Math.max(0, Math.round(rail.scrollLeft / stride))] || rail.lastElementChild;
+    $('#rail-month').textContent = new Date(first.dataset.day+'T12:00Z').toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'});
+    back.disabled = rail.scrollLeft < 1;
+  }
+  rail.onscroll = update;
+  for (const button of $$('[data-shift]')) button.onclick = () =>
+    rail.scrollBy({left:Number(button.dataset.shift)*rail.clientWidth*.75,behavior:'smooth'});
+  rail.onkeydown = e => {
+    if (!['ArrowRight','ArrowLeft'].includes(e.key)) return;
+    e.preventDefault();
+    const target = e.key === 'ArrowRight' ? e.target.nextElementSibling : e.target.previousElementSibling;
+    target?.focus();
+  };
+  update();
 }
 
 function dayCardHTML(date) {
-  if (!date) return '<span class="dcard blank" aria-hidden="true"></span>';
-  const top = rankFor(date)[0];
+  const label = S.formatShort(date);
+  if (!hasPlannerData(date)) return `<button class="dcard unavailable" aria-pressed="${date===state.date}" data-day="${date}"><span class="dow">${S.dowShort(date)}</span><span class="dnum">${label}</span><span class="dp">N/A</span></button>`;
+  const top = planned(date)[0];
   const price = top ? shortPrice(info(top.resort, date)) || 'Open' : '—';
   const dow = S.dayOfWeek(date);
   return `<button type="button" class="dcard${dow === 0 || dow === 6 ? ' wknd' : ''}" data-day="${date}" aria-pressed="${date === state.date}"
       aria-label="${S.formatDay(date)}: ${top ? `best pick ${esc(top.resort.name)} ${price}` : 'nothing open'}">
-    <span class="dow">${S.dowShort(date)}</span><span class="dnum">${Number(date.slice(8))}</span><span class="dp">${price}</span></button>`;
+    <span class="dow">${S.dowShort(date)}</span><span class="dnum">${label}</span><span class="dp">${price}</span></button>`;
 }
 
 function pickHTML(c, k, date) {
@@ -1094,7 +1210,7 @@ function pickHTML(c, k, date) {
       <span class="pick-line">${esc(facts.join(' · '))}</span>
     </span>
     <span class="pick-side"><span class="pick-price">${shortPrice(i) || '—'}</span>${state.prices === 'beginner' && shortPrice(i) ? priceKindHTML(i, 'pick-plabel') : ''}${k === 0 ? '<span class="badge">Best pick</span>' : ''}</span>
-  </button></li>`;
+  </button><details class="why"><summary>Why this pick?</summary>Priority · ${priorities[priority]}. Value score ${c.score}/100 using your weights for price (${state.weights.price}), open terrain (${state.weights.trails}) and deals or night skiing (${state.weights.extras}). ${i.night?'Night skiing listed.':''} ${state.reviews?.[r.id]?.bestFor.includes('beginner')?'Recommended for beginners.':''}</details></li>`;
 }
 
 // ---------------------------------------------------------------- Reviews
@@ -1478,7 +1594,8 @@ function openOptions() {
 }
 
 async function shareLink() {
-  const url = shareURL();
+  let url = shareURL(true);
+  if (new URL(url).searchParams.has('from') && !confirm('Include your starting point? Choose Cancel to share without it.')) url = shareURL();
   const label = $('#share-btn span');
   try {
     if (navigator.share && matchMedia('(pointer: coarse)').matches) {
@@ -1519,6 +1636,7 @@ function renderSources() {
         The date on a mountain is that feed's. The <b>Mountain report</b> link opens the mountain's own report, which can be newer, or its home or Facebook page if it doesn't post one.</p>
       <p><b>Ticket prices by date</b> are read once a day from each date-priced resort's online store. Other <b>prices, hours and deals</b> are checked by hand on each resort's website
         (oldest check ${checked ? S.formatShort(checked) : '—'}). Prices change, so confirm before you go.</p>
+      <p><b>Town suggestions</b> use approximate ZIP centers for New England and New York from <a href="https://www.npmjs.com/package/zipcodes">zipcodes 8.0.0</a>, extracted December 25, 2026. Postal names may differ from municipal names. <a href="data/zipcodes-license.txt">License</a></p>
       <p><b>Season pass links</b> (the chain button) show mountains that share a season pass, or whose season passes include free days at each other.
         They're checked by hand against the passes' and mountains' own sites${state.passes?.checked ? ` (last ${S.formatShort(state.passes.checked)})` : ''}. Day-ticket packs, discounts between mountains and student passes aren't counted.</p>
       <p><b>Weather</b>: National Weather Service forecast for each base area.
@@ -1538,20 +1656,245 @@ const COORDS = /^(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)$/;
 function originText() {
   const o = state.origin;
   if (!o) return '';
+  if(/^\d{5}$/.test(o.query) && o.label)return o.label;
   return COORDS.test(o.query || '') && o.label ? placeName(o.label) : o.query || '';
 }
 
 function renderSearch() {
-  const active = document.activeElement;
-  const oi = $('#origin-input');
-  if (active !== oi) oi.value = originText();
-  const mi = $('#max-input');
-  if (active !== mi) mi.value = state.max ?? '';
-  $$('#unit-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.unit === state.unit)));
-  const di = $('#date-input');
-  di.min = state.today;
-  di.max = S.addDays(state.today, PLAN_DAYS - 1);
-  di.value = state.date;
+  const when = state.date === state.today ? 'Today' : S.formatShort(state.date);
+  const range = state.max ? state.max + (state.unit === 'miles' ? ' mi' : ' min') : 'Any drive';
+  $('#trip-summary').textContent = [originText(), range, when].join(' · ');
+}
+
+// Keep the form separate from committed results until the user applies it.
+let towns = [], refreshTowns;
+fetch('data/towns.json').then(r => r.json()).then(rows => {
+  towns = rows;
+  if (document.activeElement === $('#origin-input')) refreshTowns?.();
+}).catch(() => {}); // Manual search stays available.
+function openSearch(home) {
+  const dialog = $('#trip');
+  const form = $('#search');
+  const input = $('#origin-input');
+  const status = $('#trip-error');
+  const def = state.data.defaultOrigin;
+  let unit = state.unit;
+  let located = null;
+  let request = 0;
+  const limit = $('#max-input');
+  const options = $('#drive-options');
+  const drive = limit.closest('.drive');
+  function updateOptions(custom) {
+    const values = unit === 'minutes' ? [15,30,45,60,75,90,105,120,150,180,210,240] :
+      [5,10,15,20,25,30,40,50,60,75,100,125,150,200];
+    options.replaceChildren(new Option('No limit', ''),
+      ...values.map(n => new Option(n + ' ' + unit, String(n))),
+      new Option('Enter custom ' + unit, 'custom'));
+    options.value = custom || (limit.value && !values.includes(Number(limit.value))) ? 'custom' : limit.value;
+    drive.classList.toggle('custom', options.value === 'custom');
+    limit.required = options.value === 'custom';
+    limit.placeholder = limit.required ? 'Enter ' + unit + ' (5 or more)' : 'Any';
+    limit.setAttribute('aria-label', 'Max drive in ' + unit);
+    options.setAttribute('aria-label', 'Choose max drive in ' + unit);
+  }
+  options.onchange = () => {
+    const custom = options.value === 'custom';
+    limit.value = custom ? '' : options.value;
+    updateOptions(custom);
+    status.textContent = '';
+    if (custom) limit.focus();
+  };
+  limit.oninput = () => {
+    if (!matchMedia('(max-width:899px)').matches) updateOptions(false);
+  };
+  function chooseUnit(value) {
+    const custom = drive.classList.contains('custom') && value !== unit;
+    unit = value;
+    updateOptions(custom);
+    $$('#unit-seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.unit === unit)));
+  }
+  function busy(value) {
+    for (const el of form.elements) el.disabled = value;
+  }
+  dialog.classList.toggle('home', home);
+  $('#cancel-trip').hidden = home;
+  $('#trip-title').textContent = home ? 'Find your mountain' : 'Edit your search';
+  $('.search-btn span').textContent = home ? 'Search mountains' : 'Apply changes';
+  input.value = home && state.origin?.query === def.query ? '' : originText();
+  $('#max-input').value = state.max ?? '';
+  const date = $('#date-input');
+  date.min = state.today;
+  date.max = state.today > planningEnd() ? state.today : planningEnd();
+  date.value = state.date;
+  chooseUnit(unit);
+  status.textContent = '';
+  busy(false);
+  function dismiss() {
+    request++;
+    dialog.close();
+  }
+  dialog.oncancel = e => { e.preventDefault(); if (!home) dismiss(); };
+  $('#cancel-trip').onclick = dismiss;
+  $$('#unit-seg button').forEach(b => b.onclick = () => chooseUnit(b.dataset.unit));
+  const list = $('#town-list');
+  let active = -1;
+  function hideTowns() {
+    active = -1;
+    list.hidden = true;
+    input.setAttribute('aria-expanded','false');
+    input.removeAttribute('aria-activedescendant');
+  }
+  function pickTown(row) {
+    const [label,query,lat,lon] = row;
+    located = query === def.query ? def : {label,query,lat,lon};
+    input.value = label;
+    hideTowns();
+    input.blur();
+  }
+  function suggest() {
+    hideTowns();
+    const normalize = s => s.toLowerCase().replace(/[.,]/g,'').replace(/\s+/g,' ').trim();
+    const term = normalize(input.value);
+    if (!term || located || document.activeElement !== input) return;
+    const matches = towns.filter(([label,zip]) => zip.startsWith(term) || normalize(label).startsWith(term));
+    const seen = new Set();
+    const more = [];
+    const first = matches.filter(row => {
+      const name = row[0].slice(0,-6);
+      if (seen.has(name)) { more.push(row); return false; }
+      seen.add(name);
+      return true;
+    });
+    list.replaceChildren();
+    for (const row of first.concat(more).slice(0,20)) {
+      const option = document.createElement('div');
+      option.id = 'town-' + row[1];
+      option.setAttribute('role','option');
+      option.textContent = row[0];
+      option.onclick = e => { e.stopPropagation(); pickTown(row); };
+      list.append(option);
+    }
+    list.scrollTop = 0;
+    list.hidden = !list.childElementCount;
+    input.setAttribute('aria-expanded',String(!list.hidden));
+  }
+  hideTowns();
+  list.onmousedown = e => e.preventDefault();
+  input.onblur = hideTowns;
+  refreshTowns = suggest;
+  input.oninput = () => { located = null; status.textContent = ''; suggest(); };
+  input.onkeydown = e => {
+    if (e.isComposing) return;
+    if (list.hidden && e.key === 'ArrowDown') suggest();
+    if (list.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); hideTowns(); return; }
+    if (e.key === 'Enter' && active >= 0) {
+      e.preventDefault();
+      list.children[active].click();
+      return;
+    }
+    if (!['ArrowUp','ArrowDown'].includes(e.key)) return;
+    e.preventDefault();
+    const items = [...list.children];
+    active = e.key === 'ArrowDown' ? (active+1)%items.length : (active<=0 ? items.length-1 : active-1);
+    items.forEach((item,i) => item.setAttribute('aria-selected',String(i===active)));
+    input.setAttribute('aria-activedescendant',items[active].id);
+    items[active].scrollIntoView({block:'nearest'});
+  };
+
+  $('#locate-btn').onclick = () => {
+    if (!navigator.geolocation) { status.textContent = 'Location unavailable. Enter a ZIP or town.'; return; }
+    const id = ++request;
+    busy(true);
+    status.textContent = 'Finding your location…';
+    navigator.geolocation.getCurrentPosition(pos => {
+      if (id !== request) return;
+      const {latitude:lat, longitude:lon} = pos.coords;
+      located = {lat, lon, label:'My location', query:lat.toFixed(4)+','+lon.toFixed(4)};
+      input.value = located.label;
+      status.textContent = '';
+      busy(false);
+    }, () => {
+      if (id !== request) return;
+      status.textContent = 'Location unavailable. Enter a ZIP or town.';
+      busy(false);
+    }, {timeout:12000, maximumAge:600000});
+  };
+  function apply(origin, all) {
+    dismiss();
+    state.unit = unit;
+    state.max = all ? null : Number($('#max-input').value) || null;
+    state.date = inWindow(date.value) ? date.value : state.today;
+    if (state.date !== state.today) delete filters.now;
+    delete filters.area;
+    if (!all && state.max) { showAllPins = false; $('.all-pins').textContent = 'All pins'; }
+    if (all) {
+      filters = {};
+      showAllPins = true;
+      $('.all-pins').textContent = 'Open only';
+      $('.split').classList.remove('wide');
+      $('[data-wide]').textContent = 'Full map';
+      if (state.link) navClose('link');
+    }
+    if (home || all) state.tab = 'mountains';
+    setOrigin({...origin});
+    showTab(state.tab);
+    $('#list-pane').scrollTop = 0;
+    window.scrollTo(0,0);
+    $('#edit-trip').focus({preventScroll:true});
+  }
+  $('#browse').onclick = () => apply(def, true);
+  async function validateTrip(search) {
+    hideTowns();
+    status.textContent = '';
+    const q = input.value.trim();
+    if (!q) {
+      status.textContent = 'Enter a ZIP, town or address.';
+      input.focus();
+      return;
+    }
+    if (/^[\d\s-]+$/.test(q) && !/^\d{5}$/.test(q)) {
+      status.textContent = 'Enter a five-digit ZIP code, including any leading zero.';
+      input.focus();
+      return;
+    }
+    let origin = located || (q === originText() || q === state.origin?.query ? state.origin :
+      q === def.query || q === def.label ? def : null);
+    if (!origin) {
+      const id = ++request;
+      busy(true);
+      status.textContent = 'Checking your starting point…';
+      try {
+        const place = await geocode(q);
+        if (id !== request) return;
+        origin = {...place, query:q};
+      } catch {
+        if (id !== request) return;
+        busy(false);
+        status.textContent = 'Could not verify this location. Check the ZIP or include the town and state.';
+        input.focus();
+        return;
+      }
+      busy(false);
+    }
+    located = origin;
+    input.value = origin.label || q;
+    status.textContent = '';
+    if (!form.reportValidity()) return;
+    if (search) apply(origin, false);
+    else status.textContent = 'Check the location above, then tap ' + $('.search-btn span').textContent + '.';
+  }
+  form.oninput = () => { status.textContent = ''; };
+  form.onkeydown = e => {
+    if (e.defaultPrevented || e.key !== 'Enter' || e.isComposing || !e.target.matches('input')) return;
+    e.preventDefault();
+    if (!e.repeat) validateTrip(false);
+  };
+  form.onsubmit = e => { e.preventDefault(); validateTrip(false); };
+  $('.search-btn').onclick = () => validateTrip(true);
+  dialog.showModal();
+  $('#trip-title').focus({preventScroll:true});
+  dialog.scrollTop = 0;
 }
 
 function renderAll() {
@@ -1574,6 +1917,7 @@ function showTab(tab) {
 }
 
 function setDate(date) {
+  if(date!==state.today)delete filters.now;
   state.date = inWindow(date) ? date : state.today;
   syncURL();
   renderAll();
@@ -1603,71 +1947,166 @@ async function setOrigin(origin, { quiet = false } = {}) {
   renderAll();
 }
 
-function bindControls() {
-  $$('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon); });
-
-  $('#search').addEventListener('submit', async e => {
-    e.preventDefault();
-    const input = $('#origin-input');
-    input.blur();
-    const q = input.value.trim();
-    const status = $('#origin-status');
-    const def = state.data.defaultOrigin;
-    if (q === originText() || q === state.origin?.query) { renderAll(); return; }
-    if (!q || q === def.query) { setOrigin({ ...def }); return; }
-    status.textContent = 'Looking up…';
-    try {
-      const g = await geocode(q);
-      setOrigin({ ...g, query: q });
-    } catch (err) {
-      status.textContent = err.message || 'Could not find that place.';
+// Explore controls are session-only. Ranking preferences and stars keep their existing storage.
+let showAllPins=false;
+let filters = {}, bounds = null, priority = 'value', agenda = false;
+const selected = new Set();
+const flags = {open:'Open on ski date', now:'Open now', night:'Night skiing', deals:'Ticket deals', saved:'Saved only',
+  beginner:'Beginner', intermediate:'Intermediate', advanced:'Advanced', rentals:'Rentals', lessons:'Lessons',
+  food:'Food', childcare:'Childcare', lodging:'Lodging', area:'Map area'};
+const limits = {price:'Max ticket $', trails:'Min open trails', lifts:'Min open lifts'};
+const priorities = {value:'Best value',price:'Lowest price',drive:'Shortest drive',terrain:'Most open trails',beginner:'Beginner friendly',night:'Night skiing'};
+function activeSession(day) {
+  const now = S.minutesNowET();
+  return day.sessions.find(s => s.start && s.end && toMin(s.start)<=now && now<toMin(s.end));
+}
+function matches({r,i,inR}) {
+  if(state.link) return true;
+  const g=state.reviews?.[r.id], c=state.cond[r.id];
+  if(Object.keys(filters).length && !inR) return false;
+  return Object.entries(filters).every(([key,v])=>{
+    switch(key){
+      case 'open': return i.day.status==='open' && !S.unconfirmed(i.day);
+      case 'now': return state.date===state.today && i.day.status==='open' && !S.unconfirmed(i.day) && activeSession(i.day);
+      case 'night': return i.night;
+      case 'deals': return i.deals.length;
+      case 'saved': return isFav(r.id);
+      case 'area': return bounds?.contains([r.lat,r.lon]);
+      case 'price': return i.shown.opt?.price != null && i.shown.opt.price <= v;
+      case 'trails': case 'lifts': return c?.[key+'Open']!=null && c[key+'Open']>=v;
+      case 'beginner': case 'intermediate': case 'advanced': return g?.bestFor.includes(key);
+      default: return (g?.kit?.[key] || g?.amenities?.[key])?.[0]===true;
     }
   });
+}
+function panel(title,html) {
+  const d=$('#extras');
+  d.innerHTML='<form method="dialog"><button class="icon-btn dismiss" aria-label="Close">×</button></form><h2 id="extra-title" class="serif">'+title+'</h2>'+html;
+  d.showModal();
+}
+function filterPanel(){
+  panel('Filter mountains',`<form id="refine">
+    ${[['When & where','open now night deals saved'],['Best for','beginner intermediate advanced'],['Amenities','rentals lessons food childcare lodging']].map(([name,keys])=>
+      `<fieldset><legend>${name}</legend>${keys.split(' ').map(k=>`<label><input type="checkbox" name="${k}" ${filters[k]?'checked':''} ${k==='now'&&state.date!==state.today?'disabled':''}>${flags[k]}</label>`).join('')}</fieldset>`).join('')}
+    <div class="numbers">${Object.entries(limits).map(([k,t])=>`<label>${t}<input type="number" min="0" name="${k}" value="${filters[k]??''}"></label>`).join('')}</div>
+    <p class="note">Prices include advertised starting rates. Trail and lift counts use the latest reports. Missing values are excluded when filtered.</p>
+    <div class="uxbar"><button class="btn primary">Apply filters</button><button type="button" class="tool" data-reset>Reset</button></div></form>`);
+  $('#refine').onsubmit=e=>{
+    e.preventDefault();
+    const next=filters.area?{area:true}:{};
+    for(const [k,v] of new FormData(e.target)) if(v!=='') next[k]=k in limits?Number(v):true;
+    filters=next; $('#extras').close(); renderMountains();
+  };
+}
+function compareTrips(){
+  const rows=[...selected].map(byId).map(r=>{
+    const i=info(r,state.date), c=state.cond[r.id], g=state.reviews?.[r.id];
+    return [r.name,driveFull(r),shortPrice(i),S.hoursText(i.day),c?.trailsOpen,c?.liftsOpen,i.night?'Yes':'None listed',
+      g?.bestFor.join(', '),i.deals.map(d=>d.title).join(', '),reportWhen(c)?.text,r.lastChecked];
+  });
+  panel('Compare · '+S.formatShort(state.date),`<div class="scroll-table"><table><tbody>${['Mountain','Drive','Ticket','Ski hours','Trails open','Lifts open','Night','Best for','Deals','Report','Ticket check'].map((name,n)=>
+    `<tr><th>${name}</th>${rows.map(row=>`<td>${esc(String(row[n]??'')||'—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="note">— Unavailable. Terrain reflects the latest report, even for future dates. + indicates a starting price.</p>
+    <button class="tool" data-clearcompare>Clear selection</button>`);
+}
+function planned(date){
+  if (!hasPlannerData(date)) return [];
+  const list=rankFor(date);
+  if(priority==='value')return list;
+  const score=c=>({price:c.cheapest?.price,drive:c.drive?.minutes,terrain:state.cond[c.resort.id]?.trailsOpen==null?null:-state.cond[c.resort.id].trailsOpen,
+    beginner:state.reviews?.[c.resort.id]?.bestFor.includes('beginner')?0:1,night:S.hasNight(c.day)?0:1})[priority]??Infinity;
+  return [...list].sort((a,b)=>score(a)-score(b));
+}
+function bindExplore(){
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b)return;
+    const d=b.dataset;
+    if('filter' in d)filterPanel();
+    if('saved' in d){$('.split').classList.remove('wide'); $('[data-wide]').textContent='Full map'; filters={saved:true}; if(state.link)navClose('link'); showTab('mountains');}
+    if('reset' in d||'remove' in d){
+      if('reset' in d)filters={};else delete filters[d.remove];
+      $('#extras').close();renderMountains();
+    }
+    if('pick' in d){
+      if(selected.has(d.pick))selected.delete(d.pick);
+      else if(selected.size<3)selected.add(d.pick);
+      else return panel('Three mountains selected','Remove one or compare your current picks.<button class="btn" data-compare>Compare</button>');
+      b.setAttribute('aria-pressed',String(selected.has(d.pick)));
+      b.textContent=selected.has(d.pick)?'✓ Selected':'＋ Compare';
+      $('#tray').hidden=!selected.size;
+      $('#tray span').textContent=selected.size;
+    }
+    if('compare' in d){$('#extras').close();compareTrips();}
+    if('clearcompare' in d){selected.clear();$('#extras').close();$('#tray').hidden=true;renderList();}
+    if('agenda' in d){agenda=!agenda;renderPlanner();}
+    if ('recenter' in d && mapUI.map && state.origin) {
+      const { lat, lon } = state.origin;
+      const map = mapUI.map;
+      map.closePopup();
+      map.stop();
+      map.invalidateSize({ pan: false });
+      map.setView([lat, lon], map.getZoom(), { animate: false });
+      declutterLabels();
+    }
+    if('area' in d && mapUI.map){bounds=mapUI.map.getBounds();filters.area=true;renderMountains();}
+    if('wide' in d){$('.split').classList.toggle('wide');b.textContent=$('.split').classList.contains('wide')?'Show list':'Full map';mapUI.map?.invalidateSize();}
+  });
+  $('#tab-planner').addEventListener('change',e=>{if(e.target.id==='priority'){priority=e.target.value;renderPlanner();}});
+  const pane=$('#mountain-map');
+  const allPins=document.createElement('button');
+  allPins.className='tool all-pins';
+  allPins.textContent='All pins';
+  allPins.onclick=()=>{showAllPins=!showAllPins;allPins.textContent=showAllPins?'Open only':'All pins';renderMap();};
+  const menu = $('#map-menu');
+  $('#map-options').onclick = () => {
+    if (!state.picking) return menu.showModal();
+    state.picking = false;
+    updateSetStart();
+  };
+  $('#map-actions').append(allPins);
+  $('#map-actions').onclick = e => { if (e.target.closest('button')) menu.close(); };
+  const handle=$('#resize-map');
+  handle.onpointerdown=e=>{
+    handle.setPointerCapture(e.pointerId);
+    const start=e.clientY,h=pane.offsetHeight;
+    handle.onpointermove=ev=>{
+      pane.style.setProperty('--map-height',Math.min(innerHeight*.72,Math.max(280,h+ev.clientY-start))+'px');
+      mapUI.map?.invalidateSize();
+    };
+  };
+  handle.onlostpointercapture=()=>{handle.onpointermove=null;};
 
+  $('#list-pane').addEventListener('mouseover',e=>{
+    const id=e.target.closest('li')?.querySelector('.mrow')?.dataset.r;
+    mapUI.labeled.forEach(({m})=>m.getElement()?.classList.toggle('hovered',!!id&&m.group?.includes(id)));
+  });
+  $('#list-pane').onmouseleave=()=>mapUI.labeled.forEach(({m})=>m.getElement()?.classList.remove('hovered'));
+}
+
+function bindControls() {
+  bindExplore();
+  const toggle = $('#map-toggle');
+  toggle.addEventListener('click', () => {
+    const expand = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(expand));
+    $('span', toggle).textContent = expand ? 'Hide map' : 'Show map';
+    if (!expand && state.picking) {
+      state.picking = false;
+      updateSetStart();
+    }
+    if (expand) renderMap();
+  });
+  $$('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon); });
+
+  $('#edit-trip').onclick = () => openSearch(false);
   // A tap anywhere on a field box goes to its input.
   $$('.field').forEach(f => f.addEventListener('click', e => {
-    if (e.target.closest('button, input')) return;
+    if (e.target.closest('button, input, select')) return;
     const inp = $('input', f);
+    if (inp === $('#max-input') && !inp.offsetWidth) { $('#drive-options').focus(); return; }
     inp.focus();
     if (inp.type === 'date') try { inp.showPicker(); } catch { /* not supported */ }
   }));
-
-  $('#locate-btn').addEventListener('click', () => {
-    const status = $('#origin-status');
-    if (!navigator.geolocation) { status.textContent = 'Location is not available in this browser.'; return; }
-    status.textContent = 'Finding your location…';
-    navigator.geolocation.getCurrentPosition(async pos => {
-      const { latitude: lat, longitude: lon } = pos.coords;
-      const label = await reverseGeocode(lat, lon);
-      setOrigin({ lat, lon, label, query: `${lat.toFixed(4)},${lon.toFixed(4)}` });
-    }, err => { status.textContent = err.code === 1 ? 'Location permission was denied.' : 'Could not get your location.'; },
-    { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
-  });
-
-  let maxTimer = 0;
-  $('#max-input').addEventListener('input', e => {
-    clearTimeout(maxTimer);
-    maxTimer = setTimeout(() => {
-      const v = Math.round(Number(e.target.value));
-      state.max = e.target.value.trim() === '' || !(v > 0) ? null : Math.max(5, v);
-      savePrefs();
-      renderAll();
-    }, 300);
-  });
-
-  $$('#unit-seg button').forEach(b => b.addEventListener('click', () => {
-    const unit = b.dataset.unit;
-    if (unit === state.unit) return;
-    if (state.max != null) {
-      const converted = unit === 'miles' ? state.max / 1.45 : state.max * 1.45;
-      state.max = Math.max(5, Math.round(converted / 5) * 5);
-    }
-    state.unit = unit;
-    savePrefs();
-    renderAll();
-  }));
-
-  $('#date-input').addEventListener('change', e => setDate(e.target.value));
 
   $$('.tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
   $('#sources-btn').addEventListener('click', () => { renderSources(); showSheet('sources'); });
@@ -1715,19 +2154,13 @@ function bindControls() {
     $(`[data-panel="${state.tab}"] [data-prices="${state.prices}"]`)?.focus({ preventScroll: true }); // the switch was redrawn
   });
 
-  // The planner: change week or day.
+  // Select a planner date.
   $('#tab-planner').addEventListener('click', e => {
-    const wk = e.target.closest('[data-week]');
-    if (wk) {
-      const weeks = S.calendarWeeks(state.today, PLAN_DAYS);
-      const week = weeks[Number(wk.dataset.week)];
-      if (!week) return;
-      const dow = (S.dayOfWeek(state.date) + 6) % 7;
-      setDate(week[dow] || week.find(Boolean));
-      return;
-    }
     const day = e.target.closest('[data-day]');
-    if (day) setDate(day.dataset.day);
+    if (day && !day.disabled) {
+      setDate(day.dataset.day);
+      $('.date-rail [aria-pressed=true]')?.focus({preventScroll:true});
+    }
   });
 
   $('#set-start').addEventListener('click', () => { state.picking = !state.picking; updateSetStart(); });
@@ -1745,17 +2178,20 @@ function bindControls() {
   window.addEventListener('popstate', () => { const kind = navStack.pop(); if (kind) hideOverlay(kind); });
 
   // Refresh "today" when the date rolls over or the tab comes back into view.
-  document.addEventListener('visibilitychange', () => {
+  function refreshDay() {
     if (document.visibilityState === 'visible' && S.todayET() !== state.today) {
       state.today = S.todayET();
       if (!inWindow(state.date)) state.date = state.today;
       renderAll();
     }
-  });
+  }
+  document.addEventListener('visibilitychange', refreshDay);
+  setInterval(refreshDay, 60000);
 }
 
 // ---------------------------------------------------------------- boot
 async function init() {
+  const home = ![...new URLSearchParams(location.search).keys()].some(k => ['tab','date','max','unit','guide','from','prices','resident'].includes(k));
   const fromParam = loadPrefs();
   loadFavs();
   try {
@@ -1766,6 +2202,8 @@ async function init() {
       fetch('data/passes.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null),
     ]);
     state.data = data;
+    const requested = new URLSearchParams(location.search).get('date');
+    if (inWindow(requested)) state.date = requested;
     state.passes = passes;
     state.resorts = S.attachPrices(data.resorts, prices);
     state.cond = S.attachTotals(cond?.resorts || {}, data.resorts);
@@ -1780,12 +2218,19 @@ async function init() {
   loadReviews().then(() => {
     if (state.guideId && !state.reviews[state.guideId]) state.guideId = null;
     if (state.tab === 'reviews') renderReviews();
+    if (state.tab === 'planner') renderPlanner();
+    if (state.tab === 'mountains' && Object.keys(filters).length) renderMountains();
     if (state.guideId && !(state.tab === 'reviews' && isDesktop())) openGuide(state.guideId);
   });
   document.body.dataset.tab = state.tab;
   $$('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
   $$('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== state.tab; });
 
+  if (home) {
+    state.origin ||= {...state.data.defaultOrigin};
+    openSearch(true);
+    return;
+  }
   const def = state.data.defaultOrigin;
   if (fromParam && fromParam !== def.query) {
     const m = COORDS.exec(fromParam);
