@@ -24,6 +24,17 @@ test('range radius uses the drives near the max when there are enough', () => {
   assert.ok(Math.abs(rangeRadiusMiles(origin, resorts, drives, 'minutes', 120) - 80) < 0.1);
 });
 
+test('the range ring takes in every resort within the max drive', () => {
+  const { resorts, defaultOrigin } = JSON.parse(readFileSync(new URL('../data/resorts.json', import.meta.url)));
+  const drives = Object.fromEntries(resorts.map(r => [r.id, r.driveFromDefault]));
+  for (const unit of ['minutes', 'miles']) {
+    for (let max = 5; max <= 330; max += 5) {
+      const ring = rangeRadiusMiles(defaultOrigin, resorts, drives, unit, max);
+      for (const r of resorts) if (drives[r.id][unit] <= max) assert.ok(haversineMiles(defaultOrigin, r) < ring, `${r.id} is outside the ${max} ${unit} ring`);
+    }
+  }
+});
+
 test('no range ring without a max, a start or any drives', () => {
   assert.equal(rangeRadiusMiles(origin, resorts, {}, 'minutes', null), null);
   assert.equal(rangeRadiusMiles(null, resorts, {}, 'minutes', 60), null);
