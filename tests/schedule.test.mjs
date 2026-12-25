@@ -96,8 +96,10 @@ test('Lost Valley: early season, Christmas closure, weeknights, MLK, end of seas
   assert.equal(at('lost-valley', '2027-03-29').day.status, 'after-season');
 });
 
-test('Black Mountain: before opening, L.L.Bean Thursdays, vacation week', () => {
-  assert.equal(at('black-mountain', '2026-12-24').day.status, 'before-season');
+test('Black Mountain: called off Dec 26, then L.L.Bean Thursdays and vacation week', () => {
+  // The feed's "Plan to Open 12/27" isn't the mountain's word, so it stays "Not open yet" until the feed says open
+  const day = at('black-mountain', '2026-12-28', { status: '5', operatingStatus: 'Plan to Open 12/27', reportDate: '2026-12-25' }).day;
+  assert.deepEqual([day.status, day.label, day.opening], ['tbd', 'Not open yet', null]);
   let x = at('black-mountain', '2027-01-07'); // Thursday
   assert.equal(x.cheapest.price, 35);
   assert.ok(x.deals.some(d => d.id === 'bm-llbean'));
@@ -107,8 +109,48 @@ test('Black Mountain: before opening, L.L.Bean Thursdays, vacation week', () => 
   assert.equal(at('black-mountain', '2027-01-05').day.status, 'closed'); // Tuesday
 });
 
-test('Camden: opening TBD while pre-season with no date announced', () => {
-  assert.equal(at('camden-snow-bowl', '2027-01-07', PRESEASON).day.status, 'tbd');
+test('opening labels: soon within 7 days of the last data pull, otherwise not open yet', () => {
+  const label = (id, date, today, pulled, cond = PRESEASON) => {
+    const d = S.resolveDay(R(id), date, cond, today, pulled);
+    return [d.label, S.openingText(d)];
+  };
+  // Camden's best estimate is Jan 9: it turns to "Opening soon" once the data is from Jan 2 or later
+  assert.deepEqual(label('camden-snow-bowl', '2027-01-01', '2027-01-01', '2027-01-01'), ['Not open yet', 'Jan 9, not confirmed']);
+  assert.deepEqual(label('camden-snow-bowl', '2027-01-02', '2027-01-02', '2027-01-02'), ['Opening soon', 'Jan 9, not confirmed']);
+  // The window counts from the pull, not from today
+  assert.deepEqual(label('camden-snow-bowl', '2027-01-03', '2027-01-03', '2027-01-01'), ['Not open yet', 'Jan 9, not confirmed']);
+  assert.ok(S.unconfirmed(S.resolveDay(R('camden-snow-bowl'), '2027-01-10', PRESEASON, '2027-01-02')));
+  assert.ok(!S.unconfirmed(S.resolveDay(R('camden-snow-bowl'), '2027-01-10', OPEN, '2027-01-09')));
+  // Christmas 2026
+  const xmas = '2026-12-25';
+  assert.deepEqual(label('pleasant-mountain', xmas, xmas, xmas), ['Opening soon', 'Dec 26']);
+  assert.deepEqual(label('cranmore', xmas, xmas, xmas, { status: '2', operatingStatus: 'Reopen 12/26' }), ['Opening soon', 'Dec 26']);
+  for (const id of ['mt-abram', 'big-rock']) assert.deepEqual(label(id, xmas, xmas, xmas), ['Opening soon', 'Dec 26, not confirmed'], id);
+  for (const id of ['abenaki', 'hermon-mountain', 'kanc', 'titcomb', 'quoggy-jo', 'lonesome-pine', 'mt-jefferson']) assert.deepEqual(label(id, xmas, xmas, xmas), ['Not open yet', ''], id);
+  for (const id of ['eaton-mountain', 'mt-prospect']) {
+    const d = S.resolveDay(R(id), '2027-01-16', undefined, xmas);
+    assert.deepEqual([d.status, d.label], ['after-season', 'Closed for the season'], id);
+  }
+});
+
+test('the snow report feed can push an opening back, and an opening day waits for the feed to confirm', () => {
+  const feed = (operatingStatus, reportDate, status = '5') => ({ status, operatingStatus, reportDate });
+  assert.equal(S.feedDate(feed('Plan to Open 01/09', '2026-12-25')), '2027-01-09');
+  assert.equal(S.feedDate(feed('Reopen 12/26', '2026-12-25', '2')), '2026-12-26');
+  assert.equal(S.feedDate(feed('Plan to Open 12/28', '2027-01-02')), '2026-12-28');
+  assert.equal(S.feedDate(feed('Reopen TBA', '2026-12-25', '2')), null);
+  const day = (id, date, cond, today) => S.resolveDay(R(id), date, cond, today);
+  // A newer report with a later day wins; an older one doesn't
+  const later = day('pleasant-mountain', '2026-12-28', feed('Plan to Open 12/30', '2026-12-26'), '2026-12-26');
+  assert.deepEqual([later.label, S.openingText(later)], ['Opening soon', 'Dec 30, not confirmed']);
+  assert.equal(day('pleasant-mountain', '2026-12-28', feed('Plan to Open 12/30', '2026-12-20'), '2026-12-26').status, 'open');
+  // Opening morning: hours show, marked unconfirmed until the feed says it's open
+  const plan = feed('Plan to Open 12/26', '2026-12-25');
+  assert.ok(S.unconfirmed(day('pleasant-mountain', '2026-12-26', plan, '2026-12-26')));
+  assert.ok(!S.unconfirmed(day('pleasant-mountain', '2026-12-26', OPEN, '2026-12-26')));
+  // The day after a missed opening
+  assert.equal(day('pleasant-mountain', '2026-12-27', plan, '2026-12-27').label, 'Not open yet');
+  assert.ok(S.unconfirmed(day('pleasant-mountain', '2026-12-28', plan, '2026-12-27')));
 });
 
 test('Mt. Abram: resident Thursday deal; open daily in the holiday week', () => {
@@ -238,7 +280,7 @@ test('group 1 additions: King Pine, Cranmore, Camden, Titcomb, and TBD hills', (
   // Titcomb: closed Mondays, $35 half day Tue–Thu
   assert.equal(at('titcomb', '2027-01-11').day.status, 'closed');
   assert.equal(at('titcomb', '2027-01-12').cheapest.price, 35);
-  // Hills not in the feed that haven't announced a season stay "Opening TBD", even with no feed record
+  // Hills not in the feed that haven't announced a season stay "Not open yet", even with no feed record
   for (const id of ['spruce-mountain', 'powderhouse-hill']) {
     assert.equal(S.resolveDay(R(id), '2027-01-09', undefined, '2026-12-21').status, 'tbd');
   }
@@ -326,7 +368,7 @@ test('group 4 additions: Big Moose, Mt. Jefferson, Big Rock, Quoggy Jo, Lonesome
   assert.equal(day('big-rock', '2027-01-12').status, 'closed');
   assert.equal(day('big-rock', '2027-02-16').sessions[0].start, '09:00');
   assert.ok(!S.hasNight(day('big-rock', '2027-02-17')));
-  // Opening TBD while there's no feed and no posted date
+  // Not open yet while there's no feed and no posted date
   for (const id of ['mt-jefferson', 'quoggy-jo']) assert.equal(S.resolveDay(R(id), '2027-01-16', undefined, TODAY).status, 'tbd', id);
   // Lonesome Pine: TBD until it's confirmed open; then closed Christmas, short Christmas Eve, Saturday evening ticket
   assert.equal(S.resolveDay(R('lonesome-pine'), '2027-01-16', undefined, TODAY).status, 'tbd');
@@ -340,8 +382,8 @@ test('group 4 additions: Big Moose, Mt. Jefferson, Big Rock, Quoggy Jo, Lonesome
   assert.equal(lpDay('2027-01-14').status, 'closed'); // Thursday
 });
 
-test('small community hills show Opening TBD, with their posted hours once open', () => {
-  const ids = ['abenaki', 'mt-eustis', 'kanc', 'red-hill', 'mt-prospect', 'pinnacle', 'eaton-mountain'];
+test('small community hills show Not open yet, with their posted hours once open', () => {
+  const ids = ['abenaki', 'mt-eustis', 'kanc', 'red-hill', 'pinnacle'];
   for (const id of ids) assert.equal(S.resolveDay(R(id), '2027-01-16', undefined, TODAY).status, 'tbd', id);
   const open = (id, date) => { const r = structuredClone(R(id)); delete r.season.openingTbd; return S.resolveDay(r, date, undefined, TODAY); };
   // Abenaki: non-resident $20 weekday evenings, $30 weekends and holidays; New Year's Eve closes at 5
@@ -356,8 +398,6 @@ test('small community hills show Opening TBD, with their posted hours once open'
   assert.equal(open('mt-eustis', '2027-01-16').sessions[0].end, '14:00');
   // Red Hill sells no tickets, so it has no price to rank on
   assert.equal(S.cheapestFor(open('red-hill', '2027-01-16'), []), null);
-  // Eaton has no posted hours at all
-  assert.equal(open('eaton-mountain', '2027-01-16').status, 'closed');
 });
 
 test('full-day price: tickets that start at opening; partial deals and later sessions are left out', () => {
@@ -403,6 +443,14 @@ test('a resort that reports a temporary closure shows closed today but open late
   const cond = { status: '2', operatingStatus: 'Reopen 12/26', trailsOpen: 0, trailsTotal: 60 };
   assert.equal(S.resolveDay(R('sunday-river'), '2026-12-21', cond, '2026-12-21').status, 'closed');
   assert.equal(S.resolveDay(R('sunday-river'), '2026-12-28', cond, '2026-12-21').status, 'open');
+  // Closed until the day it names, and open on that day even if the feed hasn't caught up
+  assert.equal(S.resolveDay(R('sunday-river'), '2026-12-23', cond, '2026-12-21').label, 'Closed until Dec 26');
+  assert.equal(S.resolveDay(R('sunday-river'), '2026-12-26', cond, '2026-12-26').status, 'open');
+  assert.equal(S.resolveDay(R('cranmore'), '2026-12-26', cond, '2026-12-26').status, 'open');
+  // With no day named, only today is closed; a mountain that has already opened never goes back to "Opening soon"
+  const tba = { ...cond, operatingStatus: 'Reopen TBA' };
+  assert.equal(S.resolveDay(R('sunday-river'), '2026-12-21', tba, '2026-12-21').label, 'Closed today');
+  assert.equal(S.resolveDay(R('big-moose'), '2026-12-28', { ...cond, operatingStatus: 'Reopen 12/29', reportDate: '2026-12-26' }, '2026-12-26').label, 'Closed until Dec 29');
 });
 
 test('Pleasant Mountain deals: Monday Night Madness, no Sunday PM on holiday Sundays', () => {
@@ -449,12 +497,14 @@ test('daily price refresh: every store matches a resort session, and each resort
 test('Dec 24–26 storm: closed, shortened and unconfirmed days', () => {
   const day = (id, date) => S.resolveDay(R(id), date, OPEN, TODAY);
   for (const id of ['gunstock', 'waterville-valley', 'attitash', 'wildcat', 'cannon', 'saddleback', 'king-pine', 'lost-valley']) assert.equal(day(id, '2026-12-24').status, 'closed', id);
-  for (const id of ['gunstock', 'waterville-valley', 'attitash', 'wildcat', 'cannon', 'king-pine', 'lost-valley']) assert.equal(day(id, '2026-12-25').status, 'closed', id);
+  for (const id of ['gunstock', 'waterville-valley', 'attitash', 'wildcat', 'cannon', 'saddleback', 'king-pine', 'lost-valley']) assert.equal(day(id, '2026-12-25').status, 'closed', id);
   assert.equal(S.hoursText(day('bretton-woods', '2026-12-24')), '9 AM–3 PM');
   assert.equal(S.hoursText(day('gunstock', '2026-12-26')), '9 AM–4 PM');
   assert.ok(!S.hasNight(day('gunstock', '2026-12-23')) && !S.hasNight(day('gunstock', '2026-12-26')));
-  for (const [id, date] of [['attitash', '2026-12-26'], ['wildcat', '2026-12-26'], ['big-moose', '2026-12-26'], ['black-mountain', '2026-12-26'], ['saddleback', '2026-12-25']]) assert.ok(S.unconfirmed(day(id, date)), id);
+  for (const [id, date] of [['attitash', '2026-12-26'], ['wildcat', '2026-12-26'], ['big-moose', '2026-12-27'], ['big-moose', '2026-12-28']]) assert.ok(S.unconfirmed(day(id, date)), id);
   assert.ok(!S.unconfirmed(day('attitash', '2026-12-27')));
+  assert.equal(day('big-moose', '2026-12-26').status, 'closed');
+  assert.equal(day('big-moose', '2026-12-29').status, 'open');
 });
 
 test('unconfirmed days rank below every confirmed one', () => {
@@ -495,7 +545,7 @@ test('dated notices, ended offers and blackout Thursdays', () => {
   for (const r of data.resorts) for (const n of r.notices || []) {
     assert.ok(n.text && /^https:\/\//.test(n.url) && n.dates.length, `${r.id} notice`);
   }
-  assert.equal(S.noticesFor(R('mt-abram'), '2026-12-26').length, 1);
+  assert.equal(S.noticesFor(R('mt-abram'), '2026-12-26').length, 2); // limited terrain, and the flooded road
   assert.equal(S.noticesFor(R('mt-abram'), '2027-01-10').length, 0);
   assert.ok(S.dealEnded({ dates: ['2026-12-22..2026-12-25'] }, '2026-12-26'));
   assert.ok(!S.dealEnded({ dates: ['2026-12-22..2026-12-25'] }, '2026-12-25'));

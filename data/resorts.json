@@ -279,8 +279,10 @@
       },
       "season": {
         "opening": "2026-12-26",
-        "openingNote": "Plans to open Dec 26 on the Westside, with the Skyline Chair and beginner terrain; Mainside follows as conditions allow. Mt. Abram says the Dec 24–25 rain could still change that",
-        "closing": null
+        "openingNote": "Planned for Dec 26 on the Westside, with the Skyline Chair and beginner terrain; Mainside follows as conditions allow. Mt. Abram hasn't confirmed it since the Dec 24–25 storm, and flooding has closed the road in",
+        "closing": null,
+        "openingTentative": true,
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -377,7 +379,14 @@
       ],
       "notices": [
         {
-          "text": "Expect limited terrain at first: the plan was to open the Westside's beginner slopes (Skyline Chair), with no date yet for Mainside. Mt. Abram also says the Dec 24–25 rain could still change its opening.",
+          "text": "Road closed: as of Dec 25, flooding had shut Howe Hill Road, the only way in to Mt. Abram, with no reopening time given. Call (207) 875-5000 before you drive.",
+          "dates": [
+            "2026-12-25..2026-12-28"
+          ],
+          "url": "https://snowbrains.com/mt-abram-road-closed-flooding/"
+        },
+        {
+          "text": "Expect limited terrain at first: the plan was to open the Westside's beginner slopes (Skyline Chair), with no date yet for Mainside. Mt. Abram hasn't confirmed its opening since the storm.",
           "dates": [
             "2026-12-26..2027-01-03"
           ],
@@ -416,9 +425,11 @@
         "map": "https://images.squarespace-cdn.com/content/v1/6239f187acd93328188c9223/f763df67-6493-4ae6-939c-17106f1bc7c9/AlpineMapNew.png"
       },
       "season": {
-        "opening": "2026-12-26",
-        "openingNote": "Dec 26 is a projected opening day, and the mountain is watching the Dec 24–25 rain",
-        "closing": null
+        "opening": null,
+        "openingNote": "Black Mountain called off its Dec 26 opening and will name a new day after checking conditions (posted Dec 24). The snow report feed lists Dec 27, but the mountain's own report doesn't. Call (207) 364-8977",
+        "closing": null,
+        "openingTbd": true,
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -506,22 +517,6 @@
               "priceNote": "Holiday rate, adult non-resident"
             }
           ]
-        },
-        {
-          "dates": [
-            "2026-12-26"
-          ],
-          "label": "Projected opening day",
-          "sessions": [
-            {
-              "name": "Day",
-              "start": "09:00",
-              "end": "16:00",
-              "price": 70,
-              "tentative": true,
-              "priceNote": "Holiday rate, adult non-resident"
-            }
-          ]
         }
       ],
       "deals": [
@@ -576,9 +571,9 @@
       ],
       "notices": [
         {
-          "text": "Dec 26 is a projected opening day. The mountain is watching the Dec 24–25 rain, so check its report first.",
+          "text": "Black Mountain won't open Dec 26 as planned, and hasn't named a new day. The Last Run Pub is closed that day too.",
           "dates": [
-            "2026-12-26"
+            "2026-12-25..2026-12-26"
           ],
           "url": "https://skiblackmountain.org/mountain-report"
         }
@@ -822,7 +817,7 @@
         "miles": 41
       },
       "lastChecked": "2026-12-23",
-      "hoursTentative": "Pleasant Mountain has posted hours only through Dec 29. After that, the times follow last season's pattern (night skiing 3:30–9 PM Mon–Sat).",
+      "hoursTentative": "Pleasant Mountain has posted hours only through Dec 30. After that, the times follow last season's pattern (night skiing 3:30–9 PM Mon–Sat).",
       "links": {
         "site": "https://www.pleasantmountain.com/",
         "report": "https://www.pleasantmountain.com/mountain-report",
@@ -833,8 +828,9 @@
       },
       "season": {
         "opening": "2026-12-26",
-        "openingNote": "Opens Dec 26 with the Summit Express, Rabbit Run triple and beginner carpet, on six trails",
-        "closing": null
+        "openingNote": "Opens Dec 26 with the Summit Express, Rabbit Run triple and beginner carpet, on six trails (posted Dec 22; no update since the storm)",
+        "closing": null,
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "dynamic",
@@ -963,7 +959,7 @@
         {
           "dates": [
             "2026-12-26..2026-12-27",
-            "2026-12-29"
+            "2026-12-29..2026-12-30"
           ],
           "label": "Opening week",
           "sessions": [
@@ -1034,9 +1030,9 @@
           "url": "https://www.pleasantmountain.com/mountain-report"
         },
         {
-          "text": "Its hours page lists Wednesday to Friday as closed, which we read as the days before opening: the store is selling day and night tickets for this date.",
+          "text": "Its hours page lists Thursday and Friday as closed, which we read as the days before opening: the store is selling day and night tickets for this date.",
           "dates": [
-            "2026-12-30..2027-01-01"
+            "2026-12-31..2027-01-01"
           ],
           "url": "https://www.pleasantmountain.com/hours"
         }
@@ -1168,29 +1164,10 @@
         },
         {
           "dates": [
-            "2026-12-24"
+            "2026-12-24..2026-12-25"
           ],
           "closed": true,
-          "label": "Closed Dec 24 for wind and rain"
-        },
-        {
-          "dates": [
-            "2026-12-25"
-          ],
-          "label": "Christmas Day (reopening after the storm)",
-          "sessions": [
-            {
-              "name": "Day",
-              "start": "09:00",
-              "end": "15:50",
-              "price": null,
-              "priceNote": "Not in the store's price list for this date. Check the ticket page",
-              "priceVaries": true,
-              "priceFloor": 44,
-              "priceCap": 140,
-              "tentative": true
-            }
-          ]
+          "label": "Closed Dec 24 and 25 for the storm"
         }
       ],
       "deals": [
@@ -1223,9 +1200,9 @@
       ],
       "notices": [
         {
-          "text": "Saddleback expects to reopen on Christmas Day, but says a delayed start is likely. Check its report that morning.",
+          "text": "Saddleback stayed closed on Christmas Day. It expects to be skiing Dec 26, with lifts and trails to be announced the afternoon before.",
           "dates": [
-            "2026-12-25"
+            "2026-12-25..2026-12-26"
           ],
           "url": "https://www.saddlebackmaine.com/mountain-report/"
         }
@@ -1260,8 +1237,9 @@
       "season": {
         "opening": null,
         "openingTbd": true,
-        "openingNote": "No 2026–27 opening announced yet. It opens more hours on holidays and school breaks",
-        "closing": null
+        "openingNote": "No 2026–27 opening day announced yet; it was making snow on Dec 20. It opens more hours on holidays and school breaks. Call (207) 897-4090",
+        "closing": null,
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -1355,8 +1333,9 @@
       },
       "season": {
         "opening": null,
-        "openingNote": "Opening day TBA (December). Snowmaking repairs are done and they'll make snow on the next cold nights",
-        "closing": null
+        "openingNote": "Opening day TBA. As of Dec 24 it was still closed: snowmaking repairs are done, and it will make snow on the next cold nights",
+        "closing": null,
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -1544,7 +1523,8 @@
         "opening": null,
         "openingTbd": true,
         "openingNote": "Opens when there's natural snow. Hours from its Google Maps listing (Dec 2026): Wed & Fri 7–9 PM, Sat & Sun noon–4 PM, snow permitting",
-        "closing": null
+        "closing": null,
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -1627,9 +1607,11 @@
         }
       },
       "season": {
-        "opening": null,
+        "opening": "2027-01-09",
         "openingNote": "Camden's best estimate is January 9, 2027. Mild weather has slowed snowmaking, and it will open sooner if it can (posted Dec 23)",
-        "closing": null
+        "closing": null,
+        "openingTentative": true,
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -1783,7 +1765,8 @@
       "season": {
         "opening": "2026-12-26",
         "openingNote": "Closed after its early-December start; reopens Dec 26 for daily operations",
-        "closing": null
+        "closing": null,
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "dynamic",
@@ -2463,7 +2446,7 @@
       "deals": [],
       "notices": [
         {
-          "text": "Attitash hasn't confirmed it will open Dec 26. Its hours page says TBA after the Dec 24–25 rain, so check it before you go.",
+          "text": "Attitash hasn't fully confirmed Dec 26: its Facebook page said Dec 23 it plans to reopen then, but its hours page still says TBA as of Dec 25. Check it before you go.",
           "dates": [
             "2026-12-26"
           ],
@@ -2504,7 +2487,8 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "Projected to open Dec 26, weather permitting (not confirmed). Weekday skiing starts at 4 PM. Sources disagree about Wednesdays: some listings say closed, but the rates page sells a Monday–Friday ticket and the new owners told the Bangor Daily News they'd open every day. Check Facebook or call (207) 848-5192"
+        "openingNote": "No opening day announced. On Dec 24 Hermon said its snow was still in piles, and it would look again after the rain and make more in the next cold spell. It plans to open every day this winter, with weekday skiing from 4 PM. Call (207) 848-5192",
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -2609,7 +2593,8 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "Volunteer-run T-bar hill with natural snow only; it opens once there's enough snow. Some Saturday nights too"
+        "openingNote": "Volunteer-run T-bar hill with natural snow only; it opens once there's enough snow. Season passes for 2026–27 are on sale. Some Saturday nights too",
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -2915,7 +2900,7 @@
       "deals": [],
       "notices": [
         {
-          "text": "Wildcat hasn't confirmed it will open Dec 26. Its hours page says TBA after the Dec 24–25 rain, so check it before you go.",
+          "text": "Wildcat hasn't fully confirmed Dec 26: its Facebook page said Dec 23 it plans to reopen then, weather permitting, but its hours page still says TBA as of Dec 25. Check it before you go.",
           "dates": [
             "2026-12-26"
           ],
@@ -3033,6 +3018,15 @@
           ],
           "url": "https://www.sugarloaf.com/lift-tickets/maine-and-canada-day"
         }
+      ],
+      "notices": [
+        {
+          "text": "Delayed opening on Dec 25: Sugarloaf said lifts wouldn't start before noon while it checked the hill.",
+          "dates": [
+            "2026-12-25"
+          ],
+          "url": "https://www.sugarloaf.com/mountain-report"
+        }
       ]
     },
     {
@@ -3063,7 +3057,8 @@
       "season": {
         "opening": "2026-12-26",
         "openingNote": "McIntyre's site says it reopens Dec 26, after closing for the warm spell and the storm",
-        "closing": "2027-03-28"
+        "closing": "2027-03-28",
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -4738,8 +4733,9 @@
       },
       "season": {
         "opening": "2026-12-19",
-        "openingNote": "Opened Dec 19; back open Wed Dec 23",
-        "closing": null
+        "openingNote": "Opened Dec 19. Closed for the storm; its schedule shows Dec 26 closed, Dec 27–28 to be decided and daily 9–4 from Dec 29",
+        "closing": null,
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -4802,6 +4798,13 @@
         {
           "dates": [
             "2026-12-26"
+          ],
+          "closed": true,
+          "label": "Closed Dec 26 after the storm"
+        },
+        {
+          "dates": [
+            "2026-12-27..2026-12-28"
           ],
           "label": "To be confirmed",
           "sessions": [
@@ -4870,7 +4873,8 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "No 2026–27 opening date posted. The area has been for sale since August; the owner said he'll open for skiing and tubing this winter if it doesn't sell. Natural snow only (last season started Jan 31), so call (207) 738-2377 before you go"
+        "openingNote": "No 2026–27 opening day posted. The area has been for sale since August; in September the owner said he'd open for skiing and tubing this winter if it didn't sell. Natural snow only (last season started Jan 31), so call (207) 738-2377 before you go",
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -4952,8 +4956,10 @@
       },
       "season": {
         "opening": "2026-12-26",
-        "openingNote": "Plans to open Dec 26",
-        "closing": null
+        "openingNote": "Dec 26 is tentative. Big Rock said Dec 24 it would be a late start, most likely 11 AM or noon, with the triple chair and magic carpet first",
+        "closing": null,
+        "openingTentative": true,
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -5043,13 +5049,46 @@
               "priceNote": "Online price; $50 at the window"
             }
           ]
+        },
+        {
+          "dates": [
+            "2026-12-26"
+          ],
+          "label": "Opening day, late start",
+          "sessions": [
+            {
+              "name": "Day",
+              "start": "11:00",
+              "end": "16:00",
+              "price": 60,
+              "tentative": true,
+              "priceNote": "Online price; $65 at the window. The start could be noon"
+            },
+            {
+              "name": "Half day",
+              "start": "12:00",
+              "end": "16:00",
+              "price": 45,
+              "tentative": true,
+              "priceNote": "Online price; $50 at the window"
+            }
+          ]
         }
       ],
       "deals": [],
       "totals": {
         "trails": 26,
         "lifts": 4
-      }
+      },
+      "notices": [
+        {
+          "text": "Dec 26 is tentative, with a late start (most likely 11 AM or noon). The triple chair and magic carpet open first; the top probably not before Monday, Dec 28. Big Rock promised updates on Facebook on Dec 25 and early Dec 26.",
+          "dates": [
+            "2026-12-25..2026-12-27"
+          ],
+          "url": "https://www.facebook.com/BigRockMaine/"
+        }
+      ]
     },
     {
       "id": "quoggy-jo",
@@ -5077,7 +5116,8 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "Planned a tentative opening Sat Dec 19, but its ski report still says closed. Volunteer-run, so call (207) 762-7140 before you go"
+        "openingNote": "Its tentative Dec 19 opening passed with no sign that it opened, and there's no new day. Its after-school program is set to start Jan 11. Volunteer-run, so call (207) 762-7140 before you go",
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -5173,7 +5213,8 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "We can't confirm it has opened. New England Ski History lists a Dec 12 start, but the hill's own Facebook showed snow being piled up on Dec 21 and a comment looking forward to opening. Call the lodge at (207) 834-5202 first"
+        "openingNote": "No opening day posted, and we can't confirm it has opened. It posted Dec 23 that the T-bar was turning, but not whether that was for the public. Call the lodge at (207) 834-5202 first",
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -5330,7 +5371,8 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "The town's page says tentatively Dec 26, but a Dec 22 Facebook post says snowmaking is struggling and an opening date will come soon, so don't count on Dec 26. Check Facebook or call (603) 569-5639"
+        "openingNote": "The town's page says tentatively Dec 26, but a Dec 22 Facebook post says snowmaking is struggling and an opening date will come soon, so don't count on Dec 26. Call (603) 569-5639 or check Facebook",
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -5465,7 +5507,8 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "Volunteer-run rope tow on natural snow; it opens when there's enough snow and volunteers. Check the snow report or Facebook"
+        "openingNote": "Volunteer-run rope tow on natural snow. On Dec 22 it still needed more snow for a base; it will announce opening on Facebook and its website",
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -5546,7 +5589,8 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "No opening day is posted. This season's passes start Dec 26, and it was projected to open Jan 2, 2027. Run by the Lincoln–Woodstock Recreation Department, (603) 745-8958; cancellations go on Facebook"
+        "openingNote": "It won't open Dec 26 as hoped, and has no firm day yet; it said Dec 22 it would post one soon. Run by the Lincoln–Woodstock Recreation Department, (603) 745-8958; news goes on Facebook",
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -5711,7 +5755,8 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "Members-only club: it sells no lift tickets, and the rope tow runs on natural snow when volunteers are there (recent seasons opened mid-January to early February). Days are posted on Facebook; email SkiRedHill@gmail.com"
+        "openingNote": "Members-only club: it sells no lift tickets, and the rope tow runs on natural snow when volunteers are there (recent seasons opened mid-January to early February). Days are posted on Facebook; email SkiRedHill@gmail.com",
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -5770,9 +5815,10 @@
       },
       "season": {
         "opening": null,
-        "openingTbd": true,
         "closing": null,
-        "openingNote": "Volunteer rope tow at Weeks State Park. It last ran in March 2021, its newest Facebook post (February 2022) said it was taking a year off, and there's no word on this winter"
+        "openingNote": "The volunteer tow last ran in March 2021, and the club hasn't announced anything for 2026–27. Its newest Facebook post about running (February 2022) said it was taking a year off",
+        "closedForSeason": true,
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -5838,7 +5884,8 @@
         "opening": null,
         "openingTbd": true,
         "closing": null,
-        "openingNote": "Volunteer club hill with two rope tows on natural snow; it opens when snow allows. Check the club's Facebook page or email pittsfieldpinnacle@gmail.com before going"
+        "openingNote": "Volunteer club hill with two rope tows on natural snow; it opens when snow allows. Check the club's Facebook page, call (207) 355-5906 or email pittsfieldpinnacle@gmail.com before going",
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
@@ -5915,9 +5962,10 @@
       },
       "season": {
         "opening": null,
-        "openingTbd": true,
         "closing": null,
-        "openingNote": "Didn't operate in 2025–26, and there's no announcement for this winter. The owners say they're working toward an eventual reopening"
+        "openingNote": "Eaton didn't run in 2025–26 and hasn't announced anything for 2026–27. In November 2025 the owners said they were making repairs toward an eventual reopening",
+        "closedForSeason": true,
+        "checked": "2026-12-25"
       },
       "tickets": {
         "kind": "fixed",
