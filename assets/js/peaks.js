@@ -1,6 +1,7 @@
 // The Guides tab: every mountain drawn to scale by its vertical drop, in one range to slide along.
 // No DOM here, so it can be tested on its own: app.js handles the taps and the guide below the range.
-import { LEVELS, LEVEL_NAME } from './reviews.js?v=each1';
+import { LEVELS, LEVEL_NAME, KIT, AMENITIES, LEAN } from './reviews.js?v=each1';
+import { formatShort } from './schedule.js?v=each1';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -86,4 +87,38 @@ export function peaksHTML({ peaks, id, order, level, tallest, note = '', empty =
     <article class="peak-guide" id="peak-guide" aria-labelledby="peak-title">${guide}</article>
     ${compare}` : `<p class="peaks-empty">${empty}</p>`}
   </div>`;
+}
+
+// ---------------------------------------------------------------- the full review
+const list = items => `<ul class="peak-points">${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+const small = text => `<p class="peak-small">${esc(text)}</p>`;
+const checklist = (kinds, has) => `<ul class="peak-kit">${kinds.map(([key, label]) => {
+  const [yes, detail] = has[key];
+  return `<li><b>${label}</b><em${yes === true ? ' class="yes"' : ''}>${yes === true ? 'Yes' : yes === false ? 'No' : 'Not confirmed'}</em>${detail ? `<span>${esc(detail)}</span>` : ''}</li>`;
+}).join('')}</ul>`;
+const terrain = mix => (mix ? `<div class="peak-mix" aria-hidden="true">${LEVELS.map(l => (mix[l] ? `<i class="${l}" style="flex:${mix[l]}"></i>` : '')).join('')}</div>
+      <p class="peak-key">${LEVELS.map(l => `<span>${sign(l)}${mix[l]}% ${LEVEL_NAME[l].toLowerCase()}</span>`).join('')}</p>
+      ${small(`Terrain mix from ${mix.from}`)}` : '');
+
+/** Everything in a mountain's guide past its summary and ratings, on the Guides page itself. It stays open from peak to peak. */
+export function fullReview(g, { open = false, arrow = '' } = {}) {
+  const part = (title, body) => `<section><h3>${title}</h3><div>${body}</div></section>`;
+  const about = (id, extra = '') => `<p class="peak-verdict">${esc(g.sections[id].verdict)}</p>${extra}${list(g.sections[id].points)}`;
+  return `<details class="peak-full"${open ? ' open' : ''}>
+      <summary><span class="shut">See full mountain review</span><span class="opened">Hide full mountain review</span>${arrow}</summary>
+      ${part('The facts', `<dl class="peak-facts">${g.stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${terrain(g.mix)}`)}
+      ${part('What skiers say', `<p class="peak-verdict">${esc(g.reviews.verdict)}</p>
+        <div class="peak-two"><div><h4>They liked</h4>${list(g.reviews.liked)}</div><div><h4>They didn't</h4>${list(g.reviews.disliked)}</div></div>
+        ${small(`Based on ${g.reviews.basis.replace(/^based on /i, '')}`)}`)}
+      ${part('The trails', about('trails'))}
+      ${part('The lifts', about('lifts'))}
+      ${part('Skill level', about('ability'))}
+      ${part('First timers', about('beginners', checklist(KIT, g.kit)))}
+      ${part('Skis or board', about('riders', `<p class="peak-lean">${LEAN[g.lean]}</p>`))}
+      ${part('At the lodge', about('amenities', checklist(AMENITIES, g.amenities)))}
+      ${part('The sources', `${small(`Researched ${formatShort(g.researched)}, ${g.researched.slice(0, 4)}. Everything is in our own words, so check the mountain's own site for current prices and hours.`)}
+        <ul class="peak-sources">${g.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>${s.note ? `<span>${esc(s.note)}</span>` : ''}</li>`).join('')}</ul>
+        ${g.unread ? small(`Couldn't read: ${g.unread}`) : ''}`)}
+      <button type="button" class="btn" data-peaktop>Back to the peaks</button>
+    </details>`;
 }

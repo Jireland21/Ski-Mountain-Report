@@ -7,7 +7,7 @@ import * as PS from './passes.js?v=each1';
 import * as LP from './lift.js?v=lift1';
 import { posterRun, BAR } from './posters.js?v=run1';
 import * as PL from './planner.js?v=cal1';
-import * as PK from './peaks.js?v=peaks1';
+import * as PK from './peaks.js?v=peaks2';
 
 const PLAN_DAYS = 14;
 const PREFS_KEY = 'smr:prefs:v1';
@@ -102,6 +102,7 @@ const state = {
   level: '', // Guides filter: '', 'beginner', 'intermediate' or 'advanced'
   peakOrder: 'near', // how the Guides line the mountains up (PK.ORDERS)
   guideId: null, // the mountain picked in the Guides; until one is, the first in the range shows
+  guideFull: false, // whether the Guides show each mountain's full review, for this visit
   compareSort: null, // comparison table: null (nearest first) or { key: 'name', a level, 'ability' or 'overall', dir: 'asc' or 'desc' }
   mapOpen: '', // the mountain whose trail map menu is open
   passes: null, // data/passes.json: every season pass, with the mountains it works at
@@ -1498,8 +1499,8 @@ function bindPeaks() {
     else if (d.peakorder) again(() => { state.peakOrder = d.peakorder; }, `[data-peakorder="${d.peakorder}"]`);
     else if (d.slide) { const row = $('.peaks-row', el); row.scrollBy({ left: d.slide * row.clientWidth * .75, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); }
     else if (d.csort) sortCompare(RV.nextSort(sortNow(), d.csort));
-    else if (d.guide) { // from the table: back up to the range, with that mountain picked
-      pickPeak(d.guide);
+    else if (d.guide || d.peaktop != null) { // from the table or the end of a review: back up to the range
+      if (d.guide) pickPeak(d.guide);
       window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       $('.peak[aria-pressed="true"]', el).focus({ preventScroll: true });
     }
@@ -1507,6 +1508,7 @@ function bindPeaks() {
   el.addEventListener('change', e => {
     if (e.target.id === 'compare-sort') sortCompare(COMPARE_SORTS.find(([v]) => v === e.target.value)[2]);
   });
+  el.addEventListener('toggle', e => { if (e.target.matches('.peak-full')) state.guideFull = e.target.open; }, true);
   el.addEventListener('keydown', e => {
     const b = e.target.closest('.peak');
     if (!b || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -1534,7 +1536,8 @@ function pickPeak(id) {
   centerPeak();
 }
 
-// Below the range: a short guide, then two ways on. Everything else about the mountain, the full review included, is in its details.
+// Below the range: a short guide and two ways on, then the full review, which opens in place.
+// The same review as ski posters opens only from the mountain's details.
 function peakGuideHTML(r) {
   const g = state.reviews[r.id];
   const d = driveOf(r);
@@ -1549,7 +1552,8 @@ function peakGuideHTML(r) {
     <div class="peak-links">
       <div class="actions"><button type="button" class="btn primary to-detail" data-r="${esc(r.id)}">Mountain details</button>${mapButton(r)}</div>
       ${mapNote(r)}
-    </div>`;
+    </div>
+    ${PK.fullReview(g, { open: state.guideFull, arrow: icon('chev') })}`;
 }
 
 // The comparison table's columns, and what each sort order is called.

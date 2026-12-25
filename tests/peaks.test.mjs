@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { drawnHeight, lineUp, peaksHTML, sign, vertical } from '../assets/js/peaks.js';
-import { LEVELS } from '../assets/js/reviews.js';
+import { drawnHeight, fullReview, lineUp, peaksHTML, sign, vertical } from '../assets/js/peaks.js';
+import { LEVELS, SECTIONS } from '../assets/js/reviews.js';
 
 const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const { resorts } = JSON.parse(read('data/resorts.json'));
@@ -73,4 +73,23 @@ test('with no mountains left it says so, and names are made safe', () => {
   const odd = page({ peaks: [{ id: 'x', short: '<b>Tom & Co</b>', feet: null, vertical: undefined, drive: '' }], id: 'x' });
   assert.match(odd, /&lt;b&gt;Tom &amp; Co&lt;\/b&gt;/);
   assert.doesNotMatch(odd, /undefined|NaN|null|peak-ft/);
+});
+
+test('the full review on the page leaves nothing out, for every mountain', () => {
+  const safe = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  for (const r of resorts) {
+    const g = guides[r.id];
+    const html = fullReview(g);
+    assert.doesNotMatch(html, /undefined|NaN|null|\[object/, r.id);
+    assert.doesNotMatch(html, /★|☆|\d(\.\d)?\s*(\/\s*5\b|out of 5|stars?\b)/i, r.id);
+    const words = [
+      g.reviews.verdict, ...g.reviews.liked, ...g.reviews.disliked, g.reviews.basis.replace(/^based on /i, ''),
+      ...SECTIONS.flatMap(([id]) => [g.sections[id].verdict, ...g.sections[id].points]),
+      ...g.stats.flat(), ...g.sources.flatMap(s => [s.name, s.url, s.note || '']), g.unread || '', g.mix?.from || '',
+      ...[...Object.values(g.kit), ...Object.values(g.amenities)].map(([, detail]) => detail),
+    ];
+    for (const w of words) assert.ok(html.includes(safe(w)), `${r.id} leaves out: ${w}`);
+  }
+  assert.doesNotMatch(fullReview(guides.sugarloaf), /<details[^>]* open/);
+  assert.match(fullReview(guides.sugarloaf, { open: true }), /<details[^>]* open/);
 });
