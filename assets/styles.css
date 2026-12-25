@@ -232,6 +232,7 @@ h1, h2, h3 { margin: 0; }
 .fold > summary::-webkit-details-marker { display: none; }
 .fold > summary::after { content: "▾"; margin-left: auto; transition: transform .15s; }
 .fold[open] > summary::after { transform: rotate(180deg); }
+.fold-note { margin: 0; padding: 10px 20px 2px; color: var(--muted); font-size: 13px; }
 .fold .n { padding: 1px 8px; border-radius: 999px; background: var(--track); font-size: 12.5px; }
 .list-foot { margin: 0; padding: 16px 20px 28px; color: var(--muted); font-size: 12.5px; }
 
@@ -239,6 +240,8 @@ h1, h2, h3 { margin: 0; }
 .chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: bold; white-space: nowrap; }
 .chip.open { background: #dcefe9; color: var(--teal); }
 .chip.soon { background: #e4edf8; color: #29609a; }
+.chip.opening { background: #29609a; color: #fff; }
+.chip-when { display: inline-block; white-space: nowrap; font-size: 13px; color: var(--muted); }
 .chip.tbd, .chip.est { background: var(--warn-soft); color: var(--warn); }
 .chip.closed { background: #eceeee; color: var(--muted); }
 
@@ -268,6 +271,7 @@ h1, h2, h3 { margin: 0; }
 .sw { width: 11px; height: 11px; border-radius: 50%; background: var(--teal); }
 .sw.top { background: var(--orange); }
 .sw.closed { background: var(--gray-pin); }
+.sw.soon { background: #fff; border: 2px solid #29609a; }
 .sw.notyet { background: #fff; border: 2px solid var(--gray-pin); }
 .map .leaflet-control-zoom { border: 0; box-shadow: 0 2px 8px rgba(16, 47, 64, .18); border-radius: 10px; overflow: hidden; }
 .map .leaflet-control-zoom a { color: var(--ink); }
@@ -298,9 +302,10 @@ h1, h2, h3 { margin: 0; }
 .mpin.top .mlabel b { color: #b6461d; }
 .mpin .mlabel b.alt { color: var(--muted); font-weight: normal; }
 .mpin.closed .mpin-dot { background: var(--gray-pin); }
-.mpin.notyet .mpin-dot { left: -11px; top: -11px; width: 22px; height: 22px; background: #fff; color: var(--gray-pin); border-color: var(--gray-pin); }
-.mpin.notyet .mpin-dot .ic { width: 12px; height: 12px; }
-.mpin.closed .mlabel, .mpin.notyet .mlabel { font-weight: normal; color: var(--muted); background: rgba(255, 255, 255, .92); }
+.mpin.notyet .mpin-dot, .mpin.soon .mpin-dot { left: -11px; top: -11px; width: 22px; height: 22px; background: #fff; color: var(--gray-pin); border-color: var(--gray-pin); }
+.mpin.soon .mpin-dot { color: #29609a; border-color: #29609a; }
+.mpin.notyet .mpin-dot .ic, .mpin.soon .mpin-dot .ic { width: 12px; height: 12px; }
+.mpin.closed .mlabel, .mpin.notyet .mlabel, .mpin.soon .mlabel { font-weight: normal; color: var(--muted); background: rgba(255, 255, 255, .92); }
 .mpin.far { opacity: .5; }
 .start-dot {
   position: absolute; left: -9px; top: -9px; width: 18px; height: 18px;

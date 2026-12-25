@@ -76,37 +76,75 @@ export function seasonState(cond) {
   return { known: true, open: open && !preSeason && !closedForSeason && !tempClosed, preSeason, closedForSeason, tempClosed };
 }
 
+/** The day in a feed status like "Plan to Open 01/09" or "Reopen 12/26", or null when it names none ("Reopen TBA"). */
+export function feedDate(cond, today = todayET()) {
+  const m = /open\D{0,12}\b(\d{1,2})\/(\d{1,2})\b/i.exec(cond?.operatingStatus || '');
+  if (!m) return null;
+  // The feed gives no year, and a season runs over New Year's: use the year that lands nearest the report's date.
+  const ref = cond.reportDate || today;
+  const year = Number(ref.slice(0, 4));
+  const near = d => Math.abs(toUTC(d) - toUTC(ref));
+  return [year - 1, year, year + 1].map(y => `${y}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`).sort((a, b) => near(a) - near(b))[0];
+}
+
+/**
+ * The opening (or reopening) day a mountain plans: { date, firm }, or { date: null }.
+ * Ours comes from the mountain itself; a later day in a newer snow report means it was pushed back.
+ * firm is false when the mountain calls the day tentative, or only the feed gives it.
+ */
+export function plannedOpening(resort, cond, today = todayET()) {
+  const season = resort.season || {};
+  if (season.openingTbd) return { date: null, firm: false };
+  const state = seasonState(cond);
+  const fromFeed = state.preSeason || state.tempClosed ? feedDate(cond, today) : null;
+  if (!season.opening) return { date: state.preSeason ? fromFeed : null, firm: false };
+  // A mountain that has opened and shut again ("Reopen 12/29") is closed for now, not waiting to open.
+  const opened = state.tempClosed && season.opening < today;
+  const newer = !opened && fromFeed > season.opening && (cond.reportDate || '') >= (season.checked || resort.lastChecked || '');
+  return newer ? { date: fromFeed, firm: false } : { date: season.opening, firm: !season.openingTentative };
+}
+
+/** "Opening soon" covers this many days from the date the data was last pulled. */
+export const SOON_DAYS = 7;
+
 /**
  * What a resort is doing on a given date.
  * Returns { status, sessions, label, note }
  *   status: 'open' | 'closed' | 'before-season' | 'after-season' | 'tbd'
+ * Before the season the label is "Opening soon" (a planned day within SOON_DAYS of `pulled`, the date the data was
+ * last pulled) or "Not open yet", with soon: true/false, and opening + firm when a day is planned.
+ * A hill that isn't running this winter (season.closedForSeason) is "Closed for the season".
  */
-export function resolveDay(resort, date, cond, today = todayET()) {
+export function resolveDay(resort, date, cond, today = todayET(), pulled = today) {
   const season = resort.season || {};
   const state = seasonState(cond);
 
   if (season.closing && date > season.closing) {
     return { status: 'after-season', sessions: [], label: 'Season over', note: `Season ended ${formatShort(season.closing)}` };
   }
-  if (state.closedForSeason) {
-    return { status: 'after-season', sessions: [], label: 'Closed for season', note: cond.operatingStatus || '' };
+  if (state.closedForSeason || (season.closedForSeason && !state.open)) {
+    return { status: 'after-season', sessions: [], label: 'Closed for the season', note: season.openingNote || cond?.operatingStatus || '' };
   }
-  if (season.openingTbd && !(state.known && state.open)) {
-    // Hills not in the conditions feed that haven't announced their season.
-    return { status: 'tbd', sessions: [], label: 'Opening TBD', note: season.openingNote || '' };
+  const plan = plannedOpening(resort, cond, today);
+  const notOpen = (status, opening, note) => {
+    const soon = !!opening && opening <= addDays(pulled, SOON_DAYS);
+    return { status, sessions: [], label: soon ? 'Opening soon' : 'Not open yet', soon, opening, firm: !!opening && plan.firm, note };
+  };
+  if (season.openingTbd && !state.open) {
+    // No opening day from the mountain yet.
+    return notOpen('tbd', null, season.openingNote || '');
   }
-  if (season.opening && date < season.opening) {
-    return { status: 'before-season', sessions: [], label: `Opens ${formatShort(season.opening)}`, note: season.openingNote || '' };
+  if (plan.date && date < plan.date) return notOpen('before-season', plan.date, season.openingNote || '');
+  if (state.preSeason) {
+    if (!plan.date) return notOpen('tbd', null, season.openingNote || cond.operatingStatus || '');
+    // The planned day has passed and the resort still reports it hasn't opened.
+    if (date === today && plan.date < today) return notOpen('tbd', null, cond.operatingStatus || '');
   }
-  if (!season.opening && state.known && state.preSeason) {
-    return { status: 'tbd', sessions: [], label: 'Opening TBD', note: season.openingNote || cond.operatingStatus || '' };
-  }
-  if (date === today && state.tempClosed) {
-    return { status: 'closed', sessions: [], label: 'Closed today', note: cond.operatingStatus || '' };
-  }
-  if (season.opening && date === today && state.known && state.preSeason) {
-    // Planned to be open today but the resort still reports pre-season (delayed opening).
-    return { status: 'tbd', sessions: [], label: 'Not open yet', note: cond.operatingStatus || '' };
+  if (state.tempClosed && date >= today) {
+    const back = feedDate(cond, today);
+    if (back ? date < back : date === today) {
+      return { status: 'closed', sessions: [], label: date === today ? 'Closed today' : `Closed until ${formatShort(back)}`, note: cond.operatingStatus || '' };
+    }
   }
 
   let sessions = [];
@@ -132,6 +170,9 @@ export function resolveDay(resort, date, cond, today = todayET()) {
     return { status: 'closed', sessions: [], label: closedLabel || 'Closed', note: matched ? '' : 'Not a scheduled operating day' };
   }
   sessions.sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+  // Until the resort reports it's open, a tentative opening, or one planned for today or missed, isn't confirmed.
+  const unsure = plan.date && !state.open && (!plan.firm || (state.preSeason && plan.date <= today));
+  if (unsure) sessions = sessions.map(s => ({ ...s, tentative: true }));
   return { status: 'open', sessions: withDatePrices(resort, date, sessions), label, note: '' };
 }
 
@@ -190,6 +231,11 @@ export function noticesFor(resort, date) {
 /** True once every date a deal lists is in the past. A deal with no dates never ends. */
 export function dealEnded(deal, today = todayET()) {
   return Array.isArray(deal.dates) && deal.dates.every(s => (s.split('..')[1] || s) < today);
+}
+
+/** The planned day for a mountain that isn't open yet: "Dec 26" or "Dec 26, not confirmed"; '' when there isn't one. */
+export function openingText(day) {
+  return day?.opening ? `${formatShort(day.opening)}${day.firm ? '' : ', not confirmed'}` : '';
 }
 
 /** An open day whose every session is unconfirmed: the mountain hasn't said it will open. */

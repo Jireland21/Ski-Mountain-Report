@@ -12,7 +12,8 @@ const TABS = ['mountains', 'planner', 'reviews', 'deals'];
 const PRICE_MODES = ['full', 'beginner'];
 const DEFAULT_WEIGHTS = { price: 5, trails: 3, extras: 1 };
 // Mountains whose season hasn't started (or has ended) fold away at the bottom of the list.
-const NOT_IN_SEASON = new Set(['tbd', 'before-season', 'after-season']);
+const NOT_OPEN_YET = new Set(['tbd', 'before-season']);
+const NOT_IN_SEASON = new Set([...NOT_OPEN_YET, 'after-season']);
 const METERS_PER_MILE = 1609.344;
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -76,6 +77,7 @@ const state = {
   resorts: [],
   cond: {},
   condMeta: null,
+  pulled: '', // the date (Eastern) the conditions were last pulled; "Opening soon" counts from it
   origin: null,
   drives: {},
   drivesLive: false,
@@ -89,7 +91,7 @@ const state = {
   today: S.todayET(),
   date: S.todayET(), // the ski date the list, map and planner show
   weather: {},
-  folds: { notYet: false, outside: false },
+  folds: { soon: true, notYet: false, over: false, outside: false },
   paneId: null, // the mountain open in the desktop detail pane
   picking: false, // waiting for a map tap to set the starting point
   favs: [], // favorite mountain ids, in the order they were starred
@@ -160,7 +162,7 @@ const byId = id => state.resorts.find(r => r.id === id);
 
 function info(r, date) {
   const cond = state.cond[r.id];
-  const day = S.resolveDay(r, date, cond, state.today);
+  const day = S.resolveDay(r, date, cond, state.today, state.pulled);
   const allDeals = S.dealsFor(r, date, day);
   // Packages (lodging, multi-day packs) are listed but don't count as a day's lift-ticket deal.
   const deals = allDeals.filter(d => d.type !== 'package' && S.dealEligible(d, { mainer: state.mainer }));
@@ -198,18 +200,18 @@ function rankFor(date) {
 function nextOpen(r, fromDate, maxDays = 30) {
   for (let i = 1; i <= maxDays; i++) {
     const d = S.addDays(fromDate, i);
-    if (S.resolveDay(r, d, state.cond[r.id], state.today).status === 'open') return d;
+    if (S.resolveDay(r, d, state.cond[r.id], state.today, state.pulled).status === 'open') return d;
   }
   return null;
 }
 
 function upcomingDeals(r, fromDate, days = 21, limit = 2) {
   // Skip deals already running on fromDate: the details list those above.
-  const seen = new Set(S.dealsFor(r, fromDate, S.resolveDay(r, fromDate, state.cond[r.id], state.today)).map(d => d.id));
+  const seen = new Set(S.dealsFor(r, fromDate, S.resolveDay(r, fromDate, state.cond[r.id], state.today, state.pulled)).map(d => d.id));
   const out = [];
   for (let i = 1; i <= days && out.length < limit; i++) {
     const date = S.addDays(fromDate, i);
-    const day = S.resolveDay(r, date, state.cond[r.id], state.today);
+    const day = S.resolveDay(r, date, state.cond[r.id], state.today, state.pulled);
     for (const d of S.dealsFor(r, date, day)) {
       if (seen.has(d.id) || !S.dealEligible(d, { mainer: state.mainer })) continue;
       seen.add(d.id);
@@ -358,8 +360,10 @@ function statusChip(r, day, date) {
     }
     return `<span class="chip open">Open</span>`;
   }
-  if (day.status === 'before-season') return `<span class="chip soon">${esc(day.label)}</span>`;
-  if (day.status === 'tbd') return `<span class="chip tbd">${esc(day.label)}</span>`;
+  if (NOT_OPEN_YET.has(day.status)) {
+    const when = S.openingText(day);
+    return `<span class="chip ${day.soon ? 'opening' : 'tbd'}">${esc(day.label)}</span>${when ? ` <span class="chip-when">${esc(when)}</span>` : ''}`;
+  }
   if (day.status === 'after-season') return `<span class="chip closed">${esc(day.label)}</span>`;
   return `<span class="chip closed">${date === state.today ? 'Closed today' : esc(day.label || 'Closed')}</span>`;
 }
@@ -532,11 +536,16 @@ function renderList() {
   const favs = rows.filter(x => isFav(x.r.id));
   const rest = rows.filter(x => !isFav(x.r.id));
   const main = rest.filter(x => x.inR && !NOT_IN_SEASON.has(x.i.day.status));
-  const notYet = rest.filter(x => x.inR && NOT_IN_SEASON.has(x.i.day.status));
+  const idle = rest.filter(x => x.inR && NOT_IN_SEASON.has(x.i.day.status));
+  const over = idle.filter(x => x.i.day.status === 'after-season');
+  const byOpening = (a, b) => (a.i.day.opening || '9').localeCompare(b.i.day.opening || '9'); // keeps the chosen sort within a day
+  const soon = idle.filter(x => x.i.day.soon).sort(byOpening);
+  const notYet = idle.filter(x => !x.i.day.soon && x.i.day.status !== 'after-season').sort(byOpening);
   const outside = rest.filter(x => !x.inR);
   const favsCoverRange = favs.some(x => x.inR && !NOT_IN_SEASON.has(x.i.day.status));
   const list = (xs, cls = '') => `<ul class="mlist ${cls}">${xs.map(x => rowHTML(x.r, x.i, date, cls === 'far' || !x.inR)).join('')}</ul>`;
-  const overSeason = notYet.some(x => x.i.day.status === 'after-season');
+  const fold = (key, title, xs, note = '') => (xs.length ? `<details class="fold" data-fold="${key}" ${state.folds[key] ? 'open' : ''}>
+      <summary>${title} <span class="n">${xs.length}</span></summary>${note ? `<p class="fold-note">${note}</p>` : ''}${list(xs)}</details>` : '');
 
   el.innerHTML = `
     <div class="list-head">
@@ -556,9 +565,10 @@ function renderList() {
       ${priceSegHTML()}
     </div>
     ${favs.length ? `<h2 class="sec-head">${icon('starFill')}Favorites</h2>${list(favs)}${main.length ? '<h2 class="sec-head">Other mountains</h2>' : ''}` : ''}
-    ${main.length ? list(main) : favsCoverRange ? '' : notYet.length ? '<p class="empty">No mountain in your range has started its season yet.</p>' : emptyRange()}
-    ${notYet.length ? `<details class="fold" data-fold="notYet" ${state.folds.notYet ? 'open' : ''}>
-      <summary>${overSeason ? 'Not open this season' : 'Not open yet'} <span class="n">${notYet.length}</span></summary>${list(notYet)}</details>` : ''}
+    ${main.length ? list(main) : favsCoverRange ? '' : idle.length ? '<p class="empty">No mountain in your range has started its season yet.</p>' : emptyRange()}
+    ${fold('soon', 'Opening soon', soon, `Planned to open by ${S.formatShort(S.addDays(state.pulled, S.SOON_DAYS))}, within ${S.SOON_DAYS} days of our last update (${S.formatShort(state.pulled)})`)}
+    ${fold('notYet', 'Not open yet', notYet)}
+    ${fold('over', 'Closed for the season', over)}
     ${outside.length ? `<details class="fold" data-fold="outside" ${state.folds.outside ? 'open' : ''}>
       <summary>Outside your drive range <span class="n">${outside.length}</span></summary>${list(outside, 'far')}</details>` : ''}
     <p class="list-foot">${state.prices === 'beginner'
@@ -639,7 +649,7 @@ function detailHTML(r, date, kind) {
   // On a closed day, leave out the ones for skiing that day of the week.
   const shownDeals = S.dealsFor(r, date, day, { includeInfo: true }).filter(d => day.status === 'open' || !d.days);
   const notices = S.noticesFor(r, date);
-  const usual = day.status === 'tbd' ? S.usualHours(r) : null;
+  const usual = NOT_OPEN_YET.has(day.status) ? S.usualHours(r) : null;
   const late = S.lateDay(day);
   const base = c && (c.baseMin || c.baseMax) ? (c.baseMin && c.baseMax && c.baseMin !== c.baseMax ? `${c.baseMin}–${c.baseMax}"` : `${c.baseMax || c.baseMin}"`) : '—';
   const sessions = day.sessions.map(s => `<li><span class="t">${esc(s.name)}</span> ${S.fmtSpan(s.start, s.end)}
@@ -685,7 +695,7 @@ function detailHTML(r, date, kind) {
         <h2>Hours &amp; tickets · ${S.formatDay(date)}</h2>
         ${day.status === 'open'
           ? `<ul class="sessions">${sessions}</ul>${day.label ? `<p class="note">${esc(day.label)}</p>` : ''}`
-          : `<p>${esc(day.label || 'Closed')}${next ? ` <span class="note">· next open day ${S.formatDay(next)}</span>` : ''}</p>
+          : `<p>${esc(day.label || 'Closed')}${S.openingText(day) ? `: ${esc(S.openingText(day))}` : next ? ` <span class="note">· next open day ${S.formatDay(next)}</span>` : ''}</p>
              ${day.note && day.note !== c?.operatingStatus ? `<p class="note">${esc(day.note)}</p>` : ''}
              ${usual ? `<p class="note"><b>${usual.last ? 'Last posted hours' : 'Usual hours'}:</b> ${esc(usual.text)}</p>` : ''}`}
         <dl class="facts">
@@ -697,7 +707,7 @@ function detailHTML(r, date, kind) {
               <a href="${esc(t.source)}" target="_blank" rel="noopener">Source ↗</a>${r.datePrices ? ` · <a href="${esc(r.datePrices.source)}" target="_blank" rel="noopener">Prices by date ↗</a>` : ''}</div></details></dd>
           ${beginnerHTML(r, i)}
         </dl>
-        ${c?.operatingStatus && day.status !== 'open' ? `<p class="warnline">Resort says: ${esc(c.operatingStatus)}</p>` : ''}
+        ${c?.operatingStatus && day.status !== 'open' ? `<p class="warnline">Snow report feed says: ${esc(c.operatingStatus)}</p>` : ''}
         ${r.hoursTentative ? `<p class="warnline">${esc(r.hoursTentative)}</p>` : ''}
       </section>
 
@@ -785,7 +795,7 @@ function loadLeaflet() {
 
 function renderMap() {
   $('#map-legend').innerHTML = `<span><span class="sw open"></span>Open<span class="long"> · ${state.prices === 'beginner' ? 'beginner price (gray: full day)' : 'full-day price'}</span></span><span><span class="sw top"></span>Best pick</span>
-    <span><span class="sw closed"></span>Closed<span class="long"> that day</span></span><span><span class="sw notyet"></span>Not open yet</span>`;
+    <span><span class="sw closed"></span>Closed<span class="long"> that day</span></span><span><span class="sw soon"></span>Opening soon</span><span><span class="sw notyet"></span>Not open yet</span>`;
   updateSetStart();
   loadLeaflet().then(drawMap).catch(err => {
     if (!mapUI.map) $('#map').innerHTML = `<p class="empty">The map couldn't load (${esc(err.message)}). Check your connection and reload.</p>`;
@@ -828,9 +838,9 @@ function drawMap(L) {
   const topId = ranked[0]?.resort.id;
   const pos = new Map(ranked.map((c, idx) => [c.resort.id, idx]));
   const items = state.resorts.map(r => ({ r, i: info(r, date), inR: inRange(r) }));
-  const kindOf = x => (x.i.day.status === 'open' ? (x.r.id === topId ? 'top' : 'open') : NOT_IN_SEASON.has(x.i.day.status) ? 'notyet' : 'closed');
-  // Most important first: ranked picks in range, other open ones by price, closed, not open yet, then out of range.
-  const priority = x => (x.inR ? 0 : 5000) + (pos.has(x.r.id) ? pos.get(x.r.id) : kindOf(x) === 'open' ? 1000 + (x.i.shown.opt?.price ?? 999) : kindOf(x) === 'closed' ? 3000 : 4000);
+  const kindOf = x => (x.i.day.status === 'open' ? (x.r.id === topId ? 'top' : 'open') : x.i.day.soon ? 'soon' : NOT_OPEN_YET.has(x.i.day.status) ? 'notyet' : 'closed');
+  // Most important first: ranked picks in range, other open ones by price, opening soon, closed, not open yet, then out of range.
+  const priority = x => (x.inR ? 0 : 5000) + (pos.has(x.r.id) ? pos.get(x.r.id) : kindOf(x) === 'open' ? 1000 + (x.i.shown.opt?.price ?? 999) : { soon: 2000, closed: 3000 }[kindOf(x)] ?? 4000);
   items.sort((a, b) => priority(a) - priority(b) || a.r.name.localeCompare(b.r.name));
   // A strict stacking order (Leaflet otherwise stacks by latitude), so a more important pin's label is never under another dot.
   const zFor = k => (items.length - k) * 2000;
@@ -1664,6 +1674,7 @@ async function init() {
     state.resorts = S.attachPrices(data.resorts, prices);
     state.cond = S.attachTotals(cond?.resorts || {}, data.resorts);
     state.condMeta = cond ? { updatedAt: cond.updatedAt, source: cond.source } : null;
+    state.pulled = cond?.updatedAt ? S.todayET(new Date(cond.updatedAt)) : state.today;
   } catch (err) {
     $('#list-pane').innerHTML = `<p class="empty">Couldn't load mountain data (${esc(err.message)}).</p>`;
     return;
