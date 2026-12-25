@@ -453,6 +453,37 @@ test('a resort that reports a temporary closure shows closed today but open late
   assert.equal(S.resolveDay(R('big-moose'), '2026-12-28', { ...cond, operatingStatus: 'Reopen 12/29', reportDate: '2026-12-26' }, '2026-12-26').label, 'Closed until Dec 29');
 });
 
+test("a mountain's own reopening day is used until a newer report says otherwise", () => {
+  const r = { ...R('cranmore'), season: { opening: '2026-12-26', checked: '2026-12-25', closing: null } };
+  const tba = reportDate => ({ status: '2', operatingStatus: 'Reopen TBA', trailsOpen: 0, trailsTotal: 60, reportDate });
+  assert.equal(S.resolveDay(r, '2026-12-25', tba('2026-12-25'), '2026-12-25').label, 'Opening soon');
+  // On the day itself, yesterday's "Reopen TBA" doesn't overrule the mountain: hours show, not confirmed
+  const day = S.resolveDay(r, '2026-12-26', tba('2026-12-25'), '2026-12-26');
+  assert.equal(day.status, 'open');
+  assert.ok(S.unconfirmed(day));
+  // A report from that morning that still gives no day does
+  assert.equal(S.resolveDay(r, '2026-12-26', tba('2026-12-26'), '2026-12-26').label, 'Closed today');
+  // And the usual open report clears the doubt
+  assert.ok(!S.unconfirmed(S.resolveDay(r, '2026-12-26', { ...OPEN, reportDate: '2026-12-26' }, '2026-12-26')));
+});
+
+test('running hours: overlapping and back-to-back sessions close when the last one does', () => {
+  const at = (h, m = 0) => h * 60 + m;
+  const day = (...spans) => ({ sessions: spans.map(([start, end]) => ({ start, end })) });
+  const overlap = day(['09:00', '16:00'], ['12:30', '16:00'], ['15:00', '18:00']);
+  assert.equal(S.runningHours(overlap, at(10)).end, '18:00');
+  assert.equal(S.runningHours(overlap, at(15, 30)).end, '18:00');
+  assert.equal(S.runningHours(overlap, at(18)), null);
+  assert.equal(S.runningHours(day(['09:00', '16:00'], ['16:00', '20:00']), at(15, 59)).end, '20:00');
+  // A real break between day and night skiing is still a break
+  const gap = day(['17:00', '21:00'], ['09:00', '16:00']);
+  assert.equal(S.runningHours(gap, at(15, 30)).end, '16:00');
+  assert.equal(S.runningHours(gap, at(16, 30)), null);
+  assert.equal(S.runningHours(gap, at(17)).end, '21:00');
+  assert.equal(S.runningHours(gap, at(8)), null);
+  assert.equal(S.runningHours(day([null, null]), at(12)), null);
+});
+
 test('Pleasant Mountain deals: Monday Night Madness, no Sunday PM on holiday Sundays', () => {
   assert.equal(at('pleasant-mountain', '2027-01-11').cheapest.price, 26);
   assert.ok(at('pleasant-mountain', '2027-01-10').deals.some(d => d.id === 'pm-sunday-pm'));

@@ -140,8 +140,11 @@ export function resolveDay(resort, date, cond, today = todayET(), pulled = today
     // The planned day has passed and the resort still reports it hasn't opened.
     if (date === today && plan.date < today) return notOpen('tbd', null, cond.operatingStatus || '');
   }
+  let ownReopening = null; // our reopening day, where the feed gives none and its report is older than that day
   if (state.tempClosed && date >= today) {
-    const back = feedDate(cond, today);
+    const named = feedDate(cond, today);
+    if (!named && season.opening > (cond.reportDate || today)) ownReopening = season.opening;
+    const back = named || ownReopening;
     if (back ? date < back : date === today) {
       return { status: 'closed', sessions: [], label: date === today ? 'Closed today' : `Closed until ${formatShort(back)}`, note: cond.operatingStatus || '' };
     }
@@ -171,7 +174,7 @@ export function resolveDay(resort, date, cond, today = todayET(), pulled = today
   }
   sessions.sort((a, b) => (a.start || '').localeCompare(b.start || ''));
   // Until the resort reports it's open, a tentative opening, or one planned for today or missed, isn't confirmed.
-  const unsure = plan.date && !state.open && (!plan.firm || (state.preSeason && plan.date <= today));
+  const unsure = plan.date && !state.open && (!plan.firm || (state.preSeason && plan.date <= today) || (ownReopening && ownReopening <= today));
   if (unsure) sessions = sessions.map(s => ({ ...s, tentative: true }));
   return { status: 'open', sessions: withDatePrices(resort, date, sessions), label, note: '' };
 }
@@ -372,6 +375,22 @@ export function priceForMode(fullDay, beginner, mode) {
   if (mode !== 'beginner') return { opt: fullDay, kind: 'full' };
   if (beginner?.price != null && (!fullDay || beginner.price < fullDay.price)) return { opt: beginner, kind: 'beginner' };
   return { opt: fullDay, kind: 'full', why: !beginner ? 'none' : beginner.price == null ? 'unposted' : 'cheaper' };
+}
+
+/**
+ * The lift hours running at `minutes` past midnight, as { start, end }, or null between or outside sessions.
+ * Sessions that overlap or follow straight on count as one stretch: day skiing to 4 with twilight 3 to 6 ends at 6.
+ */
+export function runningHours(day, minutes) {
+  const at = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const spans = day.sessions.filter(s => s.start && s.end).map(s => ({ start: s.start, end: s.end })).sort((a, b) => at(a.start) - at(b.start));
+  const stretches = [];
+  for (const s of spans) {
+    const last = stretches.at(-1);
+    if (!last || at(s.start) > at(last.end)) stretches.push(s);
+    else if (at(s.end) > at(last.end)) last.end = s.end;
+  }
+  return stretches.find(s => at(s.start) <= minutes && minutes < at(s.end)) || null;
 }
 
 export function hasNight(day) {
