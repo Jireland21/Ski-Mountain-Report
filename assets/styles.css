@@ -780,3 +780,22 @@ dialog.sheet::backdrop { background: rgba(16, 47, 64, .45); }
   .tabs button .ic { display: none; }
   .units button { padding: 6px 5px; }
 }
+
+/* Keep Leaflet sized while collapsed so that hidden maps can still fit results. */
+#map-toggle { display: none; }
+.mlist .link-btn {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  top: calc(50% + 7px); left: 24px; width: 85px; height: 32px;
+  border-radius: 16px; font-size: 12px; font-weight: 700;
+}
+@media (max-width: 899px) {
+  .mlist .link-btn { left: 16px; top: calc(50% + 1px); width: 80px; }
+  #map-toggle {
+    display: flex; justify-content: center; align-items: center; gap: 8px;
+    width: 100%; min-height: 44px; color: var(--ink); background: var(--teal-soft);
+    border: 0; border-bottom: 1px solid var(--line); font-weight: 700;
+  }
+  #map-toggle[aria-expanded="false"] + .split .map-pane {
+    visibility: hidden; position: absolute; left: 0; right: 0; pointer-events: none;
+  }
+}

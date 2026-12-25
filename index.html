@@ -54,9 +54,10 @@
   <main>
     <section id="tab-mountains" role="tabpanel" aria-labelledby="tab-btn-mountains" data-panel="mountains">
       <nav class="favbar" id="favbar" aria-label="Favorite mountains" hidden></nav>
+      <button type="button" id="map-toggle" aria-expanded="false" aria-controls="mountain-map"><i data-icon="map"></i><span>Show map</span></button>
       <div class="split">
         <section class="list-pane" id="list-pane" aria-label="Mountain list"><p class="loading">Loading mountains…</p></section>
-        <section class="map-pane" aria-label="Map">
+        <section id="mountain-map" class="map-pane" aria-label="Map">
           <div id="map" class="map"></div>
           <button type="button" id="set-start" class="map-btn"><i data-icon="target"></i><span>Set start on map</span></button>
           <div class="map-legend" id="map-legend"></div>

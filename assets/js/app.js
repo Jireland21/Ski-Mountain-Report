@@ -468,9 +468,10 @@ function linkBtnHTML(r, cls = 'link-btn') {
   if (!n) return '';
   const on = state.link === r.id;
   // In the list it switches the links on and off. In a mountain's details it always opens them in the list.
+  const label = on && cls === 'link-btn' ? 'Close shared passes' : 'Show mountains sharing a season pass';
   const pressed = cls === 'link-btn' ? ` aria-pressed="${on}"` : '';
-  return `<button type="button" class="${cls}" data-link="${esc(r.id)}"${pressed} title="Show mountains that share a season pass"
-    aria-label="Show the ${n} mountain${n === 1 ? '' : 's'} sharing a season pass with ${esc(r.name)}">${icon('chain')}</button>`;
+  return `<button type="button" class="${cls}" data-link="${esc(r.id)}"${pressed} title="${label} · ${n} other mountain${n === 1 ? '' : 's'}"
+    aria-label="${label} · ${esc(r.name)}">${icon('chain')}${cls === 'link-btn' ? (on ? 'Close' : 'Passes') : ''}</button>`;
 }
 
 let beforeLinks = null; // where the page and the map were, to go back to afterwards
@@ -494,7 +495,7 @@ function pressLink(id, inList) {
   overlays.forEach(hideOverlay);
   if (state.tab === 'mountains') renderMountains(); else showTab('mountains');
   $('#list-pane').scrollTop = 0;
-  if (!isDesktop()) $('#map').scrollIntoView();
+  if (!isDesktop()) $('#map-toggle').scrollIntoView();
   $('#link-title')?.focus({ preventScroll: true });
 }
 
@@ -515,10 +516,10 @@ function hideLinks() {
 
 function linkPanelHTML(r, links) {
   const n = links.size;
-  return `<div class="link-head"><h1 class="serif" id="link-title" tabindex="-1">${icon('chain')}<span>Linked to ${esc(shortName(r.name))}</span></h1>
+  return `<div class="link-head"><h1 class="serif" id="link-title" tabindex="-1">${icon('chain')}<span>Passes at ${esc(shortName(r.name))}</span></h1>
       <button type="button" class="icon-btn" data-close="link" aria-label="Stop showing linked mountains">${icon('close')}</button></div>
     <div class="link-info">
-      <p class="sub">${n} mountain${n === 1 ? '' : 's'} on the same season pass${PS.passesFor(state.passes, r.id).length > 1 ? 'es' : ''}</p>
+      <p class="sub">${n} other mountain${n === 1 ? ' shares' : 's share'} at least one pass. Check each pass for restrictions.</p></p>
       <ul>${PS.passesFor(state.passes, r.id).map(p => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)} ↗</a> ${esc(p.about)}</li>`).join('')}</ul>
     </div>`;
 }
@@ -1604,6 +1605,17 @@ async function setOrigin(origin, { quiet = false } = {}) {
 }
 
 function bindControls() {
+  const toggle = $('#map-toggle');
+  toggle.addEventListener('click', () => {
+    const expand = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(expand));
+    $('span', toggle).textContent = expand ? 'Hide map' : 'Show map';
+    if (!expand && state.picking) {
+      state.picking = false;
+      updateSetStart();
+    }
+    if (expand) mapUI.map?.invalidateSize();
+  });
   $$('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon); });
 
   $('#search').addEventListener('submit', async e => {
