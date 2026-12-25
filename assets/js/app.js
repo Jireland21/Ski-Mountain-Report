@@ -1,6 +1,6 @@
 import * as S from './schedule.js?v=hours1';
 import { fetchWeather, describeEvent } from './weather.js';
-import { geocode, reverseGeocode, driveTimes, directionsUrl, estimateDrive, rangeRadiusMiles } from './geo.js?v=town1';
+import { geocode, reverseGeocode, driveTimes, directionsUrl, estimateDrive, rangeRadiusMiles } from './geo.js?v=ring1';
 import { postcard } from './art.js';
 import * as RV from './reviews.js';
 import * as PS from './passes.js';
@@ -95,7 +95,7 @@ const state = {
   today: S.todayET(),
   date: S.todayET(), // the ski date the list, map and planner show
   weather: {},
-  folds: { soon: true, notYet: false, over: false, outside: false },
+  folds: { soon: true, notYet: false, over: false },
   paneId: null, // the mountain open in the desktop detail pane
   picking: false, // waiting for a map tap to set the starting point
   favs: [], // favorite mountain ids, in the order they were starred
@@ -104,7 +104,7 @@ const state = {
   level: '', // Reviews filter: '', 'beginner', 'intermediate' or 'advanced'
   guideId: null, // the review guide open now (desktop pane or phone sheet)
   compareSort: null, // comparison table: null (nearest first) or { key: 'name', a level, 'ability' or 'overall', dir: 'asc' or 'desc' }
-  folds2: { outside: false, soon: false }, // folds in the Reviews list
+  folds2: { soon: false }, // folds in the Reviews list
   mapOpen: '', // the mountain whose trail map menu is open
   passes: null, // data/passes.json: which mountains share a season pass
   link: '', // the mountain whose linked mountains are highlighted
@@ -410,7 +410,7 @@ function dealItem(d, extra = '') {
 }
 
 function emptyRange() {
-  return '<p class="empty">No mountains within your drive range. Raise the max drive above.</p>';
+  return '<p class="empty">No mountains within your drive limit. Tap <b>Edit search</b> to raise it.</p>';
 }
 
 // ---------------------------------------------------------------- overlays & the back button
@@ -639,9 +639,8 @@ function renderList() {
   const byOpening = (a, b) => (a.i.day.opening || '9').localeCompare(b.i.day.opening || '9'); // keeps the chosen sort within a day
   const soon = idle.filter(x => x.i.day.soon).sort(byOpening);
   const notYet = idle.filter(x => !x.i.day.soon && x.i.day.status !== 'after-season').sort(byOpening);
-  const outside = rest.filter(x => !x.inR);
   const favsCoverRange = favs.some(x => x.inR && !NOT_IN_SEASON.has(x.i.day.status));
-  const list = (xs, cls = '') => `<ul class="mlist ${cls}">${xs.map(x => rowHTML(x.r, x.i, date, cls === 'far' || !x.inR)).join('')}</ul>`;
+  const list = xs => `<ul class="mlist">${xs.map(x => rowHTML(x.r, x.i, date, !x.inR)).join('')}</ul>`;
   const fold = (key, title, xs, note = '') => (xs.length ? `<details class="fold" data-fold="${key}" ${state.folds[key] ? 'open' : ''}>
       <summary>${title} <span class="n">${xs.length}</span></summary>${note ? `<p class="fold-note">${note}</p>` : ''}${list(xs)}</details>` : '');
 
@@ -664,17 +663,16 @@ function renderList() {
     </div>`;
   const linkedList = () => `${linkPanelHTML(chosen, links)}
     <ul class="mlist linked">${linked.map(x => rowHTML(x.r, x.i, date, false, linkTagsHTML(links.get(x.r.id) || PS.passesFor(state.passes, x.r.id), x.r.id))).join('')}</ul>
-    <h2 class="sec-head">Not linked</h2>`;
+    ${rest.length ? '<h2 class="sec-head">Not linked</h2>' : ''}`;
+  const noneInRange = Object.keys(filters).length ? '<p class="empty">No matches. Try a longer max drive or clear filters.</p>' : emptyRange();
 
   el.innerHTML = `${chosen ? linkedList() : head()}<div class="${chosen ? 'unlinked' : ''}">
-    ${!rows.length && filters.saved?'<p class="empty">No saved mountains match. Clear filters and tap the star on any mountain to save it on this device.</p>':!rows.length?'<p class="empty">No matches. Try a wider drive range or clear filters.</p>':''}
+    ${!rows.length && filters.saved?'<p class="empty">No saved mountains match. Clear filters and tap the star on any mountain to save it on this device.</p>':!rows.length?noneInRange:''}
     ${favs.length ? `<h2 class="sec-head">${icon('starFill')}Favorites</h2>${list(favs)}${main.length ? '<h2 class="sec-head">Other mountains</h2>' : ''}` : ''}
-    ${main.length ? list(main) : !rows.length || favsCoverRange || chosen ? '' : idle.length ? '<p class="empty">No mountain in your range has started its season yet.</p>' : emptyRange()}
+    ${main.length ? list(main) : !rows.length || favsCoverRange || filters.saved || chosen ? '' : idle.length ? '<p class="empty">No mountain in your range has started its season yet.</p>' : noneInRange}
     ${fold('soon', 'Opening soon', soon, `Planned to open by ${S.formatShort(S.addDays(state.pulled, S.SOON_DAYS))}, within ${S.SOON_DAYS} days of our last update (${S.formatShort(state.pulled)})`)}
     ${fold('notYet', 'Not open yet', notYet)}
     ${fold('over', 'Closed for the season', over)}
-    ${outside.length ? `<details class="fold" data-fold="outside" ${state.folds.outside ? 'open' : ''}>
-      <summary>Outside your drive range <span class="n">${outside.length}</span></summary>${list(outside, 'far')}</details>` : ''}
     </div>
     <p class="list-foot">${state.prices === 'beginner'
       ? 'Budget prices are beginner-only tickets: a carpet, rope tow or learning area, not the whole mountain. A mountain without one shows its full-day price in gray.'
@@ -959,7 +957,7 @@ function drawMap(L) {
   const openOnly = !state.link && !showAllPins && !filters.saved && items.some(x=>x.inR && x.i.day.status==='open');
 
   const kindOf = x => (x.i.day.status === 'open' ? (x.r.id === topId ? 'top' : 'open') : x.i.day.soon ? 'soon' : NOT_OPEN_YET.has(x.i.day.status) ? 'notyet' : 'closed');
-  // Most important first: ranked picks in range, other open ones by price, opening soon, closed, not open yet, then out of range.
+  // Most important first: ranked picks in range, other open ones by price, opening soon, closed, not open yet, then favorites past the drive limit.
   const links = state.link ? PS.linkedTo(state.passes, state.link) : null;
   const linkRank = x => (x.r.id === state.link ? -20000 : links?.has(x.r.id) ? -10000 : 0); // the chosen mountain and its linked ones first
   const priority = x => linkRank(x) + (x.inR ? 0 : 5000) + (pos.has(x.r.id) ? pos.get(x.r.id) : kindOf(x) === 'open' ? 1000 + (x.i.shown.opt?.price ?? 999) : { soon: 2000, closed: 3000 }[kindOf(x)] ?? 4000);
@@ -981,7 +979,7 @@ function drawMap(L) {
 
   items.forEach((x, k) => {
     const { r, i, inR } = x;
-    if(openOnly && (!inR || i.day.status!=='open'))return;
+    if (openOnly && i.day.status !== 'open' && !isFav(r.id)) return;
     const kind = kindOf(x);
     const price = shortPrice(i);
     const linkClass = !links ? '' : linkRank(x) ? ` linked${r.id === state.link ? ' chosen' : ''}` : ' unlinked';
@@ -1007,7 +1005,7 @@ function drawMap(L) {
     const ll = xs => xs.map(x => [x.r.lat, x.r.lon]);
     let pts = ll(items.filter(x => x.inR && x.i.day.status === 'open'));
     if (pts.length < 2) pts = ll(items.filter(x => x.inR));
-    if (pts.length < 2) pts = ll(items);
+    if (!pts.length) pts = ll(items); // only favorites, past the limit
     if (showAllPins) pts = ll(items);
     if (o) pts.push([o.lat, o.lon]);
     if (links) pts = ll(items.filter(linkRank)); // just the linked mountains
@@ -1259,21 +1257,20 @@ function renderReviews() {
   const withGuide = all.filter(r => guides[r.id]);
   const shown = withGuide.filter(r => RV.matchesLevel(guides[r.id], state.level));
   const near = shown.filter(inRange);
-  const far = shown.filter(r => !inRange(r));
   const soon = all.filter(r => !guides[r.id]);
   const desktop = isDesktop();
   if (desktop && state.guideId && !guides[state.guideId]) state.guideId = null;
-  const list = (rs, isFar = false) => `<ul class="mlist">${rs.map(r => reviewRowHTML(r, guides[r.id], isFar)).join('')}</ul>`;
+  const list = rs => `<ul class="mlist">${rs.map(r => reviewRowHTML(r, guides[r.id])).join('')}</ul>`;
   const levelName = state.level ? RV.LEVEL_NAME[state.level].toLowerCase() : '';
   const empty = !shown.length
     ? `<p class="empty">No guide says it's best for ${levelName} skiers.${soon.length ? ' More guides are on the way.' : ''}</p>`
-    : !near.length ? '<p class="empty">None of these guides is within your drive range. Raise the max drive, or open the list below.</p>' : '';
+    : !near.length ? '<p class="empty">None of these guides is within your drive limit. Tap <b>Edit search</b> to raise it.</p>' : '';
 
   el.innerHTML = `<div class="rsplit">
     <section class="list-pane" id="review-list" aria-label="Review guides">
       <div class="list-head">
         <div class="list-title"><h1 class="serif">Review guides</h1></div>
-        <p class="sub">${soon.length ? `${withGuide.length} of ${all.length} mountains so far` : `All ${all.length} mountains`} · ${whereText()}</p>
+        <p class="sub">${soon.length ? `${withGuide.length} of ${all.length} mountains so far` : state.max == null ? `All ${all.length} mountains` : `${all.filter(inRange).length} of ${all.length} mountains`} · ${whereText()}</p>
         <div class="chips" role="group" aria-label="Best for">
           <span class="chips-label">Best for</span>
           ${[['', 'All'], ...RV.LEVELS.map(l => [l, RV.LEVEL_NAME[l]])].map(([v, t]) =>
@@ -1281,20 +1278,18 @@ function renderReviews() {
         </div>
       </div>
       ${near.length ? list(near) : empty}
-      ${far.length ? `<details class="fold" data-fold2="outside" ${state.folds2.outside || !near.length ? 'open' : ''}>
-        <summary>Outside your drive range <span class="n">${far.length}</span></summary>${list(far, true)}</details>` : ''}
       ${soon.length ? `<details class="fold" data-fold2="soon" ${state.folds2.soon ? 'open' : ''}>
         <summary>Guides coming soon <span class="n">${soon.length}</span></summary>
         <ul class="mlist">${soon.map(soonRowHTML).join('')}</ul></details>` : ''}
       <p class="list-foot">Guides sum up reviews, trip reports and each resort's own information in our words. Each one lists its sources and the date it was researched.</p>
     </section>
-    <section class="guide-pane" id="guide-pane">${desktop ? (state.guideId ? guideHTML(byId(state.guideId), guides[state.guideId], 'gpane') : guideIntroHTML(shown)) : ''}</section>
+    <section class="guide-pane" id="guide-pane">${desktop ? (state.guideId ? guideHTML(byId(state.guideId), guides[state.guideId], 'gpane') : guideIntroHTML(near)) : ''}</section>
   </div>`;
 }
 
-function reviewRowHTML(r, g, far) {
+function reviewRowHTML(r, g) {
   const drive = driveFull(r);
-  return `<li><button type="button" class="mrow rrow${state.guideId === r.id && isDesktop() ? ' selected' : ''}${far ? ' far' : ''}" data-g="${esc(r.id)}">
+  return `<li><button type="button" class="mrow rrow${state.guideId === r.id && isDesktop() ? ' selected' : ''}" data-g="${esc(r.id)}">
     <span class="thumb">${postcard(r.id)}</span>
     <span class="mrow-main">
       <span class="mrow-name">${esc(r.name)}</span>
@@ -1369,7 +1364,7 @@ const compareRowsHTML = shown => RV.sortMountains(shown, state.reviews, sortNow(
 // Re-sort in place, so the header or menu keeps keyboard focus and the pane keeps its scroll position.
 function sortCompare(sort) {
   state.compareSort = sort;
-  const shown = nearestFirst().filter(r => state.reviews[r.id] && RV.matchesLevel(state.reviews[r.id], state.level));
+  const shown = nearestFirst().filter(r => inRange(r) && state.reviews[r.id] && RV.matchesLevel(state.reviews[r.id], state.level));
   $('.compare tbody').innerHTML = compareRowsHTML(shown);
   $$('.compare [data-csort]').forEach(b => {
     const { aria, title } = compareHead(b.dataset.csort);
@@ -1986,9 +1981,10 @@ const flags = {open:'Open on ski date', now:'Open now', night:'Night skiing', de
 const limits = {price:'Max ticket $', trails:'Min open trails', lifts:'Min open lifts'};
 const priorities = {value:'Best value',price:'Lowest price',drive:'Shortest drive',terrain:'Most open trails',beginner:'Beginner friendly',night:'Night skiing'};
 function matches({r,i,inR}) {
-  if(state.link) return true;
+  // Past the drive limit only favorites show, plus the linked mountains while one's passes are open.
+  if (state.link) return inR || r.id === state.link || PS.linkedTo(state.passes, state.link).has(r.id);
+  if (!inR && !isFav(r.id)) return false;
   const g=state.reviews?.[r.id], c=state.cond[r.id];
-  if(Object.keys(filters).length && !inR && !filters.saved) return false; // saved mountains show whatever the drive range
   return Object.entries(filters).every(([key,v])=>{
     switch(key){
       case 'open': return i.day.status==='open' && !S.unconfirmed(i.day);

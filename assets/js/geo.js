@@ -93,21 +93,24 @@ export function estimateDrive(origin, dest) {
 /**
  * Rough straight-line radius, in miles, of a maximum drive (`max` minutes or road miles), for drawing on a map.
  * It scales `max` by the typical ratio of straight-line distance to drive for the resorts near that drive,
- * so it bends to the roads around the starting point but is still only an outline.
+ * so it bends to the roads around the starting point but is still only an outline. It always reaches a little past the
+ * farthest resort within `max`, so none of those sits outside it.
  */
 export function rangeRadiusMiles(origin, resorts, drives, unit, max) {
   if (!origin || max == null) return null;
   const pts = resorts.map(r => {
     const d = drives[r.id];
     const v = d && (unit === 'miles' ? d.miles : d.minutes);
-    return v > 0 ? { v, ratio: haversineMiles(origin, r) / v } : null;
+    const miles = haversineMiles(origin, r);
+    return v > 0 ? { v, miles, ratio: miles / v } : null;
   }).filter(Boolean);
   const near = pts.filter(p => p.v >= max * 0.5 && p.v <= max * 1.5);
   const use = (near.length >= 3 ? near : pts).map(p => p.ratio).sort((a, b) => a - b);
   if (!use.length) return null;
   const mid = use.length >> 1;
   const median = use.length % 2 ? use[mid] : (use[mid - 1] + use[mid]) / 2;
-  return max * median;
+  const farthest = Math.max(0, ...pts.filter(p => p.v <= max).map(p => p.miles));
+  return Math.max(max * median, farthest * 1.03);
 }
 
 const DRIVE_CACHE_MS = 7 * 24 * 3600 * 1000;
