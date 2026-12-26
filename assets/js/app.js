@@ -727,6 +727,7 @@ function toggleFavLinks(id) {
 
 // ---------------------------------------------------------------- Mountains: list
 function renderMountains() {
+  markSaved();
   renderFavBar();
   renderList();
   if (state.paneId && isDesktop()) renderPane();
@@ -1015,7 +1016,7 @@ function weatherHTML(r) {
 }
 
 // ---------------------------------------------------------------- Mountains: map
-const mapUI = { map: null, layer: null, fittedFor: '', openedAt: '', labeled: [] };
+const mapUI = { map: null, layer: null, fittedFor: '', openedAt: '', labeled: [], back: null };
 let leafletLoading = null;
 
 function loadLeaflet() {
@@ -1127,7 +1128,12 @@ function drawMap(L) {
   const originKey = o && [o.lat, o.lon].join(',');
   const firstOpen = o && !isDesktop() && $('#map-toggle').getAttribute('aria-expanded') === 'true'
     && mapUI.openedAt !== originKey;
-  if (firstOpen || mapUI.fittedFor !== fitKey) {
+  const back = mapUI.back; // coming back from Saved: the map as it was left, unless the search has changed since
+  mapUI.back = null;
+  if (back?.fitKey === fitKey) {
+    map.setView(back.center, back.zoom, { animate: false });
+    mapUI.fittedFor = fitKey;
+  } else if (firstOpen || mapUI.fittedFor !== fitKey) {
     // Frame the open mountains in range and the start; fall back to everything in range, then everything.
     const ll = xs => xs.map(x => [x.r.lat, x.r.lon]);
     let pts = ll(items.filter(x => x.inR && x.i.day.status === 'open'));
@@ -1149,7 +1155,7 @@ function drawMap(L) {
       map.stop();
       map.setView(center, Math.min(10, map.getBoundsZoom(bounds, false, L.point(56, 64))), {animate:false});
       mapUI.openedAt = originKey;
-    } else if(pts.length && !filters.area) map.fitBounds(pts, { paddingTopLeft: [24, 30], paddingBottomRight, maxZoom: 10 });
+    } else if(pts.length && !filters.area) map.fitBounds(pts, { paddingTopLeft: [24, 30], paddingBottomRight, maxZoom: 10, animate: !filters.saved }); // a slide still running would undo a quick return from Saved
     mapUI.fittedFor = fitKey;
   }
   declutterLabels();
@@ -2052,8 +2058,7 @@ function openSearch(home, shared = false) {
       state.guideId = null;
       showAllPins = true;
       $('.all-pins').textContent = 'Open only';
-      $('.split').classList.remove('wide');
-      $('[data-wide]').textContent = 'Full map';
+      setWide(false);
     }
     planFromDate();
     if (all || (home && !shared)) state.tab = 'mountains';
@@ -2129,6 +2134,7 @@ function renderAll() {
   rankCache.clear();
   tripCache.clear();
   renderSearch();
+  markSaved();
   if (state.tab === 'mountains') renderMountains();
   if (state.tab === 'planner') renderPlanner();
   if (state.tab === 'reviews') renderReviews();
@@ -2237,12 +2243,51 @@ function toTop() {
   $('#list-pane').scrollTop = 0;
   window.scrollTo(0, 0);
 }
+function setWide(on) { // on a computer: the map alone, or beside the list
+  $('.split').classList.toggle('wide', on);
+  $('[data-wide]').textContent = on ? 'Show list' : 'Full map';
+  mapUI.map?.invalidateSize();
+}
+
+// Saved is a switch: on, Explore lists only the favorites; pressed again, it goes back to where it was pressed.
+let beforeSaved = null;
+const savedOn = () => state.tab === 'mountains' && !!filters.saved;
+function markSaved() {
+  if (!filters.saved) beforeSaved = null; // turned off some other way, so there's nothing to go back to
+  const b = $('.saved');
+  b.setAttribute('aria-pressed', String(savedOn()));
+  b.textContent = `${savedOn() ? '★' : '☆'} Saved`;
+}
+function toggleSaved() {
+  if (!savedOn()) {
+    const map = $('#map').offsetWidth ? mapUI.map : null;
+    beforeSaved = {
+      tab: state.tab, filters, bounds, wide: $('.split').classList.contains('wide'), top: window.scrollY, listTop: $('#list-pane').scrollTop,
+      peaks: $('.peaks-row')?.scrollLeft, map: map && { center: map.getCenter(), zoom: map.getZoom(), fitKey: mapUI.fittedFor },
+    };
+    filters = { saved: true };
+    setWide(false);
+    showTab('mountains');
+    toTop();
+    return;
+  }
+  const { saved, ...others } = filters; // turned on in Filters: there's nowhere to go back to, so just list the rest again
+  const was = beforeSaved || { tab: 'mountains', filters: others, bounds, wide: $('.split').classList.contains('wide'), top: 0, listTop: 0 };
+  beforeSaved = null;
+  ({ filters, bounds } = was);
+  mapUI.back = was.tab === 'mountains' ? was.map : null;
+  setWide(was.wide);
+  showTab(was.tab);
+  if (was.tab === 'reviews' && was.peaks != null) $('.peaks-row').scrollLeft = was.peaks;
+  $('#list-pane').scrollTop = was.listTop;
+  window.scrollTo({ top: was.top, behavior: 'instant' });
+}
 function bindExplore(){
   document.addEventListener('click',e=>{
     const b=e.target.closest('button'); if(!b)return;
     const d=b.dataset;
     if('filter' in d)filterPanel();
-    if('saved' in d){$('.split').classList.remove('wide'); $('[data-wide]').textContent='Full map'; filters={saved:true}; showTab('mountains'); toTop();}
+    if('saved' in d)toggleSaved();
     if('reset' in d||'remove' in d){
       if('reset' in d)filters={};else delete filters[d.remove];
       $('#extras').close();renderMountains();
@@ -2268,7 +2313,7 @@ function bindExplore(){
       declutterLabels();
     }
     if('area' in d && mapUI.map){bounds=mapUI.map.getBounds();filters.area=true;renderMountains();}
-    if('wide' in d){$('.split').classList.toggle('wide');b.textContent=$('.split').classList.contains('wide')?'Show list':'Full map';mapUI.map?.invalidateSize();}
+    if('wide' in d)setWide(!$('.split').classList.contains('wide'));
   });
   const pane=$('#mountain-map');
   const allPins=document.createElement('button');

@@ -153,6 +153,7 @@ h1, h2, h3 { margin: 0; }
   border: 1px solid var(--field); border-radius: 10px; background: var(--card);
   font-weight: bold; font-size: 14px; color: var(--ink);
 }
+.tool.saved[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
 .tool .ic { width: 18px; height: 18px; color: var(--teal); }
 .tool select { appearance: none; -webkit-appearance: none; border: 0; background: transparent; font-weight: bold; padding: 0 2px; cursor: pointer; }
 .tool:focus-within { border-color: var(--teal); }
