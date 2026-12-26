@@ -1,11 +1,5 @@
 {
   "region": "Maine & eastern New Hampshire",
-  "defaultOrigin": {
-    "query": "04210",
-    "label": "Auburn, ME 04210",
-    "lat": 44.0911,
-    "lon": -70.2441
-  },
   "notes": [
     "Prices, hours and deals are researched by hand from each resort's own website and stamped with the date they were checked.",
     "priceVaries: true means the resort prices that day by date; priceFloor is its lowest 'from' price, shown but never used for ranking. data/prices.json holds each date's store price where we have it, and replaces these.",
@@ -25,10 +19,6 @@
         "office": "GYX",
         "x": 67,
         "y": 79
-      },
-      "driveFromDefault": {
-        "minutes": 7,
-        "miles": 3
       },
       "lastChecked": "2026-12-23",
       "links": {
@@ -265,10 +255,6 @@
         "x": 51,
         "y": 88
       },
-      "driveFromDefault": {
-        "minutes": 51,
-        "miles": 38
-      },
       "lastChecked": "2026-12-23",
       "links": {
         "site": "https://www.mtabram.com/",
@@ -410,10 +396,6 @@
         "office": "GYX",
         "x": 53,
         "y": 98
-      },
-      "driveFromDefault": {
-        "minutes": 60,
-        "miles": 46
       },
       "lastChecked": "2026-12-23",
       "links": {
@@ -594,10 +576,6 @@
         "office": "GYX",
         "x": 45,
         "y": 91
-      },
-      "driveFromDefault": {
-        "minutes": 61,
-        "miles": 46
       },
       "lastChecked": "2026-12-23",
       "links": {
@@ -811,10 +789,6 @@
         "office": "GYX",
         "x": 51,
         "y": 73
-      },
-      "driveFromDefault": {
-        "minutes": 60,
-        "miles": 41
       },
       "lastChecked": "2026-12-23",
       "hoursTentative": "Pleasant Mountain has posted hours only through Dec 30. After that, the times follow last season's pattern (night skiing 3:30–9 PM Mon–Sat).",
@@ -1054,10 +1028,6 @@
         "x": 53,
         "y": 115
       },
-      "driveFromDefault": {
-        "minutes": 114,
-        "miles": 88
-      },
       "lastChecked": "2026-12-23",
       "links": {
         "site": "https://www.saddlebackmaine.com/",
@@ -1221,10 +1191,6 @@
         "x": 67,
         "y": 96
       },
-      "driveFromDefault": {
-        "minutes": 38,
-        "miles": 29
-      },
       "lastChecked": "2026-12-23",
       "links": {
         "site": "https://sprucemountain.org/",
@@ -1318,10 +1284,6 @@
         "office": "GYX",
         "x": 67,
         "y": 104
-      },
-      "driveFromDefault": {
-        "minutes": 59,
-        "miles": 44
       },
       "lastChecked": "2026-12-23",
       "links": {
@@ -1506,10 +1468,6 @@
         "x": 58,
         "y": 35
       },
-      "driveFromDefault": {
-        "minutes": 79,
-        "miles": 76
-      },
       "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.powderhousehill.com/",
@@ -1588,10 +1546,6 @@
         "office": "GYX",
         "x": 104,
         "y": 90
-      },
-      "driveFromDefault": {
-        "minutes": 85,
-        "miles": 67
       },
       "lastChecked": "2026-12-23",
       "links": {
@@ -1749,10 +1703,6 @@
         "office": "GYX",
         "x": 41,
         "y": 71
-      },
-      "driveFromDefault": {
-        "minutes": 90,
-        "miles": 61
       },
       "lastChecked": "2026-12-23",
       "links": {
@@ -1977,10 +1927,6 @@
         "office": "GYX",
         "x": 43,
         "y": 62
-      },
-      "driveFromDefault": {
-        "minutes": 88,
-        "miles": 60
       },
       "lastChecked": "2026-12-23",
       "links": {
@@ -2347,10 +2293,6 @@
         "x": 37,
         "y": 71
       },
-      "driveFromDefault": {
-        "minutes": 99,
-        "miles": 69
-      },
       "lastChecked": "2026-12-23",
       "links": {
         "site": "https://www.attitash.com/",
@@ -2470,10 +2412,6 @@
         "x": 60,
         "y": 72
       },
-      "driveFromDefault": {
-        "minutes": 98,
-        "miles": 102
-      },
       "lastChecked": "2026-12-23",
       "links": {
         "site": "https://skihermonmountain.com/",
@@ -2577,10 +2515,6 @@
         "x": 72,
         "y": 125
       },
-      "driveFromDefault": {
-        "minutes": 109,
-        "miles": 96
-      },
       "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.facebook.com/p/Baker-Mt-Ski-Tow-Club-100063670898460/",
@@ -2675,10 +2609,6 @@
         "office": "GYX",
         "x": 38,
         "y": 76
-      },
-      "driveFromDefault": {
-        "minutes": 102,
-        "miles": 70
       },
       "lastChecked": "2026-12-23",
       "links": {
@@ -2800,10 +2730,6 @@
         "office": "GYX",
         "x": 35,
         "y": 79
-      },
-      "driveFromDefault": {
-        "minutes": 92,
-        "miles": 72
       },
       "lastChecked": "2026-12-23",
       "links": {
@@ -2929,10 +2855,6 @@
         "x": 59,
         "y": 121
       },
-      "driveFromDefault": {
-        "minutes": 106,
-        "miles": 82
-      },
       "lastChecked": "2026-12-23",
       "links": {
         "site": "https://www.sugarloaf.com/",
@@ -3041,10 +2963,6 @@
         "office": "GYX",
         "x": 39,
         "y": 21
-      },
-      "driveFromDefault": {
-        "minutes": 119,
-        "miles": 125
       },
       "lastChecked": "2026-12-23",
       "links": {
@@ -3603,10 +3521,6 @@
         "x": 28,
         "y": 78
       },
-      "driveFromDefault": {
-        "minutes": 118,
-        "miles": 93
-      },
       "lastChecked": "2026-12-23",
       "links": {
         "site": "https://www.brettonwoods.com/",
@@ -3778,10 +3692,6 @@
         "x": 24,
         "y": 68
       },
-      "driveFromDefault": {
-        "minutes": 127,
-        "miles": 91
-      },
       "lastChecked": "2026-12-23",
       "links": {
         "site": "https://www.loonmtn.com/",
@@ -3911,10 +3821,6 @@
         "office": "GYX",
         "x": 37,
         "y": 46
-      },
-      "driveFromDefault": {
-        "minutes": 129,
-        "miles": 110
       },
       "lastChecked": "2026-12-23",
       "links": {
@@ -4202,10 +4108,6 @@
         "x": 21,
         "y": 73
       },
-      "driveFromDefault": {
-        "minutes": 129,
-        "miles": 101
-      },
       "lastChecked": "2026-12-23",
       "links": {
         "site": "https://www.cannonmt.com/",
@@ -4403,10 +4305,6 @@
         "office": "GYX",
         "x": 28,
         "y": 64
-      },
-      "driveFromDefault": {
-        "minutes": 161,
-        "miles": 120
       },
       "winterRoad": {
         "lat": 43.86,
@@ -4719,10 +4617,6 @@
         "x": 30,
         "y": 101
       },
-      "driveFromDefault": {
-        "minutes": 158,
-        "miles": 142
-      },
       "lastChecked": "2026-12-23",
       "links": {
         "site": "https://skibigmoose.com/",
@@ -4857,10 +4751,6 @@
         "x": 77,
         "y": 103
       },
-      "driveFromDefault": {
-        "minutes": 164,
-        "miles": 170
-      },
       "lastChecked": "2026-12-22",
       "links": {
         "site": "https://skimtjefferson.com/",
@@ -4940,10 +4830,6 @@
         "office": "CAR",
         "x": 81,
         "y": 160
-      },
-      "driveFromDefault": {
-        "minutes": 240,
-        "miles": 255
       },
       "lastChecked": "2026-12-23",
       "links": {
@@ -5102,10 +4988,6 @@
         "x": 76,
         "y": 168
       },
-      "driveFromDefault": {
-        "minutes": 259,
-        "miles": 273
-      },
       "lastChecked": "2026-12-23",
       "links": {
         "site": "https://www.skiquoggyjo.org/",
@@ -5197,10 +5079,6 @@
         "office": "CAR",
         "x": 50,
         "y": 188
-      },
-      "driveFromDefault": {
-        "minutes": 298,
-        "miles": 294
       },
       "lastChecked": "2026-12-22",
       "links": {
@@ -5355,10 +5233,6 @@
         "x": 41,
         "y": 50
       },
-      "driveFromDefault": {
-        "minutes": 107,
-        "miles": 82
-      },
       "lastChecked": "2026-12-23",
       "links": {
         "site": "https://www.wolfeboronh.us/245/Abenaki-Ski-Area",
@@ -5493,10 +5367,6 @@
         "x": 17,
         "y": 78
       },
-      "driveFromDefault": {
-        "minutes": 130,
-        "miles": 101
-      },
       "lastChecked": "2026-12-23",
       "links": {
         "site": "https://www.mteustis.org/",
@@ -5571,10 +5441,6 @@
         "office": "GYX",
         "x": 23,
         "y": 68
-      },
-      "driveFromDefault": {
-        "minutes": 129,
-        "miles": 92
       },
       "lastChecked": "2026-12-23",
       "links": {
@@ -5739,10 +5605,6 @@
         "x": 33,
         "y": 55
       },
-      "driveFromDefault": {
-        "minutes": 111,
-        "miles": 87
-      },
       "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.facebook.com/p/Red-Hill-Ski-Club-100064893004127/",
@@ -5803,10 +5665,6 @@
         "x": 22,
         "y": 87
       },
-      "driveFromDefault": {
-        "minutes": 113,
-        "miles": 88
-      },
       "lastChecked": "2026-12-22",
       "links": {
         "site": "https://www.facebook.com/p/Mount-Prospect-Ski-Tow-100069245925950/",
@@ -5866,10 +5724,6 @@
         "office": "GYX",
         "x": 91,
         "y": 115
-      },
-      "driveFromDefault": {
-        "minutes": 76,
-        "miles": 77
       },
       "lastChecked": "2026-12-23",
       "links": {
@@ -5947,10 +5801,6 @@
         "office": "GYX",
         "x": 84,
         "y": 112
-      },
-      "driveFromDefault": {
-        "minutes": 79,
-        "miles": 74
       },
       "lastChecked": "2026-12-22",
       "links": {

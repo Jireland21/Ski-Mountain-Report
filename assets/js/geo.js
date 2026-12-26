@@ -53,7 +53,7 @@ const STATES = { Maine: 'ME', 'New Hampshire': 'NH', Vermont: 'VT', Massachusett
 function stateAbbr(s) { return STATES[s] || s; }
 
 /**
- * The town, state and ZIP at a spot, like "Auburn, ME 04210", or null when nothing is known about it.
+ * The town, state and ZIP at a spot, like "Bangor, ME 04401", or null when nothing is known about it.
  * `towns` (the [label, zip, lat, lon] rows of data/towns.json) supplies a ZIP the lookup leaves out for a town it lists,
  * and its nearest town stands in, as "Near …", when the lookup can't be reached.
  */
@@ -116,7 +116,7 @@ export function rangeRadiusMiles(origin, resorts, drives, unit, max) {
 const DRIVE_CACHE_MS = 7 * 24 * 3600 * 1000;
 
 // OSRM assumes slower roads than people drive. Google Maps, in light traffic, took 0.83 of its time on average for the
-// drives from Auburn, ME to every resort (Dec 22, 2026), and the two agreed within about 4% once scaled.
+// drives from one town to every resort (Dec 22, 2026), and the two agreed within about 4% once scaled.
 const PACE = 0.83;
 
 /**

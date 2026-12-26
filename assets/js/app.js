@@ -7,6 +7,7 @@ import * as PS from './passes.js?v=each1';
 import * as LP from './lift.js?v=lift1';
 import { posterRun, BAR } from './posters.js?v=run1';
 import * as PL from './planner.js?v=cal1';
+import * as PK from './peaks.js?v=peaks3';
 
 const PLAN_DAYS = 14;
 const PREFS_KEY = 'smr:prefs:v1';
@@ -50,26 +51,13 @@ const ICONS = {
   map: 'M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2Z M9 4.5v13 M15 6.5v13',
   tag: 'M3.5 12.3V4.5h7.8l9.2 9.2-7.8 7.8Z M8 9h.01',
   link: 'M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
-  external: 'M14 4h6v6 M20 4l-9 9 M18 14v6H4V6h6',
-  moon: 'M19.5 14.5A8 8 0 1 1 9.5 4.5a6.3 6.3 0 0 0 10 10Z',
   close: 'M6 6l12 12 M18 6 6 18',
   chain: 'M9.3 14.7l5.4-5.4 M10.6 6.9l2.3-2.3a4.6 4.6 0 0 1 6.5 6.5l-2.3 2.3 M13.4 17.1l-2.3 2.3a4.6 4.6 0 0 1-6.5-6.5l2.3-2.3',
   star: 'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9Z',
   report: 'M8.5 4h7v3h-7Z M8.5 5.5H5.5V21h13V5.5h-3 M8.5 11.5h7 M8.5 15.5h5',
   globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M3 12h18 M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3Z',
   chat: 'M4.5 5h15v10.5h-8.2L7 19.5v-4H4.5Z M8 9h8 M8 12h5',
-  check: 'M5 12.5l4.5 4.5L19 7.5',
-  minus: 'M6 12h12',
-  help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M9.6 9.3a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .8-1 1.5v.6 M12 16.8v.2',
-  thumbUp: 'M7.5 10.5v9H4.5v-9Z M7.5 10.5l3.6-6.3a1.8 1.8 0 0 1 3.3 1.3l-.7 3.5h5a1.6 1.6 0 0 1 1.6 1.9l-1.4 7.3a1.6 1.6 0 0 1-1.6 1.3H7.5',
-  thumbDown: 'M7.5 13.5v-9H4.5v9Z M7.5 13.5l3.6 6.3a1.8 1.8 0 0 0 3.3-1.3l-.7-3.5h5a1.6 1.6 0 0 0 1.6-1.9l-1.4-7.3a1.6 1.6 0 0 0-1.6-1.3H7.5',
   lift: 'M3 6l18-3 M12 4.5V10 M7.5 10h9v6.5h-9Z M7.5 13.5h9',
-  mug: 'M5 8h11v8.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z M16 10h1.5a2.5 2.5 0 0 1 0 5H16 M8 4.5v1.5 M11.5 4.5v1.5',
-  trail: 'M14 3.5c-4 3-6 5-6 7.5 0 3 5 3 5 6 0 1.5-1 2.8-3 3.5',
-  board: 'M8.5 3.8l11.7 11.7a2.8 2.8 0 0 1-4 4L4.5 7.8a2.8 2.8 0 0 1 4-4Z M9 11.5l3-3 M12.5 15l3-3',
-  people: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z M3.5 19.5c.5-3 2.6-5 5.5-5s5 2 5.5 5 M16 11a2.5 2.5 0 1 0 0-5 M17.5 14.6c1.8.5 2.8 2.3 3 4.9',
-  sprout: 'M12 20v-8 M12 12c0-3.5-2.5-6-6.5-6 0 3.5 2.5 6 6.5 6Z M12 14.5c0-3 2.3-5.5 6.5-5.5 0 3-2.3 5.5-6.5 5.5Z',
-  book: 'M4.5 5.5c2.5-1 5-1 7.5.5v13c-2.5-1.5-5-1.5-7.5-.5Z M19.5 5.5c-2.5-1-5-1-7.5.5v13c2.5-1.5 5-1.5 7.5-.5Z',
 };
 const FILLED = {
   mountain: 'M2 19.5 9.3 7.6l3.8 5.6 2.6-3.6 6.3 9.9Z',
@@ -111,10 +99,10 @@ const state = {
   favs: [], // favorite mountain ids, in the order they were starred
   reviews: null, // review guides by resort id, once data/reviews.json has loaded
   reviewsMeta: null,
-  level: '', // Reviews filter: '', 'beginner', 'intermediate' or 'advanced'
-  guideId: null, // the review guide open now (desktop pane or phone sheet)
+  level: '', // Guides filter: '', 'beginner', 'intermediate' or 'advanced'
+  peakOrder: 'near', // how the Guides line the mountains up (PK.ORDERS)
+  guideId: null, // the mountain picked in the Guides; until one is, the first in the range shows
   compareSort: null, // comparison table: null (nearest first) or { key: 'name', a level, 'ability' or 'overall', dir: 'asc' or 'desc' }
-  folds2: { soon: false }, // folds in the Reviews list
   mapOpen: '', // the mountain whose trail map menu is open
   passes: null, // data/passes.json: every season pass, with the mountains it works at
   passAge: 'all', // whose prices the Season passes section shows (PS.AGE_GROUPS)
@@ -126,8 +114,9 @@ const tabFrom = t => (t === 'today' || t === 'map' ? 'mountains' : TABS.includes
 /**
  * Every load of the page starts at the opening page, filled in with what this visitor last entered.
  * The exception is a link made with the share button (shared=1), which goes straight to its view.
- * Its start, drive limit and date are only borrowed, so they don't replace the visitor's own.
- * Returns { shared, from }.
+ * It never carries a starting point: the visitor's own is used, or asked for first if they have none.
+ * Its drive limit and date are only borrowed, so they don't replace the visitor's own.
+ * Returns whether this is a shared link.
  */
 function loadPrefs() {
   let p = {};
@@ -136,15 +125,16 @@ function loadPrefs() {
     for (const k of ['unit', 'max', 'mainer', 'sort']) if (p[k] !== undefined) state[k] = p[k];
     if (PRICE_MODES.includes(p.prices)) state.prices = p.prices;
     if (RV.LEVELS.includes(p.level)) state.level = p.level;
+    if (PK.ORDERS.some(([v]) => v === p.peakOrder)) state.peakOrder = p.peakOrder;
     if (PS.AGE_GROUPS.some(([key]) => key === p.passAge)) state.passAge = p.passAge;
     if (tabFrom(p.tab)) state.tab = tabFrom(p.tab);
     if (p.weights) state.weights = { ...state.weights, ...p.weights };
     state.plan = PL.cleanPlan(p.plan);
-    if (p.origin?.lat) state.origin = p.origin;
+    if (p.entered && p.origin?.lat) state.origin = p.origin; // an older save may hold a start the site filled in, so those visitors are asked once
     if (inWindow(p.date)) state.date = p.date; // a day that has passed starts over at today
   } catch { /* ignore */ }
   const q = new URLSearchParams(location.search);
-  if (!q.has('shared')) return { shared: false };
+  if (!q.has('shared')) return false;
 
   if (state.origin) state.borrowed = { unit: state.unit, max: state.max, origin: state.origin, date: state.date };
   state.unit = q.get('unit') === 'miles' ? 'miles' : 'minutes';
@@ -154,26 +144,25 @@ function loadPrefs() {
   if (PRICE_MODES.includes(q.get('prices'))) state.prices = q.get('prices');
   if (q.has('resident')) state.mainer = q.get('resident') !== '0';
   if (/^[a-z0-9-]+$/.test(q.get('guide') || '')) state.guideId = q.get('guide');
-  return { shared: true, from: q.get('from') };
+  return true;
 }
 
 function savePrefs() {
-  const { unit, origin, date, mainer, sort, prices, tab, weights, plan, level, passAge } = state;
+  const { unit, origin, date, mainer, sort, prices, tab, weights, plan, level, peakOrder, passAge } = state;
   const trip = state.borrowed || { unit, max: state.max ?? state.savedMax, origin, date };
-  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ ...trip, mainer, sort, prices, tab, weights, plan, level, passAge })); } catch { /* ignore */ }
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ ...trip, entered: true, mainer, sort, prices, tab, weights, plan, level, peakOrder, passAge })); } catch { /* ignore */ }
 }
 
-function shareURL(includeOrigin = false) {
+// A link never says where the sender starts from.
+function shareURL() {
   const q = new URLSearchParams({ shared: '1' });
-  const def = state.data?.defaultOrigin;
-  if (includeOrigin && state.origin && (!def || state.origin.query !== def.query)) q.set('from', state.origin.query || `${state.origin.lat.toFixed(4)},${state.origin.lon.toFixed(4)}`);
   if (state.unit !== 'minutes') q.set('unit', state.unit);
   if (state.max != null) q.set('max', String(state.max));
   q.set('tab', state.tab);
   if (state.date !== state.today) q.set('date', state.date);
   if (state.prices !== 'full') q.set('prices', state.prices);
   if (!state.mainer) q.set('resident', '0');
-  if (state.guideId && (state.tab === 'reviews' || $('#guide')?.open)) q.set('guide', state.guideId);
+  if (state.guideId && state.tab === 'reviews') q.set('guide', state.guideId);
   return `${location.origin}${location.pathname}?${q}`;
 }
 
@@ -444,7 +433,6 @@ function navClose(kind) {
 
 function hideOverlay(kind) {
   if (kind === 'pane') { hidePane(); return; }
-  if (kind === 'guide') guideClosed();
   const dlg = $(`#${kind}`);
   if (dlg?.open) { dlg.dataset.quiet = '1'; dlg.close(); }
 }
@@ -475,15 +463,13 @@ const isFav = id => state.favs.includes(id);
 
 function toggleFav(id) {
   const focused = document.activeElement?.closest?.('[data-fav]');
+  const where = focused?.classList.contains('fav-toggle') ? `#${focused.closest('#pane-detail, #peak-guide, dialog')?.id || 'detail'} .fav-toggle` : '#list-pane .fav-btn';
   state.favs = isFav(id) ? state.favs.filter(f => f !== id) : [...state.favs, id];
   try { localStorage.setItem(FAVS_KEY, JSON.stringify(state.favs)); } catch { /* ignore */ }
   if (state.tab === 'mountains') { renderFavBar(); renderList(); renderMap(); }
   $$(`.fav-toggle[data-fav="${CSS.escape(id)}"]`).forEach(b => { b.outerHTML = favToggleHTML(id); });
   // Re-rendering replaced the button that was pressed; keep keyboard focus on its replacement.
-  if (focused) {
-    const where = focused.classList.contains('fav-toggle') ? `#${focused.closest('#pane-detail, #guide-pane, dialog')?.id || 'detail'} .fav-toggle` : '#list-pane .fav-btn';
-    $(`${where}[data-fav="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
-  }
+  if (focused) $(`${where}[data-fav="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
 }
 
 function favBtnHTML(r) {
@@ -741,6 +727,7 @@ function toggleFavLinks(id) {
 
 // ---------------------------------------------------------------- Mountains: list
 function renderMountains() {
+  markSaved();
   renderFavBar();
   renderList();
   if (state.paneId && isDesktop()) renderPane();
@@ -1029,7 +1016,7 @@ function weatherHTML(r) {
 }
 
 // ---------------------------------------------------------------- Mountains: map
-const mapUI = { map: null, layer: null, fittedFor: '', openedAt: '', labeled: [] };
+const mapUI = { map: null, layer: null, fittedFor: '', openedAt: '', labeled: [], back: null };
 let leafletLoading = null;
 
 function loadLeaflet() {
@@ -1141,7 +1128,12 @@ function drawMap(L) {
   const originKey = o && [o.lat, o.lon].join(',');
   const firstOpen = o && !isDesktop() && $('#map-toggle').getAttribute('aria-expanded') === 'true'
     && mapUI.openedAt !== originKey;
-  if (firstOpen || mapUI.fittedFor !== fitKey) {
+  const back = mapUI.back; // coming back from Saved: the map as it was left, unless the search has changed since
+  mapUI.back = null;
+  if (back?.fitKey === fitKey) {
+    map.setView(back.center, back.zoom, { animate: false });
+    mapUI.fittedFor = fitKey;
+  } else if (firstOpen || mapUI.fittedFor !== fitKey) {
     // Frame the open mountains in range and the start; fall back to everything in range, then everything.
     const ll = xs => xs.map(x => [x.r.lat, x.r.lon]);
     let pts = ll(items.filter(x => x.inR && x.i.day.status === 'open'));
@@ -1163,7 +1155,7 @@ function drawMap(L) {
       map.stop();
       map.setView(center, Math.min(10, map.getBoundsZoom(bounds, false, L.point(56, 64))), {animate:false});
       mapUI.openedAt = originKey;
-    } else if(pts.length && !filters.area) map.fitBounds(pts, { paddingTopLeft: [24, 30], paddingBottomRight, maxZoom: 10 });
+    } else if(pts.length && !filters.area) map.fitBounds(pts, { paddingTopLeft: [24, 30], paddingBottomRight, maxZoom: 10, animate: !filters.saved }); // a slide still running would undo a quick return from Saved
     mapUI.fittedFor = fitKey;
   }
   declutterLabels();
@@ -1435,7 +1427,7 @@ function bindPlanner() {
   });
 }
 
-// ---------------------------------------------------------------- Reviews
+// ---------------------------------------------------------------- Guides and reviews
 let reviewsLoading = null;
 
 function loadReviews() {
@@ -1452,14 +1444,18 @@ const LEVEL_SHAPE = {
   advanced: '<path d="M6 .3 11.7 6 6 11.7.3 6Z"/>',
 };
 const levelMark = l => `<i class="lvl-mark ${l}" aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor">${LEVEL_SHAPE[l]}</svg></i>`;
-const abilityWords = g => RV.LEVELS.map(l => `${RV.LEVEL_NAME[l]}: ${RV.RATING[g.ability[l]].toLowerCase()}`).join(', ');
-const pips = (n, cls = 'pips') => `<span class="${cls}" aria-hidden="true">${[1, 2, 3].map(k => `<span${k <= n ? ' class="on"' : ''}></span>`).join('')}</span>`;
-const bestForChips = g => g.bestFor.map(l => `<span class="lvl">${levelMark(l)}${RV.LEVEL_NAME[l]}</span>`).join('');
+const pips = n => `<span class="pips" aria-hidden="true">${[1, 2, 3].map(k => `<span${k <= n ? ' class="on"' : ''}></span>`).join('')}</span>`;
 
 function nearestFirst() {
   const driveMin = r => driveOf(r)?.minutes ?? 1e9;
   return [...state.resorts].sort((a, b) => driveMin(a) - driveMin(b) || a.name.localeCompare(b.name));
 }
+
+// The Guides tab: a range of peaks to slide along, with the picked mountain's guide right below it.
+const guideList = () => nearestFirst().filter(r => state.reviews[r.id] && inRange(r) && RV.matchesLevel(state.reviews[r.id], state.level));
+const driveWords = (d, unit = state.unit) => (d ? `${d.approx ? '~' : ''}${unit === 'miles' ? `${Math.round(d.miles)} miles` : PL.span(d.minutes)}` : '');
+const glide = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
+let peaksShown = ''; // the mountains in the range and their order, to tell a redraw from a new range
 
 function renderReviews() {
   const el = $('#tab-reviews');
@@ -1469,66 +1465,106 @@ function renderReviews() {
     return;
   }
   const guides = state.reviews;
-  const all = nearestFirst();
-  const withGuide = all.filter(r => guides[r.id]);
-  const shown = withGuide.filter(r => RV.matchesLevel(guides[r.id], state.level));
-  const near = shown.filter(inRange);
-  const soon = all.filter(r => !guides[r.id]);
-  const desktop = isDesktop();
-  if (desktop && state.guideId && !guides[state.guideId]) state.guideId = null;
-  const list = rs => `<ul class="mlist">${rs.map(r => reviewRowHTML(r, guides[r.id])).join('')}</ul>`;
-  const levelName = state.level ? RV.LEVEL_NAME[state.level].toLowerCase() : '';
-  const empty = !shown.length
-    ? `<p class="empty">No guide says it's best for ${levelName} skiers.${soon.length ? ' More guides are on the way.' : ''}</p>`
-    : !near.length ? '<p class="empty">None of these guides is within your drive limit. Tap <b>Edit search</b> to raise it.</p>' : '';
-
-  el.innerHTML = `<div class="rsplit">
-    <section class="list-pane" id="review-list" aria-label="Review guides">
-      <div class="list-head">
-        <div class="list-title"><h1 class="serif">Review guides</h1></div>
-        <p class="sub">${soon.length ? `${withGuide.length} of ${all.length} mountains so far` : state.max == null ? `All ${all.length} mountains` : `${all.filter(inRange).length} of ${all.length} mountains`} · ${whereText()}</p>
-        <div class="chips" role="group" aria-label="Best for">
-          <span class="chips-label">Best for</span>
-          ${[['', 'All'], ...RV.LEVELS.map(l => [l, RV.LEVEL_NAME[l]])].map(([v, t]) =>
-            `<button type="button" class="fchip" data-level="${v}" aria-pressed="${state.level === v}">${v ? levelMark(v) : ''}${t}</button>`).join('')}
-        </div>
-      </div>
-      ${near.length ? list(near) : empty}
-      ${soon.length ? `<details class="fold" data-fold2="soon" ${state.folds2.soon ? 'open' : ''}>
-        <summary>Guides coming soon <span class="n">${soon.length}</span></summary>
-        <ul class="mlist">${soon.map(soonRowHTML).join('')}</ul></details>` : ''}
-      <p class="list-foot">Guides sum up reviews, trip reports and each resort's own information in our words. Each one lists its sources and the date it was researched.</p>
-    </section>
-    <section class="guide-pane" id="guide-pane">${desktop ? (state.guideId ? guideHTML(byId(state.guideId), guides[state.guideId], 'gpane') : guideIntroHTML(near)) : ''}</section>
-  </div>`;
+  const shown = guideList();
+  const peaks = PK.lineUp(shown.map(r => {
+    const v = PK.vertical(guides[r.id]);
+    return { id: r.id, short: shortName(r.name), feet: v?.feet, vertical: v?.text, drive: driveWords(driveOf(r)) };
+  }), state.peakOrder);
+  const picked = shown.some(r => r.id === state.guideId) ? state.guideId : peaks[0]?.id;
+  const near = state.resorts.filter(inRange).length;
+  const missing = state.resorts.filter(r => !guides[r.id]).length;
+  const note = [
+    near && near < state.resorts.length ? `${near} of ${state.resorts.length} mountains ${near === 1 ? 'is' : 'are'} within your drive limit.` : '',
+    missing ? `${missing} ${missing === 1 ? 'guide is' : 'guides are'} still being written.` : '',
+  ].filter(Boolean).join(' ');
+  const empty = near ? `No guide within your drive limit is best for ${RV.LEVEL_NAME[state.level]?.toLowerCase() || 'any'} skiers.` : 'No mountain is within your drive limit. Tap <b>Edit search</b> to raise it.';
+  const row = $('.peaks-row', el);
+  const at = row?.scrollLeft;
+  const now = peaks.map(p => p.id).join();
+  el.innerHTML = PK.peaksHTML({
+    peaks, id: picked, order: state.peakOrder, level: state.level, note, empty,
+    tallest: Math.max(...Object.values(guides).map(g => PK.vertical(g)?.feet || 0)),
+    guide: picked ? peakGuideHTML(byId(picked)) : '',
+    compare: compareHTML(shown),
+    arrows: { left: icon('back'), right: icon('chev') },
+  });
+  if (row && now === peaksShown) $('.peaks-row', el).scrollLeft = at; else centerPeak(false);
+  peaksShown = now;
 }
 
-function reviewRowHTML(r, g) {
-  const drive = driveFull(r);
-  return `<li><button type="button" class="mrow rrow${state.guideId === r.id && isDesktop() ? ' selected' : ''}" data-g="${esc(r.id)}">
-    <span class="thumb">${postcard(r.id)}</span>
-    <span class="mrow-main">
-      <span class="mrow-name">${esc(r.name)}</span>
-      <span class="mrow-town">${esc(r.town)}</span>
-      ${drive ? `<span class="mrow-line">${icon('car')}${drive}</span>` : ''}
-      <span class="bestfor"><span class="sr-only">Best for </span>${bestForChips(g)}${g.short ? '<span class="chip est">Short guide</span>' : ''}${g.status ? `<span class="chip tbd">${esc(g.status.label)}</span>` : ''}</span>
-    </span>
-    <span class="abmini" role="img" aria-label="${esc(abilityWords(g))}">${RV.LEVELS.map(l => `<span class="abmini-row">${levelMark(l)}${pips(g.ability[l])}</span>`).join('')}</span>
-    ${icon('chev', 'chev')}
-  </button></li>`;
+// Taps, typing and arrow keys in the Guides tab. The buttons that lead to details and trail maps work site-wide.
+function bindPeaks() {
+  const el = $('#tab-reviews');
+  // On a phone the tabs sit at the bottom of the screen: tell the styles how tall they are, so the guide's buttons rest on them.
+  const tabs = $('.tabs');
+  new ResizeObserver(() => document.documentElement.style.setProperty('--tab-bar', `${tabs.offsetHeight - 1}px`)).observe(tabs);
+  const again = (set, key) => { set(); savePrefs(); renderReviews(); $(key, el).focus({ preventScroll: true }); };
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const d = b.dataset;
+    if (d.peak) pickPeak(d.peak);
+    else if (d.level != null) again(() => { state.level = d.level; }, `[data-level="${d.level}"]`);
+    else if (d.peakorder) again(() => { state.peakOrder = d.peakorder; }, `[data-peakorder="${d.peakorder}"]`);
+    else if (d.slide) { const row = $('.peaks-row', el); row.scrollBy({ left: d.slide * row.clientWidth * .75, behavior: glide() }); }
+    else if (d.csort) sortCompare(RV.nextSort(sortNow(), d.csort));
+    else if (d.tocompare != null) { $('.peaks-compare', el).scrollIntoView({ behavior: glide() }); $('#compare-sort').focus({ preventScroll: true }); }
+    else if (d.guide || d.peaktop != null) { // from the table or the end of a review: back up to the range
+      if (d.guide) pickPeak(d.guide);
+      window.scrollTo({ top: 0, behavior: glide() });
+      $('.peak[aria-pressed="true"]', el).focus({ preventScroll: true });
+    }
+  });
+  el.addEventListener('change', e => {
+    if (e.target.id === 'compare-sort') sortCompare(COMPARE_SORTS.find(([v]) => v === e.target.value)[2]);
+  });
+  el.addEventListener('keydown', e => {
+    const b = e.target.closest('.peak');
+    if (!b || e.altKey || e.ctrlKey || e.metaKey) return;
+    const row = b.parentElement;
+    const to = { ArrowLeft: b.previousElementSibling, ArrowRight: b.nextElementSibling, Home: row.firstElementChild, End: row.lastElementChild }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    if (!to) return;
+    pickPeak(to.dataset.peak);
+    to.focus({ preventScroll: true });
+  });
 }
 
-function soonRowHTML(r) {
-  const drive = driveFull(r);
-  return `<li><div class="mrow soon">
-    <span class="thumb">${postcard(r.id)}</span>
-    <span class="mrow-main">
-      <span class="mrow-name">${esc(r.name)}</span>
-      <span class="mrow-town">${esc(r.town)}</span>
-      ${drive ? `<span class="mrow-line">${icon('car')}${drive}</span>` : ''}
-    </span>
-    <span class="soon-tag">Coming soon</span><span></span>
-  </div></li>`;
+function centerPeak(slide = true) {
+  const b = $('.peak[aria-pressed="true"]');
+  const row = b?.parentElement;
+  row?.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: slide ? glide() : 'instant' });
+}
+
+function pickPeak(id) {
+  state.guideId = id;
+  state.mapOpen = '';
+  $$('.peak').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.peak === id)));
+  $('#peak-guide').innerHTML = peakGuideHTML(byId(id));
+  centerPeak();
+}
+
+// Below the range: a summary, then the whole review to scroll through, with two buttons that stay at the bottom of the
+// screen all the way down. The same review as ski posters opens only from the mountain's details.
+function peakGuideHTML(r) {
+  const g = state.reviews[r.id];
+  const d = driveOf(r);
+  return `<div class="peak-body"><div class="peak-about">
+      <div class="peak-head"><h2 id="peak-title">${esc(r.name)}</h2>${favToggleHTML(r.id)}</div>
+      <p class="peak-where">${esc(r.town)}.${d ? ` <span>${driveWords(d, 'minutes')} away,</span> <span>${driveWords(d, 'miles')}.</span>` : ''}</p>
+      ${g.status ? `<p class="peak-status"><b>${esc(g.status.label)}.</b> ${esc(g.status.note)}</p>` : ''}
+      <p class="peak-sum">${esc(g.summary)}</p>
+      ${g.short ? '<p class="peak-short">Few reviews of this hill exist online, so its guide is short.</p>' : ''}
+    </div>
+    <div class="peak-side"><ul class="peak-suits" aria-label="Who it suits">${RV.LEVELS.map(l => `<li>${PK.sign(l)}<span>${RV.LEVEL_NAME[l]}</span><b>${RV.RATING[g.ability[l]]}</b></li>`).join('')}</ul>
+      <button type="button" class="linkish" data-tocompare>Compare with other mountains</button></div>
+    ${PK.fullReview(g)}
+    </div>
+    <div class="peak-links">
+      <div class="actions"><button type="button" class="btn primary to-detail" data-r="${esc(r.id)}">Mountain details</button>${mapButton(r)}</div>
+      ${mapNote(r)}
+    </div>`;
 }
 
 // The comparison table's columns, and what each sort order is called.
@@ -1563,16 +1599,16 @@ function compareHead(key) {
 
 function compareNote() {
   const s = sortNow();
-  if (!s) return 'Nearest first. Click a column to sort by it.';
+  if (!s) return 'Nearest first. Click a column to sort by it, or a name to see its guide.';
   if (state.compareSort.key === 'overall') return 'Mountains that suit the most skill levels first.';
-  if (s.key === 'overall') return `Sorted by all three ability ratings together, ${sortWords(s)}. Pick a level under “Best for” to sort by just that one.`;
+  if (s.key === 'overall') return `Sorted by all three ability ratings together, ${sortWords(s)}. Pick a level at the top to sort by just that one.`;
   return `Sorted by ${colName(s.key).toLowerCase()}${s.key === 'name' ? '' : ' rating'}, ${sortWords(s)}.`;
 }
 
 const compareRowsHTML = shown => RV.sortMountains(shown, state.reviews, sortNow()).map(r => {
   const g = state.reviews[r.id];
   return `<tr>
-        <th scope="row"><button type="button" class="linkish" data-g="${esc(r.id)}">${esc(r.name)}</button></th>
+        <th scope="row"><button type="button" class="linkish" data-guide="${esc(r.id)}">${esc(r.name)}</button></th>
         ${RV.LEVELS.map(l => `<td><span class="sr-only">${RV.RATING[g.ability[l]]}</span>${pips(g.ability[l])}<span class="rword">${RV.RATING[g.ability[l]]}</span></td>`).join('')}
       </tr>`;
 }).join('');
@@ -1580,8 +1616,7 @@ const compareRowsHTML = shown => RV.sortMountains(shown, state.reviews, sortNow(
 // Re-sort in place, so the header or menu keeps keyboard focus and the pane keeps its scroll position.
 function sortCompare(sort) {
   state.compareSort = sort;
-  const shown = nearestFirst().filter(r => inRange(r) && state.reviews[r.id] && RV.matchesLevel(state.reviews[r.id], state.level));
-  $('.compare tbody').innerHTML = compareRowsHTML(shown);
+  $('.compare tbody').innerHTML = compareRowsHTML(guideList());
   $$('.compare [data-csort]').forEach(b => {
     const { aria, title } = compareHead(b.dataset.csort);
     b.closest('th').setAttribute('aria-sort', aria);
@@ -1591,13 +1626,10 @@ function sortCompare(sort) {
   $('#compare-note').textContent = compareNote();
 }
 
-// The desktop pane before a guide is picked: how the guides work, and a side-by-side comparison.
-function guideIntroHTML(shown) {
-  return `<div class="guide-intro">
-    <h2 class="serif">Pick a mountain to read its guide</h2>
-    <p>Each guide breaks a mountain down by trails, lifts, skier ability, beginner options, skiers vs. snowboarders and amenities,
-      then sums up what reviewers like and complain about. It's written in our own words from the sources it lists, with no star scores.</p>
-    ${shown.length ? `<div class="compare-top"><h3>Quick compare</h3>
+// On a computer, every mountain's skill ratings side by side, below the guide. The styles hide it on phones.
+function compareHTML(shown) {
+  return `<section class="peaks-compare" aria-labelledby="compare-title">
+    <div class="compare-top"><h2 id="compare-title">Compare skill ratings</h2>
       <label class="tool">${icon('sort')}<span>Sort by</span><select id="compare-sort">${compareSortOptions()}</select></label></div>
     <p class="note compare-note" id="compare-note" aria-live="polite">${compareNote()}</p>
     <table class="compare">
@@ -1606,122 +1638,8 @@ function guideIntroHTML(shown) {
         return `<th scope="col" aria-sort="${aria}"><button type="button" class="csort" data-csort="${key}" title="${title}">${key === 'name' ? '' : levelMark(key)}${label}<span class="sort-arrows" aria-hidden="true"></span></button></th>`;
       }).join('')}</tr></thead>
       <tbody>${compareRowsHTML(shown)}</tbody>
-    </table>` : ''}
-    <p class="note">${levelMark('beginner')} Beginner &nbsp;${levelMark('intermediate')} Intermediate &nbsp;${levelMark('advanced')} Advanced, like trail signs.
-      Three bars means great, two good, one limited.</p>
-  </div>`;
-}
-
-function guideHTML(r, g, kind) {
-  const drive = driveFull(r);
-  const yn = v => (v === true ? ['yes', 'check', 'Yes'] : v === false ? ['no', 'minus', 'No'] : ['unk', 'help', 'Not confirmed']);
-  const checklist = (list, obj) => `<ul class="kit">${list.map(([k, label]) => {
-    const [has, detail] = obj[k];
-    const [cls, ic, word] = yn(has);
-    return `<li class="${cls}">${icon(ic)}<span><b>${label}</b><span class="sr-only">: ${word}.</span>${detail ? `<span class="note">${esc(detail)}</span>` : ''}</span></li>`;
-  }).join('')}</ul>`;
-  const ICON_FOR = { trails: 'trail', lifts: 'lift', ability: 'gauge', beginners: 'sprout', riders: 'board', amenities: 'mug' };
-  const EXTRA = {
-    beginners: checklist(RV.KIT, g.kit),
-    riders: `<p class="lean">${icon('board')}${RV.LEAN[g.lean]}</p>`,
-    amenities: checklist(RV.AMENITIES, g.amenities),
-  };
-  const section = ([id, title]) => {
-    const s = g.sections[id];
-    return `<section class="card gsec" id="${kind}-${id}">
-      <h2>${icon(ICON_FOR[id])}${esc(title)}</h2>
-      <p class="verdict">${esc(s.verdict)}</p>
-      ${EXTRA[id] || ''}
-      <ul class="points">${s.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
-    </section>`;
-  };
-  const mix = g.mix ? `<div class="mix">
-      <div class="mix-bar" role="img" aria-label="Terrain: ${RV.LEVELS.map(l => `${g.mix[l]}% ${RV.LEVEL_NAME[l].toLowerCase()}`).join(', ')}">
-        ${RV.LEVELS.map(l => `<span class="${l}" style="width:${g.mix[l]}%"></span>`).join('')}</div>
-      <div class="mix-legend">${RV.LEVELS.map(l => `<span>${levelMark(l)}${RV.LEVEL_NAME[l]} <b>${g.mix[l]}%</b></span>`).join('')}
-        <span class="note">from ${esc(g.mix.from)}</span></div>
-    </div>` : '';
-  const jumps = [...RV.SECTIONS.map(([id, t]) => [id, t.replace('Skiers vs. snowboarders', 'Ski vs. board').replace('Trails & terrain', 'Trails')]), ['reviews', 'Reviews'], ['sources', 'Sources']];
-  const back = state.tab === 'reviews' ? 'All guides' : 'Back';
-
-  return `
-    <div class="banner">${postcard(r.id, { wide: true })}
-      ${kind === 'guide' ? `<button type="button" class="back-btn" data-close="guide">${icon('back')}${back}</button>` : ''}${favToggleHTML(r.id)}</div>
-    <div class="article guide">
-      <h1 class="serif" id="${kind}-title">${esc(r.name)}</h1>
-      <p class="sub">${esc(r.town)}${drive ? ` · ${drive}` : ''}</p>
-      <div class="g-badges"><span class="k">Best for</span>${bestForChips(g)}${g.short ? '<span class="chip est" title="Few reviews exist online for this hill">Short guide · few reviews online</span>' : ''}</div>
-      ${g.status ? `<p class="warnline g-status">${icon('info')}<span><b>${esc(g.status.label)}.</b> ${esc(g.status.note)}</span></p>` : ''}
-      <p class="lede">${esc(g.summary)}</p>
-
-      <div class="actions">
-        <button type="button" class="btn to-detail" data-r="${esc(r.id)}">${icon('ticket')}Prices &amp; hours</button>
-        <a class="btn" href="${esc(r.links.report)}" target="_blank" rel="noopener">${icon('report')}Mountain report</a>
-        <a class="btn" href="${esc(r.links.site)}" target="_blank" rel="noopener">${icon('globe')}Website</a>
-        ${mapButton(r)}
-      </div>
-      ${mapNote(r)}
-
-      <section class="card">
-        <h2>Who it suits</h2>
-        <div class="meter">${RV.LEVELS.map(l => `<div class="ab-row">
-          <span class="ab-name">${levelMark(l)}${RV.LEVEL_NAME[l]}</span>${pips(g.ability[l], 'ab-bar')}<b class="r${g.ability[l]}">${RV.RATING[g.ability[l]]}</b></div>`).join('')}</div>
-      </section>
-
-      <nav class="jump" aria-label="Guide sections">${jumps.map(([id, t]) => `<button type="button" data-jump="${kind}-${id}">${esc(t)}</button>`).join('')}</nav>
-
-      <section class="card">
-        <h2>At a glance</h2>
-        <div class="glance">${g.stats.map(([k, v]) => `<div><span class="k">${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
-        ${mix}
-      </section>
-
-      ${RV.SECTIONS.map(section).join('')}
-
-      <section class="card gsec" id="${kind}-reviews">
-        <h2>${icon('chat')}What reviewers say</h2>
-        <p class="verdict">${esc(g.reviews.verdict)}</p>
-        <div class="voices">
-          <div class="liked"><h3>${icon('thumbUp')}Liked</h3><ul>${g.reviews.liked.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-          <div class="disliked"><h3>${icon('thumbDown')}Complaints</h3><ul>${g.reviews.disliked.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
-        </div>
-        <p class="note">Based on ${esc(g.reviews.basis.replace(/^based on /i, ''))}</p>
-      </section>
-
-      <section class="card gsec" id="${kind}-sources">
-        <h2>${icon('book')}Sources</h2>
-        <p class="note">Researched ${S.formatShort(g.researched)}. Summaries are in our own words; check the resort's site for current prices and hours.</p>
-        <ul class="srcs">${g.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ${icon('external')}</a>${s.note ? `<span class="note">${esc(s.note)}</span>` : ''}</li>`).join('')}</ul>
-        ${g.unread ? `<p class="note">Couldn't read: ${esc(g.unread)}</p>` : ''}
-      </section>
-    </div>`;
-}
-
-// Scroll only the guide's own box (the desktop pane or the sheet), never the page behind it.
-function scrollGuideTo(id) {
-  const el = document.getElementById(id);
-  const box = el?.closest('#guide-pane, dialog');
-  if (!box) return;
-  const top = el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 12;
-  box.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-}
-
-// Opens a guide: beside the list on a computer's Reviews view, otherwise as a full-screen sheet.
-function openGuide(id) {
-  const r = byId(id);
-  const g = state.reviews?.[id];
-  if (!r || !g) return;
-  state.guideId = id;
-  state.mapOpen = '';
-  if (state.tab === 'reviews' && isDesktop() && $('#guide-pane')) {
-    const pane = $('#guide-pane');
-    pane.innerHTML = guideHTML(r, g, 'gpane');
-    pane.scrollTop = 0;
-    $$('#review-list .rrow').forEach(b => b.classList.toggle('selected', b.dataset.g === id));
-    return;
-  }
-  $('#guide-body').innerHTML = guideHTML(r, g, 'guide');
-  showSheet('guide');
+    </table>
+  </section>`;
 }
 
 // The full review, as a run of ski posters. It opens only from a mountain's details, over them, and goes back to the same spot.
@@ -1781,11 +1699,6 @@ function reviewClosed() {
   if (reviewFrom && reviewFrom.box.scrollTop !== reviewFrom.top) reviewFrom.box.scrollTop = reviewFrom.top;
   reviewFrom = null;
   $('#review').innerHTML = '';
-}
-
-function guideClosed() {
-  if (state.tab === 'reviews' && isDesktop()) return; // the pane keeps showing its guide
-  state.guideId = null;
 }
 
 // ---------------------------------------------------------------- Deals
@@ -1869,8 +1782,7 @@ function openOptions() {
 }
 
 async function shareLink() {
-  let url = shareURL(true);
-  if (new URL(url).searchParams.has('from') && !confirm('Include your starting point? Choose Cancel to share without it.')) url = shareURL();
+  const url = shareURL();
   const label = $('#share-btn span');
   try {
     if (navigator.share && matchMedia('(pointer: coarse)').matches) {
@@ -1915,8 +1827,8 @@ function renderSources() {
       <p><b>Season passes</b> are checked by hand against the passes' and mountains' own sites${state.passes?.checked ? ` (last ${S.formatShort(state.passes.checked)})` : ''}.
         Each price says who pays it. A discount for another mountain's passholders may only run one way. Multi-day ticket packs, cross-country-only passes and summer passes are left out.</p>
       <p><b>Weather</b>: National Weather Service forecast for each base area.
-        <b>Drive times</b>: from ${esc(state.data.defaultOrigin.query)}, checked against Google Maps on Dec 22, 2026. From anywhere else, OSRM routing on OpenStreetMap data, adjusted to match Google's pace${state.drivesLive ? '' : ' (showing estimates right now)'}.
-        Both are for light traffic and clear roads, so allow more time in snow. Some mountain roads close for the winter; the <b>Directions</b> button has the current route.
+        <b>Drive times</b>: OSRM routing on OpenStreetMap data, adjusted to match Google Maps' pace (checked Dec 22, 2026)${state.drivesLive ? '' : ' (showing estimates right now)'}.
+        They're for light traffic and clear roads, so allow more time in snow. Some mountain roads close for the winter; the <b>Directions</b> button has the current route.
         <b>Starting point lookup</b>: Zippopotam.us and OpenStreetMap Nominatim.</p>
       <p><b>Map</b>: &copy; OpenStreetMap contributors, drawn with Leaflet.</p>
       <p><b>Review guides</b> are written by hand, in our own words, from each resort's site, review sites (OnTheSnow, TripAdvisor and others), trip reports and articles.
@@ -1972,15 +1884,15 @@ fetch('data/towns.json').then(r => r.json()).then(rows => {
   towns = rows;
   if (document.activeElement === $('#origin-input')) refreshTowns?.();
 }).catch(() => {}); // Manual search stays available.
-function openSearch(home, remembered = true) {
+function openSearch(home, shared = false) {
   const dialog = $('#trip');
   const form = $('#search');
   const input = $('#origin-input');
   const status = $('#trip-error');
-  const def = state.data.defaultOrigin;
   let unit = state.unit;
   let located = null;
   let request = 0;
+  let done = false;
   const limit = $('#max-input');
   const options = $('#drive-options');
   const drive = limit.closest('.drive');
@@ -2017,9 +1929,9 @@ function openSearch(home, remembered = true) {
   }
   dialog.classList.toggle('home', home);
   $('#cancel-trip').hidden = home;
-  $('#trip-title').textContent = home ? 'Find your mountain' : 'Edit your search';
-  $('.search-btn span').textContent = home ? 'Search mountains' : 'Apply changes';
-  input.value = remembered ? originText() : ''; // a first-time visitor starts with an empty box
+  $('#trip-title').textContent = shared ? 'Add your starting point' : home ? 'Find your mountain' : 'Edit your search';
+  $('.search-btn span').textContent = shared ? 'See the shared view' : home ? 'Search mountains' : 'Apply changes';
+  input.value = originText(); // empty for a first-time visitor, who has to enter one
   $('#max-input').value = state.max ?? '';
   const date = $('#date-input');
   date.min = state.today;
@@ -2030,9 +1942,13 @@ function openSearch(home, remembered = true) {
   busy(false);
   function dismiss() {
     request++;
+    done = true;
     dialog.close();
   }
-  dialog.onclose = () => { request++; }; // the back button closes it too: drop any lookup still running
+  dialog.onclose = () => {
+    request++; // the back button closes it too: drop any lookup still running
+    if (home && !done) dialog.showModal(); // pressing Escape twice closes any dialog, but there's nothing behind this one yet
+  };
   dialog.oncancel = e => { e.preventDefault(); if (!home) dismiss(); };
   $('#cancel-trip').onclick = dismiss;
   $$('#unit-seg button').forEach(b => b.onclick = () => chooseUnit(b.dataset.unit));
@@ -2044,10 +1960,10 @@ function openSearch(home, remembered = true) {
     input.setAttribute('aria-expanded','false');
     input.removeAttribute('aria-activedescendant');
   }
+  const fromTown = ([label,query,lat,lon]) => ({label,query,lat,lon});
   function pickTown(row) {
-    const [label,query,lat,lon] = row;
-    located = query === def.query ? def : {label,query,lat,lon};
-    input.value = label;
+    located = fromTown(row);
+    input.value = located.label;
     hideTowns();
     input.blur();
   }
@@ -2138,20 +2054,22 @@ function openSearch(home, remembered = true) {
     delete filters.area;
     if (all) {
       filters = {};
+      state.guideId = null;
       showAllPins = true;
       $('.all-pins').textContent = 'Open only';
-      $('.split').classList.remove('wide');
-      $('[data-wide]').textContent = 'Full map';
+      setWide(false);
     }
     planFromDate();
-    if (home || all) state.tab = 'mountains';
+    if (all || (home && !shared)) state.tab = 'mountains';
     setOrigin({...origin});
     showTab(state.tab);
     toTop();
     $('#edit-trip').focus({preventScroll:true});
+    openSharedGuide();
   }
-  $('#browse').onclick = () => apply(located || state.origin || def, true);
-  async function validateTrip(search) {
+  $('#browse').onclick = () => validateTrip('all');
+  // go: 'search', 'all' to browse every mountain, or nothing to only check the starting point. Each needs a starting point.
+  async function validateTrip(go) {
     hideTowns();
     status.textContent = '';
     const q = input.value.trim();
@@ -2165,8 +2083,12 @@ function openSearch(home, remembered = true) {
       input.focus();
       return;
     }
-    let origin = located || (q === originText() || q === state.origin?.query ? state.origin :
-      q === def.query || q === def.label ? def : null);
+    let origin = located || (q === originText() || q === state.origin?.query ? state.origin : null);
+    if (!origin) { // a ZIP, "Town, ST" or "Town, ST ZIP" on the site's own list needs no lookup, so one being down can't lock anyone out
+      const typed = q.toLowerCase();
+      const town = towns.find(([label, zip]) => [zip, label.toLowerCase(), label.slice(0, -6).toLowerCase()].includes(typed));
+      if (town) origin = fromTown(town);
+    }
     if (!origin) {
       const id = ++request;
       busy(true);
@@ -2187,18 +2109,19 @@ function openSearch(home, remembered = true) {
     located = origin;
     input.value = origin.label || q;
     status.textContent = '';
+    if (go === 'all') { apply(origin, true); return; }
     if (!form.reportValidity()) return;
-    if (search) apply(origin, false);
+    if (go) apply(origin, false);
     else status.textContent = 'Check the location above, then tap ' + $('.search-btn span').textContent + '.';
   }
   form.oninput = () => { status.textContent = ''; };
   form.onkeydown = e => {
     if (e.defaultPrevented || e.key !== 'Enter' || e.isComposing || !e.target.matches('input')) return;
     e.preventDefault();
-    if (!e.repeat) validateTrip(false);
+    if (!e.repeat) validateTrip();
   };
-  form.onsubmit = e => { e.preventDefault(); validateTrip(false); };
-  $('.search-btn').onclick = () => validateTrip(true);
+  form.onsubmit = e => { e.preventDefault(); validateTrip(); };
+  $('.search-btn').onclick = () => validateTrip('search');
   dialog.showModal();
   if (!home) navOpen('trip');
   $('#trip-title').focus({preventScroll:true});
@@ -2206,9 +2129,11 @@ function openSearch(home, remembered = true) {
 }
 
 function renderAll() {
+  if (!state.origin) return; // nothing is drawn until the visitor enters a starting point
   rankCache.clear();
   tripCache.clear();
   renderSearch();
+  markSaved();
   if (state.tab === 'mountains') renderMountains();
   if (state.tab === 'planner') renderPlanner();
   if (state.tab === 'reviews') renderReviews();
@@ -2229,14 +2154,6 @@ function showTab(tab) {
 async function setOrigin(origin, { quiet = false } = {}) {
   state.origin = origin;
   $('#origin-status').textContent = quiet ? '' : `Using ${origin.label}. Getting drive times…`;
-  if (origin.query === state.data.defaultOrigin?.query) { // these drives were looked up ahead of time
-    state.drives = Object.fromEntries(state.resorts.map(r => [r.id, { ...r.driveFromDefault, approx: false }]));
-    state.drivesLive = true;
-    $('#origin-status').textContent = '';
-    savePrefs();
-    renderAll();
-    return;
-  }
   state.drives = Object.fromEntries(state.resorts.map(r => [r.id, estimateDrive(origin, r)]));
   state.drivesLive = false;
   savePrefs();
@@ -2317,12 +2234,51 @@ function toTop() {
   $('#list-pane').scrollTop = 0;
   window.scrollTo(0, 0);
 }
+function setWide(on) { // on a computer: the map alone, or beside the list
+  $('.split').classList.toggle('wide', on);
+  $('[data-wide]').textContent = on ? 'Show list' : 'Full map';
+  mapUI.map?.invalidateSize();
+}
+
+// Saved is a switch: on, Explore lists only the favorites; pressed again, it goes back to where it was pressed.
+let beforeSaved = null;
+const savedOn = () => state.tab === 'mountains' && !!filters.saved;
+function markSaved() {
+  if (!filters.saved) beforeSaved = null; // turned off some other way, so there's nothing to go back to
+  const b = $('.saved');
+  b.setAttribute('aria-pressed', String(savedOn()));
+  b.textContent = `${savedOn() ? '★' : '☆'} Saved`;
+}
+function toggleSaved() {
+  if (!savedOn()) {
+    const map = $('#map').offsetWidth ? mapUI.map : null;
+    beforeSaved = {
+      tab: state.tab, filters, bounds, wide: $('.split').classList.contains('wide'), top: window.scrollY, listTop: $('#list-pane').scrollTop,
+      peaks: $('.peaks-row')?.scrollLeft, map: map && { center: map.getCenter(), zoom: map.getZoom(), fitKey: mapUI.fittedFor },
+    };
+    filters = { saved: true };
+    setWide(false);
+    showTab('mountains');
+    toTop();
+    return;
+  }
+  const { saved, ...others } = filters; // turned on in Filters: there's nowhere to go back to, so just list the rest again
+  const was = beforeSaved || { tab: 'mountains', filters: others, bounds, wide: $('.split').classList.contains('wide'), top: 0, listTop: 0 };
+  beforeSaved = null;
+  ({ filters, bounds } = was);
+  mapUI.back = was.tab === 'mountains' ? was.map : null;
+  setWide(was.wide);
+  showTab(was.tab);
+  if (was.tab === 'reviews' && was.peaks != null) $('.peaks-row').scrollLeft = was.peaks;
+  $('#list-pane').scrollTop = was.listTop;
+  window.scrollTo({ top: was.top, behavior: 'instant' });
+}
 function bindExplore(){
   document.addEventListener('click',e=>{
     const b=e.target.closest('button'); if(!b)return;
     const d=b.dataset;
     if('filter' in d)filterPanel();
-    if('saved' in d){$('.split').classList.remove('wide'); $('[data-wide]').textContent='Full map'; filters={saved:true}; showTab('mountains'); toTop();}
+    if('saved' in d)toggleSaved();
     if('reset' in d||'remove' in d){
       if('reset' in d)filters={};else delete filters[d.remove];
       $('#extras').close();renderMountains();
@@ -2348,7 +2304,7 @@ function bindExplore(){
       declutterLabels();
     }
     if('area' in d && mapUI.map){bounds=mapUI.map.getBounds();filters.area=true;renderMountains();}
-    if('wide' in d){$('.split').classList.toggle('wide');b.textContent=$('.split').classList.contains('wide')?'Show list':'Full map';mapUI.map?.invalidateSize();}
+    if('wide' in d)setWide(!$('.split').classList.contains('wide'));
   });
   const pane=$('#mountain-map');
   const allPins=document.createElement('button');
@@ -2424,20 +2380,12 @@ function bindControls() {
     const stub = e.target.closest('[data-stub]');
     if (stub) { openDetail(stub.dataset.stub, lift.date); return; }
     if (e.target.closest('[data-open="options"]')) { openOptions(); return; }
-    const lvl = e.target.closest('[data-level]');
-    if (lvl) { state.level = lvl.dataset.level; savePrefs(); renderReviews(); return; }
-    const col = e.target.closest('[data-csort]');
-    if (col) { sortCompare(RV.nextSort(sortNow(), col.dataset.csort)); return; }
     const map = e.target.closest('.map-toggle');
     if (map) { toggleMapMenu(map); return; }
-    const g = e.target.closest('[data-g]');
-    if (g) { openGuide(g.dataset.g); return; }
     const full = e.target.closest('[data-full]');
     if (full) { openReview(full.dataset.full, full); return; }
     const go = e.target.closest('[data-go]');
     if (go) { goToPoster(go.dataset.go); return; }
-    const jump = e.target.closest('[data-jump]');
-    if (jump) { scrollGuideTo(jump.dataset.jump); return; }
     const t = e.target.closest('.mrow[data-r], .fav-link[data-r], .to-detail[data-r]');
     if (t) openDetail(t.dataset.r, t.dataset.d);
   });
@@ -2447,10 +2395,7 @@ function bindControls() {
   list.addEventListener('change', e => { if (e.target.id === 'sort-select') { state.sort = e.target.value; savePrefs(); renderList(); } });
   list.addEventListener('toggle', e => { const d = e.target; if (d.dataset?.fold) state.folds[d.dataset.fold] = d.open; }, true);
 
-  $('#tab-reviews').addEventListener('change', e => {
-    if (e.target.id === 'compare-sort') sortCompare(COMPARE_SORTS.find(([v]) => v === e.target.value)[2]);
-  });
-  $('#tab-reviews').addEventListener('toggle', e => { const d = e.target; if (d.dataset?.fold2) state.folds2[d.dataset.fold2] = d.open; }, true);
+  bindPeaks();
 
   // Adult full-day or beginner prices, from the switch above the list or the planner.
   document.addEventListener('click', e => {
@@ -2470,7 +2415,6 @@ function bindControls() {
   $$('dialog.sheet, #trip, #map-menu, #pass, #review').forEach(dlg => {
     if (dlg.matches('.sheet')) dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', () => {
-      if (dlg.id === 'guide') guideClosed();
       if (dlg.id === 'pass' && !dlg.open) { lift?.map?.remove(); lift = null; dlg.innerHTML = ''; } // this event comes late: it may be open again
       if (dlg.id === 'review' && !dlg.open) reviewClosed();
       themeColor(lift && !$('#pass-detail').open ? lift.scheme.bg : PAPER);
@@ -2496,9 +2440,16 @@ function bindControls() {
   setInterval(refreshDay, 60000);
 }
 
+// An older shared link, from when a guide could open over any tab: it opens that mountain's details.
+function openSharedGuide() {
+  if (!state.origin || !state.reviews || !state.guideId || state.tab === 'reviews') return;
+  openDetail(state.guideId);
+  state.guideId = null;
+}
+
 // ---------------------------------------------------------------- boot
 async function init() {
-  const { shared, from: fromParam } = loadPrefs();
+  const shared = loadPrefs();
   // Keep the address plain, so a refresh, bookmark or home screen icon starts at the opening page.
   try { history.replaceState(history.state, '', location.pathname); } catch { /* file:// etc. */ }
   loadFavs();
@@ -2525,39 +2476,20 @@ async function init() {
   loadReviews().then(() => {
     $$('[data-review]').forEach(el => { el.outerHTML = reviewHTML(byId(el.dataset.review)); });
     if (state.guideId && !state.reviews[state.guideId]) state.guideId = null;
+    if (!state.origin) return; // it's all drawn once they enter a starting point
     if (state.tab === 'reviews') renderReviews();
     tripCache.clear(); // the planner's trips include each guide's ratings
     if (state.tab === 'planner') redrawPlanner();
     if (state.tab === 'mountains' && Object.keys(filters).length) renderMountains();
-    if (state.guideId && !(state.tab === 'reviews' && isDesktop())) openGuide(state.guideId);
+    if (!$('#trip').open) openSharedGuide();
   });
   document.body.dataset.tab = state.tab;
   $$('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
   $$('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== state.tab; });
 
-  if (!shared) {
-    const remembered = !!state.origin;
-    state.origin ||= {...state.data.defaultOrigin};
-    openSearch(true, remembered);
-    nameSavedStart();
-    return;
-  }
-  const def = state.data.defaultOrigin;
-  if (fromParam && fromParam !== def.query) {
-    const m = COORDS.exec(fromParam);
-    if (m) {
-      setOrigin({ lat: +m[1], lon: +m[2], label: 'Shared location', query: fromParam }, { quiet: true });
-    } else {
-      setOrigin({ ...def }, { quiet: true });
-      geocode(fromParam).then(g => setOrigin({ ...g, query: fromParam })).catch(() => {
-        $('#origin-status').textContent = `Couldn't find "${fromParam}", so showing ${def.label}.`;
-      });
-    }
-  } else if (fromParam === def.query || !state.origin) {
-    setOrigin({ ...def }, { quiet: true });
-  } else {
-    setOrigin(state.origin, { quiet: true });
-  }
+  if (shared && state.origin) setOrigin(state.origin, { quiet: true });
+  else openSearch(true, shared);
+  nameSavedStart();
 }
 
 init();
