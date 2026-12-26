@@ -114,8 +114,9 @@ const tabFrom = t => (t === 'today' || t === 'map' ? 'mountains' : TABS.includes
 /**
  * Every load of the page starts at the opening page, filled in with what this visitor last entered.
  * The exception is a link made with the share button (shared=1), which goes straight to its view.
- * Its start, drive limit and date are only borrowed, so they don't replace the visitor's own.
- * Returns { shared, from }.
+ * It never carries a starting point: the visitor's own is used, or asked for first if they have none.
+ * Its drive limit and date are only borrowed, so they don't replace the visitor's own.
+ * Returns { shared, entered }; entered says the saved start was typed or located, not the one the site once filled in.
  */
 function loadPrefs() {
   let p = {};
@@ -133,7 +134,7 @@ function loadPrefs() {
     if (inWindow(p.date)) state.date = p.date; // a day that has passed starts over at today
   } catch { /* ignore */ }
   const q = new URLSearchParams(location.search);
-  if (!q.has('shared')) return { shared: false };
+  if (!q.has('shared')) return { shared: false, entered: p.entered };
 
   if (state.origin) state.borrowed = { unit: state.unit, max: state.max, origin: state.origin, date: state.date };
   state.unit = q.get('unit') === 'miles' ? 'miles' : 'minutes';
@@ -143,19 +144,18 @@ function loadPrefs() {
   if (PRICE_MODES.includes(q.get('prices'))) state.prices = q.get('prices');
   if (q.has('resident')) state.mainer = q.get('resident') !== '0';
   if (/^[a-z0-9-]+$/.test(q.get('guide') || '')) state.guideId = q.get('guide');
-  return { shared: true, from: q.get('from') };
+  return { shared: true, entered: p.entered };
 }
 
 function savePrefs() {
   const { unit, origin, date, mainer, sort, prices, tab, weights, plan, level, peakOrder, passAge } = state;
   const trip = state.borrowed || { unit, max: state.max ?? state.savedMax, origin, date };
-  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ ...trip, mainer, sort, prices, tab, weights, plan, level, peakOrder, passAge })); } catch { /* ignore */ }
+  try { localStorage.setItem(PREFS_KEY, JSON.stringify({ ...trip, entered: true, mainer, sort, prices, tab, weights, plan, level, peakOrder, passAge })); } catch { /* ignore */ }
 }
 
-function shareURL(includeOrigin = false) {
+// A link never says where the sender starts from.
+function shareURL() {
   const q = new URLSearchParams({ shared: '1' });
-  const def = state.data?.defaultOrigin;
-  if (includeOrigin && state.origin && (!def || state.origin.query !== def.query)) q.set('from', state.origin.query || `${state.origin.lat.toFixed(4)},${state.origin.lon.toFixed(4)}`);
   if (state.unit !== 'minutes') q.set('unit', state.unit);
   if (state.max != null) q.set('max', String(state.max));
   q.set('tab', state.tab);
@@ -1776,8 +1776,7 @@ function openOptions() {
 }
 
 async function shareLink() {
-  let url = shareURL(true);
-  if (new URL(url).searchParams.has('from') && !confirm('Include your starting point? Choose Cancel to share without it.')) url = shareURL();
+  const url = shareURL();
   const label = $('#share-btn span');
   try {
     if (navigator.share && matchMedia('(pointer: coarse)').matches) {
@@ -1822,8 +1821,8 @@ function renderSources() {
       <p><b>Season passes</b> are checked by hand against the passes' and mountains' own sites${state.passes?.checked ? ` (last ${S.formatShort(state.passes.checked)})` : ''}.
         Each price says who pays it. A discount for another mountain's passholders may only run one way. Multi-day ticket packs, cross-country-only passes and summer passes are left out.</p>
       <p><b>Weather</b>: National Weather Service forecast for each base area.
-        <b>Drive times</b>: from ${esc(state.data.defaultOrigin.query)}, checked against Google Maps on Dec 22, 2026. From anywhere else, OSRM routing on OpenStreetMap data, adjusted to match Google's pace${state.drivesLive ? '' : ' (showing estimates right now)'}.
-        Both are for light traffic and clear roads, so allow more time in snow. Some mountain roads close for the winter; the <b>Directions</b> button has the current route.
+        <b>Drive times</b>: from Google Maps (checked Dec 22, 2026), or OSRM routing on OpenStreetMap data adjusted to match its pace${state.drivesLive ? '' : ' (showing estimates right now)'}.
+        They're for light traffic and clear roads, so allow more time in snow. Some mountain roads close for the winter; the <b>Directions</b> button has the current route.
         <b>Starting point lookup</b>: Zippopotam.us and OpenStreetMap Nominatim.</p>
       <p><b>Map</b>: &copy; OpenStreetMap contributors, drawn with Leaflet.</p>
       <p><b>Review guides</b> are written by hand, in our own words, from each resort's site, review sites (OnTheSnow, TripAdvisor and others), trip reports and articles.
@@ -1879,7 +1878,7 @@ fetch('data/towns.json').then(r => r.json()).then(rows => {
   towns = rows;
   if (document.activeElement === $('#origin-input')) refreshTowns?.();
 }).catch(() => {}); // Manual search stays available.
-function openSearch(home, remembered = true) {
+function openSearch(home, shared = false) {
   const dialog = $('#trip');
   const form = $('#search');
   const input = $('#origin-input');
@@ -1888,6 +1887,7 @@ function openSearch(home, remembered = true) {
   let unit = state.unit;
   let located = null;
   let request = 0;
+  let done = false;
   const limit = $('#max-input');
   const options = $('#drive-options');
   const drive = limit.closest('.drive');
@@ -1924,9 +1924,9 @@ function openSearch(home, remembered = true) {
   }
   dialog.classList.toggle('home', home);
   $('#cancel-trip').hidden = home;
-  $('#trip-title').textContent = home ? 'Find your mountain' : 'Edit your search';
-  $('.search-btn span').textContent = home ? 'Search mountains' : 'Apply changes';
-  input.value = remembered ? originText() : ''; // a first-time visitor starts with an empty box
+  $('#trip-title').textContent = shared ? 'Add your starting point' : home ? 'Find your mountain' : 'Edit your search';
+  $('.search-btn span').textContent = shared ? 'See the shared view' : home ? 'Search mountains' : 'Apply changes';
+  input.value = originText(); // empty for a first-time visitor, who has to enter one
   $('#max-input').value = state.max ?? '';
   const date = $('#date-input');
   date.min = state.today;
@@ -1937,9 +1937,13 @@ function openSearch(home, remembered = true) {
   busy(false);
   function dismiss() {
     request++;
+    done = true;
     dialog.close();
   }
-  dialog.onclose = () => { request++; }; // the back button closes it too: drop any lookup still running
+  dialog.onclose = () => {
+    request++; // the back button closes it too: drop any lookup still running
+    if (home && !done) dialog.showModal(); // pressing Escape twice closes any dialog, but there's nothing behind this one yet
+  };
   dialog.oncancel = e => { e.preventDefault(); if (!home) dismiss(); };
   $('#cancel-trip').onclick = dismiss;
   $$('#unit-seg button').forEach(b => b.onclick = () => chooseUnit(b.dataset.unit));
@@ -1951,10 +1955,10 @@ function openSearch(home, remembered = true) {
     input.setAttribute('aria-expanded','false');
     input.removeAttribute('aria-activedescendant');
   }
+  const fromTown = ([label,query,lat,lon]) => (query === def.query ? def : {label,query,lat,lon});
   function pickTown(row) {
-    const [label,query,lat,lon] = row;
-    located = query === def.query ? def : {label,query,lat,lon};
-    input.value = label;
+    located = fromTown(row);
+    input.value = located.label;
     hideTowns();
     input.blur();
   }
@@ -2045,20 +2049,23 @@ function openSearch(home, remembered = true) {
     delete filters.area;
     if (all) {
       filters = {};
+      state.guideId = null;
       showAllPins = true;
       $('.all-pins').textContent = 'Open only';
       $('.split').classList.remove('wide');
       $('[data-wide]').textContent = 'Full map';
     }
     planFromDate();
-    if (home || all) state.tab = 'mountains';
+    if (all || (home && !shared)) state.tab = 'mountains';
     setOrigin({...origin});
     showTab(state.tab);
     toTop();
     $('#edit-trip').focus({preventScroll:true});
+    openSharedGuide();
   }
-  $('#browse').onclick = () => apply(located || state.origin || def, true);
-  async function validateTrip(search) {
+  $('#browse').onclick = () => validateTrip('all');
+  // go: 'search', 'all' to browse every mountain, or nothing to only check the starting point. Each needs a starting point.
+  async function validateTrip(go) {
     hideTowns();
     status.textContent = '';
     const q = input.value.trim();
@@ -2072,8 +2079,12 @@ function openSearch(home, remembered = true) {
       input.focus();
       return;
     }
-    let origin = located || (q === originText() || q === state.origin?.query ? state.origin :
-      q === def.query || q === def.label ? def : null);
+    let origin = located || (q === originText() || q === state.origin?.query ? state.origin : null);
+    if (!origin) { // a ZIP, "Town, ST" or "Town, ST ZIP" on the site's own list needs no lookup, so one being down can't lock anyone out
+      const typed = q.toLowerCase();
+      const town = towns.find(([label, zip]) => [zip, label.toLowerCase(), label.slice(0, -6).toLowerCase()].includes(typed));
+      if (town) origin = fromTown(town);
+    }
     if (!origin) {
       const id = ++request;
       busy(true);
@@ -2094,18 +2105,19 @@ function openSearch(home, remembered = true) {
     located = origin;
     input.value = origin.label || q;
     status.textContent = '';
+    if (go === 'all') { apply(origin, true); return; }
     if (!form.reportValidity()) return;
-    if (search) apply(origin, false);
+    if (go) apply(origin, false);
     else status.textContent = 'Check the location above, then tap ' + $('.search-btn span').textContent + '.';
   }
   form.oninput = () => { status.textContent = ''; };
   form.onkeydown = e => {
     if (e.defaultPrevented || e.key !== 'Enter' || e.isComposing || !e.target.matches('input')) return;
     e.preventDefault();
-    if (!e.repeat) validateTrip(false);
+    if (!e.repeat) validateTrip();
   };
-  form.onsubmit = e => { e.preventDefault(); validateTrip(false); };
-  $('.search-btn').onclick = () => validateTrip(true);
+  form.onsubmit = e => { e.preventDefault(); validateTrip(); };
+  $('.search-btn').onclick = () => validateTrip('search');
   dialog.showModal();
   if (!home) navOpen('trip');
   $('#trip-title').focus({preventScroll:true});
@@ -2113,6 +2125,7 @@ function openSearch(home, remembered = true) {
 }
 
 function renderAll() {
+  if (!state.origin) return; // nothing is drawn until the visitor enters a starting point
   rankCache.clear();
   tripCache.clear();
   renderSearch();
@@ -2391,9 +2404,16 @@ function bindControls() {
   setInterval(refreshDay, 60000);
 }
 
+// An older shared link, from when a guide could open over any tab: it opens that mountain's details.
+function openSharedGuide() {
+  if (!state.origin || !state.reviews || !state.guideId || state.tab === 'reviews') return;
+  openDetail(state.guideId);
+  state.guideId = null;
+}
+
 // ---------------------------------------------------------------- boot
 async function init() {
-  const { shared, from: fromParam } = loadPrefs();
+  const { shared, entered } = loadPrefs();
   // Keep the address plain, so a refresh, bookmark or home screen icon starts at the opening page.
   try { history.replaceState(history.state, '', location.pathname); } catch { /* file:// etc. */ }
   loadFavs();
@@ -2415,44 +2435,28 @@ async function init() {
     return;
   }
 
+  // The site used to fill in a start of its own, or a link's, and save it as the visitor's. Those visitors are asked once.
+  if (!entered && (state.origin?.query === state.data.defaultOrigin.query || state.origin?.label === 'Shared location')) state.origin = state.borrowed = null;
+
   bindControls();
   planFromDate();
   loadReviews().then(() => {
     $$('[data-review]').forEach(el => { el.outerHTML = reviewHTML(byId(el.dataset.review)); });
     if (state.guideId && !state.reviews[state.guideId]) state.guideId = null;
+    if (!state.origin) return; // it's all drawn once they enter a starting point
     if (state.tab === 'reviews') renderReviews();
     tripCache.clear(); // the planner's trips include each guide's ratings
     if (state.tab === 'planner') redrawPlanner();
     if (state.tab === 'mountains' && Object.keys(filters).length) renderMountains();
-    if (state.guideId && state.tab !== 'reviews') { openDetail(state.guideId); state.guideId = null; } // an older shared link, from when a guide could open over any tab
+    if (!$('#trip').open) openSharedGuide();
   });
   document.body.dataset.tab = state.tab;
   $$('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
   $$('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== state.tab; });
 
-  if (!shared) {
-    const remembered = !!state.origin;
-    state.origin ||= {...state.data.defaultOrigin};
-    openSearch(true, remembered);
-    nameSavedStart();
-    return;
-  }
-  const def = state.data.defaultOrigin;
-  if (fromParam && fromParam !== def.query) {
-    const m = COORDS.exec(fromParam);
-    if (m) {
-      setOrigin({ lat: +m[1], lon: +m[2], label: 'Shared location', query: fromParam }, { quiet: true });
-    } else {
-      setOrigin({ ...def }, { quiet: true });
-      geocode(fromParam).then(g => setOrigin({ ...g, query: fromParam })).catch(() => {
-        $('#origin-status').textContent = `Couldn't find "${fromParam}", so showing ${def.label}.`;
-      });
-    }
-  } else if (fromParam === def.query || !state.origin) {
-    setOrigin({ ...def }, { quiet: true });
-  } else {
-    setOrigin(state.origin, { quiet: true });
-  }
+  if (shared && state.origin) setOrigin(state.origin, { quiet: true });
+  else openSearch(true, shared);
+  nameSavedStart();
 }
 
 init();

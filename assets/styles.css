@@ -752,7 +752,7 @@ body:has(#trip[open]){overflow:hidden}
 .home .trip-card{box-shadow:0 20px 65px #092b4140}
 .trip-top{display:flex;align-items:center;justify-content:center;font:bold 18px Georgia;letter-spacing:-.6px;gap:7px}
 #cancel-trip{margin-left:auto}
-#trip-title{outline:0;font:bold clamp(28px,7vw,40px)/1.08 Georgia;letter-spacing:-1.6px;margin:22px 0 7px}
+#trip-title{outline:0;text-wrap:balance;font:bold clamp(28px,7vw,40px)/1.08 Georgia;letter-spacing:-1.6px;margin:22px 0 7px}
 #coverage{margin:0 0 22px;color:var(--muted);font-size:14px}
 #search{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;background:none;border:0;padding:0;text-align:left}
 #search>*{order:0}
@@ -1249,7 +1249,7 @@ dialog.run[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; 
 .peaks h1 { padding-top: 6px; font: 700 44px/1 "Josefin Sans", Futura, sans-serif; letter-spacing: -.03em; }
 .peaks-order { display: flex; flex: none; border: 2px solid; border-radius: 8px; overflow: hidden; background: #fff; }
 .peaks-order button { min-height: 44px; padding: 0 12px; border: 0; background: none; font-size: 15.5px; font-weight: 700; }
-.peaks-levels { flex: 1 0 100%; display: flex; gap: 4px; }
+.peaks-levels { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 4px; }
 .peaks-levels button {
   flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 5px 0 2px;
   border: 2px solid; border-radius: 8px; background: #fff; font-size: 14.5px; font-weight: 700;
@@ -1371,7 +1371,7 @@ dialog.run[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; 
   .peaks .fav-toggle { justify-content: center; width: 48px; padding: 0; font-size: 0; }
   .peaks .fav-toggle .ic { width: 24px; height: 24px; }
 }
-@container (min-width: 440px) {
+@container (min-width: 500px) { /* narrower than this, four buttons this size don't fit in a row */
   .peaks-levels { gap: 6px; }
   .peaks-levels button { flex: none; gap: 4px; padding: 0 13px 0 8px; font-size: 16px; }
   .peaks-levels button:first-child { padding: 0 14px; }
