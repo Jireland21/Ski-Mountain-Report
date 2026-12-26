@@ -116,7 +116,7 @@ const tabFrom = t => (t === 'today' || t === 'map' ? 'mountains' : TABS.includes
  * The exception is a link made with the share button (shared=1), which goes straight to its view.
  * It never carries a starting point: the visitor's own is used, or asked for first if they have none.
  * Its drive limit and date are only borrowed, so they don't replace the visitor's own.
- * Returns { shared, entered }; entered says the saved start was typed or located, not the one the site once filled in.
+ * Returns whether this is a shared link.
  */
 function loadPrefs() {
   let p = {};
@@ -130,11 +130,11 @@ function loadPrefs() {
     if (tabFrom(p.tab)) state.tab = tabFrom(p.tab);
     if (p.weights) state.weights = { ...state.weights, ...p.weights };
     state.plan = PL.cleanPlan(p.plan);
-    if (p.origin?.lat) state.origin = p.origin;
+    if (p.entered && p.origin?.lat) state.origin = p.origin; // an older save may hold a start the site filled in, so those visitors are asked once
     if (inWindow(p.date)) state.date = p.date; // a day that has passed starts over at today
   } catch { /* ignore */ }
   const q = new URLSearchParams(location.search);
-  if (!q.has('shared')) return { shared: false, entered: p.entered };
+  if (!q.has('shared')) return false;
 
   if (state.origin) state.borrowed = { unit: state.unit, max: state.max, origin: state.origin, date: state.date };
   state.unit = q.get('unit') === 'miles' ? 'miles' : 'minutes';
@@ -144,7 +144,7 @@ function loadPrefs() {
   if (PRICE_MODES.includes(q.get('prices'))) state.prices = q.get('prices');
   if (q.has('resident')) state.mainer = q.get('resident') !== '0';
   if (/^[a-z0-9-]+$/.test(q.get('guide') || '')) state.guideId = q.get('guide');
-  return { shared: true, entered: p.entered };
+  return true;
 }
 
 function savePrefs() {
@@ -1827,7 +1827,7 @@ function renderSources() {
       <p><b>Season passes</b> are checked by hand against the passes' and mountains' own sites${state.passes?.checked ? ` (last ${S.formatShort(state.passes.checked)})` : ''}.
         Each price says who pays it. A discount for another mountain's passholders may only run one way. Multi-day ticket packs, cross-country-only passes and summer passes are left out.</p>
       <p><b>Weather</b>: National Weather Service forecast for each base area.
-        <b>Drive times</b>: from Google Maps (checked Dec 22, 2026), or OSRM routing on OpenStreetMap data adjusted to match its pace${state.drivesLive ? '' : ' (showing estimates right now)'}.
+        <b>Drive times</b>: OSRM routing on OpenStreetMap data, adjusted to match Google Maps' pace (checked Dec 22, 2026)${state.drivesLive ? '' : ' (showing estimates right now)'}.
         They're for light traffic and clear roads, so allow more time in snow. Some mountain roads close for the winter; the <b>Directions</b> button has the current route.
         <b>Starting point lookup</b>: Zippopotam.us and OpenStreetMap Nominatim.</p>
       <p><b>Map</b>: &copy; OpenStreetMap contributors, drawn with Leaflet.</p>
@@ -1889,7 +1889,6 @@ function openSearch(home, shared = false) {
   const form = $('#search');
   const input = $('#origin-input');
   const status = $('#trip-error');
-  const def = state.data.defaultOrigin;
   let unit = state.unit;
   let located = null;
   let request = 0;
@@ -1961,7 +1960,7 @@ function openSearch(home, shared = false) {
     input.setAttribute('aria-expanded','false');
     input.removeAttribute('aria-activedescendant');
   }
-  const fromTown = ([label,query,lat,lon]) => (query === def.query ? def : {label,query,lat,lon});
+  const fromTown = ([label,query,lat,lon]) => ({label,query,lat,lon});
   function pickTown(row) {
     located = fromTown(row);
     input.value = located.label;
@@ -2155,14 +2154,6 @@ function showTab(tab) {
 async function setOrigin(origin, { quiet = false } = {}) {
   state.origin = origin;
   $('#origin-status').textContent = quiet ? '' : `Using ${origin.label}. Getting drive times…`;
-  if (origin.query === state.data.defaultOrigin?.query) { // these drives were looked up ahead of time
-    state.drives = Object.fromEntries(state.resorts.map(r => [r.id, { ...r.driveFromDefault, approx: false }]));
-    state.drivesLive = true;
-    $('#origin-status').textContent = '';
-    savePrefs();
-    renderAll();
-    return;
-  }
   state.drives = Object.fromEntries(state.resorts.map(r => [r.id, estimateDrive(origin, r)]));
   state.drivesLive = false;
   savePrefs();
@@ -2458,7 +2449,7 @@ function openSharedGuide() {
 
 // ---------------------------------------------------------------- boot
 async function init() {
-  const { shared, entered } = loadPrefs();
+  const shared = loadPrefs();
   // Keep the address plain, so a refresh, bookmark or home screen icon starts at the opening page.
   try { history.replaceState(history.state, '', location.pathname); } catch { /* file:// etc. */ }
   loadFavs();
@@ -2479,9 +2470,6 @@ async function init() {
     $('#list-pane').innerHTML = `<p class="empty">Couldn't load mountain data (${esc(err.message)}).</p>`;
     return;
   }
-
-  // The site used to fill in a start of its own, or a link's, and save it as the visitor's. Those visitors are asked once.
-  if (!entered && (state.origin?.query === state.data.defaultOrigin.query || state.origin?.label === 'Shared location')) state.origin = state.borrowed = null;
 
   bindControls();
   planFromDate();

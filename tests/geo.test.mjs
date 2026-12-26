@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { driveTimes, haversineMiles, rangeRadiusMiles, reverseGeocode } from '../assets/js/geo.js';
+import { driveTimes, estimateDrive, haversineMiles, rangeRadiusMiles, reverseGeocode } from '../assets/js/geo.js';
 
-const origin = { lat: 44.0911, lon: -70.2441 };
+const origin = { lat: 44, lon: -70 };
 // Points due north of the start, 10 to 100 straight-line miles away.
 const resorts = [10, 25, 40, 55, 70, 85, 100].map((mi, k) => ({ id: `r${k}`, lat: origin.lat + mi / 69.05, lon: origin.lon }));
 
@@ -25,12 +25,19 @@ test('range radius uses the drives near the max when there are enough', () => {
 });
 
 test('the range ring takes in every resort within the max drive', () => {
-  const { resorts, defaultOrigin } = JSON.parse(readFileSync(new URL('../data/resorts.json', import.meta.url)));
-  const drives = Object.fromEntries(resorts.map(r => [r.id, r.driveFromDefault]));
-  for (const unit of ['minutes', 'miles']) {
-    for (let max = 5; max <= 330; max += 5) {
-      const ring = rangeRadiusMiles(defaultOrigin, resorts, drives, unit, max);
-      for (const r of resorts) if (drives[r.id][unit] <= max) assert.ok(haversineMiles(defaultOrigin, r) < ring, `${r.id} is outside the ${max} ${unit} ring`);
+  const { resorts } = JSON.parse(readFileSync(new URL('../data/resorts.json', import.meta.url)));
+  for (const start of [{ lat: 43.6615, lon: -70.2553 }, { lat: 44.8242, lon: -68.7918 }, { lat: 42.36, lon: -71.06 }]) { // Portland, Bangor and Boston
+    // Some roads run straighter and faster than others: up to a third either way.
+    const drives = Object.fromEntries(resorts.map((r, k) => {
+      const { minutes, miles } = estimateDrive(start, r);
+      const bend = 0.7 + 0.6 * ((k * 0.618) % 1);
+      return [r.id, { minutes: minutes * bend, miles: miles * bend }];
+    }));
+    for (const unit of ['minutes', 'miles']) {
+      for (let max = 5; max <= 400; max += 5) {
+        const ring = rangeRadiusMiles(start, resorts, drives, unit, max);
+        for (const r of resorts) if (drives[r.id][unit] <= max) assert.ok(haversineMiles(start, r) < ring, `${r.id} is outside the ${max} ${unit} ring`);
+      }
     }
   }
 });
@@ -58,29 +65,25 @@ test('drive times use Google\'s pace, and the winter road where the shortest one
 test('a location is named by its town, state and ZIP', async () => {
   const towns = JSON.parse(readFileSync(new URL('../data/towns.json', import.meta.url)));
   const real = globalThis.fetch;
-  const name = (address, lat = 44.0979, lon = -70.2312) => {
+  const name = (address, lat = 44.8242, lon = -68.7918) => {
     globalThis.fetch = async () => { if (!address) throw new Error('offline'); return { ok: true, json: async () => ({ address }) }; };
     return reverseGeocode(lat, lon, towns);
   };
   const maine = { state: 'Maine', 'ISO3166-2-lvl4': 'US-ME' };
   try {
-    assert.equal(await name({ road: 'Minot Avenue', house_number: '1', city: 'Auburn', ...maine, postcode: '04210' }), 'Auburn, ME 04210'); // no street
-    assert.equal(await name({ city: 'Auburn', ...maine, postcode: '04210-1234' }), 'Auburn, ME 04210');
-    assert.equal(await name({ city: 'Auburn', ...maine }), 'Auburn, ME 04210'); // the ZIP comes from the town list
+    assert.equal(await name({ road: 'Main Street', house_number: '1', city: 'Bangor', ...maine, postcode: '04401' }), 'Bangor, ME 04401'); // no street
+    assert.equal(await name({ city: 'Bangor', ...maine, postcode: '04401-1234' }), 'Bangor, ME 04401');
+    assert.equal(await name({ city: 'Bangor', ...maine }), 'Bangor, ME 04401'); // the ZIP comes from the town list
     assert.equal(await name({ hamlet: 'Lincoln Plantation', ...maine }, 44.93, -71.05), 'Lincoln Plantation, ME'); // not listed: no guess
     assert.equal(await name({ city: 'Orlando', state: 'Florida', 'ISO3166-2-lvl4': 'US-FL', postcode: '32801' }, 28.54, -81.38), 'Orlando, FL 32801');
     assert.equal(await name({ city: 'Sherbrooke', state: 'Québec', 'ISO3166-2-lvl4': 'CA-QC', postcode: 'J1H 5C7' }, 45.4, -71.89), 'Sherbrooke, Québec');
-    assert.equal(await name(null), 'Near Auburn, ME 04210'); // lookup down
+    assert.equal(await name(null), 'Near Bangor, ME 04401'); // lookup down
     assert.equal(await name(null, 28.54, -81.38), null); // lookup down and nowhere near the town list
   } finally { globalThis.fetch = real; }
 });
 
-test('every resort has a drive from the default starting point that fits its distance', () => {
-  const { resorts, defaultOrigin } = JSON.parse(readFileSync(new URL('../data/resorts.json', import.meta.url)));
-  for (const r of resorts) {
-    const { minutes, miles } = r.driveFromDefault;
-    const straight = haversineMiles(defaultOrigin, r);
-    assert.ok(miles > straight * 0.8 && miles < straight * 2, `${r.id}: ${miles} mi by road, ${straight.toFixed(1)} straight`);
-    assert.ok(miles / minutes * 60 > 25 && miles / minutes * 60 < 65, `${r.id}: ${miles} mi in ${minutes} min`);
-  }
+test('no starting point is built in: every visitor brings their own', () => {
+  const data = JSON.parse(readFileSync(new URL('../data/resorts.json', import.meta.url)));
+  assert.ok(!('defaultOrigin' in data));
+  for (const r of data.resorts) assert.ok(!Object.keys(r).some(k => /^drive/i.test(k)), `${r.id} has a saved drive`);
 });
