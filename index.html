@@ -7,8 +7,8 @@
   <meta name="description" content="Lift hours, adult ticket prices, deals like L.L.Bean days, mountain reports, drive times, weather and review guides for ski areas in Maine and eastern New Hampshire, with a map and a planner for the best-value days.">
   <meta name="theme-color" content="#fcfaf4">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=start2">
-  <script type="module" src="assets/js/app.js?v=start2"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=clear1">
+  <script type="module" src="assets/js/app.js?v=clear1"></script>
 </head>
 <body>
   <header class="masthead">
@@ -41,6 +41,7 @@
       <label for="origin-input" class="flabel">Starting point</label>
       <input id="origin-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="town-list" autocomplete="off" required type="text" inputmode="search" placeholder="ZIP, town or address" enterkeyhint="done">
       <div id="town-list" role="listbox" aria-label="Matching towns" hidden></div>
+      <button type="button" id="clear-origin" aria-label="Clear the starting point"><i data-icon="close"></i></button>
       <button type="button" id="locate-btn" class="field-btn" title="Use my location"><i data-icon="target"></i><span class="sr-only">Use my location</span></button>
     </div>
     <div class="field drive">

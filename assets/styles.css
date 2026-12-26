@@ -812,6 +812,12 @@ body:has(#trip[open]){overflow:hidden}
   #search .drive input:focus {border-color:var(--teal)}
 }
 #search .address {position:relative}
+/* An x that empties the box, while the box is selected and has something in it. */
+#clear-origin {display:none;position:absolute;right:50px;top:50%;width:40px;height:44px;margin-top:-22px;padding:0;border:0;background:none;place-items:center}
+#clear-origin .ic {box-sizing:border-box;width:22px;height:22px;padding:4px;border-radius:50%;background:var(--muted);color:#fff;stroke-width:3.5}
+#clear-origin:hover .ic {background:var(--ink)}
+.address:focus-within #origin-input:not(:placeholder-shown) {padding-right:36px}
+.address:focus-within #origin-input:not(:placeholder-shown) ~ #clear-origin {display:grid}
 #town-list {position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:10;background:white;border:1px solid var(--field);border-radius:12px;box-shadow:0 8px 24px #102f4030;max-height:min(230px,35dvh);overflow:auto;overscroll-behavior:contain}
 #town-list [role=option] {padding:12px 14px;cursor:pointer;color:var(--ink);border-bottom:1px solid var(--track)}
 #town-list [role=option]:hover,#town-list [aria-selected=true] {color:var(--teal);background:var(--teal-soft)}

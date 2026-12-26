@@ -2018,6 +2018,13 @@ function openSearch(home, shared = false) {
     items[active].scrollIntoView({block:'nearest'});
   };
 
+  const clear = $('#clear-origin');
+  clear.onmousedown = e => e.preventDefault(); // the box stays selected, and a phone keeps its keyboard up
+  clear.onclick = () => {
+    input.value = '';
+    input.oninput();
+    input.focus();
+  };
   $('#locate-btn').onclick = () => {
     if (!navigator.geolocation) { status.textContent = 'Location unavailable. Enter a ZIP or town.'; return; }
     const id = ++request;
